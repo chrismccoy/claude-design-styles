@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLAUDE.md — Design System Library</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: system-ui, -apple-system, Helvetica Neue, Arial, sans-serif;
+    background: #ffffff;
+    color: #000000;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: #000; color: #fff; }
+
+  /* Swiss grid */
+  .swiss-grid { display: grid; gap: 1px; background: #000; }
+  .swiss-grid > * { background: #fff; }
+
+  /* Typography scale */
+  .display { font-size: clamp(48px, 8vw, 96px); font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+  .h1 { font-size: 48px; font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; }
+  .h2 { font-size: 32px; font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; }
+  .h3 { font-size: 20px; font-weight: 700; line-height: 1.2; }
+  .body { font-size: 14px; font-weight: 400; line-height: 1.6; color: #333; }
+  .label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; }
+  .micro { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2em; color: #666; }
+
+  /* Buttons */
+  .swiss-btn {
+    background: #000; color: #fff;
+    border: none; border-radius: 0;
+    font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.1em; font-size: 12px;
+    padding: 14px 40px;
+    cursor: pointer;
+    display: inline-block;
+    transition: background 0.15s;
+    text-decoration: none;
+  }
+  .swiss-btn:hover { background: #e60000; }
+  .swiss-btn-outline {
+    background: transparent; color: #000;
+    border: 2px solid #000; border-radius: 0;
+    font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.1em; font-size: 12px;
+    padding: 12px 38px;
+    cursor: pointer;
+    display: inline-block;
+    transition: all 0.15s;
+    text-decoration: none;
+  }
+  .swiss-btn-outline:hover { background: #000; color: #fff; }
+
+  /* Red accent */
+  .text-red { color: #e60000; }
+  .bg-red { background: #e60000; }
+  .border-red { border-color: #e60000; }
+
+  /* Nav */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: #fff;
+    border-bottom: 2px solid #000;
+  }
+  .nav-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px; height: 56px;
+  }
+  nav a { text-decoration: none; }
+  .nav-links { display: flex; gap: 40px; }
+  .nav-links a {
+    font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.15em;
+    color: #000; text-decoration: none;
+    transition: color 0.15s;
+  }
+  .nav-links a:hover { color: #e60000; }
+
+  /* Section watermark number */
+  .section-num {
+    font-size: clamp(80px, 15vw, 160px);
+    font-weight: 700; line-height: 1;
+    color: #000; opacity: 0.06;
+    position: absolute; top: -0.15em; left: -0.05em;
+    pointer-events: none; user-select: none;
+    letter-spacing: -0.05em;
+  }
+
+  /* Container */
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+  /* Sections */
+  section { padding: 96px 0; position: relative; overflow: hidden; }
+  section + section { border-top: 2px solid #000; }
+
+  /* Feature grid cell hover */
+  .feature-cell {
+    padding: 32px 28px;
+    transition: background 0.15s;
+    border-right: 1px solid #000;
+    border-bottom: 1px solid #000;
+  }
+  .feature-cell:hover { background: #f4f4f4; }
+
+  /* Style tag */
+  .style-tag {
+    display: inline-block;
+    font-size: 10px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.15em;
+    border: 1px solid #000;
+    padding: 3px 8px;
+    margin: 2px;
+    transition: all 0.12s;
+    cursor: default;
+  }
+  .style-tag:hover { background: #000; color: #fff; }
+  .style-tag.red { border-color: #e60000; color: #e60000; }
+  .style-tag.red:hover { background: #e60000; color: #fff; }
+
+  /* Stats */
+  .stat-block { border-left: 4px solid #e60000; padding-left: 20px; }
+  .stat-num {
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: 700; line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  /* Rule line */
+  .rule { border: none; border-top: 1px solid #000; }
+  .rule-thick { border: none; border-top: 2px solid #000; }
+  .rule-red { border: none; border-top: 4px solid #e60000; }
+
+  /* CTA section */
+  .cta-section { background: #f4f4f4; }
+
+  /* Category block */
+  .category-block { border-left: 3px solid #000; padding-left: 16px; }
+  .category-block.accent { border-left-color: #e60000; }
+
+  /* Marquee */
+  .marquee-track {
+    display: flex; gap: 0;
+    animation: marquee 30s linear infinite;
+    white-space: nowrap;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .display { font-size: 40px; }
+    .h1 { font-size: 32px; }
+    section { padding: 64px 0; }
+    .feature-grid { grid-template-columns: 1fr 1fr !important; }
+    .hero-grid { grid-template-columns: 1fr !important; }
+    .stats-grid { grid-template-columns: 1fr 1fr !important; }
+    .style-grid { grid-template-columns: 1fr !important; }
+  }
+  @media (max-width: 480px) {
+    .feature-grid { grid-template-columns: 1fr !important; }
+    .stats-grid { grid-template-columns: 1fr !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" style="text-decoration:none;">
+      <span style="font-size:13px; font-weight:700; letter-spacing:0.15em; text-transform:uppercase;">CLAUDE.MD</span>
+    </a>
+    <div class="nav-links">
+      <a href="#styles">Styles</a>
+      <a href="#features">Features</a>
+      <a href="#how">How It Works</a>
+      <a href="#cta">Get Started</a>
+    </div>
+    <a href="#cta" class="swiss-btn" style="padding: 10px 24px; font-size:11px;">
+      View on GitHub
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section style="padding: 80px 0 64px; border-bottom: 2px solid #000;">
+  <div class="container">
+    <div class="hero-grid" style="display:grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #000; border: 2px solid #000;">
+
+      <!-- Left: Headline block -->
+      <div style="background:#fff; padding: 56px 48px 56px 48px; position:relative; overflow:hidden;">
+        <span class="section-num" style="opacity:0.04; font-size:clamp(120px,20vw,220px);">1</span>
+        <div style="position:relative; z-index:1;">
+          <div class="label" style="color: #e60000; margin-bottom: 24px; border-left: 3px solid #e60000; padding-left: 12px;">
+            Design System Library
+          </div>
+          <h1 class="display" style="margin-bottom: 32px; max-width: 520px;">
+            50+ Visual
+            <br>Languages
+            <br>for Claude
+          </h1>
+          <hr class="rule-red" style="width: 80px; margin-bottom: 28px;">
+          <p class="body" style="font-size:16px; line-height:1.7; max-width: 440px; margin-bottom: 40px; color: #222;">
+            Drop <code style="background:#f4f4f4; padding:2px 6px; font-size:13px; border:1px solid #ddd;">CLAUDE.md</code> into any project.
+            Instantly give Claude a complete visual language for building
+            landing pages and UIs — production-ready HTML in a single output.
+          </p>
+          <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+            <a href="#cta" class="swiss-btn">Get Started Free</a>
+            <a href="#styles" class="swiss-btn-outline">Browse Styles</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Spec preview -->
+      <div style="background:#f4f4f4; padding: 48px 40px; border-left: 1px solid #000;">
+        <div class="micro" style="margin-bottom: 20px;">Example Prompt</div>
+        <div style="background:#fff; border: 1px solid #000; padding: 24px; margin-bottom: 24px; font-family: monospace; font-size: 12px; line-height: 1.8; color: #333;">
+          <span style="color:#e60000; font-weight:700;">Read</span> CLAUDE.md and build a<br>
+          landing page using<br>
+          <span style="color:#000; font-weight:700;">neobrutalist style</span>.<br><br>
+          Product: Pinpoint<br>
+          A time-tracking app for<br>
+          freelancers...<br><br>
+          CTA: "Start Free Trial"
+        </div>
+        <div class="micro" style="margin-bottom: 16px;">Output includes</div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div style="display:flex; align-items:center; gap:10px; font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.1em;">
+            <span style="width:6px; height:6px; background:#e60000; display:inline-block; flex-shrink:0;"></span>
+            Single self-contained HTML file
+          </div>
+          <div style="display:flex; align-items:center; gap:10px; font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.1em;">
+            <span style="width:6px; height:6px; background:#000; display:inline-block; flex-shrink:0;"></span>
+            Inline CSS + Tailwind CDN
+          </div>
+          <div style="display:flex; align-items:center; gap:10px; font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.1em;">
+            <span style="width:6px; height:6px; background:#000; display:inline-block; flex-shrink:0;"></span>
+            Google Fonts + Font Awesome
+          </div>
+          <div style="display:flex; align-items:center; gap:10px; font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.1em;">
+            <span style="width:6px; height:6px; background:#000; display:inline-block; flex-shrink:0;"></span>
+            No build step — open and it works
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section style="padding: 64px 0; border-bottom: 2px solid #000;">
+  <div class="container">
+    <div class="stats-grid" style="display:grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: #000; border: 1px solid #000;">
+      <div style="background:#fff; padding: 40px 32px;">
+        <div class="stat-block">
+          <div class="stat-num text-red">50+</div>
+          <div class="label" style="margin-top:8px; color:#666;">Named Styles</div>
+        </div>
+      </div>
+      <div style="background:#fff; padding: 40px 32px;">
+        <div class="stat-block" style="border-left-color:#000;">
+          <div class="stat-num">1</div>
+          <div class="label" style="margin-top:8px; color:#666;">File to Drop In</div>
+        </div>
+      </div>
+      <div style="background:#fff; padding: 40px 32px;">
+        <div class="stat-block" style="border-left-color:#000;">
+          <div class="stat-num">0</div>
+          <div class="label" style="margin-top:8px; color:#666;">Build Steps</div>
+        </div>
+      </div>
+      <div style="background:#fff; padding: 40px 32px;">
+        <div class="stat-block" style="border-left-color:#000;">
+          <div class="stat-num text-red">∞</div>
+          <div class="label" style="margin-top:8px; color:#666;">Combinations</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="container">
+    <div style="display:flex; align-items:baseline; gap: 24px; margin-bottom: 64px;">
+      <span class="section-num" style="position:static; font-size:clamp(60px, 10vw, 100px); opacity:0.07; line-height:1; flex-shrink:0;">02</span>
+      <div>
+        <div class="micro" style="margin-bottom:8px; color:#e60000;">What It Does</div>
+        <h2 class="h1">Every style spec<br>is fully defined.</h2>
+      </div>
+    </div>
+
+    <div class="feature-grid" style="display:grid; grid-template-columns: repeat(4, 1fr); background:#000; border:2px solid #000;">
+      <div class="feature-cell" style="background:#fff;">
+        <div style="width:32px; height:32px; background:#000; display:flex; align-items:center; justify-content:center; margin-bottom:16px;">
+          <i class="fa-solid fa-font" style="color:#fff; font-size:12px;"></i>
+        </div>
+        <h3 class="h3" style="margin-bottom:10px;">Typography</h3>
+        <p class="body">Font families, weights, sizes, letter-spacing — all specified per style.</p>
+      </div>
+      <div class="feature-cell" style="background:#fff;">
+        <div style="width:32px; height:32px; background:#000; display:flex; align-items:center; justify-content:center; margin-bottom:16px;">
+          <i class="fa-solid fa-palette" style="color:#fff; font-size:12px;"></i>
+        </div>
+        <h3 class="h3" style="margin-bottom:10px;">Color Palette</h3>
+        <p class="body">All CSS custom properties with exact values. No guessing.</p>
+      </div>
+      <div class="feature-cell" style="background:#fff;">
+        <div style="width:32px; height:32px; background:#e60000; display:flex; align-items:center; justify-content:center; margin-bottom:16px;">
+          <i class="fa-solid fa-layer-group" style="color:#fff; font-size:12px;"></i>
+        </div>
+        <h3 class="h3" style="margin-bottom:10px; color:#e60000;">Shadow System</h3>
+        <p class="body">Named shadow levels used consistently across all components.</p>
+      </div>
+      <div class="feature-cell" style="background:#fff; border-right:none;">
+        <div style="width:32px; height:32px; background:#000; display:flex; align-items:center; justify-content:center; margin-bottom:16px;">
+          <i class="fa-solid fa-square" style="color:#fff; font-size:12px;"></i>
+        </div>
+        <h3 class="h3" style="margin-bottom:10px;">Cards & Buttons</h3>
+        <p class="body">Background, border, hover states. Primary, secondary, ghost variants.</p>
+      </div>
+      <div class="feature-cell" style="background:#fff; border-bottom:none;">
+        <div style="width:32px; height:32px; background:#000; display:flex; align-items:center; justify-content:center; margin-bottom:16px;">
+          <i class="fa-solid fa-table-cells" style="color:#fff; font-size:12px;"></i>
+        </div>
+        <h3 class="h3" style="margin-bottom:10px;">Layout Patterns</h3>
+        <p class="body">Grid structures, hero layouts, section flows — production-ready.</p>
+      </div>
+      <div class="feature-cell" style="background:#fff; border-bottom:none;">
+        <div style="width:32px; height:32px; background:#000; display:flex; align-items:center; justify-content:center; margin-bottom:16px;">
+          <i class="fa-solid fa-puzzle-piece" style="color:#fff; font-size:12px;"></i>
+        </div>
+        <h3 class="h3" style="margin-bottom:10px;">Components</h3>
+        <p class="body">Pills, badges, stat cards, nav, marquee, footer — all defined.</p>
+      </div>
+      <div class="feature-cell" style="background:#fff; border-bottom:none;">
+        <div style="width:32px; height:32px; background:#000; display:flex; align-items:center; justify-content:center; margin-bottom:16px;">
+          <i class="fa-solid fa-wand-magic-sparkles" style="color:#fff; font-size:12px;"></i>
+        </div>
+        <h3 class="h3" style="margin-bottom:10px;">Animations</h3>
+        <p class="body">Transitions, keyframes, scroll effects — all in vanilla JS.</p>
+      </div>
+      <div class="feature-cell" style="background:#fff; border-right:none; border-bottom:none;">
+        <div style="width:32px; height:32px; background:#000; display:flex; align-items:center; justify-content:center; margin-bottom:16px;">
+          <i class="fa-solid fa-gear" style="color:#fff; font-size:12px;"></i>
+        </div>
+        <h3 class="h3" style="margin-bottom:10px;">Implementation</h3>
+        <p class="body">CDN links, font imports, special CSS tricks. Everything Claude needs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" style="background:#f4f4f4;">
+  <div class="container">
+    <div style="margin-bottom: 64px;">
+      <div class="micro" style="margin-bottom:8px; color:#e60000;">How It Works</div>
+      <h2 class="h1">Three steps.<br>That's it.</h2>
+    </div>
+
+    <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:1px; background:#000; border:2px solid #000;">
+      <div style="background:#f4f4f4; padding: 48px 36px;">
+        <div style="font-size:80px; font-weight:700; line-height:1; opacity:0.12; margin-bottom:24px; letter-spacing:-0.05em;">01</div>
+        <h3 class="h2" style="margin-bottom:16px;">Copy the file</h3>
+        <p class="body" style="font-size:15px;">
+          Drop <code style="background:#fff; padding:2px 6px; border:1px solid #ccc; font-size:13px;">CLAUDE.md</code> into your
+          project root. Or reference this repo via Claude Projects.
+          No install, no config.
+        </p>
+      </div>
+      <div style="background:#f4f4f4; padding: 48px 36px; border-left:1px solid #000;">
+        <div style="font-size:80px; font-weight:700; line-height:1; color:#e60000; opacity:0.18; margin-bottom:24px; letter-spacing:-0.05em;">02</div>
+        <h3 class="h2" style="margin-bottom:16px;">Name a style</h3>
+        <p class="body" style="font-size:15px;">
+          Ask Claude to build anything and specify a style by name.
+          <em>Bento. Dark cosmic. Neobrutalist. Swiss.</em>
+          Claude handles the rest.
+        </p>
+      </div>
+      <div style="background:#f4f4f4; padding: 48px 36px; border-left:1px solid #000;">
+        <div style="font-size:80px; font-weight:700; line-height:1; opacity:0.12; margin-bottom:24px; letter-spacing:-0.05em;">03</div>
+        <h3 class="h2" style="margin-bottom:16px;">Open in browser</h3>
+        <p class="body" style="font-size:15px;">
+          One HTML file. Inline CSS, Tailwind CDN, Google Fonts,
+          Font Awesome. No build step. Works immediately.
+        </p>
+      </div>
+    </div>
+
+    <!-- Use cases -->
+    <div style="margin-top:48px; display:grid; grid-template-columns: repeat(3, 1fr); gap:1px; background:#000; border: 2px solid #000;">
+      <div style="background:#fff; padding:28px 28px;">
+        <div class="micro" style="color:#e60000; margin-bottom:12px;">Use Case 01</div>
+        <p class="body" style="font-weight:600; font-size:13px; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:6px;">Style from scratch</p>
+        <p class="body">Describe your product inline — name, features, CTA. Claude writes everything.</p>
+      </div>
+      <div style="background:#fff; padding:28px 28px; border-left:1px solid #000;">
+        <div class="micro" style="margin-bottom:12px;">Use Case 02</div>
+        <p class="body" style="font-weight:600; font-size:13px; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:6px;">From README.md</p>
+        <p class="body">Point Claude at your existing README. It extracts product name, features, copy automatically.</p>
+      </div>
+      <div style="background:#fff; padding:28px 28px; border-left:1px solid #000;">
+        <div class="micro" style="margin-bottom:12px;">Use Case 03</div>
+        <p class="body" style="font-weight:600; font-size:13px; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:6px;">Restyle existing page</p>
+        <p class="body">Pass in any HTML file. Claude rebuilds it in a new style while preserving all content.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STYLES CATALOG -->
+<section id="styles">
+  <div class="container">
+    <div style="display:flex; align-items:baseline; justify-content:space-between; margin-bottom:48px; border-bottom:2px solid #000; padding-bottom:24px;">
+      <div>
+        <div class="micro" style="margin-bottom:8px; color:#e60000;">Complete Catalog</div>
+        <h2 class="h1">50+ named styles.</h2>
+      </div>
+      <div class="label" style="color:#666;">All production-ready</div>
+    </div>
+
+    <div class="style-grid" style="display:grid; grid-template-columns: repeat(3, 1fr); gap:1px; background:#000; border:2px solid #000;">
+
+      <!-- Minimal & Clean -->
+      <div style="background:#fff; padding:28px;">
+        <div class="category-block accent" style="margin-bottom:16px;">
+          <div class="micro" style="color:#e60000;">Minimal & Clean</div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <span class="style-tag">Bento</span>
+          <span class="style-tag">Soft Modern</span>
+          <span class="style-tag">Scandinavian</span>
+          <span class="style-tag">Corporate</span>
+          <span class="style-tag red">Swiss</span>
+        </div>
+      </div>
+
+      <!-- Dark & Atmospheric -->
+      <div style="background:#fff; padding:28px; border-left:1px solid #000;">
+        <div class="category-block" style="margin-bottom:16px;">
+          <div class="micro">Dark & Atmospheric</div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <span class="style-tag">Dark Cosmic</span>
+          <span class="style-tag">Dark Action</span>
+          <span class="style-tag">Dark SaaS</span>
+          <span class="style-tag">Dark Cinema</span>
+          <span class="style-tag">Dark Mono</span>
+          <span class="style-tag">Dark Neon</span>
+          <span class="style-tag">Vaporwave</span>
+        </div>
+      </div>
+
+      <!-- Brutalist & Bold -->
+      <div style="background:#fff; padding:28px; border-left:1px solid #000;">
+        <div class="category-block" style="margin-bottom:16px;">
+          <div class="micro">Brutalist & Bold</div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <span class="style-tag">Pure Brutalist</span>
+          <span class="style-tag">Neobrutalist</span>
+          <span class="style-tag">Acid Brutalist</span>
+          <span class="style-tag">Utility Terminal</span>
+          <span class="style-tag">Monolith</span>
+        </div>
+      </div>
+
+      <!-- Retro & Nostalgic -->
+      <div style="background:#f4f4f4; padding:28px; border-top:1px solid #000;">
+        <div class="category-block" style="margin-bottom:16px;">
+          <div class="micro">Retro & Nostalgic</div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <span class="style-tag">Retro Terminal</span>
+          <span class="style-tag">Pixel</span>
+          <span class="style-tag">Y2K</span>
+          <span class="style-tag">Groovy</span>
+          <span class="style-tag">Memphis</span>
+          <span class="style-tag">Tropical</span>
+        </div>
+      </div>
+
+      <!-- Artistic & Expressive -->
+      <div style="background:#f4f4f4; padding:28px; border-left:1px solid #000; border-top:1px solid #000;">
+        <div class="category-block" style="margin-bottom:16px;">
+          <div class="micro">Artistic & Expressive</div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <span class="style-tag">Pop Art</span>
+          <span class="style-tag">Kawaii</span>
+          <span class="style-tag">Manga</span>
+          <span class="style-tag">Psychedelic</span>
+          <span class="style-tag">Zine</span>
+          <span class="style-tag">Aurora</span>
+        </div>
+      </div>
+
+      <!-- Elegant & Luxury -->
+      <div style="background:#f4f4f4; padding:28px; border-left:1px solid #000; border-top:1px solid #000;">
+        <div class="category-block" style="margin-bottom:16px;">
+          <div class="micro">Elegant & Luxury</div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <span class="style-tag">Luxury</span>
+          <span class="style-tag">Art Deco</span>
+          <span class="style-tag">Cottagecore</span>
+          <span class="style-tag">Gothic</span>
+          <span class="style-tag">Japanese</span>
+        </div>
+      </div>
+
+      <!-- Technical -->
+      <div style="background:#fff; padding:28px; border-top:1px solid #000;">
+        <div class="category-block accent" style="margin-bottom:16px;">
+          <div class="micro" style="color:#e60000;">Technical & Structured</div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <span class="style-tag">Blueprint</span>
+          <span class="style-tag">Dot Grid</span>
+          <span class="style-tag">Pink Neo</span>
+          <span class="style-tag">Dashboard</span>
+          <span class="style-tag red">Sci-Fi HUD</span>
+          <span class="style-tag">Cyberpunk</span>
+        </div>
+      </div>
+
+      <!-- Specialty -->
+      <div style="background:#fff; padding:28px; border-left:1px solid #000; border-top:1px solid #000;">
+        <div class="category-block" style="margin-bottom:16px;">
+          <div class="micro">Specialty & Immersive</div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <span class="style-tag">Glassmorphism</span>
+          <span class="style-tag">Neumorphism</span>
+          <span class="style-tag">Clay</span>
+          <span class="style-tag">Newspaper</span>
+          <span class="style-tag">Longform</span>
+          <span class="style-tag">Skeuomorphic</span>
+          <span class="style-tag">Organic</span>
+          <span class="style-tag">Handwritten</span>
+        </div>
+      </div>
+
+      <!-- Energy & Motion -->
+      <div style="background:#fff; padding:28px; border-left:1px solid #000; border-top:1px solid #000;">
+        <div class="category-block" style="margin-bottom:16px;">
+          <div class="micro">Energy & Motion</div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <span class="style-tag">Athletic</span>
+          <span class="style-tag">Grunge</span>
+          <span class="style-tag">Isometric</span>
+          <span class="style-tag">Maximalist</span>
+          <span class="style-tag">Enterprise Editorial</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE STRIP -->
+<div style="overflow:hidden; border-top:2px solid #000; border-bottom:2px solid #000; background:#000; padding: 14px 0;">
+  <div class="marquee-track">
+    <span style="display:flex; gap:0;">
+      <span style="color:#fff; font-size:11px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; padding-right:64px;">BENTO &nbsp;///&nbsp; CLAY &nbsp;///&nbsp; DARK COSMIC &nbsp;///&nbsp; NEOBRUTALIST &nbsp;///&nbsp; GLASSMORPHISM &nbsp;///&nbsp; SWISS &nbsp;///&nbsp; VAPORWAVE &nbsp;///&nbsp; CYBERPUNK &nbsp;///&nbsp; MEMPHIS &nbsp;///&nbsp; LUXURY &nbsp;///&nbsp; PIXEL &nbsp;///&nbsp; MANGA &nbsp;///&nbsp; AURORA &nbsp;///&nbsp; JAPANESE &nbsp;///&nbsp; DASHBOARD &nbsp;///&nbsp;</span>
+      <span style="color:#fff; font-size:11px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; padding-right:64px;">BENTO &nbsp;///&nbsp; CLAY &nbsp;///&nbsp; DARK COSMIC &nbsp;///&nbsp; NEOBRUTALIST &nbsp;///&nbsp; GLASSMORPHISM &nbsp;///&nbsp; SWISS &nbsp;///&nbsp; VAPORWAVE &nbsp;///&nbsp; CYBERPUNK &nbsp;///&nbsp; MEMPHIS &nbsp;///&nbsp; LUXURY &nbsp;///&nbsp; PIXEL &nbsp;///&nbsp; MANGA &nbsp;///&nbsp; AURORA &nbsp;///&nbsp; JAPANESE &nbsp;///&nbsp; DASHBOARD &nbsp;///&nbsp;</span>
+    </span>
+  </div>
+</div>
+
+<!-- CTA -->
+<section id="cta" class="cta-section" style="border-top:none;">
+  <div class="container">
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1px; background:#000; border:2px solid #000;" class="hero-grid">
+      <div style="background:#fff; padding:64px 48px;">
+        <div class="micro" style="color:#e60000; margin-bottom:24px; border-left:3px solid #e60000; padding-left:12px;">Get Started</div>
+        <h2 class="h1" style="margin-bottom:24px;">One file.<br>Every style.</h2>
+        <hr class="rule" style="margin-bottom:24px; border-color:#000;">
+        <p class="body" style="font-size:15px; margin-bottom:40px; line-height:1.8;">
+          Copy <code style="background:#f4f4f4; padding:2px 6px; border:1px solid #ccc; font-size:13px;">CLAUDE.md</code> into any project.
+          Open Claude. Name a style. Get production-ready HTML.
+          No setup, no dependencies, no build tooling.
+        </p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="https://github.com" class="swiss-btn" style="font-size:13px;">
+            <i class="fa-brands fa-github" style="margin-right:8px;"></i>
+            View on GitHub
+          </a>
+          <a href="#" class="swiss-btn-outline" style="font-size:13px;">Browse All Styles</a>
+        </div>
+      </div>
+      <div style="background:#f4f4f4; padding:64px 48px; border-left:1px solid #000;">
+        <div class="micro" style="margin-bottom:24px;">Prompt Templates</div>
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <div style="background:#fff; border:1px solid #000; padding:16px 20px; font-family:monospace; font-size:12px; line-height:1.7; color:#333;">
+            <span style="color:#888;">// From scratch</span><br>
+            Read CLAUDE.md and build a landing<br>
+            page using <span style="color:#e60000; font-weight:700;">bento style</span>.<br>
+            Product: [name] ...
+          </div>
+          <div style="background:#fff; border:1px solid #000; padding:16px 20px; font-family:monospace; font-size:12px; line-height:1.7; color:#333;">
+            <span style="color:#888;">// From README</span><br>
+            Read CLAUDE.md and README.md.<br>
+            Build using <span style="color:#e60000; font-weight:700;">neobrutalist style</span>.
+          </div>
+          <div style="background:#fff; border:1px solid #000; padding:16px 20px; font-family:monospace; font-size:12px; line-height:1.7; color:#333;">
+            <span style="color:#888;">// Restyle existing</span><br>
+            Read CLAUDE.md and page.html.<br>
+            Rebuild using <span style="color:#e60000; font-weight:700;">dark cinema style</span>.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:#fff; border-top:2px solid #000;">
+  <div class="container">
+    <div style="display:grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap:1px; background:#000; border-bottom:1px solid #000; margin:0 -24px; padding:0 24px;">
+      <div style="background:#fff; padding:40px 0 40px 0;">
+        <div style="font-size:13px; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; margin-bottom:12px;">CLAUDE.MD</div>
+        <p class="body" style="max-width:300px; margin-bottom:16px;">A design system library for Claude. 50+ visual languages, production-ready output.</p>
+        <div class="micro" style="color:#888;">Open Source · MIT License</div>
+      </div>
+      <div style="background:#fff; padding:40px 24px; border-left:1px solid #000;">
+        <div class="micro" style="margin-bottom:16px;">Styles</div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <a href="#" style="font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:#000; text-decoration:none; transition:color 0.15s;" onmouseover="this.style.color='#e60000'" onmouseout="this.style.color='#000'">&gt; Browse All</a>
+          <a href="#" style="font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:#000; text-decoration:none;" onmouseover="this.style.color='#e60000'" onmouseout="this.style.color='#000'">&gt; Dark Styles</a>
+          <a href="#" style="font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:#000; text-decoration:none;" onmouseover="this.style.color='#e60000'" onmouseout="this.style.color='#000'">&gt; Minimal</a>
+          <a href="#" style="font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:#000; text-decoration:none;" onmouseover="this.style.color='#e60000'" onmouseout="this.style.color='#000'">&gt; Brutalist</a>
+        </div>
+      </div>
+      <div style="background:#fff; padding:40px 24px; border-left:1px solid #000;">
+        <div class="micro" style="margin-bottom:16px;">Resources</div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <a href="#" style="font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:#000; text-decoration:none;" onmouseover="this.style.color='#e60000'" onmouseout="this.style.color='#000'">&gt; Documentation</a>
+          <a href="#" style="font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:#000; text-decoration:none;" onmouseover="this.style.color='#e60000'" onmouseout="this.style.color='#000'">&gt; GitHub</a>
+          <a href="#" style="font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:#000; text-decoration:none;" onmouseover="this.style.color='#e60000'" onmouseout="this.style.color='#000'">&gt; Examples</a>
+          <a href="#" style="font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:#000; text-decoration:none;" onmouseover="this.style.color='#e60000'" onmouseout="this.style.color='#000'">&gt; Changelog</a>
+        </div>
+      </div>
+      <div style="background:#fff; padding:40px 24px; border-left:1px solid #000;">
+        <div class="micro" style="margin-bottom:16px;">Project</div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <a href="#" style="font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:#000; text-decoration:none;" onmouseover="this.style.color='#e60000'" onmouseout="this.style.color='#000'">&gt; MIT License</a>
+          <a href="#" style="font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:#000; text-decoration:none;" onmouseover="this.style.color='#e60000'" onmouseout="this.style.color='#000'">&gt; Contributing</a>
+          <a href="#" style="font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:#000; text-decoration:none;" onmouseover="this.style.color='#e60000'" onmouseout="this.style.color='#000'">&gt; Issues</a>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; padding:20px 0;">
+      <span style="font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.15em; color:#888;">© 2024 CLAUDE.MD — MIT License</span>
+      <span style="font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.15em; color:#888;">Built for Claude · Open Source</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

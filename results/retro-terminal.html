@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLAUDE.md — Design Style Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --green: #00ff41;
+    --dim: #00b32d;
+    --dark: #003b00;
+    --bg: #0a0e0a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0 !important; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--bg);
+    color: var(--green);
+    font-family: 'Share Tech Mono', monospace;
+    overflow-x: hidden;
+    scrollbar-color: var(--green) var(--bg);
+    scrollbar-width: thin;
+  }
+
+  /* CRT scanlines */
+  body::after {
+    content: '';
+    position: fixed; inset: 0;
+    background: repeating-linear-gradient(
+      0deg, rgba(0,0,0,0.18) 0px, rgba(0,0,0,0.18) 1px, transparent 1px, transparent 2px
+    );
+    pointer-events: none; z-index: 9999;
+  }
+
+  /* Screen vignette */
+  body::before {
+    content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 9998;
+    background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.75) 100%);
+  }
+
+  ::selection { background: var(--green); color: var(--bg); }
+
+  .glow-text { text-shadow: 0 0 7px var(--green), 0 0 14px var(--green), 0 0 28px var(--green); }
+  .glow-sm   { text-shadow: 0 0 4px var(--green); }
+  .glow-box  { box-shadow: 0 0 8px var(--green), 0 0 2px var(--green) inset; }
+  .glow-dim  { text-shadow: 0 0 6px var(--dim); }
+
+  /* ── PANELS ── */
+  .terminal-panel {
+    border: 1px solid var(--green);
+    box-shadow: 0 0 8px rgba(0,255,65,0.25), inset 0 0 8px rgba(0,255,65,0.04);
+    background: rgba(0,255,65,0.03);
+  }
+
+  .panel-header {
+    background: var(--green);
+    color: var(--bg);
+    font-weight: 700;
+    padding: 4px 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .panel-header .dots span {
+    display: inline-block;
+    width: 7px; height: 7px;
+    background: var(--bg);
+    margin-left: 5px;
+    opacity: 0.5;
+  }
+
+  /* ── CURSOR ── */
+  .cursor::after {
+    content: '█';
+    animation: blink 1s step-end infinite;
+    color: var(--green);
+  }
+
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  /* ── BUTTONS ── */
+  .term-btn {
+    border: 1px solid var(--green);
+    background: transparent;
+    color: var(--green);
+    font-family: 'Share Tech Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 13px;
+    padding: 12px 32px;
+    cursor: pointer;
+    box-shadow: 0 0 8px rgba(0,255,65,0.35);
+    transition: all 0.15s ease;
+    display: inline-block;
+    text-decoration: none;
+  }
+  .term-btn:hover {
+    background: var(--green);
+    color: var(--bg);
+    box-shadow: 0 0 20px rgba(0,255,65,0.85);
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    border-bottom: 1px solid var(--green);
+    background: rgba(10,14,10,0.95);
+    backdrop-filter: blur(4px);
+    padding: 0 32px;
+    height: 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    box-shadow: 0 0 16px rgba(0,255,65,0.15);
+  }
+
+  .nav-logo {
+    font-size: 13px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--green);
+  }
+  .nav-logo span { opacity: 0.5; }
+
+  .nav-links {
+    display: flex; gap: 32px; list-style: none;
+    font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+  }
+  .nav-links a { color: rgba(0,255,65,0.55); text-decoration: none; transition: color 0.1s; }
+  .nav-links a:hover { color: var(--green); text-shadow: 0 0 6px var(--green); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: calc(100vh - 48px);
+    display: flex; align-items: center;
+    padding: 80px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 48px;
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+    align-items: center;
+  }
+
+  /* boot lines */
+  .boot-line {
+    font-size: 12px;
+    color: rgba(0,255,65,0.45);
+    margin-bottom: 6px;
+    opacity: 0;
+    animation: fadeIn 0.3s ease forwards;
+  }
+  .boot-line:nth-child(1)  { animation-delay: 0.1s; }
+  .boot-line:nth-child(2)  { animation-delay: 0.3s; }
+  .boot-line:nth-child(3)  { animation-delay: 0.5s; }
+  .boot-line:nth-child(4)  { animation-delay: 0.7s; }
+
+  @keyframes fadeIn { to { opacity: 1; } }
+
+  .hero-headline {
+    font-size: clamp(36px, 5.5vw, 66px);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin: 24px 0 16px;
+  }
+
+  .hero-sub {
+    font-size: 15px;
+    color: rgba(0,255,65,0.65);
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 36px;
+  }
+
+  /* progress bar */
+  .prog-wrap {
+    margin-bottom: 8px;
+  }
+  .prog-label {
+    font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: rgba(0,255,65,0.5); margin-bottom: 4px;
+  }
+  .prog-track {
+    height: 8px;
+    background: var(--dark);
+    border: 1px solid var(--green);
+    box-shadow: 0 0 4px rgba(0,255,65,0.2) inset;
+  }
+  .prog-fill {
+    height: 100%;
+    background: var(--green);
+    box-shadow: 0 0 6px var(--green);
+    animation: fillBar 1.8s ease forwards;
+    width: 0;
+  }
+  @keyframes fillBar { to { width: var(--w); } }
+
+  /* right terminal */
+  .hero-terminal .panel-header { font-size: 11px; }
+  .term-body {
+    padding: 20px;
+    font-size: 12px;
+    line-height: 1.9;
+    color: rgba(0,255,65,0.7);
+    min-height: 320px;
+  }
+  .term-line { display: block; }
+  .term-line .prompt { color: var(--green); margin-right: 8px; }
+  .term-line.out { color: rgba(0,255,65,0.45); padding-left: 18px; }
+  .term-line.ok { color: var(--dim); padding-left: 18px; }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    border-top: 1px solid rgba(0,255,65,0.2);
+    border-bottom: 1px solid rgba(0,255,65,0.2);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .stat-cell {
+    padding: 24px 32px;
+    border-right: 1px solid rgba(0,255,65,0.2);
+    text-align: center;
+  }
+  .stat-cell:last-child { border-right: none; }
+  .stat-num {
+    font-size: 40px; line-height: 1;
+    letter-spacing: -0.02em;
+    display: block;
+    margin-bottom: 6px;
+  }
+  .stat-lbl {
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(0,255,65,0.45);
+  }
+
+  /* ── SECTION ── */
+  .section {
+    padding: 80px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase;
+    color: rgba(0,255,65,0.45);
+    border-left: 3px solid var(--green);
+    padding-left: 10px;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .section-title {
+    font-size: clamp(24px, 3.5vw, 40px);
+    line-height: 1.1;
+    margin-bottom: 48px;
+  }
+
+  /* ── FEATURE GRID ── */
+  .feat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(0,255,65,0.12);
+    border: 1px solid rgba(0,255,65,0.3);
+    box-shadow: 0 0 24px rgba(0,255,65,0.06);
+  }
+
+  .feat-card {
+    background: var(--bg);
+    padding: 28px 24px;
+    position: relative;
+    transition: background 0.15s ease;
+    cursor: default;
+  }
+  .feat-card:hover {
+    background: rgba(0,255,65,0.04);
+  }
+  .feat-card:hover .feat-icon { color: var(--green); text-shadow: 0 0 10px var(--green); }
+
+  .feat-index {
+    position: absolute; top: 12px; right: 16px;
+    font-size: 10px; color: rgba(0,255,65,0.2); letter-spacing: 0.1em;
+  }
+  .feat-icon {
+    font-size: 18px; color: var(--dim);
+    margin-bottom: 14px; display: block;
+    transition: all 0.15s;
+  }
+  .feat-title {
+    font-size: 13px; letter-spacing: 0.08em;
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  .feat-desc {
+    font-size: 11px; color: rgba(0,255,65,0.45);
+    line-height: 1.7;
+  }
+
+  /* ── STYLES DIRECTORY ── */
+  .styles-panel { max-width: 1100px; margin: 0 auto; padding: 0 40px 80px; }
+
+  .styles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1px;
+    background: rgba(0,255,65,0.1);
+    border: 1px solid rgba(0,255,65,0.25);
+  }
+
+  .style-tag {
+    background: var(--bg);
+    padding: 10px 14px;
+    font-size: 11px;
+    color: rgba(0,255,65,0.55);
+    transition: all 0.12s;
+    cursor: default;
+    letter-spacing: 0.04em;
+  }
+  .style-tag:hover {
+    background: rgba(0,255,65,0.07);
+    color: var(--green);
+    text-shadow: 0 0 5px var(--green);
+  }
+  .style-tag .cat { color: rgba(0,255,65,0.25); margin-right: 6px; }
+
+  /* ── CTA ── */
+  .cta-section {
+    border-top: 1px solid rgba(0,255,65,0.2);
+    border-bottom: 1px solid rgba(0,255,65,0.2);
+    padding: 80px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-conic-gradient(
+      from 0deg at 50% 120%,
+      transparent 0deg, transparent 4deg,
+      rgba(0,255,65,0.02) 4deg, rgba(0,255,65,0.02) 5deg
+    );
+    pointer-events: none;
+  }
+
+  .cta-label { margin-bottom: 16px; display: block; }
+  .cta-headline {
+    font-size: clamp(28px, 4vw, 52px);
+    line-height: 1.1; margin-bottom: 16px;
+  }
+  .cta-sub {
+    font-size: 13px; color: rgba(0,255,65,0.5);
+    margin-bottom: 40px; line-height: 1.7;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid rgba(0,255,65,0.2);
+    padding: 24px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 11px; color: rgba(0,255,65,0.35);
+    letter-spacing: 0.1em;
+  }
+
+  .footer-dot {
+    width: 6px; height: 6px;
+    background: var(--green);
+    display: inline-block;
+    margin-right: 8px;
+    animation: blink 2s step-end infinite;
+    box-shadow: 0 0 5px var(--green);
+  }
+
+  /* responsive */
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-terminal { display: none; }
+    .feat-grid { grid-template-columns: repeat(2, 1fr); }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    .stats-bar .stat-cell:nth-child(2) { border-right: none; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 600px) {
+    .hero { padding: 48px 20px; }
+    .section { padding: 60px 20px; }
+    .styles-panel { padding: 0 20px 60px; }
+    .cta-section { padding: 60px 20px; }
+    .feat-grid { grid-template-columns: 1fr; }
+    .stats-bar { grid-template-columns: 1fr 1fr; }
+    footer { flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-logo"><span>[</span>CLAUDE.MD<span>]</span> // DESIGN SYSTEM</div>
+  <ul class="nav-links">
+    <li><a href="#features">FEATURES</a></li>
+    <li><a href="#styles">STYLES</a></li>
+    <li><a href="#cta">INSTALL</a></li>
+  </ul>
+  <a href="https://github.com" class="term-btn" style="padding:8px 20px;font-size:11px;">
+    <i class="fab fa-github" style="margin-right:6px;"></i>GITHUB
+  </a>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-grid">
+    <!-- Left: headline -->
+    <div>
+      <div class="boot-line">// SYSTEM INIT v1.0.0</div>
+      <div class="boot-line">// LOADING DESIGN LIBRARY... <span style="color:var(--green)">OK</span></div>
+      <div class="boot-line">// 54 STYLES DETECTED</div>
+      <div class="boot-line">// READY_</div>
+
+      <h1 class="hero-headline glow-text">
+        ONE FILE.<br>
+        54 DESIGN<br>
+        SYSTEMS.
+      </h1>
+
+      <p class="hero-sub">
+        Drop <code style="color:var(--green);background:rgba(0,255,65,0.08);padding:2px 6px;">CLAUDE.md</code>
+        into any project. Instantly give Claude a complete visual language
+        for building production-ready landing pages and UIs — fonts, colors,
+        layouts, animations and all.
+      </p>
+
+      <div style="margin-bottom:32px;">
+        <div class="prog-wrap">
+          <div class="prog-label">STYLE LIBRARY // LOADED</div>
+          <div class="prog-track"><div class="prog-fill" style="--w:100%;"></div></div>
+        </div>
+        <div class="prog-wrap">
+          <div class="prog-label">COMPONENTS // INDEXED</div>
+          <div class="prog-track"><div class="prog-fill" style="--w:88%;animation-delay:0.3s;"></div></div>
+        </div>
+        <div class="prog-wrap">
+          <div class="prog-label">CDN DEPENDENCIES // READY</div>
+          <div class="prog-track"><div class="prog-fill" style="--w:100%;animation-delay:0.6s;"></div></div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:16px;flex-wrap:wrap;">
+        <a href="#cta" class="term-btn glow-box">GET CLAUDE.MD</a>
+        <a href="#styles" class="term-btn" style="box-shadow:none;opacity:0.6;">VIEW STYLES →</a>
+      </div>
+    </div>
+
+    <!-- Right: terminal -->
+    <div class="terminal-panel hero-terminal">
+      <div class="panel-header">
+        SESSION_001 // ACTIVE
+        <div class="dots"><span></span><span></span><span></span></div>
+      </div>
+      <div class="term-body">
+        <span class="term-line"><span class="prompt">$</span>cat CLAUDE.md | head -5</span>
+        <span class="term-line out"># Design Styles for Claude</span>
+        <span class="term-line out">54 named styles, fully specced.</span>
+        <span class="term-line out">Drop into project root.</span>
+        <span class="term-line" style="display:block;margin:10px 0;border-top:1px solid rgba(0,255,65,0.15);"></span>
+        <span class="term-line"><span class="prompt">$</span>claude build landing-page</span>
+        <span class="term-line out">--style="retro terminal"</span>
+        <span class="term-line out">--product="YourApp"</span>
+        <span class="term-line" style="display:block;margin:10px 0;border-top:1px solid rgba(0,255,65,0.15);"></span>
+        <span class="term-line ok">✓ Typography loaded</span>
+        <span class="term-line ok">✓ Color palette applied</span>
+        <span class="term-line ok">✓ Components rendered</span>
+        <span class="term-line ok">✓ Animations compiled</span>
+        <span class="term-line ok">✓ Single HTML output</span>
+        <span class="term-line" style="display:block;margin:10px 0;border-top:1px solid rgba(0,255,65,0.15);"></span>
+        <span class="term-line"><span class="prompt">$</span><span class="cursor"></span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS ── -->
+<div class="stats-bar">
+  <div class="stat-cell">
+    <span class="stat-num glow-text">54</span>
+    <span class="stat-lbl">NAMED STYLES</span>
+  </div>
+  <div class="stat-cell">
+    <span class="stat-num glow-text">1</span>
+    <span class="stat-lbl">FILE TO DROP IN</span>
+  </div>
+  <div class="stat-cell">
+    <span class="stat-num glow-text">0</span>
+    <span class="stat-lbl">BUILD STEPS</span>
+  </div>
+  <div class="stat-cell">
+    <span class="stat-num glow-text">∞</span>
+    <span class="stat-lbl">PAGES TO BUILD</span>
+  </div>
+</div>
+
+<!-- ── FEATURES ── -->
+<section class="section" id="features">
+  <span class="section-label">// INDEX: 002 — CAPABILITIES</span>
+  <h2 class="section-title glow-sm">WHAT'S IN<br>THE FILE<span class="cursor"></span></h2>
+
+  <div class="feat-grid">
+
+    <div class="feat-card">
+      <span class="feat-index">01</span>
+      <i class="fas fa-palette feat-icon"></i>
+      <div class="feat-title">COMPLETE STYLE SPECS</div>
+      <div class="feat-desc">Every style ships with typography, color palette, shadow system, card variants, button states, layout patterns, components, and animations. Nothing left undefined.</div>
+    </div>
+
+    <div class="feat-card">
+      <span class="feat-index">02</span>
+      <i class="fas fa-bolt feat-icon"></i>
+      <div class="feat-title">INSTANT OUTPUT</div>
+      <div class="feat-desc">Claude reads the spec and generates a single self-contained HTML file. Inline CSS, Tailwind CDN, Google Fonts, Font Awesome. Open in browser — it works.</div>
+    </div>
+
+    <div class="feat-card">
+      <span class="feat-index">03</span>
+      <i class="fas fa-layer-group feat-icon"></i>
+      <div class="feat-title">54 DISTINCT STYLES</div>
+      <div class="feat-desc">Bento to Brutalist. Vaporwave to Corporate. Kawaii to Swiss. Each style is a fully designed visual language, not a loose suggestion.</div>
+    </div>
+
+    <div class="feat-card">
+      <span class="feat-index">04</span>
+      <i class="fas fa-file-code feat-icon"></i>
+      <div class="feat-title">README EXTRACTION</div>
+      <div class="feat-desc">Point Claude at your README.md and it pulls the product name, features, and copy automatically. No manual content wrangling needed.</div>
+    </div>
+
+    <div class="feat-card">
+      <span class="feat-index">05</span>
+      <i class="fas fa-arrows-rotate feat-icon"></i>
+      <div class="feat-title">INSTANT RESTYLE</div>
+      <div class="feat-desc">Pass in an existing HTML file. Claude rebuilds it in any new style while preserving all content and structure. A/B test visuals in seconds.</div>
+    </div>
+
+    <div class="feat-card">
+      <span class="feat-index">06</span>
+      <i class="fas fa-cube feat-icon"></i>
+      <div class="feat-title">ZERO DEPENDENCIES</div>
+      <div class="feat-desc">No npm. No build pipeline. No config. One markdown file in your project root. That's the entire installation. Works with Claude Projects too.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── STYLES DIRECTORY ── -->
+<div class="styles-panel" id="styles">
+  <span class="section-label">// INDEX: 003 — STYLE DIRECTORY</span>
+  <h2 class="section-title glow-sm" style="margin-bottom:24px;">
+    54 STYLES INDEXED<span class="cursor"></span>
+  </h2>
+  <p style="font-size:12px;color:rgba(0,255,65,0.4);margin-bottom:28px;letter-spacing:0.06em;">
+    // SPECIFY ANY NAME WHEN PROMPTING CLAUDE → FULL SPEC AUTO-APPLIED
+  </p>
+
+  <div class="styles-grid">
+    <div class="style-tag"><span class="cat">01</span>BENTO</div>
+    <div class="style-tag"><span class="cat">02</span>SOFT MODERN</div>
+    <div class="style-tag"><span class="cat">03</span>SCANDINAVIAN</div>
+    <div class="style-tag"><span class="cat">04</span>CORPORATE</div>
+    <div class="style-tag"><span class="cat">05</span>SWISS</div>
+    <div class="style-tag"><span class="cat">06</span>DARK COSMIC</div>
+    <div class="style-tag"><span class="cat">07</span>DARK ACTION</div>
+    <div class="style-tag"><span class="cat">08</span>DARK SAAS</div>
+    <div class="style-tag"><span class="cat">09</span>DARK CINEMA</div>
+    <div class="style-tag"><span class="cat">10</span>DARK MONO</div>
+    <div class="style-tag"><span class="cat">11</span>DARK NEON</div>
+    <div class="style-tag"><span class="cat">12</span>VAPORWAVE</div>
+    <div class="style-tag"><span class="cat">13</span>PURE BRUTALIST</div>
+    <div class="style-tag"><span class="cat">14</span>NEOBRUTALIST</div>
+    <div class="style-tag"><span class="cat">15</span>ACID BRUTALIST</div>
+    <div class="style-tag"><span class="cat">16</span>UTILITY TERMINAL</div>
+    <div class="style-tag"><span class="cat">17</span>MONOLITH</div>
+    <div class="style-tag"><span class="cat">18</span>RETRO TERMINAL</div>
+    <div class="style-tag"><span class="cat">19</span>PIXEL</div>
+    <div class="style-tag"><span class="cat">20</span>Y2K</div>
+    <div class="style-tag"><span class="cat">21</span>GROOVY</div>
+    <div class="style-tag"><span class="cat">22</span>MEMPHIS</div>
+    <div class="style-tag"><span class="cat">23</span>TROPICAL</div>
+    <div class="style-tag"><span class="cat">24</span>POP ART</div>
+    <div class="style-tag"><span class="cat">25</span>KAWAII</div>
+    <div class="style-tag"><span class="cat">26</span>MANGA</div>
+    <div class="style-tag"><span class="cat">27</span>PSYCHEDELIC</div>
+    <div class="style-tag"><span class="cat">28</span>ZINE</div>
+    <div class="style-tag"><span class="cat">29</span>AURORA</div>
+    <div class="style-tag"><span class="cat">30</span>LUXURY</div>
+    <div class="style-tag"><span class="cat">31</span>ART DECO</div>
+    <div class="style-tag"><span class="cat">32</span>COTTAGECORE</div>
+    <div class="style-tag"><span class="cat">33</span>GOTHIC</div>
+    <div class="style-tag"><span class="cat">34</span>JAPANESE</div>
+    <div class="style-tag"><span class="cat">35</span>BLUEPRINT</div>
+    <div class="style-tag"><span class="cat">36</span>DOT GRID</div>
+    <div class="style-tag"><span class="cat">37</span>PINK NEO</div>
+    <div class="style-tag"><span class="cat">38</span>DASHBOARD</div>
+    <div class="style-tag"><span class="cat">39</span>SCI-FI HUD</div>
+    <div class="style-tag"><span class="cat">40</span>CYBERPUNK</div>
+    <div class="style-tag"><span class="cat">41</span>GLASSMORPHISM</div>
+    <div class="style-tag"><span class="cat">42</span>NEUMORPHISM</div>
+    <div class="style-tag"><span class="cat">43</span>CLAY</div>
+    <div class="style-tag"><span class="cat">44</span>NEWSPAPER</div>
+    <div class="style-tag"><span class="cat">45</span>LONGFORM</div>
+    <div class="style-tag"><span class="cat">46</span>SKEUOMORPHIC</div>
+    <div class="style-tag"><span class="cat">47</span>ORGANIC</div>
+    <div class="style-tag"><span class="cat">48</span>HANDWRITTEN</div>
+    <div class="style-tag"><span class="cat">49</span>ATHLETIC</div>
+    <div class="style-tag"><span class="cat">50</span>GRUNGE</div>
+    <div class="style-tag"><span class="cat">51</span>ISOMETRIC</div>
+    <div class="style-tag"><span class="cat">52</span>MAXIMALIST</div>
+    <div class="style-tag"><span class="cat">53</span>ENT. EDITORIAL</div>
+    <div class="style-tag"><span class="cat">54</span>HANDWRITTEN</div>
+  </div>
+</div>
+
+<!-- ── CTA ── -->
+<section class="cta-section" id="cta">
+  <span class="section-label cta-label" style="display:inline-block;margin-bottom:16px;">// INSTALL</span>
+  <h2 class="cta-headline glow-text">
+    COPY. DROP. BUILD.
+  </h2>
+  <p class="cta-sub">
+    Add CLAUDE.md to your project root.<br>
+    Tell Claude which style. Watch it build.<br>
+    No configuration. No dependencies. No nonsense.
+  </p>
+
+  <div class="terminal-panel" style="max-width:540px;margin:0 auto 40px;">
+    <div class="panel-header">
+      QUICK START
+      <div class="dots"><span></span><span></span><span></span></div>
+    </div>
+    <div style="padding:20px;font-size:12px;line-height:2;">
+      <span style="color:rgba(0,255,65,0.4);"># 1. Copy CLAUDE.md into project root</span><br>
+      <span style="color:rgba(0,255,65,0.4);"># 2. Open Claude and prompt:</span><br><br>
+      <span style="color:var(--green);">Read CLAUDE.md and build a landing</span><br>
+      <span style="color:var(--green);">page using <span style="background:rgba(0,255,65,0.15);padding:1px 4px;">[style name]</span> style.</span><br><br>
+      <span style="color:rgba(0,255,65,0.4);"># 3. Receive production-ready HTML.</span>
+    </div>
+  </div>
+
+  <a href="https://github.com" class="term-btn glow-box" style="font-size:14px;padding:16px 48px;">
+    <i class="fab fa-github" style="margin-right:10px;"></i>GET CLAUDE.MD ON GITHUB
+  </a>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div>
+    <span class="footer-dot"></span>
+    CLAUDE.MD // DESIGN SYSTEM LIBRARY // ALL STYLES LOADED
+  </div>
+  <div style="opacity:0.4;">
+    OPEN SOURCE // MIT LICENSE // v1.0.0
+  </div>
+</footer>
+
+</body>
+</html>

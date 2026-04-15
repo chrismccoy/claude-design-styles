@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claude Design Styles — 50+ Visual Design Systems for AI-Generated UIs</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    body { font-family: 'IBM Plex Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    ::selection { background: #dbeafe; color: #1e3a5f; }
+    .corp-card { background: #fff; border: 1px solid #e4e7eb; border-radius: 8px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04); transition: box-shadow 0.2s ease, transform 0.2s ease; }
+    .corp-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.10); transform: translateY(-2px); }
+    .corp-card-featured { border-left: 4px solid #2563eb; }
+    .corp-btn { background: #2563eb; color: #fff; border-radius: 6px; border: none; font-weight: 600; font-size: 15px; padding: 12px 28px; box-shadow: 0 1px 2px rgba(37,99,235,0.3); transition: background 0.15s, box-shadow 0.15s; cursor: pointer; display: inline-block; text-decoration: none; }
+    .corp-btn:hover { background: #1d4ed8; box-shadow: 0 4px 12px rgba(37,99,235,0.4); }
+    .corp-btn-outline { background: transparent; border: 1px solid #2563eb; color: #2563eb; border-radius: 6px; font-weight: 600; font-size: 15px; padding: 11px 27px; transition: all 0.15s; cursor: pointer; display: inline-block; text-decoration: none; }
+    .corp-btn-outline:hover { background: #eff6ff; }
+    .corp-btn-white { background: #fff; color: #1e3a5f; border-radius: 6px; border: none; font-weight: 600; font-size: 15px; padding: 12px 28px; box-shadow: 0 1px 2px rgba(0,0,0,0.15); transition: background 0.15s, box-shadow 0.15s; cursor: pointer; display: inline-block; text-decoration: none; }
+    .corp-btn-white:hover { background: #f8fafc; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .badge-success { background: #dcfce7; color: #16a34a; border-radius: 100px; font-size: 11px; font-weight: 600; padding: 2px 10px; }
+    .badge-blue { background: #eff6ff; color: #2563eb; border-radius: 100px; font-size: 11px; font-weight: 600; padding: 2px 10px; }
+    .badge-neutral { background: #f1f5f9; color: #64748b; border-radius: 100px; font-size: 11px; font-weight: 600; padding: 2px 10px; }
+    .icon-box { width: 44px; height: 44px; background: #eff6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #2563eb; flex-shrink: 0; }
+    .divider { border: none; border-top: 1px solid #e4e7eb; margin: 0; }
+    .style-chip { display: inline-flex; align-items: center; gap: 6px; background: #f8f9fc; border: 1px solid #e4e7eb; border-radius: 6px; padding: 6px 12px; font-size: 13px; font-weight: 400; color: #374151; transition: border-color 0.15s, background 0.15s; }
+    .style-chip:hover { border-color: #2563eb; background: #eff6ff; color: #1d4ed8; }
+    .stat-num { font-size: clamp(32px, 5vw, 48px); font-weight: 600; color: #2563eb; line-height: 1; }
+  </style>
+</head>
+<body class="bg-white text-gray-900">
+
+  <!-- Nav -->
+  <nav class="sticky top-0 bg-white border-b border-[#e4e7eb] shadow-sm z-50">
+    <div class="max-w-7xl mx-auto px-6 py-0 flex items-center justify-between h-16">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 bg-[#1e3a5f] rounded-md flex items-center justify-center">
+          <i class="fa-solid fa-layer-group text-white text-sm"></i>
+        </div>
+        <span class="font-semibold text-[#1e3a5f] tracking-tight text-lg">Claude Design Styles</span>
+      </div>
+      <div class="hidden md:flex items-center gap-6">
+        <a href="#features" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">Features</a>
+        <a href="#styles" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">Styles</a>
+        <a href="#how-it-works" class="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">How It Works</a>
+        <a href="#cta" class="corp-btn text-sm">Get Started</a>
+      </div>
+      <button class="md:hidden text-gray-600 hover:text-gray-900">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="bg-white pt-20 pb-20 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="max-w-3xl">
+        <span class="badge-blue mb-6 inline-flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse inline-block"></span>
+          50+ Design Systems — Single File
+        </span>
+        <h1 class="text-5xl md:text-6xl font-semibold tracking-tight leading-[1.08] text-[#111827] mt-4 mb-6">
+          Production-ready UI styles<br class="hidden md:block" />
+          for every project.
+        </h1>
+        <p class="text-xl text-gray-500 leading-relaxed mb-10 max-w-2xl">
+          A comprehensive design system library for Claude. One <code class="text-sm bg-slate-100 text-blue-700 px-1.5 py-0.5 rounded font-mono">CLAUDE.md</code> file gives you 50+ named visual styles — complete with typography, colors, components, and layout patterns — generating a full landing page in a single output.
+        </p>
+        <div class="flex flex-wrap items-center gap-4 mb-12">
+          <a href="#cta" class="corp-btn text-base px-8 py-3.5">Get the Library</a>
+          <a href="#how-it-works" class="corp-btn-outline text-base px-8 py-3.5">See How It Works</a>
+        </div>
+        <!-- Trust chips -->
+        <div class="flex flex-wrap gap-6 pt-6 border-t border-gray-100">
+          <div class="flex items-center gap-2 text-sm text-gray-500">
+            <i class="fa-solid fa-check text-green-500"></i>
+            Single HTML file output
+          </div>
+          <div class="flex items-center gap-2 text-sm text-gray-500">
+            <i class="fa-solid fa-check text-green-500"></i>
+            No build step required
+          </div>
+          <div class="flex items-center gap-2 text-sm text-gray-500">
+            <i class="fa-solid fa-check text-green-500"></i>
+            Works with any Claude project
+          </div>
+          <div class="flex items-center gap-2 text-sm text-gray-500">
+            <i class="fa-solid fa-check text-green-500"></i>
+            Open in browser immediately
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- Stats -->
+  <section class="bg-[#f8f9fc] py-16 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div class="text-center">
+          <div class="stat-num mb-1">50+</div>
+          <div class="text-sm text-gray-500 font-medium">Named styles</div>
+        </div>
+        <div class="text-center">
+          <div class="stat-num mb-1">1</div>
+          <div class="text-sm text-gray-500 font-medium">File to drop in</div>
+        </div>
+        <div class="text-center">
+          <div class="stat-num mb-1">0</div>
+          <div class="text-sm text-gray-500 font-medium">Build steps</div>
+        </div>
+        <div class="text-center">
+          <div class="stat-num mb-1">∞</div>
+          <div class="text-sm text-gray-500 font-medium">Style combinations</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- Features -->
+  <section id="features" class="py-20 px-6 bg-white">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-12">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-blue-600 mb-3">Core Features</p>
+        <h2 class="text-4xl font-semibold tracking-tight text-[#111827] mb-4">Everything defined. Nothing left to guess.</h2>
+        <p class="text-gray-500 text-lg max-w-2xl leading-relaxed">Each style spec is a complete visual language. Claude reads the file and knows exactly what to build — no back-and-forth needed.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="corp-card corp-card-featured">
+          <div class="icon-box mb-5">
+            <i class="fa-solid fa-palette"></i>
+          </div>
+          <h3 class="font-semibold text-lg text-[#111827] mb-2">Complete Style Specs</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Every style defines typography, color palettes, shadow systems, card variants, button states, layout grids, and animation patterns — all in one spec.</p>
+        </div>
+
+        <div class="corp-card">
+          <div class="icon-box mb-5">
+            <i class="fa-solid fa-bolt"></i>
+          </div>
+          <h3 class="font-semibold text-lg text-[#111827] mb-2">Single-Output Generation</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Claude generates a self-contained HTML file — inline CSS, Tailwind CDN, Google Fonts, Font Awesome — no external dependencies or build tooling required.</p>
+        </div>
+
+        <div class="corp-card">
+          <div class="icon-box mb-5">
+            <i class="fa-solid fa-arrow-right-arrow-left"></i>
+          </div>
+          <h3 class="font-semibold text-lg text-[#111827] mb-2">Instant Restyling</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Pass in an existing HTML file and a new style name. Claude preserves all your content and structure while rebuilding the visual design from scratch.</p>
+        </div>
+
+        <div class="corp-card">
+          <div class="icon-box mb-5">
+            <i class="fa-solid fa-file-lines"></i>
+          </div>
+          <h3 class="font-semibold text-lg text-[#111827] mb-2">README-Driven Pages</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Point Claude at your project's README and it extracts product name, features, and copy automatically — then builds a landing page around them.</p>
+        </div>
+
+        <div class="corp-card">
+          <div class="icon-box mb-5">
+            <i class="fa-solid fa-grid-2"></i>
+          </div>
+          <h3 class="font-semibold text-lg text-[#111827] mb-2">50+ Named Styles</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">From Bento and Dark Cosmic to Zine and Cottagecore — a named style for every brand direction, covering minimal, editorial, brutal, retro, luxury, and more.</p>
+        </div>
+
+        <div class="corp-card">
+          <div class="icon-box mb-5">
+            <i class="fa-solid fa-code"></i>
+          </div>
+          <h3 class="font-semibold text-lg text-[#111827] mb-2">Component-Level Detail</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Each spec includes nav headers, hero layouts, pricing cards, feature grids, marquee strips, CTA sections, and footers — all consistent with the style.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- How It Works -->
+  <section id="how-it-works" class="py-20 px-6 bg-[#f8f9fc]">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-12">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-blue-600 mb-3">How It Works</p>
+        <h2 class="text-4xl font-semibold tracking-tight text-[#111827] mb-4">Three ways to use it.</h2>
+        <p class="text-gray-500 text-lg max-w-xl leading-relaxed">Each workflow takes one prompt. Claude handles the rest.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="corp-card">
+          <div class="flex items-start gap-4 mb-5">
+            <div class="w-8 h-8 rounded-md bg-[#1e3a5f] flex items-center justify-center text-white font-semibold text-sm flex-shrink-0">1</div>
+            <div>
+              <span class="badge-neutral">From scratch</span>
+            </div>
+          </div>
+          <h3 class="font-semibold text-[#111827] mb-2">Describe your product inline</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Name the style, provide product name, features, and CTA in one prompt. Claude composes the page and all copy from your brief.</p>
+          <div class="mt-4 bg-slate-50 rounded-md p-3 border border-slate-200 text-xs font-mono text-slate-500 leading-relaxed">
+            "Build a landing page using<br/><strong class="text-slate-700">bento style</strong>. Product: Pinpoint…"
+          </div>
+        </div>
+
+        <div class="corp-card">
+          <div class="flex items-start gap-4 mb-5">
+            <div class="w-8 h-8 rounded-md bg-[#1e3a5f] flex items-center justify-center text-white font-semibold text-sm flex-shrink-0">2</div>
+            <div>
+              <span class="badge-neutral">From README</span>
+            </div>
+          </div>
+          <h3 class="font-semibold text-[#111827] mb-2">Pull content from your README</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Point Claude at an existing README.md. It extracts product name, features, and descriptions — no copy needed from you.</p>
+          <div class="mt-4 bg-slate-50 rounded-md p-3 border border-slate-200 text-xs font-mono text-slate-500 leading-relaxed">
+            "Read CLAUDE.md and README.md.<br/>Build using <strong class="text-slate-700">neobrutalist style</strong>."
+          </div>
+        </div>
+
+        <div class="corp-card">
+          <div class="flex items-start gap-4 mb-5">
+            <div class="w-8 h-8 rounded-md bg-[#1e3a5f] flex items-center justify-center text-white font-semibold text-sm flex-shrink-0">3</div>
+            <div>
+              <span class="badge-neutral">Restyle existing</span>
+            </div>
+          </div>
+          <h3 class="font-semibold text-[#111827] mb-2">Rebuild an existing page in a new style</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Pass an existing HTML file and a target style. Claude preserves every section and content block while replacing the entire visual design.</p>
+          <div class="mt-4 bg-slate-50 rounded-md p-3 border border-slate-200 text-xs font-mono text-slate-500 leading-relaxed">
+            "Rebuild landingpage.html using<br/><strong class="text-slate-700">dark cinema style</strong>."
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- Style Catalog -->
+  <section id="styles" class="py-20 px-6 bg-white">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-12">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-blue-600 mb-3">Style Catalog</p>
+        <h2 class="text-4xl font-semibold tracking-tight text-[#111827] mb-4">50+ styles, every direction covered.</h2>
+        <p class="text-gray-500 text-lg max-w-2xl leading-relaxed">Every style is production-ready. Specify the name in your prompt and Claude applies it exactly.</p>
+      </div>
+
+      <!-- Category: Minimal & Clean -->
+      <div class="mb-10">
+        <div class="flex items-center gap-3 mb-5">
+          <h3 class="text-sm font-semibold uppercase tracking-[0.15em] text-gray-400">Minimal &amp; Clean</h3>
+          <div class="flex-1 border-t border-gray-100"></div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="style-chip">🍎 Bento Style</span>
+          <span class="style-chip">🌿 Soft Modern Style</span>
+          <span class="style-chip">❄️ Scandinavian Style</span>
+          <span class="style-chip">🏢 Corporate Style</span>
+          <span class="style-chip">📐 Swiss Style</span>
+        </div>
+      </div>
+
+      <!-- Category: Dark & Atmospheric -->
+      <div class="mb-10">
+        <div class="flex items-center gap-3 mb-5">
+          <h3 class="text-sm font-semibold uppercase tracking-[0.15em] text-gray-400">Dark &amp; Atmospheric</h3>
+          <div class="flex-1 border-t border-gray-100"></div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="style-chip">🌌 Dark Cosmic Style</span>
+          <span class="style-chip">🎬 Dark Action Style</span>
+          <span class="style-chip">🚀 Dark SaaS Style</span>
+          <span class="style-chip">🎭 Dark Cinema Style</span>
+          <span class="style-chip">💾 Dark Mono Style</span>
+          <span class="style-chip">🌠 Dark Neon Style</span>
+          <span class="style-chip">🌊 Vaporwave Style</span>
+        </div>
+      </div>
+
+      <!-- Category: Brutalist & Bold -->
+      <div class="mb-10">
+        <div class="flex items-center gap-3 mb-5">
+          <h3 class="text-sm font-semibold uppercase tracking-[0.15em] text-gray-400">Brutalist &amp; Bold</h3>
+          <div class="flex-1 border-t border-gray-100"></div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="style-chip">⬛ Pure Brutalist Style</span>
+          <span class="style-chip">⚡ Neobrutalist Style</span>
+          <span class="style-chip">☢️ Acid Brutalist Style</span>
+          <span class="style-chip">🔧 Utility Terminal Style</span>
+          <span class="style-chip">🏗️ Monolith Style</span>
+        </div>
+      </div>
+
+      <!-- Category: Retro & Nostalgic -->
+      <div class="mb-10">
+        <div class="flex items-center gap-3 mb-5">
+          <h3 class="text-sm font-semibold uppercase tracking-[0.15em] text-gray-400">Retro &amp; Nostalgic</h3>
+          <div class="flex-1 border-t border-gray-100"></div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="style-chip">📺 Retro Terminal Style</span>
+          <span class="style-chip">🕹️ Pixel Style</span>
+          <span class="style-chip">🖥️ Y2K Style</span>
+          <span class="style-chip">🌴 Groovy Style</span>
+          <span class="style-chip">🎨 Memphis Style</span>
+          <span class="style-chip">🌴 Tropical Style</span>
+        </div>
+      </div>
+
+      <!-- Category: Artistic & Expressive -->
+      <div class="mb-10">
+        <div class="flex items-center gap-3 mb-5">
+          <h3 class="text-sm font-semibold uppercase tracking-[0.15em] text-gray-400">Artistic &amp; Expressive</h3>
+          <div class="flex-1 border-t border-gray-100"></div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="style-chip">🎪 Pop Art Style</span>
+          <span class="style-chip">🍭 Kawaii Style</span>
+          <span class="style-chip">💥 Manga Style</span>
+          <span class="style-chip">🌈 Psychedelic Style</span>
+          <span class="style-chip">🗞️ Zine Style</span>
+          <span class="style-chip">🔆 Aurora Style</span>
+        </div>
+      </div>
+
+      <!-- Category: Elegant & Luxury -->
+      <div class="mb-10">
+        <div class="flex items-center gap-3 mb-5">
+          <h3 class="text-sm font-semibold uppercase tracking-[0.15em] text-gray-400">Elegant &amp; Luxury</h3>
+          <div class="flex-1 border-t border-gray-100"></div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="style-chip">👑 Luxury Style</span>
+          <span class="style-chip">🌸 Art Deco Style</span>
+          <span class="style-chip">🌺 Cottagecore Style</span>
+          <span class="style-chip">🌙 Gothic Style</span>
+          <span class="style-chip">✒️ Japanese Style</span>
+        </div>
+      </div>
+
+      <!-- Category: Technical & Structured -->
+      <div class="mb-10">
+        <div class="flex items-center gap-3 mb-5">
+          <h3 class="text-sm font-semibold uppercase tracking-[0.15em] text-gray-400">Technical &amp; Structured</h3>
+          <div class="flex-1 border-t border-gray-100"></div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="style-chip">🔷 Blueprint Style</span>
+          <span class="style-chip">🔴 Dot Grid Style</span>
+          <span class="style-chip">🟣 Pink Neo Style</span>
+          <span class="style-chip">📊 Dashboard Style</span>
+          <span class="style-chip">🤖 Sci-Fi HUD Style</span>
+          <span class="style-chip">⚠️ Cyberpunk Style</span>
+        </div>
+      </div>
+
+      <!-- Category: Specialty & Immersive -->
+      <div class="mb-10">
+        <div class="flex items-center gap-3 mb-5">
+          <h3 class="text-sm font-semibold uppercase tracking-[0.15em] text-gray-400">Specialty &amp; Immersive</h3>
+          <div class="flex-1 border-t border-gray-100"></div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="style-chip">💎 Glassmorphism Style</span>
+          <span class="style-chip">🏛️ Neumorphism Style</span>
+          <span class="style-chip">📦 Clay Style</span>
+          <span class="style-chip">🖨️ Newspaper Style</span>
+          <span class="style-chip">📖 Longform Style</span>
+          <span class="style-chip">🎵 Skeuomorphic Style</span>
+          <span class="style-chip">🌸 Organic Style</span>
+          <span class="style-chip">✍️ Handwritten Style</span>
+        </div>
+      </div>
+
+      <!-- Category: Energy & Motion -->
+      <div>
+        <div class="flex items-center gap-3 mb-5">
+          <h3 class="text-sm font-semibold uppercase tracking-[0.15em] text-gray-400">Energy &amp; Motion</h3>
+          <div class="flex-1 border-t border-gray-100"></div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="style-chip">🏆 Athletic Style</span>
+          <span class="style-chip">🌍 Grunge Style</span>
+          <span class="style-chip">🔮 Isometric Style</span>
+          <span class="style-chip">🎭 Maximalist Style</span>
+          <span class="style-chip">🔣 Enterprise Editorial Style</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- What's in each spec -->
+  <section class="py-20 px-6 bg-[#f8f9fc]">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-12">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-blue-600 mb-3">Spec Contents</p>
+        <h2 class="text-4xl font-semibold tracking-tight text-[#111827] mb-4">What each style definition includes.</h2>
+        <p class="text-gray-500 text-lg max-w-2xl leading-relaxed">Nothing is left implicit. Every spec provides the complete blueprint for a coherent visual system.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="corp-card flex items-start gap-3">
+          <div class="icon-box"><i class="fa-solid fa-font"></i></div>
+          <div>
+            <h4 class="font-semibold text-[#111827] text-sm mb-1">Typography</h4>
+            <p class="text-gray-500 text-xs leading-relaxed">Font families, weights, sizes, and letter-spacing — exactly specified.</p>
+          </div>
+        </div>
+        <div class="corp-card flex items-start gap-3">
+          <div class="icon-box"><i class="fa-solid fa-droplet"></i></div>
+          <div>
+            <h4 class="font-semibold text-[#111827] text-sm mb-1">Color Palette</h4>
+            <p class="text-gray-500 text-xs leading-relaxed">All CSS custom properties with exact values — backgrounds, text, accents, borders.</p>
+          </div>
+        </div>
+        <div class="corp-card flex items-start gap-3">
+          <div class="icon-box"><i class="fa-solid fa-shadow"></i></div>
+          <div>
+            <h4 class="font-semibold text-[#111827] text-sm mb-1">Shadow System</h4>
+            <p class="text-gray-500 text-xs leading-relaxed">Named shadow levels — sm, md, lg — used consistently across all components.</p>
+          </div>
+        </div>
+        <div class="corp-card flex items-start gap-3">
+          <div class="icon-box"><i class="fa-solid fa-square"></i></div>
+          <div>
+            <h4 class="font-semibold text-[#111827] text-sm mb-1">Card Variants</h4>
+            <p class="text-gray-500 text-xs leading-relaxed">Background, border, hover states — all card types defined for the style.</p>
+          </div>
+        </div>
+        <div class="corp-card flex items-start gap-3">
+          <div class="icon-box"><i class="fa-solid fa-hand-pointer"></i></div>
+          <div>
+            <h4 class="font-semibold text-[#111827] text-sm mb-1">Button States</h4>
+            <p class="text-gray-500 text-xs leading-relaxed">Primary, secondary, ghost — with hover, active, and focus-visible states.</p>
+          </div>
+        </div>
+        <div class="corp-card flex items-start gap-3">
+          <div class="icon-box"><i class="fa-solid fa-table-columns"></i></div>
+          <div>
+            <h4 class="font-semibold text-[#111827] text-sm mb-1">Layout Patterns</h4>
+            <p class="text-gray-500 text-xs leading-relaxed">Hero, feature grid, pricing, CTA, and footer — all laid out for the style.</p>
+          </div>
+        </div>
+        <div class="corp-card flex items-start gap-3">
+          <div class="icon-box"><i class="fa-solid fa-puzzle-piece"></i></div>
+          <div>
+            <h4 class="font-semibold text-[#111827] text-sm mb-1">Components</h4>
+            <p class="text-gray-500 text-xs leading-relaxed">Pills, badges, stat cards, nav, marquee strips — pre-defined and consistent.</p>
+          </div>
+        </div>
+        <div class="corp-card flex items-start gap-3">
+          <div class="icon-box"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+          <div>
+            <h4 class="font-semibold text-[#111827] text-sm mb-1">Animations</h4>
+            <p class="text-gray-500 text-xs leading-relaxed">Keyframes, transitions, and scroll effects — where appropriate to the style.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- CTA -->
+  <section id="cta" class="bg-[#1e3a5f] py-24 px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-10">
+      <div class="max-w-xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-blue-300 mb-4">Get Started</p>
+        <h2 class="text-4xl md:text-5xl font-semibold tracking-tight text-white leading-tight mb-5">
+          Drop in <code class="font-mono font-normal text-blue-300 text-3xl">CLAUDE.md</code> and start building.
+        </h2>
+        <p class="text-blue-200 text-lg leading-relaxed">
+          Add the file to any Claude project. Name a style. Describe your product. Get a complete, browser-ready landing page.
+        </p>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-4 flex-shrink-0">
+        <a href="#" class="corp-btn-white text-base px-8 py-3.5 text-center">
+          <i class="fa-brands fa-github mr-2"></i>Get the Library
+        </a>
+        <a href="#how-it-works" class="inline-block text-center text-white border border-blue-400 border-opacity-40 hover:border-opacity-80 rounded-md font-semibold text-base px-8 py-3.5 transition-all">
+          See examples
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-[#e4e7eb] py-12 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid md:grid-cols-4 gap-8 pb-10 border-b border-[#e4e7eb]">
+        <div class="md:col-span-1">
+          <div class="flex items-center gap-2 mb-4">
+            <div class="w-7 h-7 bg-[#1e3a5f] rounded flex items-center justify-center">
+              <i class="fa-solid fa-layer-group text-white text-xs"></i>
+            </div>
+            <span class="font-semibold text-[#1e3a5f] text-base">Claude Design Styles</span>
+          </div>
+          <p class="text-gray-500 text-sm leading-relaxed">A design system library for Claude. 50+ named visual styles in a single CLAUDE.md file.</p>
+        </div>
+        <div>
+          <h4 class="font-semibold text-[#111827] text-sm mb-4">Styles</h4>
+          <ul class="space-y-2">
+            <li><a href="#styles" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Minimal &amp; Clean</a></li>
+            <li><a href="#styles" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Dark &amp; Atmospheric</a></li>
+            <li><a href="#styles" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Brutalist &amp; Bold</a></li>
+            <li><a href="#styles" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Retro &amp; Nostalgic</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold text-[#111827] text-sm mb-4">Docs</h4>
+          <ul class="space-y-2">
+            <li><a href="#how-it-works" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">How It Works</a></li>
+            <li><a href="#features" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Features</a></li>
+            <li><a href="#cta" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Get Started</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold text-[#111827] text-sm mb-4">Project</h4>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-gray-500 hover:text-gray-900 text-sm transition-colors"><i class="fa-brands fa-github mr-1.5"></i>GitHub</a></li>
+            <li><a href="#" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Changelog</a></li>
+            <li><a href="#" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">License</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-gray-400 text-sm">© 2026 Claude Design Styles. All rights reserved.</p>
+        <p class="text-gray-400 text-sm">Built for use with Claude by Anthropic.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

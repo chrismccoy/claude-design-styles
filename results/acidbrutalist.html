@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLAUDE.MD — Design Style Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --bg: #0A0A0A;
+    --chalk: #F5F5F0;
+    --yellow: #FFFF00;
+    --red: #FF2D00;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--chalk);
+    font-family: 'Space Mono', monospace;
+    overflow-x: hidden;
+    letter-spacing: 0.05em;
+  }
+
+  /* Noise grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--yellow); }
+
+  ::selection { background: var(--yellow); color: var(--bg); }
+
+  /* Typography */
+  .font-anton { font-family: 'Anton', sans-serif; }
+  .font-bebas { font-family: 'Bebas Neue', sans-serif; }
+  .font-mono { font-family: 'Space Mono', monospace; }
+
+  /* Shadow system */
+  .brut-box { box-shadow: 6px 6px 0px var(--yellow); }
+  .brut-box-red { box-shadow: 6px 6px 0px var(--red); }
+  .brut-box-white { box-shadow: 6px 6px 0px var(--chalk); }
+  .brut-box-lg { box-shadow: 10px 10px 0px var(--yellow); }
+
+  /* Cards */
+  .brut-card {
+    border: 3px solid var(--chalk);
+    background: var(--bg);
+    transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .brut-card:hover {
+    border-color: var(--yellow);
+    transform: translate(-4px, -4px);
+    box-shadow: 4px 4px 0px var(--yellow);
+  }
+
+  /* Buttons */
+  .brut-btn {
+    background: var(--yellow);
+    color: var(--bg);
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border: 3px solid var(--bg);
+    box-shadow: 5px 5px 0px var(--bg);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    display: inline-block;
+    cursor: pointer;
+  }
+  .brut-btn:hover {
+    transform: translate(3px, 3px);
+    box-shadow: 2px 2px 0px var(--bg);
+  }
+  .brut-btn:active {
+    transform: translate(5px, 5px);
+    box-shadow: none;
+  }
+
+  .brut-btn-outline {
+    background: transparent;
+    color: var(--yellow);
+    border: 3px solid var(--yellow);
+    box-shadow: 5px 5px 0px var(--yellow);
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    display: inline-block;
+    cursor: pointer;
+  }
+  .brut-btn-outline:hover {
+    transform: translate(3px, 3px);
+    box-shadow: 2px 2px 0px var(--yellow);
+  }
+
+  /* Section label */
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--yellow);
+    border-left: 3px solid var(--yellow);
+    padding-left: 10px;
+  }
+
+  /* Diagonal stripes */
+  .stripe-bg {
+    background-image: repeating-linear-gradient(
+      -45deg, var(--yellow) 0px, var(--yellow) 4px, transparent 4px, transparent 24px
+    );
+  }
+
+  /* Code block */
+  .code-block {
+    background: #111;
+    border: 2px solid #333;
+    border-left: 4px solid var(--yellow);
+    font-family: 'Space Mono', monospace;
+    color: var(--yellow);
+    padding: 20px 24px;
+    line-height: 1.8;
+    font-size: 0.75rem;
+    overflow-x: auto;
+  }
+  .code-block .comment { color: #555; }
+  .code-block .cmd { color: var(--chalk); }
+
+  /* Stack pills */
+  .stack-pill {
+    border: 2px solid var(--yellow);
+    color: var(--yellow);
+    font-family: 'Space Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.65rem;
+    padding: 4px 10px;
+    transition: background 0.1s, color 0.1s;
+    display: inline-block;
+  }
+  .stack-pill:hover {
+    background: var(--yellow);
+    color: var(--bg);
+  }
+
+  /* Reveal animation */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Blink cursor */
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+  .blink { animation: blink 1s step-end infinite; }
+
+  /* Watermark numbers */
+  .watermark-num {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(5rem, 15vw, 12rem);
+    color: var(--yellow);
+    opacity: 0.06;
+    position: absolute;
+    top: -0.1em;
+    left: -0.05em;
+    pointer-events: none;
+    user-select: none;
+    line-height: 1;
+  }
+
+  /* Marquee */
+  @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  .marquee-track { animation: marquee 28s linear infinite; display: flex; gap: 0; white-space: nowrap; }
+
+  /* Nav */
+  nav {
+    border-bottom: 2px solid var(--yellow);
+    background: var(--bg);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  /* Red tag */
+  .red-tag {
+    background: var(--red);
+    color: var(--chalk);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    letter-spacing: 0.08em;
+  }
+
+  /* Grid lines */
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(255,255,0,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,0,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* Feature number */
+  .feat-num {
+    font-family: 'Anton', sans-serif;
+    font-size: 3.5rem;
+    color: var(--yellow);
+    opacity: 0.15;
+    line-height: 1;
+    position: absolute;
+    top: 12px;
+    right: 16px;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div style="max-width:1120px; margin:0 auto; padding:0 24px;">
+    <div style="display:flex; align-items:center; justify-content:space-between; height:56px;">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span class="font-bebas" style="font-size:1.5rem; color:var(--yellow); letter-spacing:0.1em;">CLAUDE.MD</span>
+        <span class="red-tag">v1.0</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:24px;">
+        <a href="#styles" style="color:var(--chalk); text-decoration:none; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.15em;" onmouseover="this.style.color='var(--yellow)'" onmouseout="this.style.color='var(--chalk)'">Styles</a>
+        <a href="#howto" style="color:var(--chalk); text-decoration:none; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.15em;" onmouseover="this.style.color='var(--yellow)'" onmouseout="this.style.color='var(--chalk)'">How It Works</a>
+        <a href="https://github.com" target="_blank" class="brut-btn" style="padding:8px 18px; font-size:0.7rem; text-decoration:none;">
+          <i class="fab fa-github" style="margin-right:6px;"></i>GET IT
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="grid-bg" style="min-height:90vh; display:flex; align-items:center; position:relative; overflow:hidden; padding:80px 0 60px;">
+  <!-- Background accent -->
+  <div class="stripe-bg" style="position:absolute; top:0; right:0; width:180px; height:100%; opacity:0.07; pointer-events:none;"></div>
+  <div class="stripe-bg" style="position:absolute; bottom:0; left:0; width:120px; height:40%; opacity:0.07; pointer-events:none;"></div>
+
+  <div style="max-width:1120px; margin:0 auto; padding:0 24px; width:100%; position:relative; z-index:1;">
+    <!-- Label -->
+    <div class="section-label reveal" style="margin-bottom:28px;">DESIGN SYSTEM LIBRARY FOR CLAUDE</div>
+
+    <!-- Main headline -->
+    <div style="position:relative; margin-bottom:8px;">
+      <h1 class="font-anton reveal" style="font-size:clamp(3.5rem, 12vw, 9rem); line-height:0.9; letter-spacing:0.02em; text-transform:uppercase; color:var(--chalk);">
+        50+ STYLES.<br>
+        <span style="color:var(--yellow);">ONE FILE.</span><br>
+        <span style="color:var(--red);">ZERO</span> BS.
+      </h1>
+    </div>
+
+    <!-- Subheadline -->
+    <p class="reveal" style="font-size:0.85rem; line-height:1.8; color:rgba(245,245,240,0.65); max-width:560px; margin:28px 0 40px;">
+      Drop <span style="color:var(--yellow); font-weight:700;">CLAUDE.md</span> into any project. Name a style. Get production-ready HTML with full typography, color palettes, components, and animations — in a single output.
+    </p>
+
+    <!-- CTA -->
+    <div class="reveal" style="display:flex; align-items:center; gap:20px; flex-wrap:wrap; margin-bottom:60px;">
+      <a href="https://github.com" target="_blank" class="brut-btn" style="padding:16px 36px; font-size:0.8rem; text-decoration:none;">
+        <i class="fab fa-github" style="margin-right:8px;"></i>COPY CLAUDE.MD →
+      </a>
+      <a href="#styles" class="brut-btn-outline" style="padding:16px 36px; font-size:0.8rem; text-decoration:none;">
+        SEE ALL STYLES
+      </a>
+    </div>
+
+    <!-- Stats row -->
+    <div class="reveal" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:0; border: 2px solid rgba(255,255,0,0.2); max-width:700px;">
+      <div style="padding:20px 24px; border-right:2px solid rgba(255,255,0,0.2);">
+        <div class="font-anton" style="font-size:2.5rem; color:var(--yellow); line-height:1;">50+</div>
+        <div style="font-size:0.65rem; text-transform:uppercase; letter-spacing:0.15em; color:rgba(245,245,240,0.5); margin-top:4px;">Named Styles</div>
+      </div>
+      <div style="padding:20px 24px; border-right:2px solid rgba(255,255,0,0.2);">
+        <div class="font-anton" style="font-size:2.5rem; color:var(--yellow); line-height:1;">1</div>
+        <div style="font-size:0.65rem; text-transform:uppercase; letter-spacing:0.15em; color:rgba(245,245,240,0.5); margin-top:4px;">File to Copy</div>
+      </div>
+      <div style="padding:20px 24px; border-right:2px solid rgba(255,255,0,0.2);">
+        <div class="font-anton" style="font-size:2.5rem; color:var(--yellow); line-height:1;">0</div>
+        <div style="font-size:0.65rem; text-transform:uppercase; letter-spacing:0.15em; color:rgba(245,245,240,0.5); margin-top:4px;">Build Steps</div>
+      </div>
+      <div style="padding:20px 24px;">
+        <div class="font-anton" style="font-size:2.5rem; color:var(--yellow); line-height:1;">∞</div>
+        <div style="font-size:0.65rem; text-transform:uppercase; letter-spacing:0.15em; color:rgba(245,245,240,0.5); margin-top:4px;">Combinations</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE STRIP -->
+<div style="background:#111; border-top:2px solid var(--yellow); border-bottom:2px solid var(--yellow); overflow:hidden; padding:12px 0;">
+  <div class="marquee-track" style="gap:0;">
+    <!-- Track repeated twice for seamless loop -->
+    <span style="display:inline-flex; gap:40px; padding-right:40px;">
+      <span style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.15em; color:var(--yellow);">BENTO <i class="fas fa-bolt" style="margin:0 8px; font-size:0.6rem;"></i> NEOBRUTALIST <i class="fas fa-bolt" style="margin:0 8px; font-size:0.6rem;"></i> DARK COSMIC <i class="fas fa-bolt" style="margin:0 8px; font-size:0.6rem;"></i> VAPORWAVE <i class="fas fa-bolt" style="margin:0 8px; font-size:0.6rem;"></i> GLASSMORPHISM <i class="fas fa-bolt" style="margin:0 8px; font-size:0.6rem;"></i> ACID BRUTALIST <i class="fas fa-bolt" style="margin:0 8px; font-size:0.6rem;"></i> ART DECO <i class="fas fa-bolt" style="margin:0 8px; font-size:0.6rem;"></i> CYBERPUNK <i class="fas fa-bolt" style="margin:0 8px; font-size:0.6rem;"></i> KAWAII <i class="fas fa-bolt" style="margin:0 8px; font-size:0.6rem;"></i> MANGA <i class="fas fa-bolt" style="margin:0 8px; font-size:0.6rem;"></i> NORWEGIAN <i class="fas fa-bolt" style="margin:0 8px; font-size:0.6rem;"></i> LUXURY <i class="fas fa-bolt" style="margin:0 8px; font-size:0.6rem;"></i> RETRO TERMINAL <i class="fas fa-bolt" style="margin:0 8px; font-size:0.6rem;"></i> GRUNGE <i class="fas fa-bolt" style="margin:0 8px; font-size:0.6rem;"></i> ISOMETRIC <i class="fas fa-bolt" style="margin:0 8px; font-size:0.6rem;"></i></span>
+      <span style="display:inline-flex; gap:40px; padding-right:40px;">
+        <span style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.15em; color:var(--yellow);">BENTO <i class="fas fa-bolt" style="margin:0 8px; font-size:0.6rem;"></i> NEOBRUTALIST <i class="fas fa-bolt" style="margin:0 8px; font-size:0.6rem;"></i> DARK COSMIC <i class="fas fa-bolt" style="margin:0 8px; font-size:0.6rem;"></i> VAPORWAVE <i class="fas fa-bolt" style="margin:0 8px; font-size:0.6rem;"></i> GLASSMORPHISM <i class="fas fa-bolt" style="margin:0 8px; font-size:0.6rem;"></i> ACID BRUTALIST <i class="fas fa-bolt" style="margin:0 8px; font-size:0.6rem;"></i> ART DECO <i class="fas fa-bolt" style="margin:0 8px; font-size:0.6rem;"></i> CYBERPUNK <i class="fas fa-bolt" style="margin:0 8px; font-size:0.6rem;"></i> KAWAII <i class="fas fa-bolt" style="margin:0 8px; font-size:0.6rem;"></i> MANGA <i class="fas fa-bolt" style="margin:0 8px; font-size:0.6rem;"></i> NORWEGIAN <i class="fas fa-bolt" style="margin:0 8px; font-size:0.6rem;"></i> LUXURY <i class="fas fa-bolt" style="margin:0 8px; font-size:0.6rem;"></i> RETRO TERMINAL <i class="fas fa-bolt" style="margin:0 8px; font-size:0.6rem;"></i> GRUNGE <i class="fas fa-bolt" style="margin:0 8px; font-size:0.6rem;"></i> ISOMETRIC <i class="fas fa-bolt" style="margin:0 8px; font-size:0.6rem;"></i></span>
+      </span>
+    </span>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section id="howto" style="padding:80px 0; position:relative; overflow:hidden;">
+  <div style="max-width:1120px; margin:0 auto; padding:0 24px;">
+    <div style="margin-bottom:56px;">
+      <div class="section-label reveal" style="margin-bottom:16px;">USAGE</div>
+      <h2 class="font-bebas reveal" style="font-size:clamp(2.5rem, 6vw, 5rem); letter-spacing:0.05em; color:var(--chalk); line-height:1;">HOW IT WORKS</h2>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:2px; background:rgba(255,255,0,0.1);">
+
+      <!-- Step 1 -->
+      <div class="brut-card reveal" style="padding:32px; position:relative; overflow:hidden; background:var(--bg);">
+        <div class="feat-num">01</div>
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:16px;">
+          <span class="red-tag">STEP 1</span>
+        </div>
+        <h3 class="font-bebas" style="font-size:1.8rem; color:var(--yellow); letter-spacing:0.05em; margin-bottom:12px;">COPY THE FILE</h3>
+        <p style="font-size:0.75rem; line-height:1.8; color:rgba(245,245,240,0.65);">
+          Drop <code style="color:var(--yellow); background:#111; padding:2px 6px;">CLAUDE.md</code> into your project root or reference it via Claude Projects. One file, no dependencies.
+        </p>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="brut-card reveal" style="padding:32px; position:relative; overflow:hidden; background:var(--bg);">
+        <div class="feat-num">02</div>
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:16px;">
+          <span class="red-tag">STEP 2</span>
+        </div>
+        <h3 class="font-bebas" style="font-size:1.8rem; color:var(--yellow); letter-spacing:0.05em; margin-bottom:12px;">NAME YOUR STYLE</h3>
+        <p style="font-size:0.75rem; line-height:1.8; color:rgba(245,245,240,0.65);">
+          Tell Claude which style to use. Any of 50+ named styles — from <em style="color:var(--chalk);">bento</em> to <em style="color:var(--chalk);">dark cosmic</em> to <em style="color:var(--chalk);">acid brutalist</em>.
+        </p>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="brut-card reveal" style="padding:32px; position:relative; overflow:hidden; background:var(--bg);">
+        <div class="feat-num">03</div>
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:16px;">
+          <span class="red-tag">STEP 3</span>
+        </div>
+        <h3 class="font-bebas" style="font-size:1.8rem; color:var(--yellow); letter-spacing:0.05em; margin-bottom:12px;">GET YOUR PAGE</h3>
+        <p style="font-size:0.75rem; line-height:1.8; color:rgba(245,245,240,0.65);">
+          Claude outputs a single self-contained HTML file. Open in browser — done. No build step, no installs.
+        </p>
+      </div>
+    </div>
+
+    <!-- Code example -->
+    <div style="margin-top:40px;" class="reveal">
+      <div class="section-label" style="margin-bottom:12px;">EXAMPLE PROMPT</div>
+      <div class="code-block">
+        <span class="comment"># Tell Claude what to build</span><br>
+        <span class="cmd">Read CLAUDE.md and build a landing page using</span> <span style="color:var(--yellow);">neobrutalist style</span><span class="cmd">.</span><br><br>
+        <span class="comment"># Product info follows...</span><br>
+        <span class="cmd">Product: YourApp</span><br>
+        <span class="cmd">Features: ...</span><br>
+        <span class="cmd">CTA: "Get Started"</span><span class="blink">_</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STYLES GRID -->
+<section id="styles" style="padding:80px 0; border-top:2px solid rgba(255,255,0,0.15);">
+  <div style="max-width:1120px; margin:0 auto; padding:0 24px;">
+
+    <div style="margin-bottom:56px;">
+      <div class="section-label reveal" style="margin-bottom:16px;">THE CATALOG</div>
+      <h2 class="font-bebas reveal" style="font-size:clamp(2.5rem, 6vw, 5rem); letter-spacing:0.05em; color:var(--chalk); line-height:1;">
+        50+ STYLES AVAILABLE
+      </h2>
+      <p class="reveal" style="font-size:0.8rem; color:rgba(245,245,240,0.5); margin-top:12px; line-height:1.7; max-width:560px;">
+        Each style spec covers typography, color palette, shadow system, card variants, button states, layout patterns, components, and animations.
+      </p>
+    </div>
+
+    <!-- Category: Minimal & Clean -->
+    <div style="margin-bottom:48px;" class="reveal">
+      <div style="display:flex; align-items:center; gap:16px; margin-bottom:20px; border-bottom:1px solid rgba(255,255,0,0.15); padding-bottom:12px;">
+        <span class="font-bebas" style="color:var(--yellow); font-size:1.2rem; letter-spacing:0.1em;">MINIMAL & CLEAN</span>
+        <span class="red-tag">5 STYLES</span>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <span class="stack-pill">🍎 Bento</span>
+        <span class="stack-pill">🌿 Soft Modern</span>
+        <span class="stack-pill">❄️ Scandinavian</span>
+        <span class="stack-pill">🏢 Corporate</span>
+        <span class="stack-pill">📐 Swiss</span>
+      </div>
+    </div>
+
+    <!-- Category: Dark & Atmospheric -->
+    <div style="margin-bottom:48px;" class="reveal">
+      <div style="display:flex; align-items:center; gap:16px; margin-bottom:20px; border-bottom:1px solid rgba(255,255,0,0.15); padding-bottom:12px;">
+        <span class="font-bebas" style="color:var(--yellow); font-size:1.2rem; letter-spacing:0.1em;">DARK & ATMOSPHERIC</span>
+        <span class="red-tag">7 STYLES</span>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <span class="stack-pill">🌌 Dark Cosmic</span>
+        <span class="stack-pill">🎬 Dark Action</span>
+        <span class="stack-pill">🚀 Dark SaaS</span>
+        <span class="stack-pill">🎭 Dark Cinema</span>
+        <span class="stack-pill">💾 Dark Mono</span>
+        <span class="stack-pill">🌠 Dark Neon</span>
+        <span class="stack-pill">🌌 Vaporwave</span>
+      </div>
+    </div>
+
+    <!-- Category: Brutalist & Bold -->
+    <div style="margin-bottom:48px;" class="reveal">
+      <div style="display:flex; align-items:center; gap:16px; margin-bottom:20px; border-bottom:1px solid rgba(255,255,0,0.15); padding-bottom:12px;">
+        <span class="font-bebas" style="color:var(--yellow); font-size:1.2rem; letter-spacing:0.1em;">BRUTALIST & BOLD</span>
+        <span class="red-tag">5 STYLES</span>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <span class="stack-pill">⬛ Pure Brutalist</span>
+        <span class="stack-pill">⚡ Neobrutalist</span>
+        <span class="stack-pill">☢️ Acid Brutalist</span>
+        <span class="stack-pill">🔧 Utility Terminal</span>
+        <span class="stack-pill">🏗️ Monolith</span>
+      </div>
+    </div>
+
+    <!-- Category: Retro & Nostalgic -->
+    <div style="margin-bottom:48px;" class="reveal">
+      <div style="display:flex; align-items:center; gap:16px; margin-bottom:20px; border-bottom:1px solid rgba(255,255,0,0.15); padding-bottom:12px;">
+        <span class="font-bebas" style="color:var(--yellow); font-size:1.2rem; letter-spacing:0.1em;">RETRO & NOSTALGIC</span>
+        <span class="red-tag">6 STYLES</span>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <span class="stack-pill">📺 Retro Terminal</span>
+        <span class="stack-pill">🕹️ Pixel</span>
+        <span class="stack-pill">🖥️ Y2K</span>
+        <span class="stack-pill">🌊 Groovy</span>
+        <span class="stack-pill">🎨 Memphis</span>
+        <span class="stack-pill">🌴 Tropical</span>
+      </div>
+    </div>
+
+    <!-- Feature grid: what each spec includes -->
+    <div style="margin-top:80px; margin-bottom:16px;">
+      <div class="section-label reveal" style="margin-bottom:16px;">WHAT'S IN EACH SPEC</div>
+      <h2 class="font-bebas reveal" style="font-size:clamp(2rem, 5vw, 4rem); letter-spacing:0.05em; color:var(--chalk); line-height:1; margin-bottom:32px;">
+        EVERY STYLE IS COMPLETE
+      </h2>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:2px; background:rgba(255,255,0,0.08);" class="reveal">
+
+      <div style="background:var(--bg); padding:24px; border:1px solid rgba(255,255,0,0.12);">
+        <div style="color:var(--yellow); font-size:1.1rem; margin-bottom:10px;"><i class="fas fa-font"></i></div>
+        <h4 class="font-bebas" style="font-size:1.1rem; letter-spacing:0.08em; color:var(--chalk); margin-bottom:8px;">TYPOGRAPHY</h4>
+        <p style="font-size:0.7rem; line-height:1.7; color:rgba(245,245,240,0.5);">Font families, weights, sizes, letter-spacing. Exact Google Fonts CDN imports included.</p>
+      </div>
+
+      <div style="background:var(--bg); padding:24px; border:1px solid rgba(255,255,0,0.12);">
+        <div style="color:var(--yellow); font-size:1.1rem; margin-bottom:10px;"><i class="fas fa-palette"></i></div>
+        <h4 class="font-bebas" style="font-size:1.1rem; letter-spacing:0.08em; color:var(--chalk); margin-bottom:8px;">COLOR PALETTE</h4>
+        <p style="font-size:0.7rem; line-height:1.7; color:rgba(245,245,240,0.5);">All CSS custom properties with exact hex values. Named semantic roles — background, surface, accent, muted.</p>
+      </div>
+
+      <div style="background:var(--bg); padding:24px; border:1px solid rgba(255,255,0,0.12);">
+        <div style="color:var(--yellow); font-size:1.1rem; margin-bottom:10px;"><i class="fas fa-layer-group"></i></div>
+        <h4 class="font-bebas" style="font-size:1.1rem; letter-spacing:0.08em; color:var(--chalk); margin-bottom:8px;">SHADOW SYSTEM</h4>
+        <p style="font-size:0.7rem; line-height:1.7; color:rgba(245,245,240,0.5);">Named shadow levels used across all components. Hard offsets, soft diffuse, inner glow — whatever fits the style.</p>
+      </div>
+
+      <div style="background:var(--bg); padding:24px; border:1px solid rgba(255,255,0,0.12);">
+        <div style="color:var(--yellow); font-size:1.1rem; margin-bottom:10px;"><i class="fas fa-square"></i></div>
+        <h4 class="font-bebas" style="font-size:1.1rem; letter-spacing:0.08em; color:var(--chalk); margin-bottom:8px;">CARD VARIANTS</h4>
+        <p style="font-size:0.7rem; line-height:1.7; color:rgba(245,245,240,0.5);">Background, border, hover states for every card type in the system. Backing shadows, glass, clay — all specified.</p>
+      </div>
+
+      <div style="background:var(--bg); padding:24px; border:1px solid rgba(255,255,0,0.12);">
+        <div style="color:var(--yellow); font-size:1.1rem; margin-bottom:10px;"><i class="fas fa-mouse-pointer"></i></div>
+        <h4 class="font-bebas" style="font-size:1.1rem; letter-spacing:0.08em; color:var(--chalk); margin-bottom:8px;">BUTTON STATES</h4>
+        <p style="font-size:0.7rem; line-height:1.7; color:rgba(245,245,240,0.5);">Primary, secondary, ghost variants. Rest, hover, active, and focus-visible states all defined.</p>
+      </div>
+
+      <div style="background:var(--bg); padding:24px; border:1px solid rgba(255,255,0,0.12);">
+        <div style="color:var(--yellow); font-size:1.1rem; margin-bottom:10px;"><i class="fas fa-th-large"></i></div>
+        <h4 class="font-bebas" style="font-size:1.1rem; letter-spacing:0.08em; color:var(--chalk); margin-bottom:8px;">LAYOUT PATTERNS</h4>
+        <p style="font-size:0.7rem; line-height:1.7; color:rgba(245,245,240,0.5);">Grid structures, hero layouts, section flows. Named patterns like bento grid, feature rows, stats strips.</p>
+      </div>
+
+      <div style="background:var(--bg); padding:24px; border:1px solid rgba(255,255,0,0.12);">
+        <div style="color:var(--yellow); font-size:1.1rem; margin-bottom:10px;"><i class="fas fa-puzzle-piece"></i></div>
+        <h4 class="font-bebas" style="font-size:1.1rem; letter-spacing:0.08em; color:var(--chalk); margin-bottom:8px;">COMPONENTS</h4>
+        <p style="font-size:0.7rem; line-height:1.7; color:rgba(245,245,240,0.5);">Pills, badges, nav, marquee, stat cards, pricing panels, footer — every section Claude needs to build a real page.</p>
+      </div>
+
+      <div style="background:var(--bg); padding:24px; border:1px solid rgba(255,255,0,0.12);">
+        <div style="color:var(--yellow); font-size:1.1rem; margin-bottom:10px;"><i class="fas fa-magic"></i></div>
+        <h4 class="font-bebas" style="font-size:1.1rem; letter-spacing:0.08em; color:var(--chalk); margin-bottom:8px;">ANIMATIONS</h4>
+        <p style="font-size:0.7rem; line-height:1.7; color:rgba(245,245,240,0.5);">Keyframes, transitions, scroll reveals, marquee loops, hover lifts. All specified where applicable.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- USAGE MODES -->
+<section style="padding:80px 0; border-top:2px solid rgba(255,255,0,0.15); position:relative; overflow:hidden;">
+  <div class="stripe-bg" style="position:absolute; inset:0; opacity:0.025; pointer-events:none;"></div>
+  <div style="max-width:1120px; margin:0 auto; padding:0 24px; position:relative; z-index:1;">
+
+    <div style="margin-bottom:56px;">
+      <div class="section-label reveal" style="margin-bottom:16px;">THREE WAYS TO USE IT</div>
+      <h2 class="font-bebas reveal" style="font-size:clamp(2.5rem, 6vw, 5rem); letter-spacing:0.05em; color:var(--chalk); line-height:1;">
+        WORKS ANY WAY YOU NEED
+      </h2>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:24px;">
+
+      <div class="reveal">
+        <div class="brut-box" style="border:3px solid var(--chalk); padding:28px; background:var(--bg);">
+          <div class="red-tag" style="margin-bottom:16px; display:inline-block;">MODE A</div>
+          <h3 class="font-bebas" style="font-size:1.6rem; color:var(--yellow); letter-spacing:0.05em; margin-bottom:12px;">FROM SCRATCH</h3>
+          <p style="font-size:0.72rem; line-height:1.8; color:rgba(245,245,240,0.6);">
+            Describe your product inline — name, features, CTA. Claude builds the full page from your brief.
+          </p>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="brut-box" style="border:3px solid var(--chalk); padding:28px; background:var(--bg);">
+          <div class="red-tag" style="margin-bottom:16px; display:inline-block;">MODE B</div>
+          <h3 class="font-bebas" style="font-size:1.6rem; color:var(--yellow); letter-spacing:0.05em; margin-bottom:12px;">FROM README</h3>
+          <p style="font-size:0.72rem; line-height:1.8; color:rgba(245,245,240,0.6);">
+            Point at your existing README.md. Claude extracts product name, features, and copy automatically.
+          </p>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="brut-box" style="border:3px solid var(--chalk); padding:28px; background:var(--bg);">
+          <div class="red-tag" style="margin-bottom:16px; display:inline-block;">MODE C</div>
+          <h3 class="font-bebas" style="font-size:1.6rem; color:var(--yellow); letter-spacing:0.05em; margin-bottom:12px;">RESTYLE EXISTING</h3>
+          <p style="font-size:0.72rem; line-height:1.8; color:rgba(245,245,240,0.6);">
+            Pass in an HTML file. Claude rebuilds it in a new style, preserving all content and sections.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="padding:100px 0; border-top:2px solid var(--yellow); position:relative; overflow:hidden;">
+  <!-- Big watermark -->
+  <div class="watermark-num" style="font-size:clamp(8rem, 25vw, 20rem); opacity:0.04; top:50%; left:50%; transform:translate(-50%,-50%); white-space:nowrap;">GET IT</div>
+
+  <div style="max-width:1120px; margin:0 auto; padding:0 24px; text-align:center; position:relative; z-index:1;">
+    <div class="section-label reveal" style="margin-bottom:20px; justify-content:center; display:flex;">READY TO BUILD</div>
+
+    <h2 class="font-anton reveal" style="font-size:clamp(3rem, 10vw, 8rem); line-height:0.9; text-transform:uppercase; margin-bottom:24px;">
+      <span style="color:var(--chalk);">ONE FILE.</span><br>
+      <span style="color:var(--yellow);">INFINITE STYLES.</span>
+    </h2>
+
+    <p class="reveal" style="font-size:0.8rem; color:rgba(245,245,240,0.55); margin:0 auto 40px; max-width:480px; line-height:1.8;">
+      Copy CLAUDE.md into your project and start building production-ready frontends in any visual style — immediately.
+    </p>
+
+    <div class="reveal">
+      <a href="https://github.com" target="_blank" class="brut-btn" style="padding:20px 56px; font-size:0.9rem; text-decoration:none; display:inline-block;">
+        <i class="fab fa-github" style="margin-right:10px;"></i>COPY CLAUDE.MD — IT'S FREE
+      </a>
+    </div>
+
+    <div class="reveal" style="margin-top:32px; display:flex; justify-content:center; gap:24px; flex-wrap:wrap;">
+      <span style="font-size:0.65rem; text-transform:uppercase; letter-spacing:0.15em; color:rgba(245,245,240,0.3);">
+        <i class="fas fa-check" style="color:var(--yellow); margin-right:6px;"></i>No account needed
+      </span>
+      <span style="font-size:0.65rem; text-transform:uppercase; letter-spacing:0.15em; color:rgba(245,245,240,0.3);">
+        <i class="fas fa-check" style="color:var(--yellow); margin-right:6px;"></i>No build step
+      </span>
+      <span style="font-size:0.65rem; text-transform:uppercase; letter-spacing:0.15em; color:rgba(245,245,240,0.3);">
+        <i class="fas fa-check" style="color:var(--yellow); margin-right:6px;"></i>Works with Claude.ai & API
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="border-top:2px solid rgba(255,255,0,0.2); background:#070707; padding:48px 0 24px;">
+  <div style="max-width:1120px; margin:0 auto; padding:0 24px;">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:40px; margin-bottom:48px;">
+
+      <div>
+        <div class="font-bebas" style="font-size:1.6rem; color:var(--yellow); letter-spacing:0.1em; margin-bottom:12px;">CLAUDE.MD</div>
+        <p style="font-size:0.7rem; line-height:1.7; color:rgba(245,245,240,0.4);">A design system library for Claude. Drop it in. Name a style. Get production HTML.</p>
+      </div>
+
+      <div>
+        <div class="section-label" style="margin-bottom:16px;">STYLES</div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <a href="#" style="font-size:0.7rem; color:rgba(245,245,240,0.4); text-decoration:none;" onmouseover="this.style.color='var(--yellow)'" onmouseout="this.style.color='rgba(245,245,240,0.4)'">Minimal & Clean</a>
+          <a href="#" style="font-size:0.7rem; color:rgba(245,245,240,0.4); text-decoration:none;" onmouseover="this.style.color='var(--yellow)'" onmouseout="this.style.color='rgba(245,245,240,0.4)'">Dark & Atmospheric</a>
+          <a href="#" style="font-size:0.7rem; color:rgba(245,245,240,0.4); text-decoration:none;" onmouseover="this.style.color='var(--yellow)'" onmouseout="this.style.color='rgba(245,245,240,0.4)'">Brutalist & Bold</a>
+          <a href="#" style="font-size:0.7rem; color:rgba(245,245,240,0.4); text-decoration:none;" onmouseover="this.style.color='var(--yellow)'" onmouseout="this.style.color='rgba(245,245,240,0.4)'">Artistic & Expressive</a>
+          <a href="#" style="font-size:0.7rem; color:rgba(245,245,240,0.4); text-decoration:none;" onmouseover="this.style.color='var(--yellow)'" onmouseout="this.style.color='rgba(245,245,240,0.4)'">Elegant & Luxury</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label" style="margin-bottom:16px;">LINKS</div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <a href="https://github.com" target="_blank" style="font-size:0.7rem; color:rgba(245,245,240,0.4); text-decoration:none;" onmouseover="this.style.color='var(--yellow)'" onmouseout="this.style.color='rgba(245,245,240,0.4)'"><i class="fab fa-github" style="margin-right:6px;"></i>GitHub</a>
+          <a href="#" style="font-size:0.7rem; color:rgba(245,245,240,0.4); text-decoration:none;" onmouseover="this.style.color='var(--yellow)'" onmouseout="this.style.color='rgba(245,245,240,0.4)'"><i class="fas fa-file-alt" style="margin-right:6px;"></i>CLAUDE.md Raw</a>
+          <a href="#" style="font-size:0.7rem; color:rgba(245,245,240,0.4); text-decoration:none;" onmouseover="this.style.color='var(--yellow)'" onmouseout="this.style.color='rgba(245,245,240,0.4)'"><i class="fas fa-star" style="margin-right:6px;"></i>Star on GitHub</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="border-top:1px solid rgba(255,255,0,0.1); padding-top:20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+      <p style="font-size:0.65rem; color:rgba(245,245,240,0.25); letter-spacing:0.1em; text-transform:uppercase;">
+        © 2024 CLAUDE.MD — Open Source / MIT License
+      </p>
+      <div style="display:flex; gap:12px;">
+        <span class="stack-pill" style="font-size:0.6rem; padding:3px 8px;">MIT LICENSE</span>
+        <span class="stack-pill" style="font-size:0.6rem; padding:3px 8px; border-color:var(--red); color:var(--red);">OPEN SOURCE</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

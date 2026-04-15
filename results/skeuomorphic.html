@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Design Styles — CLAUDE.md Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Georgia&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    background: #2a2a2a;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ── LIGHT SOURCE SYSTEM ───────────────────────────────────────── */
+  /* Consistent top-left light. Highlights = top/left. Shadows = bottom/right. */
+
+  /* ── BRUSHED ALUMINUM DESKTOP ──────────────────────────────────── */
+  .desktop {
+    background:
+      repeating-linear-gradient(
+        90deg,
+        rgba(255,255,255,0.04) 0px,
+        rgba(255,255,255,0.01) 2px,
+        transparent 2px,
+        transparent 8px
+      ),
+      linear-gradient(180deg, #3c3c3c 0%, #2a2a2a 40%, #1e1e1e 100%);
+    min-height: 100vh;
+    padding: 32px 24px 48px;
+  }
+
+  /* ── MAIN APPLICATION WINDOW ────────────────────────────────────── */
+  .app-window {
+    max-width: 1100px;
+    margin: 0 auto;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 1px rgba(0,0,0,0.7),
+      0 2px 0 1px rgba(255,255,255,0.08),
+      0 30px 80px rgba(0,0,0,0.8),
+      0 10px 30px rgba(0,0,0,0.5);
+  }
+
+  /* ── TITLE BAR ──────────────────────────────────────────────────── */
+  .titlebar {
+    height: 38px;
+    background: linear-gradient(180deg, #e8e8e8 0%, #c8c8c8 50%, #b8b8b8 100%);
+    border-bottom: 1px solid #888;
+    display: flex;
+    align-items: center;
+    padding: 0 14px;
+    gap: 8px;
+    user-select: none;
+    position: relative;
+  }
+
+  .titlebar::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(255,255,255,0.6) 0%, transparent 60%);
+    border-radius: 10px 10px 0 0;
+    pointer-events: none;
+  }
+
+  .traffic-light {
+    width: 13px; height: 13px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .traffic-light::after {
+    content: '';
+    position: absolute;
+    top: 1px; left: 2px;
+    width: 6px; height: 4px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.5);
+  }
+  .tl-close  { background: radial-gradient(circle at 35% 35%, #ff7b6b, #e0362a); border: 1px solid #c0201a; }
+  .tl-min    { background: radial-gradient(circle at 35% 35%, #ffdc6b, #e0a020); border: 1px solid #c08010; }
+  .tl-max    { background: radial-gradient(circle at 35% 35%, #80e860, #28c028); border: 1px solid #20a020; }
+
+  .titlebar-title {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    font-size: 13px; font-weight: 600; color: #3a3a3a;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.8);
+    letter-spacing: 0.01em;
+  }
+
+  /* ── TOOLBAR ────────────────────────────────────────────────────── */
+  .toolbar {
+    background: linear-gradient(180deg, #d8d8d8 0%, #c0c0c0 100%);
+    border-bottom: 1px solid #999;
+    padding: 8px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.7), 0 1px 0 rgba(0,0,0,0.1);
+  }
+
+  .toolbar-btn {
+    background: linear-gradient(180deg, #f0f0f0 0%, #d8d8d8 50%, #c8c8c8 100%);
+    border: 1px solid #999;
+    border-radius: 5px;
+    padding: 5px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #222;
+    cursor: pointer;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.9) inset,
+      0 -1px 0 rgba(0,0,0,0.08) inset,
+      0 1px 3px rgba(0,0,0,0.2);
+    text-shadow: 0 1px 0 rgba(255,255,255,0.8);
+    transition: all 0.08s ease;
+  }
+  .toolbar-btn:active {
+    background: linear-gradient(180deg, #c0c0c0 0%, #d0d0d0 100%);
+    box-shadow:
+      0 1px 2px rgba(0,0,0,0.2) inset,
+      0 -1px 0 rgba(0,0,0,0.05) inset;
+    transform: translateY(1px);
+  }
+  .toolbar-btn.primary {
+    background: linear-gradient(180deg, #7ab8f5 0%, #3a8fe8 40%, #2475d0 100%);
+    border-color: #1a60bb;
+    color: white;
+    text-shadow: 0 -1px 0 rgba(0,0,0,0.3);
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.4) inset,
+      0 -1px 0 rgba(0,0,0,0.2) inset,
+      0 2px 6px rgba(40,100,210,0.5);
+  }
+  .toolbar-btn.primary:active {
+    background: linear-gradient(180deg, #2475d0 0%, #3a8fe8 100%);
+  }
+
+  .toolbar-divider {
+    width: 1px; height: 24px;
+    background: linear-gradient(180deg, transparent, #aaa, transparent);
+    margin: 0 4px;
+  }
+
+  .toolbar-label {
+    font-size: 11px;
+    color: #555;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.8);
+    font-weight: 500;
+    margin-left: auto;
+  }
+
+  /* ── CONTENT AREA ────────────────────────────────────────────────── */
+  .content-area {
+    background: linear-gradient(180deg, #f2eeea 0%, #ede8e2 100%);
+    padding: 32px 28px 48px;
+    min-height: 600px;
+  }
+
+  /* ── HERO SECTION ────────────────────────────────────────────────── */
+  .hero-plate {
+    background: linear-gradient(145deg, #fdfaf7 0%, #f0ebe3 60%, #e8e2d8 100%);
+    border: 1px solid #c8bfb2;
+    border-radius: 8px;
+    padding: 40px 40px 36px;
+    margin-bottom: 24px;
+    position: relative;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.9) inset,
+      0 -1px 0 rgba(0,0,0,0.06) inset,
+      1px 0 0 rgba(255,255,255,0.6) inset,
+      0 4px 12px rgba(0,0,0,0.1),
+      0 1px 3px rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+
+  .hero-plate::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 50%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.4) 0%, transparent 100%);
+    pointer-events: none;
+    border-radius: 8px 8px 0 0;
+  }
+
+  /* Notebook rule lines */
+  .hero-plate::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      180deg,
+      transparent 0px,
+      transparent 27px,
+      rgba(180,160,140,0.12) 27px,
+      rgba(180,160,140,0.12) 28px
+    );
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(145deg, #fff8e8, #f0e8d0);
+    border: 1px solid #c8a860;
+    border-radius: 4px;
+    padding: 4px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #7a5a20;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.8) inset,
+      0 1px 3px rgba(0,0,0,0.1);
+    text-shadow: 0 1px 0 rgba(255,255,255,0.6);
+  }
+
+  .hero-headline {
+    font-size: clamp(28px, 4vw, 46px);
+    font-weight: 700;
+    color: #1a1410;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin: 0 0 14px;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 1px 2px rgba(255,255,255,0.6);
+  }
+
+  .hero-headline em {
+    font-style: normal;
+    background: linear-gradient(135deg, #c8790a, #e8960a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    color: #5a4e44;
+    line-height: 1.6;
+    max-width: 580px;
+    margin: 0 0 28px;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.5);
+  }
+
+  /* ── RAISED BUTTON (main CTA) ────────────────────────────────────── */
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(180deg, #6dbbf5 0%, #2a82e0 30%, #1a6cc8 70%, #1560b8 100%);
+    border: 1px solid #1050a0;
+    border-radius: 7px;
+    padding: 12px 28px;
+    font-size: 14px;
+    font-weight: 700;
+    color: white;
+    cursor: pointer;
+    text-decoration: none;
+    position: relative;
+    z-index: 1;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.35) inset,
+      0 -2px 0 rgba(0,0,0,0.2) inset,
+      0 4px 12px rgba(20,80,200,0.5),
+      0 1px 3px rgba(0,0,0,0.3);
+    text-shadow: 0 -1px 0 rgba(0,0,0,0.3);
+    transition: all 0.1s ease;
+    letter-spacing: 0.01em;
+  }
+  .cta-btn:hover {
+    background: linear-gradient(180deg, #80c8f8 0%, #3a90ee 30%, #2278d8 70%, #1e6cc8 100%);
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.35) inset,
+      0 -2px 0 rgba(0,0,0,0.2) inset,
+      0 6px 18px rgba(20,80,200,0.6),
+      0 2px 4px rgba(0,0,0,0.3);
+  }
+  .cta-btn:active {
+    background: linear-gradient(180deg, #1560b8 0%, #1a6cc8 100%);
+    box-shadow:
+      0 2px 4px rgba(0,0,0,0.3) inset,
+      0 1px 2px rgba(0,0,0,0.2);
+    transform: translateY(1px);
+  }
+
+  /* ── SECTION LABELS ──────────────────────────────────────────────── */
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: #7a6a5a;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.8);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, #c8b8a8, transparent);
+  }
+
+  /* ── FEATURE GRID ────────────────────────────────────────────────── */
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  @media (max-width: 700px) {
+    .feature-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 460px) {
+    .feature-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── FEATURE CARD (inset panel) ──────────────────────────────────── */
+  .feat-card {
+    background: linear-gradient(145deg, #e8e2d8 0%, #f0ebe3 100%);
+    border: 1px solid #b8b0a0;
+    border-radius: 6px;
+    padding: 18px 18px 16px;
+    position: relative;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.8) inset,
+      0 -1px 0 rgba(0,0,0,0.06) inset,
+      1px 0 0 rgba(255,255,255,0.5) inset,
+      0 2px 6px rgba(0,0,0,0.08),
+      0 1px 2px rgba(0,0,0,0.06);
+    transition: all 0.15s ease;
+    overflow: hidden;
+  }
+
+  .feat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 40%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.35) 0%, transparent 100%);
+    pointer-events: none;
+    border-radius: 6px 6px 0 0;
+  }
+
+  .feat-card:hover {
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.8) inset,
+      0 -1px 0 rgba(0,0,0,0.06) inset,
+      1px 0 0 rgba(255,255,255,0.5) inset,
+      0 4px 12px rgba(0,0,0,0.12),
+      0 2px 4px rgba(0,0,0,0.08);
+    transform: translateY(-1px);
+  }
+
+  .feat-icon-wrap {
+    width: 40px; height: 40px;
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+  }
+
+  /* Brushed metal icon surface */
+  .feat-icon-wrap.metal {
+    background: linear-gradient(145deg, #e8e8e8 0%, #c8c8c8 50%, #d8d8d8 100%);
+    border: 1px solid #a8a8a8;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.9) inset,
+      0 -1px 0 rgba(0,0,0,0.12) inset,
+      0 2px 4px rgba(0,0,0,0.2);
+  }
+  .feat-icon-wrap.metal i {
+    color: #4a4a4a;
+    font-size: 16px;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.6);
+  }
+
+  /* Leather icon surface */
+  .feat-icon-wrap.leather {
+    background: linear-gradient(145deg, #8B6914, #6B4c10);
+    border: 1px solid #5a3a0a;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.2) inset,
+      0 -1px 0 rgba(0,0,0,0.3) inset,
+      0 2px 4px rgba(0,0,0,0.25);
+  }
+  .feat-icon-wrap.leather i {
+    color: #f0d890;
+    font-size: 16px;
+    text-shadow: 0 -1px 0 rgba(0,0,0,0.3);
+  }
+
+  /* Dark metal icon surface */
+  .feat-icon-wrap.dark-metal {
+    background: linear-gradient(145deg, #555, #333, #444);
+    border: 1px solid #222;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.15) inset,
+      0 -1px 0 rgba(0,0,0,0.4) inset,
+      0 2px 4px rgba(0,0,0,0.3);
+  }
+  .feat-icon-wrap.dark-metal i {
+    color: #d0d0d0;
+    font-size: 16px;
+    text-shadow: 0 -1px 0 rgba(0,0,0,0.5);
+  }
+
+  /* Blue anodized aluminum icon surface */
+  .feat-icon-wrap.blue-metal {
+    background: linear-gradient(145deg, #5a9fde 0%, #2868b8 50%, #1a58a8 100%);
+    border: 1px solid #1050a0;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.4) inset,
+      0 -1px 0 rgba(0,0,0,0.2) inset,
+      0 2px 4px rgba(0,0,0,0.25);
+  }
+  .feat-icon-wrap.blue-metal i {
+    color: #e8f4ff;
+    font-size: 16px;
+    text-shadow: 0 -1px 0 rgba(0,0,0,0.25);
+  }
+
+  /* Red anodized */
+  .feat-icon-wrap.red-metal {
+    background: linear-gradient(145deg, #e86060 0%, #c82020 50%, #b01818 100%);
+    border: 1px solid #901010;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.35) inset,
+      0 -1px 0 rgba(0,0,0,0.2) inset,
+      0 2px 4px rgba(0,0,0,0.25);
+  }
+  .feat-icon-wrap.red-metal i {
+    color: #ffe8e8;
+    font-size: 16px;
+    text-shadow: 0 -1px 0 rgba(0,0,0,0.25);
+  }
+
+  /* Gold */
+  .feat-icon-wrap.gold {
+    background: linear-gradient(145deg, #f0d060 0%, #c89818 50%, #d8a820 100%);
+    border: 1px solid #a07810;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.5) inset,
+      0 -1px 0 rgba(0,0,0,0.15) inset,
+      0 2px 4px rgba(0,0,0,0.25);
+  }
+  .feat-icon-wrap.gold i {
+    color: #3a2800;
+    font-size: 16px;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.3);
+  }
+
+  .feat-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1a1410;
+    margin: 0 0 5px;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.5);
+    letter-spacing: -0.01em;
+  }
+
+  .feat-desc {
+    font-size: 12px;
+    color: #7a6a5a;
+    line-height: 1.5;
+    margin: 0;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.4);
+  }
+
+  /* ── BOTTOM ROW — STAT PLATES + HOW IT WORKS ─────────────────────── */
+  .bottom-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  @media (max-width: 600px) {
+    .bottom-row { grid-template-columns: 1fr; }
+  }
+
+  .stat-plate {
+    background: linear-gradient(145deg, #e0ddd8 0%, #edeae5 100%);
+    border: 1px solid #bab2a8;
+    border-radius: 6px;
+    padding: 20px;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.8) inset,
+      0 -1px 0 rgba(0,0,0,0.05) inset,
+      0 2px 6px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-plate::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 50%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.3) 0%, transparent 100%);
+    pointer-events: none;
+  }
+
+  .stat-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .stat-num {
+    font-size: 36px;
+    font-weight: 700;
+    color: #1a1410;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    text-shadow: 0 1px 2px rgba(255,255,255,0.6), 0 -1px 0 rgba(0,0,0,0.08);
+  }
+
+  .stat-num.amber {
+    background: linear-gradient(135deg, #c8790a, #e8960a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #7a6a5a;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.6);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* ── STEPS PLATE ─────────────────────────────────────────────────── */
+  .step-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-num {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    background: linear-gradient(145deg, #e0e0e0, #c0c0c0);
+    border: 1px solid #a0a0a0;
+    color: #3a3a3a;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.9) inset,
+      0 -1px 0 rgba(0,0,0,0.1) inset,
+      0 1px 3px rgba(0,0,0,0.15);
+    text-shadow: 0 1px 0 rgba(255,255,255,0.6);
+  }
+
+  .step-text strong {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #1a1410;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.5);
+    margin-bottom: 2px;
+  }
+
+  .step-text span {
+    font-size: 11.5px;
+    color: #7a6a5a;
+    line-height: 1.45;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.4);
+  }
+
+  /* ── INSET PROGRESS TROUGH ───────────────────────────────────────── */
+  .progress-trough {
+    height: 10px;
+    background: linear-gradient(180deg, #b8b0a8 0%, #c8c0b8 100%);
+    border: 1px solid #a0988a;
+    border-radius: 5px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2) inset, 0 1px 0 rgba(255,255,255,0.6);
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(180deg, #5ab8f0 0%, #2080d0 50%, #1870c0 100%);
+    border-radius: 5px;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.4) inset;
+  }
+
+  /* ── STATUS BAR ──────────────────────────────────────────────────── */
+  .statusbar {
+    background: linear-gradient(180deg, #c8c8c8 0%, #b8b8b8 100%);
+    border-top: 1px solid #a0a0a0;
+    padding: 4px 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.7) inset;
+  }
+
+  .status-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #80e860, #28c028);
+    border: 1px solid #20a020;
+    box-shadow: 0 0 4px rgba(40,192,40,0.5);
+    flex-shrink: 0;
+  }
+
+  .status-text {
+    font-size: 11px;
+    color: #444;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.7);
+    font-weight: 500;
+  }
+
+  .status-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  /* ── SCROLL THUMB TAG ────────────────────────────────────────────── */
+  .scroll-tag {
+    background: linear-gradient(145deg, #e8e8e8, #d0d0d0);
+    border: 1px solid #b0b0b0;
+    border-radius: 3px;
+    padding: 2px 8px;
+    font-size: 10px;
+    font-weight: 600;
+    color: #555;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.8);
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.8) inset,
+      0 -1px 0 rgba(0,0,0,0.08) inset,
+      0 1px 2px rgba(0,0,0,0.15);
+  }
+
+  /* ── STYLE CHIP PILLS ────────────────────────────────────────────── */
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 16px;
+  }
+
+  .chip {
+    background: linear-gradient(145deg, #f8f4f0, #e8e0d8);
+    border: 1px solid #c0b8b0;
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #5a4e44;
+    white-space: nowrap;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.8) inset,
+      0 1px 2px rgba(0,0,0,0.08);
+    text-shadow: 0 1px 0 rgba(255,255,255,0.6);
+  }
+
+  .chip.amber {
+    background: linear-gradient(145deg, #fef0d0, #f0d890);
+    border-color: #c8a840;
+    color: #7a5010;
+  }
+</style>
+</head>
+<body>
+<div class="desktop">
+  <div class="app-window">
+
+    <!-- ── TITLE BAR ── -->
+    <div class="titlebar">
+      <div class="traffic-light tl-close"></div>
+      <div class="traffic-light tl-min"></div>
+      <div class="traffic-light tl-max"></div>
+      <span class="titlebar-title">Claude Design Styles — CLAUDE.md v1.0</span>
+    </div>
+
+    <!-- ── TOOLBAR ── -->
+    <div class="toolbar">
+      <button class="toolbar-btn"><i class="fa-solid fa-backward-step fa-xs"></i></button>
+      <button class="toolbar-btn"><i class="fa-solid fa-forward-step fa-xs"></i></button>
+      <div class="toolbar-divider"></div>
+      <button class="toolbar-btn">Home</button>
+      <button class="toolbar-btn">Styles</button>
+      <button class="toolbar-btn">Examples</button>
+      <button class="toolbar-btn">Docs</button>
+      <div class="toolbar-divider"></div>
+      <a href="#cta" class="toolbar-btn primary">
+        <i class="fa-solid fa-download fa-xs"></i> Get CLAUDE.md
+      </a>
+      <span class="toolbar-label">50+ Styles · Single File</span>
+    </div>
+
+    <!-- ── CONTENT ── -->
+    <div class="content-area">
+
+      <!-- ── HERO ── -->
+      <div class="hero-plate">
+        <div class="hero-badge">
+          <i class="fa-solid fa-wand-magic-sparkles fa-xs"></i>
+          Drop-in Design System for Claude
+        </div>
+
+        <h1 class="hero-headline">
+          Give Claude a complete<br>
+          <em>visual language</em> — instantly.
+        </h1>
+
+        <p class="hero-sub">
+          One <code style="background:rgba(0,0,0,0.07);padding:1px 5px;border-radius:3px;font-size:15px;font-family:monospace;border:1px solid rgba(0,0,0,0.1);">CLAUDE.md</code> file defines 50+ named design styles in full.
+          Drop it in any project and ask Claude to build in Bento, Glassmorphism,
+          Neobrutalist, Vaporwave, or any other style — production-ready HTML, no build step.
+        </p>
+
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <a href="#cta" class="cta-btn" id="cta">
+            <i class="fa-brands fa-github"></i>
+            Copy CLAUDE.md
+          </a>
+          <div style="font-size:12px;color:#8a7a6a;text-shadow:0 1px 0 rgba(255,255,255,0.6);">
+            Free · Open source · Works in Claude Projects
+          </div>
+        </div>
+
+        <div class="chip-row">
+          <span class="chip amber">Bento</span>
+          <span class="chip">Glassmorphism</span>
+          <span class="chip">Neobrutalist</span>
+          <span class="chip">Dark Cosmic</span>
+          <span class="chip">Vaporwave</span>
+          <span class="chip">Luxury</span>
+          <span class="chip">Retro Terminal</span>
+          <span class="chip">Memphis</span>
+          <span class="chip amber">+44 more</span>
+        </div>
+      </div>
+
+      <!-- ── FEATURE GRID ── -->
+      <div class="section-label">What's included</div>
+
+      <div class="feature-grid">
+
+        <div class="feat-card">
+          <div class="feat-icon-wrap blue-metal">
+            <i class="fa-solid fa-palette"></i>
+          </div>
+          <h3 class="feat-title">50+ Named Styles</h3>
+          <p class="feat-desc">Bento, Dark Cosmic, Neobrutalist, Vaporwave, Luxury, Gothic, Y2K, Kawaii, and dozens more — each fully specced.</p>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-icon-wrap leather">
+            <i class="fa-solid fa-file-code"></i>
+          </div>
+          <h3 class="feat-title">Single HTML Output</h3>
+          <p class="feat-desc">Claude generates one self-contained file — inline CSS, Tailwind CDN, Google Fonts, Font Awesome. Open in browser, done.</p>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-icon-wrap dark-metal">
+            <i class="fa-solid fa-font"></i>
+          </div>
+          <h3 class="feat-title">Full Typography Specs</h3>
+          <p class="feat-desc">Every style defines font families, weights, sizes, letter-spacing, and line heights — nothing left to interpretation.</p>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-icon-wrap red-metal">
+            <i class="fa-solid fa-droplet"></i>
+          </div>
+          <h3 class="feat-title">Color Palettes & Shadows</h3>
+          <p class="feat-desc">Exact CSS custom properties for every color, shadow level, and border radius. Consistent across every component.</p>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-icon-wrap gold">
+            <i class="fa-solid fa-bolt"></i>
+          </div>
+          <h3 class="feat-title">Animations & Motion</h3>
+          <p class="feat-desc">Keyframes, transitions, scroll reveals, marquee strips, stagger effects — defined per style where they apply.</p>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-icon-wrap metal">
+            <i class="fa-solid fa-layer-group"></i>
+          </div>
+          <h3 class="feat-title">Ready to Restyle</h3>
+          <p class="feat-desc">Pass in an existing HTML file and ask Claude to rebuild it in a new style. All content preserved, new design applied.</p>
+        </div>
+
+      </div>
+
+      <!-- ── BOTTOM ROW ── -->
+      <div class="bottom-row">
+
+        <!-- Stats plate -->
+        <div class="stat-plate">
+          <div class="section-label" style="margin-bottom:4px;">By the numbers</div>
+
+          <div class="stat-row">
+            <span class="stat-num amber">50+</span>
+            <span class="stat-label">distinct design styles</span>
+          </div>
+          <div class="progress-trough"><div class="progress-fill" style="width:100%"></div></div>
+
+          <div class="stat-row">
+            <span class="stat-num">8</span>
+            <span class="stat-label">style categories</span>
+          </div>
+          <div class="progress-trough"><div class="progress-fill" style="width:80%"></div></div>
+
+          <div class="stat-row">
+            <span class="stat-num">1</span>
+            <span class="stat-label">file to drop in</span>
+          </div>
+          <div class="progress-trough"><div class="progress-fill" style="width:20%"></div></div>
+        </div>
+
+        <!-- Steps plate -->
+        <div class="stat-plate">
+          <div class="section-label" style="margin-bottom:4px;">How it works</div>
+
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <div class="step-text">
+              <strong>Drop CLAUDE.md into your project</strong>
+              <span>Copy the file to your project root or add it to a Claude Project for persistent context.</span>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <div class="step-text">
+              <strong>Ask Claude to build with a named style</strong>
+              <span>"Build a landing page using <strong>dark cosmic style</strong> for…" — describe your product inline.</span>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <div class="step-text">
+              <strong>Get production-ready HTML</strong>
+              <span>A single self-contained file. No build step. Open in a browser and it works.</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div><!-- /content-area -->
+
+    <!-- ── STATUS BAR ── -->
+    <div class="statusbar">
+      <div class="status-dot"></div>
+      <span class="status-text">CLAUDE.md loaded · 50 styles indexed</span>
+      <div class="status-right">
+        <span class="scroll-tag">v1.0</span>
+        <span class="status-text">Open source · MIT</span>
+      </div>
+    </div>
+
+  </div><!-- /app-window -->
+</div><!-- /desktop -->
+</body>
+</html>

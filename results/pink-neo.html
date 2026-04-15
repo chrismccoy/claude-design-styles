@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Design Styles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root {
+    --neo-pink: #FF90E8;
+    --neo-yellow: #FFC900;
+    --neo-blue: #23A6F0;
+    --neo-black: #1a1a1a;
+    --neo-white: #fafafa;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  ::selection { background: var(--neo-yellow); color: var(--neo-black); }
+
+  body {
+    background-color: var(--neo-pink);
+    background-image: radial-gradient(#000000 1px, transparent 1px);
+    background-size: 20px 20px;
+    font-family: 'Space Mono', monospace;
+    color: var(--neo-black);
+    padding: 12px;
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar { width: 12px; }
+  ::-webkit-scrollbar-track { background: var(--neo-pink); border-left: 3px solid black; }
+  ::-webkit-scrollbar-thumb { background: #000; border: 2px solid var(--neo-pink); }
+
+  .neo-border { border: 3px solid #000; }
+  .shadow-neo { box-shadow: 5px 5px 0px 0px #000; }
+  .shadow-neo-sm { box-shadow: 3px 3px 0px 0px #000; }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--neo-white);
+    border: 3px solid #000;
+    box-shadow: 5px 5px 0 #000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+    margin-bottom: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+  .nav-ghost {
+    position: absolute;
+    right: -20px;
+    top: -20px;
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 120px;
+    color: var(--neo-pink);
+    opacity: 0.15;
+    pointer-events: none;
+    user-select: none;
+    line-height: 1;
+  }
+  .nav-logo {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    position: relative;
+    z-index: 1;
+  }
+  .nav-logo span {
+    display: inline-block;
+    background: var(--neo-pink);
+    border: 2px solid #000;
+    padding: 2px 8px;
+    margin-right: 6px;
+    font-size: 12px;
+    transform: rotate(-2deg);
+    box-shadow: 2px 2px 0 #000;
+  }
+  .nav-links {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+  .nav-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--neo-black);
+    padding: 6px 12px;
+    border: 2px solid transparent;
+    transition: all 0.15s;
+  }
+  .nav-links a:hover {
+    background: var(--neo-pink);
+    border-color: #000;
+    box-shadow: 2px 2px 0 #000;
+  }
+  .nav-cta {
+    background: var(--neo-black) !important;
+    color: var(--neo-white) !important;
+    border: 2px solid #000 !important;
+    box-shadow: 3px 3px 0 var(--neo-pink) !important;
+  }
+  .nav-cta:hover {
+    background: var(--neo-pink) !important;
+    color: var(--neo-black) !important;
+    box-shadow: 3px 3px 0 #000 !important;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--neo-white);
+    border: 3px solid #000;
+    box-shadow: 5px 5px 0 #000;
+    padding: 60px 48px;
+    margin-bottom: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-ghost {
+    position: absolute;
+    right: -30px;
+    top: -30px;
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 260px;
+    color: var(--neo-pink);
+    opacity: 0.15;
+    pointer-events: none;
+    user-select: none;
+    line-height: 1;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--neo-yellow);
+    border: 2px solid #000;
+    box-shadow: 3px 3px 0 #000;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    padding: 6px 14px;
+    margin-bottom: 24px;
+    transform: rotate(-1deg);
+  }
+  .hero h1 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(42px, 7vw, 88px);
+    text-transform: uppercase;
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+    max-width: 820px;
+  }
+  .hero h1 .accent-pink {
+    display: inline-block;
+    background: var(--neo-pink);
+    padding: 0 8px;
+    transform: rotate(-1deg);
+    border: 2px solid #000;
+  }
+  .hero h1 .accent-blue {
+    display: inline-block;
+    background: var(--neo-blue);
+    color: white;
+    padding: 0 8px;
+    transform: rotate(0.5deg);
+    border: 2px solid #000;
+  }
+  .hero-sub {
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 560px;
+    color: #444;
+    margin-bottom: 36px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-cta-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+  .btn-primary {
+    display: inline-block;
+    background: var(--neo-black);
+    color: var(--neo-white);
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 14px;
+    text-transform: uppercase;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    padding: 14px 28px;
+    border: 3px solid #000;
+    box-shadow: 5px 5px 0 #000;
+    transition: all 0.15s;
+    cursor: pointer;
+  }
+  .btn-primary:hover {
+    background: var(--neo-pink);
+    color: var(--neo-black);
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 #000;
+  }
+  .btn-secondary {
+    display: inline-block;
+    background: var(--neo-white);
+    color: var(--neo-black);
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 14px 24px;
+    border: 3px solid #000;
+    box-shadow: 5px 5px 0 var(--neo-pink);
+    transition: all 0.15s;
+    cursor: pointer;
+  }
+  .btn-secondary:hover {
+    background: var(--neo-yellow);
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 var(--neo-pink);
+  }
+  .hero-stat-row {
+    display: flex;
+    gap: 0;
+    margin-top: 48px;
+    border: 3px solid #000;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+    max-width: 600px;
+  }
+  .hero-stat {
+    flex: 1;
+    padding: 16px 20px;
+    border-right: 3px solid #000;
+    background: var(--neo-white);
+  }
+  .hero-stat:last-child { border-right: none; }
+  .hero-stat:nth-child(2) { background: var(--neo-pink); }
+  .hero-stat:nth-child(3) { background: var(--neo-yellow); }
+  .hero-stat-num {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 28px;
+    line-height: 1;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .hero-stat-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #555;
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    background: var(--neo-black);
+    border: 3px solid #000;
+    box-shadow: 5px 5px 0 #000;
+    overflow: hidden;
+    padding: 14px 0;
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .marquee-track {
+    display: flex;
+    gap: 40px;
+    white-space: nowrap;
+    animation: marquee 32s linear infinite;
+  }
+  .marquee-item {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--neo-white);
+    flex-shrink: 0;
+  }
+  .marquee-dot {
+    color: var(--neo-pink);
+    margin: 0 8px;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ── SECTION LAYOUT ── */
+  .section-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 900px) {
+    .section-wrapper { grid-template-columns: 1fr; }
+  }
+  .section-sidebar {
+    background: var(--neo-white);
+    border: 3px solid #000;
+    box-shadow: 5px 5px 0 #000;
+    padding: 28px 20px;
+    position: sticky;
+    top: 12px;
+    height: fit-content;
+  }
+  .section-label {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 3px solid #000;
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+  }
+  .sidebar-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 5px 10px;
+    border: 2px solid #000;
+    margin: 3px 2px;
+    cursor: default;
+    transition: all 0.1s;
+  }
+  .sidebar-tag:hover {
+    background: var(--neo-pink);
+    transform: translateY(-2px);
+    box-shadow: 2px 2px 0 #000;
+  }
+  .t-yellow { background: var(--neo-yellow); }
+  .t-blue   { background: var(--neo-blue); color: white; }
+  .t-pink   { background: var(--neo-pink); }
+  .t-white  { background: var(--neo-white); }
+
+  /* ── FEATURE GRID ── */
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  @media (max-width: 860px) {
+    .feature-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .feature-grid { grid-template-columns: 1fr; }
+  }
+  .feature-card {
+    background: var(--neo-white);
+    border: 3px solid #000;
+    box-shadow: 5px 5px 0 #000;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.15s, box-shadow 0.15s;
+    cursor: default;
+  }
+  .feature-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 #000;
+  }
+  .feature-card-header {
+    border-bottom: 3px solid #000;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .feature-card-header-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .traffic-lights {
+    display: flex;
+    gap: 4px;
+  }
+  .tl {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(0,0,0,0.2);
+  }
+  .feature-card-body { padding: 20px 18px 22px; }
+  .feature-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+    display: block;
+  }
+  .feature-card h3 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+    line-height: 1.1;
+  }
+  .feature-card p {
+    font-size: 11px;
+    line-height: 1.7;
+    color: #555;
+  }
+  .feature-sticker {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: var(--neo-pink);
+    border: 2px solid #000;
+    padding: 3px 8px;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    transform: rotate(12deg);
+    z-index: 10;
+    box-shadow: 2px 2px 0 #000;
+  }
+
+  /* Card accent colors */
+  .fc-pink .feature-card-header  { background: var(--neo-pink); }
+  .fc-yellow .feature-card-header { background: var(--neo-yellow); }
+  .fc-blue .feature-card-header  { background: var(--neo-blue); color: white; }
+  .fc-black .feature-card-header  { background: var(--neo-black); color: var(--neo-white); }
+  .fc-white .feature-card-header  { background: var(--neo-white); }
+  .fc-lime .feature-card-header   { background: #b8f078; }
+
+  /* ── HOW IT WORKS ── */
+  .how-section {
+    background: var(--neo-white);
+    border: 3px solid #000;
+    box-shadow: 5px 5px 0 #000;
+    padding: 40px 40px 48px;
+    margin-bottom: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+  .how-ghost {
+    position: absolute;
+    right: -20px;
+    bottom: -30px;
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 200px;
+    color: var(--neo-yellow);
+    opacity: 0.12;
+    pointer-events: none;
+    user-select: none;
+    line-height: 1;
+  }
+  .how-section h2 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(28px, 4vw, 44px);
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    margin-bottom: 36px;
+    position: relative;
+    z-index: 1;
+  }
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 3px solid #000;
+    position: relative;
+    z-index: 1;
+  }
+  @media (max-width: 700px) {
+    .steps-grid { grid-template-columns: 1fr; }
+  }
+  .step {
+    padding: 28px 24px;
+    border-right: 3px solid #000;
+  }
+  .step:last-child { border-right: none; }
+  .step:nth-child(1) { background: var(--neo-pink); }
+  .step:nth-child(2) { background: var(--neo-yellow); }
+  .step:nth-child(3) { background: var(--neo-blue); color: white; }
+  .step-num {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 52px;
+    line-height: 1;
+    opacity: 0.2;
+    display: block;
+    margin-bottom: 8px;
+  }
+  .step h3 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 16px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+  .step p {
+    font-size: 11px;
+    line-height: 1.7;
+    opacity: 0.75;
+  }
+  .step code {
+    display: inline-block;
+    background: rgba(0,0,0,0.1);
+    border: 1.5px solid rgba(0,0,0,0.2);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    padding: 2px 6px;
+    margin-top: 8px;
+  }
+
+  /* ── STYLES SHOWCASE ── */
+  .showcase-section {
+    margin-bottom: 12px;
+  }
+  .showcase-header-card {
+    background: var(--neo-white);
+    border: 3px solid #000;
+    border-bottom: none;
+    box-shadow: 5px 5px 0 #000;
+    padding: 24px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .showcase-header-card h2 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(22px, 3.5vw, 36px);
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+  }
+  .showcase-count {
+    background: var(--neo-pink);
+    border: 2px solid #000;
+    box-shadow: 3px 3px 0 #000;
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 13px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+  }
+  .style-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border: 3px solid #000;
+    box-shadow: 5px 5px 0 #000;
+  }
+  @media (max-width: 900px) {
+    .style-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 500px) {
+    .style-grid { grid-template-columns: 1fr; }
+  }
+  .style-item {
+    padding: 16px 18px;
+    border-right: 3px solid #000;
+    border-bottom: 3px solid #000;
+    background: var(--neo-white);
+    transition: all 0.12s;
+    cursor: default;
+    position: relative;
+  }
+  .style-item:nth-child(4n) { border-right: none; }
+  .style-item:hover { background: var(--neo-pink); transform: translate(-1px, -1px); }
+  .style-emoji { font-size: 20px; display: block; margin-bottom: 6px; }
+  .style-name {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .style-desc {
+    font-size: 10px;
+    color: #666;
+    line-height: 1.5;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: var(--neo-black);
+    border: 3px solid #000;
+    box-shadow: 5px 5px 0 #000;
+    padding: 60px 48px;
+    margin-bottom: 12px;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+  .cta-ghost {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 300px;
+    color: rgba(255,144,232,0.06);
+    pointer-events: none;
+    user-select: none;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .cta-section h2 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(32px, 6vw, 72px);
+    text-transform: uppercase;
+    line-height: 0.93;
+    letter-spacing: -0.02em;
+    color: var(--neo-white);
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+  }
+  .cta-section h2 em {
+    font-style: normal;
+    color: var(--neo-pink);
+  }
+  .cta-section p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    max-width: 480px;
+    margin: 0 auto 36px;
+    line-height: 1.7;
+    position: relative;
+    z-index: 1;
+  }
+  .cta-btn-row {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+  .btn-cta-main {
+    display: inline-block;
+    background: var(--neo-pink);
+    color: var(--neo-black);
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 15px;
+    text-transform: uppercase;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    padding: 16px 36px;
+    border: 3px solid var(--neo-pink);
+    box-shadow: 5px 5px 0 var(--neo-pink);
+    transition: all 0.15s;
+    cursor: pointer;
+  }
+  .btn-cta-main:hover {
+    background: var(--neo-yellow);
+    border-color: var(--neo-yellow);
+    box-shadow: 7px 7px 0 var(--neo-yellow);
+    transform: translate(-2px, -2px);
+  }
+  .btn-cta-ghost {
+    display: inline-block;
+    background: transparent;
+    color: var(--neo-white);
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 16px 28px;
+    border: 3px solid rgba(255,255,255,0.3);
+    transition: all 0.15s;
+    cursor: pointer;
+  }
+  .btn-cta-ghost:hover {
+    border-color: var(--neo-white);
+    background: rgba(255,255,255,0.08);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--neo-white);
+    border: 3px solid #000;
+    box-shadow: 5px 5px 0 #000;
+    padding: 28px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .footer-logo {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+  }
+  .footer-logo span {
+    background: var(--neo-pink);
+    border: 2px solid #000;
+    padding: 1px 6px;
+    font-size: 10px;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+  .footer-meta {
+    font-size: 10px;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .footer-links {
+    display: flex;
+    gap: 16px;
+  }
+  .footer-links a {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--neo-black);
+    letter-spacing: 0.06em;
+  }
+  .footer-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-ghost">CDS</div>
+  <div class="nav-logo">
+    <span>v1.0</span>Claude Design Styles
+  </div>
+  <div class="nav-links">
+    <a href="#styles">Styles</a>
+    <a href="#how">How It Works</a>
+    <a href="#cta" class="nav-cta">Get It Free</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-ghost">50+</div>
+  <div class="hero-badge">✦ Drop-in Design System for Claude</div>
+  <h1>
+    One File.<br>
+    <span class="accent-pink">50+ Styles.</span><br>
+    <span class="accent-blue">Instant UI.</span>
+  </h1>
+  <p class="hero-sub">
+    A single <code style="background:#f0f0f0;border:1.5px solid #ccc;padding:2px 6px;font-size:12px;">CLAUDE.md</code> that gives Claude a complete visual language —
+    fonts, colors, shadows, components, animations — for building
+    production-ready landing pages in over 50 distinct styles.
+    Drop it in. Ask. Ship.
+  </p>
+  <div class="hero-cta-row">
+    <a href="#cta" class="btn-primary">
+      <i class="fa-brands fa-github" style="margin-right:8px;"></i>Copy CLAUDE.md
+    </a>
+    <a href="#styles" class="btn-secondary">Browse Styles →</a>
+  </div>
+  <div class="hero-stat-row">
+    <div class="hero-stat">
+      <span class="hero-stat-num">54</span>
+      <span class="hero-stat-label">Named Styles</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">1</span>
+      <span class="hero-stat-label">File to Drop In</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">0</span>
+      <span class="hero-stat-label">Build Steps</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <!-- First copy -->
+    <span class="marquee-item">Bento Style <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Dark Cosmic <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Neobrutalist <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Vaporwave <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Glassmorphism <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Luxury <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Cyberpunk <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Memphis <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Art Deco <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Kawaii <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Retro Terminal <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Sci-Fi HUD <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Scandinavian <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Gothic <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Manga <span class="marquee-dot">✦</span></span>
+    <!-- Duplicate for seamless loop -->
+    <span class="marquee-item">Bento Style <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Dark Cosmic <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Neobrutalist <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Vaporwave <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Glassmorphism <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Luxury <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Cyberpunk <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Memphis <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Art Deco <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Kawaii <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Retro Terminal <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Sci-Fi HUD <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Scandinavian <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Gothic <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Manga <span class="marquee-dot">✦</span></span>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<div class="section-wrapper" id="features">
+  <!-- Sidebar -->
+  <aside class="section-sidebar">
+    <div class="section-label">What's Inside</div>
+    <p style="font-size:11px;line-height:1.7;color:#555;margin-bottom:20px;">
+      Every style spec includes everything Claude needs to ship a complete, polished UI in one output.
+    </p>
+    <div style="margin-bottom:20px;">
+      <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px;border-bottom:2px solid #000;padding-bottom:6px;">Spec Covers</div>
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        <div style="display:flex;align-items:center;gap:8px;font-size:11px;">
+          <span style="background:var(--neo-pink);border:1.5px solid #000;width:8px;height:8px;display:inline-block;flex-shrink:0;"></span>Typography
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:11px;">
+          <span style="background:var(--neo-yellow);border:1.5px solid #000;width:8px;height:8px;display:inline-block;flex-shrink:0;"></span>Color Palette
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:11px;">
+          <span style="background:var(--neo-blue);border:1.5px solid #000;width:8px;height:8px;display:inline-block;flex-shrink:0;"></span>Shadow System
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:11px;">
+          <span style="background:#b8f078;border:1.5px solid #000;width:8px;height:8px;display:inline-block;flex-shrink:0;"></span>Card + Button Variants
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:11px;">
+          <span style="background:#ffb3c6;border:1.5px solid #000;width:8px;height:8px;display:inline-block;flex-shrink:0;"></span>Layout Patterns
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:11px;">
+          <span style="background:#c4b5ff;border:1.5px solid #000;width:8px;height:8px;display:inline-block;flex-shrink:0;"></span>Components
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:11px;">
+          <span style="background:#ffd4a8;border:1.5px solid #000;width:8px;height:8px;display:inline-block;flex-shrink:0;"></span>Animations
+        </div>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px;border-bottom:2px solid #000;padding-bottom:6px;">Output Stack</div>
+      <div style="display:flex;flex-wrap:wrap;gap:4px;">
+        <span class="sidebar-tag t-yellow">Tailwind CDN</span>
+        <span class="sidebar-tag t-blue">Font Awesome 6</span>
+        <span class="sidebar-tag t-pink">Google Fonts</span>
+        <span class="sidebar-tag t-white">Vanilla JS</span>
+        <span class="sidebar-tag t-yellow">Inline CSS</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Feature Grid -->
+  <div class="feature-grid">
+    <div class="feature-card fc-pink">
+      <div class="feature-card-header">
+        <span class="feature-card-header-label">Core Feature</span>
+        <div class="traffic-lights">
+          <div class="tl" style="background:var(--neo-pink);"></div>
+          <div class="tl" style="background:var(--neo-yellow);"></div>
+          <div class="tl" style="background:#b8f078;"></div>
+        </div>
+      </div>
+      <div class="feature-card-body">
+        <span class="feature-icon">📄</span>
+        <h3>One File, Zero Setup</h3>
+        <p>Drop <code style="background:#f0f0f0;border:1px solid #ccc;padding:1px 4px;font-size:10px;">CLAUDE.md</code> into your project root. Reference it in your prompt. Claude handles the rest — no config, no installs, no build step required.</p>
+      </div>
+    </div>
+
+    <div class="feature-card fc-yellow">
+      <div class="feature-card-header">
+        <span class="feature-card-header-label">Style System</span>
+        <div class="traffic-lights">
+          <div class="tl" style="background:var(--neo-pink);"></div>
+          <div class="tl" style="background:var(--neo-yellow);"></div>
+          <div class="tl" style="background:#b8f078;"></div>
+        </div>
+      </div>
+      <div class="feature-card-body">
+        <span class="feature-icon">🎨</span>
+        <h3>54 Named Styles</h3>
+        <p>From Bento to Vaporwave to Gothic. Every style ships with a full spec — typography, palette, shadows, components, and animations. Just name it.</p>
+      </div>
+      <div class="feature-sticker">Popular</div>
+    </div>
+
+    <div class="feature-card fc-blue">
+      <div class="feature-card-header">
+        <span class="feature-card-header-label">Workflow</span>
+        <div class="traffic-lights">
+          <div class="tl" style="background:var(--neo-pink);"></div>
+          <div class="tl" style="background:var(--neo-yellow);"></div>
+          <div class="tl" style="background:#b8f078;"></div>
+        </div>
+      </div>
+      <div class="feature-card-body">
+        <span class="feature-icon">⚡</span>
+        <h3>README → Page</h3>
+        <p>Point Claude at your existing <code style="background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.3);padding:1px 4px;font-size:10px;">README.md</code>. It extracts the product name, features, and copy automatically. No copywriting needed.</p>
+      </div>
+    </div>
+
+    <div class="feature-card fc-black">
+      <div class="feature-card-header">
+        <span class="feature-card-header-label">Restyle</span>
+        <div class="traffic-lights">
+          <div class="tl" style="background:var(--neo-pink);"></div>
+          <div class="tl" style="background:var(--neo-yellow);"></div>
+          <div class="tl" style="background:#b8f078;"></div>
+        </div>
+      </div>
+      <div class="feature-card-body">
+        <span class="feature-icon">🔄</span>
+        <h3>A/B Test Visuals</h3>
+        <p>Pass in an existing HTML file. Claude rebuilds it pixel-by-pixel in a new style while preserving all sections, copy, and CTAs. Visual A/B testing in seconds.</p>
+      </div>
+    </div>
+
+    <div class="feature-card fc-lime">
+      <div class="feature-card-header">
+        <span class="feature-card-header-label">Output</span>
+        <div class="traffic-lights">
+          <div class="tl" style="background:var(--neo-pink);"></div>
+          <div class="tl" style="background:var(--neo-yellow);"></div>
+          <div class="tl" style="background:#b8f078;"></div>
+        </div>
+      </div>
+      <div class="feature-card-body">
+        <span class="feature-icon">🚀</span>
+        <h3>Self-Contained HTML</h3>
+        <p>Every output is a single file with inline CSS, CDN Tailwind, Google Fonts, and Font Awesome. Open in a browser and it just works. No build step ever.</p>
+      </div>
+    </div>
+
+    <div class="feature-card fc-pink">
+      <div class="feature-card-header">
+        <span class="feature-card-header-label">Scope</span>
+        <div class="traffic-lights">
+          <div class="tl" style="background:var(--neo-pink);"></div>
+          <div class="tl" style="background:var(--neo-yellow);"></div>
+          <div class="tl" style="background:#b8f078;"></div>
+        </div>
+      </div>
+      <div class="feature-card-body">
+        <span class="feature-icon">🗂️</span>
+        <h3>Full Page Coverage</h3>
+        <p>Hero, nav, feature grid, pricing, CTA, marquee, footer — every spec covers complete page anatomy, not just components. Production-ready from the start.</p>
+      </div>
+      <div class="feature-sticker">New</div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <div class="how-ghost">3</div>
+  <h2>Three Ways to Use It</h2>
+  <div class="steps-grid">
+    <div class="step">
+      <span class="step-num">01</span>
+      <h3>From Scratch</h3>
+      <p>Describe your product inline — name, features, CTA — and specify a style by name. Claude builds the whole page.</p>
+      <code>"build a landing page using bento style"</code>
+    </div>
+    <div class="step">
+      <span class="step-num">02</span>
+      <h3>From README</h3>
+      <p>Point at your existing README.md. Claude pulls the product name, feature list, and copy automatically.</p>
+      <code>"based on README.md, use neobrutalist style"</code>
+    </div>
+    <div class="step">
+      <span class="step-num">03</span>
+      <h3>Restyle Existing</h3>
+      <p>Pass in a current HTML file. Claude rebuilds it in a new style, preserving all content and structure.</p>
+      <code>"rebuild landingpage.html in dark cinema style"</code>
+    </div>
+  </div>
+</section>
+
+<!-- STYLES SHOWCASE -->
+<section class="showcase-section" id="styles">
+  <div class="showcase-header-card">
+    <h2>All 54 Styles</h2>
+    <div class="showcase-count">✦ Full Catalog</div>
+  </div>
+  <div class="style-grid">
+    <div class="style-item"><span class="style-emoji">🍎</span><span class="style-name">Bento</span><span class="style-desc">Apple/macOS grid, clean & minimal</span></div>
+    <div class="style-item"><span class="style-emoji">🌿</span><span class="style-name">Soft Modern</span><span class="style-desc">Blurred orbs, rounded, friendly</span></div>
+    <div class="style-item"><span class="style-emoji">❄️</span><span class="style-name">Scandinavian</span><span class="style-desc">Cold whites, hygge minimalism</span></div>
+    <div class="style-item"><span class="style-emoji">🏢</span><span class="style-name">Corporate</span><span class="style-desc">Trust blues, B2B professionalism</span></div>
+    <div class="style-item"><span class="style-emoji">📐</span><span class="style-name">Swiss</span><span class="style-desc">Helvetica grid, black/red only</span></div>
+    <div class="style-item"><span class="style-emoji">🌌</span><span class="style-name">Dark Cosmic</span><span class="style-desc">Indigo/cyan glow, glassmorphism</span></div>
+    <div class="style-item"><span class="style-emoji">🎬</span><span class="style-name">Dark Action</span><span class="style-desc">Yellow/gold, Oswald, cinematic</span></div>
+    <div class="style-item"><span class="style-emoji">🚀</span><span class="style-name">Dark SaaS</span><span class="style-desc">Slate-950, sky blue, stagger anims</span></div>
+    <div class="style-item"><span class="style-emoji">🎭</span><span class="style-name">Dark Cinema</span><span class="style-desc">Red glow, Bebas Neue, noise</span></div>
+    <div class="style-item"><span class="style-emoji">💾</span><span class="style-name">Dark Mono</span><span class="style-desc">Zinc surfaces, cyan + pink, mono</span></div>
+    <div class="style-item"><span class="style-emoji">🌠</span><span class="style-name">Dark Neon</span><span class="style-desc">Black bg, vivid neon bloom</span></div>
+    <div class="style-item"><span class="style-emoji">🌌</span><span class="style-name">Vaporwave</span><span class="style-desc">Purple/teal, retro grid, synthwave</span></div>
+    <div class="style-item"><span class="style-emoji">⬛</span><span class="style-name">Pure Brutalist</span><span class="style-desc">Mono black/white, hard shadows</span></div>
+    <div class="style-item"><span class="style-emoji">⚡</span><span class="style-name">Neobrutalist</span><span class="style-desc">Hard shadows + vivid neon accents</span></div>
+    <div class="style-item"><span class="style-emoji">☢️</span><span class="style-name">Acid Brutalist</span><span class="style-desc">Black, acid yellow, noise grain</span></div>
+    <div class="style-item"><span class="style-emoji">🔧</span><span class="style-name">Utility Terminal</span><span class="style-desc">1px borders, monospace, no rounding</span></div>
+    <div class="style-item"><span class="style-emoji">📺</span><span class="style-name">Retro Terminal</span><span class="style-desc">Green-on-black CRT, phosphor glow</span></div>
+    <div class="style-item"><span class="style-emoji">🕹️</span><span class="style-name">Pixel</span><span class="style-desc">8-bit fonts, game UI, sprites</span></div>
+    <div class="style-item"><span class="style-emoji">🖥️</span><span class="style-name">Y2K</span><span class="style-desc">Windows 95 bevel, chunky UI</span></div>
+    <div class="style-item"><span class="style-emoji">🌊</span><span class="style-name">Groovy</span><span class="style-desc">70s oranges/browns, swirls</span></div>
+    <div class="style-item"><span class="style-emoji">🎨</span><span class="style-name">Memphis</span><span class="style-desc">80s/90s pastels, squiggles</span></div>
+    <div class="style-item"><span class="style-emoji">🌴</span><span class="style-name">Tropical</span><span class="style-desc">Coral, turquoise, resort vibes</span></div>
+    <div class="style-item"><span class="style-emoji">🎪</span><span class="style-name">Pop Art</span><span class="style-desc">Cyan/pink/yellow, floating container</span></div>
+    <div class="style-item"><span class="style-emoji">🍭</span><span class="style-name">Kawaii</span><span class="style-desc">Super cute pastel, bubble rounded</span></div>
+    <div class="style-item"><span class="style-emoji">💥</span><span class="style-name">Manga</span><span class="style-desc">Speed lines, ink outlines, panels</span></div>
+    <div class="style-item"><span class="style-emoji">🌈</span><span class="style-name">Psychedelic</span><span class="style-desc">Acid swirls, rainbow, distortion</span></div>
+    <div class="style-item"><span class="style-emoji">🗞️</span><span class="style-name">Zine</span><span class="style-desc">DIY cut-and-paste, raw indie energy</span></div>
+    <div class="style-item"><span class="style-emoji">🔆</span><span class="style-name">Aurora</span><span class="style-desc">Flowing gradients, silk light</span></div>
+    <div class="style-item"><span class="style-emoji">👑</span><span class="style-name">Luxury</span><span class="style-desc">Cream, serif display, gold accents</span></div>
+    <div class="style-item"><span class="style-emoji">🌸</span><span class="style-name">Art Deco</span><span class="style-desc">Gold ornaments, 1920s glamour</span></div>
+    <div class="style-item"><span class="style-emoji">🌺</span><span class="style-name">Cottagecore</span><span class="style-desc">Floral, watercolor, storybook</span></div>
+    <div class="style-item"><span class="style-emoji">🌙</span><span class="style-name">Gothic</span><span class="style-desc">Dark greens, ornate, candle drips</span></div>
+    <div class="style-item"><span class="style-emoji">✒️</span><span class="style-name">Japanese</span><span class="style-desc">Wabi-sabi, ink brush, negative space</span></div>
+    <div class="style-item"><span class="style-emoji">🔷</span><span class="style-name">Blueprint</span><span class="style-desc">Deep blue, white grid, Courier Prime</span></div>
+    <div class="style-item"><span class="style-emoji">🔴</span><span class="style-name">Dot Grid</span><span class="style-desc">Dotted bg, Archivo Black, hot pink</span></div>
+    <div class="style-item"><span class="style-emoji">🟣</span><span class="style-name">Pink Neo</span><span class="style-desc">Hot pink dotted, this very style!</span></div>
+    <div class="style-item"><span class="style-emoji">📊</span><span class="style-name">Dashboard</span><span class="style-desc">Chart-forward, sidebar nav, metrics</span></div>
+    <div class="style-item"><span class="style-emoji">🤖</span><span class="style-name">Sci-Fi HUD</span><span class="style-desc">Corner brackets, data readouts</span></div>
+    <div class="style-item"><span class="style-emoji">⚠️</span><span class="style-name">Cyberpunk</span><span class="style-desc">Yellow/black hazard, HUD overlays</span></div>
+    <div class="style-item"><span class="style-emoji">💎</span><span class="style-name">Glassmorphism</span><span class="style-desc">Frosted glass, gradient mesh</span></div>
+    <div class="style-item"><span class="style-emoji">🏛️</span><span class="style-name">Neumorphism</span><span class="style-desc">Extruded same-color shadows</span></div>
+    <div class="style-item"><span class="style-emoji">📦</span><span class="style-name">Clay</span><span class="style-desc">Chunky rounded, physical depth</span></div>
+    <div class="style-item"><span class="style-emoji">🖨️</span><span class="style-name">Newspaper</span><span class="style-desc">Black ink, newsprint, editorial grid</span></div>
+    <div class="style-item"><span class="style-emoji">📖</span><span class="style-name">Longform</span><span class="style-desc">Full-bleed hero, pull quotes, drops</span></div>
+    <div class="style-item"><span class="style-emoji">🎵</span><span class="style-name">Skeuomorphic</span><span class="style-desc">Realistic materials, tactile depth</span></div>
+    <div class="style-item"><span class="style-emoji">🌸</span><span class="style-name">Organic</span><span class="style-desc">Earthy tones, natural, hand-crafted</span></div>
+    <div class="style-item"><span class="style-emoji">✍️</span><span class="style-name">Handwritten</span><span class="style-desc">Sketch borders, pencil texture</span></div>
+    <div class="style-item"><span class="style-emoji">🏆</span><span class="style-name">Athletic</span><span class="style-desc">Diagonal cuts, sport energy</span></div>
+    <div class="style-item"><span class="style-emoji">🌍</span><span class="style-name">Grunge</span><span class="style-desc">Worn textures, splatter, distressed</span></div>
+    <div class="style-item"><span class="style-emoji">🔮</span><span class="style-name">Isometric</span><span class="style-desc">3D iso grid, flat-color depth</span></div>
+    <div class="style-item"><span class="style-emoji">🎭</span><span class="style-name">Maximalist</span><span class="style-desc">Everything layered, pattern on pattern</span></div>
+    <div class="style-item"><span class="style-emoji">🔣</span><span class="style-name">Enterprise Editorial</span><span class="style-desc">Indigo, alternating sections, app cards</span></div>
+    <div class="style-item"><span class="style-emoji">🏗️</span><span class="style-name">Monolith</span><span class="style-desc">Navy shadows, thick top border</span></div>
+    <div class="style-item"><span class="style-emoji">🎬</span><span class="style-name">Dark Cinema</span><span class="style-desc">Near-black, red glow, floating labels</span></div>
+    <div class="style-item"><span class="style-emoji">✦</span><span class="style-name">More Coming</span><span class="style-desc">New styles added regularly</span></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <div class="cta-ghost">GET IT</div>
+  <h2>
+    One File.<br>
+    <em>Infinite Styles.</em>
+  </h2>
+  <p>
+    Copy CLAUDE.md into your project, reference it in Claude Projects,
+    and start shipping beautiful UIs in any style — instantly.
+    Free. No account. No setup.
+  </p>
+  <div class="cta-btn-row">
+    <a href="https://github.com" class="btn-cta-main">
+      <i class="fa-brands fa-github" style="margin-right:10px;"></i>Copy CLAUDE.md on GitHub
+    </a>
+    <a href="#styles" class="btn-cta-ghost">Browse All 54 Styles ↑</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    Claude Design Styles<span>FREE</span>
+  </div>
+  <div class="footer-links">
+    <a href="#styles">Styles</a>
+    <a href="#how">How It Works</a>
+    <a href="https://github.com">GitHub</a>
+  </div>
+  <div class="footer-meta">Built for Claude ✦ 2025</div>
+</footer>
+
+</body>
+</html>

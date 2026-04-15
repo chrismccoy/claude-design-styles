@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLAUDE.md — The Design System Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lora:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --paper: #f5f0e8;
+      --ink: #1a1a1a;
+      --rule: #1a1a1a;
+      --muted: #6b6560;
+      --red: #c0392b;
+      --border-heavy: 3px solid #1a1a1a;
+      --border-mid: 2px solid #1a1a1a;
+      --border-light: 1px solid #1a1a1a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Lora', Georgia, serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection { background: var(--ink); color: var(--paper); }
+
+    /* ── Typography ── */
+    .font-display { font-family: 'Playfair Display', Georgia, serif; }
+    .font-sans    { font-family: 'Source Sans 3', system-ui, sans-serif; }
+    .font-body    { font-family: 'Lora', Georgia, serif; }
+
+    /* ── Masthead ── */
+    .masthead-rule-top {
+      border-top: var(--border-heavy);
+      border-bottom: var(--border-light);
+      padding: 4px 0;
+      margin-bottom: 0;
+    }
+    .masthead-rule-top-inner {
+      border-top: var(--border-light);
+    }
+    .masthead-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      color: var(--ink);
+    }
+    .masthead-rule-bottom {
+      border-top: var(--border-heavy);
+      border-bottom: var(--border-light);
+      padding: 5px 0;
+    }
+    .masthead-rule-bottom-inner {
+      border-top: var(--border-light);
+    }
+
+    /* ── Section flags ── */
+    .flag {
+      display: inline-block;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: 'Source Sans 3', sans-serif;
+      font-weight: 700;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+    }
+    .flag-red {
+      background: var(--red);
+    }
+
+    /* ── Column grid ── */
+    .col-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .col-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .col-divider-r {
+      border-right: var(--border-light);
+    }
+    .col-divider-b {
+      border-bottom: var(--border-light);
+    }
+
+    /* ── Rule lines ── */
+    .rule-heavy  { border-top: var(--border-heavy); }
+    .rule-mid    { border-top: var(--border-mid); }
+    .rule-light  { border-top: var(--border-light); }
+    .rule-double { border-top: 3px double var(--ink); }
+
+    /* ── Article headline ── */
+    .article-hed {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-style: italic;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    /* ── Deck / subhead ── */
+    .deck {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    /* ── Byline ── */
+    .byline {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+
+    /* ── Body copy ── */
+    .body-copy {
+      font-family: 'Lora', serif;
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--ink);
+    }
+
+    /* ── Drop cap ── */
+    .drop-cap::first-letter {
+      float: left;
+      font-family: 'Playfair Display', serif;
+      font-size: 4.2rem;
+      font-weight: 900;
+      line-height: 0.82;
+      margin-right: 8px;
+      margin-top: 6px;
+      color: var(--ink);
+    }
+
+    /* ── Pull quote ── */
+    .pull-quote {
+      border-top: 3px solid var(--red);
+      border-bottom: var(--border-light);
+      padding: 18px 0;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 19px;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    /* ── Cutline ── */
+    .cutline {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 11px;
+      color: var(--muted);
+      font-style: italic;
+      border-top: var(--border-light);
+      padding-top: 5px;
+      margin-top: 5px;
+    }
+
+    /* ── CTA Button ── */
+    .cta-btn {
+      display: inline-block;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: 'Source Sans 3', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      padding: 14px 36px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+    .cta-btn:hover { background: var(--red); }
+
+    .cta-btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border: var(--border-mid);
+    }
+    .cta-btn-outline:hover { background: var(--ink); color: var(--paper); }
+
+    /* ── Style tag pill ── */
+    .style-tag {
+      display: inline-block;
+      border: var(--border-light);
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 2px 7px;
+      color: var(--muted);
+      transition: background 0.1s, color 0.1s;
+    }
+    .style-tag:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+    /* ── Kicker / section label ── */
+    .kicker {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: var(--red);
+    }
+
+    /* ── Stat callout ── */
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 3.5rem;
+      line-height: 1;
+      color: var(--ink);
+    }
+    .stat-label {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+    }
+
+    /* ── Feature card (feature grid) ── */
+    .feature-card {
+      padding: 22px 20px;
+    }
+    .feature-card:hover .feature-card-hed {
+      color: var(--red);
+    }
+    .feature-card-hed {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 15px;
+      line-height: 1.3;
+      transition: color 0.15s;
+    }
+
+    /* ── Image placeholder (halftone-look) ── */
+    .img-halftone {
+      background:
+        repeating-linear-gradient(
+          45deg,
+          rgba(26,26,26,0.06) 0px,
+          rgba(26,26,26,0.06) 1px,
+          transparent 1px,
+          transparent 6px
+        ),
+        #e8e2d8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ── Marquee ── */
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      gap: 0;
+      white-space: nowrap;
+      animation: marquee 32s linear infinite;
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+
+    /* ── Fade-in on scroll ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .col-grid-3 { grid-template-columns: 1fr; }
+      .col-grid-2 { grid-template-columns: 1fr; }
+      .col-divider-r { border-right: none; border-bottom: var(--border-light); }
+      .hide-mobile { display: none !important; }
+      .masthead-title { font-size: clamp(2.4rem, 10vw, 5rem) !important; }
+    }
+
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .col-grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════
+       UTILITY BAR
+  ══════════════════════════════════════ -->
+  <div style="border-bottom: 1px solid var(--ink); background: var(--paper);">
+    <div style="max-width: 1140px; margin: 0 auto; padding: 6px 24px; display: flex; justify-content: space-between; align-items: center;">
+      <span class="font-sans" style="font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.15em;">
+        Sunday, April 12, 2026
+      </span>
+      <span class="font-sans" style="font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.15em;">
+        Vol. 1 &nbsp;·&nbsp; Issue No. 1 &nbsp;·&nbsp; Free Distribution
+      </span>
+      <span class="font-sans" style="font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.15em;">
+        github.com/your-org/claude-md
+      </span>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       MASTHEAD
+  ══════════════════════════════════════ -->
+  <header style="max-width: 1140px; margin: 0 auto; padding: 0 24px;">
+    <div class="masthead-rule-top" style="margin-top: 14px;">
+      <div class="masthead-rule-top-inner"></div>
+    </div>
+
+    <div style="text-align: center; padding: 24px 0 20px;">
+      <div class="kicker" style="margin-bottom: 12px;">The Design System Dispatch</div>
+      <h1 class="masthead-title" style="font-size: clamp(3.6rem, 8vw, 7rem);">
+        CLAUDE.md
+      </h1>
+      <div style="margin-top: 12px; display: flex; align-items: center; justify-content: center; gap: 16px;">
+        <div style="flex: 1; max-width: 180px; border-top: 1px solid var(--ink);"></div>
+        <p class="font-sans" style="font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.2em; white-space: nowrap;">
+          The Visual Language Library for AI-Assisted Frontend
+        </p>
+        <div style="flex: 1; max-width: 180px; border-top: 1px solid var(--ink);"></div>
+      </div>
+    </div>
+
+    <div class="masthead-rule-bottom">
+      <div class="masthead-rule-bottom-inner"></div>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════
+       ABOVE-THE-FOLD LEAD SECTION
+  ══════════════════════════════════════ -->
+  <main style="max-width: 1140px; margin: 0 auto; padding: 0 24px;">
+
+    <!-- Lead: 3-col at top -->
+    <div class="col-grid-3" style="border-bottom: var(--border-heavy); margin-top: 0;">
+
+      <!-- Col 1 — Stats column -->
+      <div class="col-divider-r" style="padding: 24px 20px 24px 0;">
+        <div class="byline" style="margin-bottom: 14px; padding-bottom: 6px; border-bottom: var(--border-light);">
+          AT A GLANCE
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 18px;">
+          <div>
+            <div class="stat-num">54</div>
+            <div class="rule-light" style="margin: 6px 0;"></div>
+            <div class="stat-label">Named Design Styles</div>
+          </div>
+          <div>
+            <div class="stat-num">1</div>
+            <div class="rule-light" style="margin: 6px 0;"></div>
+            <div class="stat-label">File to Copy</div>
+          </div>
+          <div>
+            <div class="stat-num">0</div>
+            <div class="rule-light" style="margin: 6px 0;"></div>
+            <div class="stat-label">Build Steps Required</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 24px; border-top: 3px solid var(--red); padding-top: 14px;">
+          <div class="kicker" style="margin-bottom: 8px;">What You Get</div>
+          <ul class="body-copy" style="font-size: 13px; list-style: none; display: flex; flex-direction: column; gap: 7px;">
+            <li style="display: flex; gap: 8px; align-items: baseline;">
+              <span style="color: var(--red); font-weight: 700;">→</span>
+              <span>Typography &amp; color palettes</span>
+            </li>
+            <li style="display: flex; gap: 8px; align-items: baseline;">
+              <span style="color: var(--red); font-weight: 700;">→</span>
+              <span>Shadow &amp; card systems</span>
+            </li>
+            <li style="display: flex; gap: 8px; align-items: baseline;">
+              <span style="color: var(--red); font-weight: 700;">→</span>
+              <span>Button &amp; nav components</span>
+            </li>
+            <li style="display: flex; gap: 8px; align-items: baseline;">
+              <span style="color: var(--red); font-weight: 700;">→</span>
+              <span>Animations &amp; interactions</span>
+            </li>
+            <li style="display: flex; gap: 8px; align-items: baseline;">
+              <span style="color: var(--red); font-weight: 700;">→</span>
+              <span>Single self-contained HTML</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Col 2 — Main headline story -->
+      <div class="col-divider-r" style="padding: 24px 20px;">
+        <div class="flag flag-red" style="margin-bottom: 12px;">Breaking</div>
+
+        <h2 class="article-hed" style="font-size: clamp(1.7rem, 3.5vw, 2.6rem); margin-bottom: 12px;">
+          One File Gives Claude a Complete Visual Language for Building Any Frontend
+        </h2>
+
+        <div class="rule-mid" style="margin-bottom: 12px;"></div>
+
+        <p class="deck" style="margin-bottom: 16px;">
+          Drop <code style="font-family: 'Lora', monospace; font-size: 13px; background: rgba(26,26,26,0.07); padding: 1px 5px;">CLAUDE.md</code> into any project and specify a style by name. Claude handles the rest — fonts, colors, layout, animations — in a single output.
+        </p>
+
+        <div class="byline" style="margin-bottom: 16px; padding-bottom: 8px; border-bottom: var(--border-light);">
+          By The Design Desk &nbsp;·&nbsp; April 12, 2026
+        </div>
+
+        <p class="body-copy drop-cap">
+          For designers and developers who've grown weary of blank-canvas AI outputs, this library arrives as a decisive intervention. Fifty-four distinct visual styles — from the restrained cool of Scandinavian minimalism to the electric chaos of Dark Neon — are encoded as precise specifications Claude can read and execute without ambiguity.
+        </p>
+
+        <div class="pull-quote" style="margin: 20px 0;">
+          "Specify a style. Get production-ready HTML. No build step, no external stylesheets."
+        </div>
+
+        <p class="body-copy">
+          The workflow is disarmingly simple: copy a single file to your project root, describe your product, and name the style. Claude extracts typography choices, color palettes, shadow systems, component patterns, and animation keyframes — then assembles them into a self-contained page that opens in a browser immediately.
+        </p>
+      </div>
+
+      <!-- Col 3 — Visual catalog + how-to -->
+      <div style="padding: 24px 0 24px 20px;">
+
+        <!-- Image placeholder: halftone style swatch grid -->
+        <div class="img-halftone" style="height: 180px; margin-bottom: 8px; border: var(--border-light); position: relative; overflow: hidden;">
+          <div style="display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(4, 1fr); width: 100%; height: 100%; opacity: 0.7;">
+            <!-- Color swatch grid suggesting many styles -->
+            <div style="background: #0071e3;"></div>
+            <div style="background: #7c3aed;"></div>
+            <div style="background: #0a0a0a;"></div>
+            <div style="background: #FFFF00;"></div>
+            <div style="background: #ff71ce;"></div>
+            <div style="background: #003366;"></div>
+            <div style="background: #e0e5ec;"></div>
+            <div style="background: #f5f0e8;"></div>
+            <div style="background: #020617;"></div>
+            <div style="background: #ff0090;"></div>
+            <div style="background: #fdf6e3;"></div>
+            <div style="background: #c0c0c0;"></div>
+            <div style="background: #0a0c0a;"></div>
+            <div style="background: #ff6b5b;"></div>
+            <div style="background: #6366f1;"></div>
+            <div style="background: #f5f0e8;"></div>
+            <div style="background: #d4c9b0;"></div>
+            <div style="background: #e61e2b;"></div>
+            <div style="background: #00e5ff;"></div>
+            <div style="background: #fef9f0;"></div>
+            <div style="background: #0d0015;"></div>
+            <div style="background: #1a1c2c;"></div>
+            <div style="background: #8aaa7a;"></div>
+            <div style="background: #dc2626;"></div>
+          </div>
+          <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;">
+            <span class="font-display" style="font-size: 11px; color: var(--ink); background: var(--paper); padding: 3px 8px; border: var(--border-light); text-transform: uppercase; letter-spacing: 0.15em; font-style: italic;">54 Style Palettes</span>
+          </div>
+        </div>
+        <div class="cutline">A sample of color palettes from the library's 54 named design styles.</div>
+
+        <div style="margin-top: 20px; padding-top: 14px; border-top: var(--border-heavy);">
+          <div class="byline" style="margin-bottom: 12px;">HOW IT WORKS — 3 STEPS</div>
+          <ol class="body-copy" style="font-size: 13px; list-style: none; display: flex; flex-direction: column; gap: 10px; counter-reset: steps;">
+            <li style="display: flex; gap: 12px; align-items: baseline;">
+              <span class="font-display" style="font-size: 1.6rem; font-weight: 900; line-height: 1; color: var(--ink); min-width: 24px;">1</span>
+              <span>Copy <code style="font-size: 12px; background: rgba(26,26,26,0.07); padding: 1px 4px;">CLAUDE.md</code> into your project root</span>
+            </li>
+            <li style="display: flex; gap: 12px; align-items: baseline;">
+              <span class="font-display" style="font-size: 1.6rem; font-weight: 900; line-height: 1; color: var(--ink); min-width: 24px;">2</span>
+              <span>Tell Claude to read it and name a style</span>
+            </li>
+            <li style="display: flex; gap: 12px; align-items: baseline;">
+              <span class="font-display" style="font-size: 1.6rem; font-weight: 900; line-height: 1; color: var(--ink); min-width: 24px;">3</span>
+              <span>Receive a complete, browser-ready HTML file</span>
+            </li>
+          </ol>
+        </div>
+
+        <div style="margin-top: 20px;">
+          <a href="#cta" class="cta-btn" style="display: block; text-align: center; font-size: 12px; padding: 12px 20px;">
+            Copy the File on GitHub →
+          </a>
+        </div>
+      </div>
+
+    </div><!-- /lead grid -->
+
+    <!-- ══════════════════════════════════════
+         SCROLLING STYLE MARQUEE
+    ══════════════════════════════════════ -->
+    <div style="border-bottom: var(--border-heavy); overflow: hidden; padding: 10px 0;">
+      <div class="marquee-track">
+        <!-- Repeat twice for seamless loop -->
+        <template id="marquee-items">
+          <span class="font-sans" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); padding: 0 20px; white-space: nowrap;">Bento</span>
+          <span style="color: var(--red);">✦</span>
+          <span class="font-sans" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); padding: 0 20px; white-space: nowrap;">Dark Cosmic</span>
+          <span style="color: var(--red);">✦</span>
+          <span class="font-sans" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); padding: 0 20px; white-space: nowrap;">Neobrutalist</span>
+          <span style="color: var(--red);">✦</span>
+          <span class="font-sans" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); padding: 0 20px; white-space: nowrap;">Vaporwave</span>
+          <span style="color: var(--red);">✦</span>
+          <span class="font-sans" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); padding: 0 20px; white-space: nowrap;">Glassmorphism</span>
+          <span style="color: var(--red);">✦</span>
+          <span class="font-sans" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); padding: 0 20px; white-space: nowrap;">Luxury</span>
+          <span style="color: var(--red);">✦</span>
+          <span class="font-sans" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); padding: 0 20px; white-space: nowrap;">Cyberpunk</span>
+          <span style="color: var(--red);">✦</span>
+          <span class="font-sans" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); padding: 0 20px; white-space: nowrap;">Memphis</span>
+          <span style="color: var(--red);">✦</span>
+          <span class="font-sans" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); padding: 0 20px; white-space: nowrap;">Newspaper</span>
+          <span style="color: var(--red);">✦</span>
+          <span class="font-sans" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); padding: 0 20px; white-space: nowrap;">Dark Neon</span>
+          <span style="color: var(--red);">✦</span>
+          <span class="font-sans" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); padding: 0 20px; white-space: nowrap;">Manga</span>
+          <span style="color: var(--red);">✦</span>
+          <span class="font-sans" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); padding: 0 20px; white-space: nowrap;">Isometric</span>
+          <span style="color: var(--red);">✦</span>
+          <span class="font-sans" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); padding: 0 20px; white-space: nowrap;">Kawaii</span>
+          <span style="color: var(--red);">✦</span>
+          <span class="font-sans" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); padding: 0 20px; white-space: nowrap;">Swiss</span>
+          <span style="color: var(--red);">✦</span>
+          <span class="font-sans" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); padding: 0 20px; white-space: nowrap;">Retro Terminal</span>
+          <span style="color: var(--red);">✦</span>
+          <span class="font-sans" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); padding: 0 20px; white-space: nowrap;">Art Deco</span>
+          <span style="color: var(--red);">✦</span>
+          <span class="font-sans" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); padding: 0 20px; white-space: nowrap;">Gothic</span>
+          <span style="color: var(--red);">✦</span>
+          <span class="font-sans" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); padding: 0 20px; white-space: nowrap;">Japanese</span>
+          <span style="color: var(--red);">✦</span>
+          <!-- Duplicate for seamless -->
+          <span class="font-sans" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); padding: 0 20px; white-space: nowrap;">Bento</span>
+          <span style="color: var(--red);">✦</span>
+          <span class="font-sans" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); padding: 0 20px; white-space: nowrap;">Dark Cosmic</span>
+          <span style="color: var(--red);">✦</span>
+          <span class="font-sans" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); padding: 0 20px; white-space: nowrap;">Neobrutalist</span>
+          <span style="color: var(--red);">✦</span>
+          <span class="font-sans" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); padding: 0 20px; white-space: nowrap;">Vaporwave</span>
+          <span style="color: var(--red);">✦</span>
+          <span class="font-sans" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); padding: 0 20px; white-space: nowrap;">Glassmorphism</span>
+          <span style="color: var(--red);">✦</span>
+          <span class="font-sans" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); padding: 0 20px; white-space: nowrap;">Luxury</span>
+          <span style="color: var(--red);">✦</span>
+          <span class="font-sans" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); padding: 0 20px; white-space: nowrap;">Cyberpunk</span>
+          <span style="color: var(--red);">✦</span>
+          <span class="font-sans" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); padding: 0 20px; white-space: nowrap;">Memphis</span>
+          <span style="color: var(--red);">✦</span>
+          <span class="font-sans" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); padding: 0 20px; white-space: nowrap;">Newspaper</span>
+          <span style="color: var(--red);">✦</span>
+          <span class="font-sans" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); padding: 0 20px; white-space: nowrap;">Dark Neon</span>
+          <span style="color: var(--red);">✦</span>
+          <span class="font-sans" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); padding: 0 20px; white-space: nowrap;">Manga</span>
+          <span style="color: var(--red);">✦</span>
+          <span class="font-sans" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); padding: 0 20px; white-space: nowrap;">Isometric</span>
+          <span style="color: var(--red);">✦</span>
+          <span class="font-sans" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); padding: 0 20px; white-space: nowrap;">Kawaii</span>
+          <span style="color: var(--red);">✦</span>
+          <span class="font-sans" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); padding: 0 20px; white-space: nowrap;">Swiss</span>
+          <span style="color: var(--red);">✦</span>
+          <span class="font-sans" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); padding: 0 20px; white-space: nowrap;">Retro Terminal</span>
+          <span style="color: var(--red);">✦</span>
+          <span class="font-sans" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); padding: 0 20px; white-space: nowrap;">Art Deco</span>
+          <span style="color: var(--red);">✦</span>
+          <span class="font-sans" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); padding: 0 20px; white-space: nowrap;">Gothic</span>
+          <span style="color: var(--red);">✦</span>
+          <span class="font-sans" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); padding: 0 20px; white-space: nowrap;">Japanese</span>
+          <span style="color: var(--red);">✦</span>
+        </template>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         FEATURE GRID — "WHAT EACH SPEC COVERS"
+    ══════════════════════════════════════ -->
+    <section class="reveal" style="padding: 32px 0 0;">
+      <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 0; padding-bottom: 10px; border-bottom: var(--border-heavy);">
+        <span class="flag">Features</span>
+        <h3 class="font-display" style="font-size: 1.05rem; font-weight: 700; font-style: italic; flex: 1;">
+          Every Style Spec Covers Eight Dimensions of Visual Design
+        </h3>
+        <span class="font-sans" style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted);">Sheet 02</span>
+      </div>
+
+      <!-- 4-col feature grid -->
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: var(--border-heavy);" id="feature-grid">
+
+        <div class="feature-card col-divider-r col-divider-b">
+          <div style="font-size: 22px; margin-bottom: 10px; color: var(--red);">
+            <i class="fa-solid fa-font"></i>
+          </div>
+          <div class="feature-card-hed" style="margin-bottom: 6px;">Typography</div>
+          <p class="body-copy" style="font-size: 12.5px; color: var(--muted);">Font families, weights, sizes, letter-spacing, and responsive scaling via <code style="font-size: 11px;">clamp()</code>.</p>
+        </div>
+
+        <div class="feature-card col-divider-r col-divider-b">
+          <div style="font-size: 22px; margin-bottom: 10px; color: var(--red);">
+            <i class="fa-solid fa-palette"></i>
+          </div>
+          <div class="feature-card-hed" style="margin-bottom: 6px;">Color Palette</div>
+          <p class="body-copy" style="font-size: 12.5px; color: var(--muted);">All CSS custom properties with exact hex values, covering backgrounds, text, accents, and borders.</p>
+        </div>
+
+        <div class="feature-card col-divider-r col-divider-b">
+          <div style="font-size: 22px; margin-bottom: 10px; color: var(--red);">
+            <i class="fa-solid fa-layer-group"></i>
+          </div>
+          <div class="feature-card-hed" style="margin-bottom: 6px;">Shadow System</div>
+          <p class="body-copy" style="font-size: 12.5px; color: var(--muted);">Named shadow levels — from hard brutalist offsets to soft neumorphic dual shadows — used across all components.</p>
+        </div>
+
+        <div class="feature-card col-divider-b">
+          <div style="font-size: 22px; margin-bottom: 10px; color: var(--red);">
+            <i class="fa-solid fa-square"></i>
+          </div>
+          <div class="feature-card-hed" style="margin-bottom: 6px;">Card Variants</div>
+          <p class="body-copy" style="font-size: 12.5px; color: var(--muted);">Background, border, and hover states specified per style. No guessing how cards should look or behave.</p>
+        </div>
+
+        <div class="feature-card col-divider-r">
+          <div style="font-size: 22px; margin-bottom: 10px; color: var(--red);">
+            <i class="fa-solid fa-hand-pointer"></i>
+          </div>
+          <div class="feature-card-hed" style="margin-bottom: 6px;">Button Variants</div>
+          <p class="body-copy" style="font-size: 12.5px; color: var(--muted);">Primary, secondary, ghost, and active/pressed states. Hover and active transforms included.</p>
+        </div>
+
+        <div class="feature-card col-divider-r">
+          <div style="font-size: 22px; margin-bottom: 10px; color: var(--red);">
+            <i class="fa-solid fa-table-columns"></i>
+          </div>
+          <div class="feature-card-hed" style="margin-bottom: 6px;">Layout Patterns</div>
+          <p class="body-copy" style="font-size: 12.5px; color: var(--muted);">Grid structures, hero layouts, bento grids, column splits, and full-page section flow.</p>
+        </div>
+
+        <div class="feature-card col-divider-r">
+          <div style="font-size: 22px; margin-bottom: 10px; color: var(--red);">
+            <i class="fa-solid fa-puzzle-piece"></i>
+          </div>
+          <div class="feature-card-hed" style="margin-bottom: 6px;">Components</div>
+          <p class="body-copy" style="font-size: 12.5px; color: var(--muted);">Pills, badges, stat cards, nav bars, marquee strips, footers — all styled and ready.</p>
+        </div>
+
+        <div class="feature-card">
+          <div style="font-size: 22px; margin-bottom: 10px; color: var(--red);">
+            <i class="fa-solid fa-bolt"></i>
+          </div>
+          <div class="feature-card-hed" style="margin-bottom: 6px;">Animations</div>
+          <p class="body-copy" style="font-size: 12.5px; color: var(--muted);">Transitions, keyframes, stagger reveals, and scroll effects where the style calls for motion.</p>
+        </div>
+
+      </div>
+
+      <!-- Output callout -->
+      <div style="padding: 20px 0; border-bottom: var(--border-heavy); display: flex; align-items: center; gap: 24px; flex-wrap: wrap;">
+        <span class="flag">Output</span>
+        <p class="body-copy" style="font-size: 14px; flex: 1;">
+          Claude generates a <strong>single self-contained HTML file</strong> with inline CSS, Tailwind via CDN, Google Fonts via CDN, Font Awesome 6 via CDN, and vanilla JS for interactions. No build step — open in browser and it works.
+        </p>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <span class="style-tag">Inline CSS</span>
+          <span class="style-tag">Tailwind CDN</span>
+          <span class="style-tag">Google Fonts</span>
+          <span class="style-tag">Font Awesome 6</span>
+          <span class="style-tag">Vanilla JS</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         STYLE CATEGORIES — EDITORIAL GRID
+    ══════════════════════════════════════ -->
+    <section class="reveal" style="padding: 32px 0 0;">
+
+      <div style="display: flex; align-items: center; gap: 16px; padding-bottom: 10px; border-bottom: var(--border-heavy);">
+        <span class="flag">Catalog</span>
+        <h3 class="font-display" style="font-size: 1.05rem; font-weight: 700; font-style: italic; flex: 1;">
+          Fifty-Four Styles Across Nine Visual Categories
+        </h3>
+        <span class="font-sans" style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted);">Sheet 03</span>
+      </div>
+
+      <div class="col-grid-3" style="border-bottom: var(--border-heavy);">
+
+        <!-- Category 1 -->
+        <div class="col-divider-r col-divider-b" style="padding: 20px 20px 20px 0;">
+          <div class="kicker" style="margin-bottom: 10px;">Minimal &amp; Clean</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+            <span class="style-tag">🍎 Bento</span>
+            <span class="style-tag">🌿 Soft Modern</span>
+            <span class="style-tag">❄️ Scandinavian</span>
+            <span class="style-tag">🏢 Corporate</span>
+            <span class="style-tag">📐 Swiss</span>
+          </div>
+        </div>
+
+        <!-- Category 2 -->
+        <div class="col-divider-r col-divider-b" style="padding: 20px;">
+          <div class="kicker" style="margin-bottom: 10px;">Dark &amp; Atmospheric</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+            <span class="style-tag">🌌 Dark Cosmic</span>
+            <span class="style-tag">🎬 Dark Action</span>
+            <span class="style-tag">🚀 Dark SaaS</span>
+            <span class="style-tag">🎭 Dark Cinema</span>
+            <span class="style-tag">💾 Dark Mono</span>
+            <span class="style-tag">🌠 Dark Neon</span>
+            <span class="style-tag">🌌 Vaporwave</span>
+          </div>
+        </div>
+
+        <!-- Category 3 -->
+        <div class="col-divider-b" style="padding: 20px 0 20px 20px;">
+          <div class="kicker" style="margin-bottom: 10px;">Brutalist &amp; Bold</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+            <span class="style-tag">⬛ Pure Brutalist</span>
+            <span class="style-tag">⚡ Neobrutalist</span>
+            <span class="style-tag">☢️ Acid Brutalist</span>
+            <span class="style-tag">🔧 Utility Terminal</span>
+            <span class="style-tag">🏗️ Monolith</span>
+          </div>
+        </div>
+
+        <!-- Category 4 -->
+        <div class="col-divider-r col-divider-b" style="padding: 20px 20px 20px 0;">
+          <div class="kicker" style="margin-bottom: 10px;">Retro &amp; Nostalgic</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+            <span class="style-tag">📺 Retro Terminal</span>
+            <span class="style-tag">🕹️ Pixel</span>
+            <span class="style-tag">🖥️ Y2K</span>
+            <span class="style-tag">🌊 Groovy</span>
+            <span class="style-tag">🎨 Memphis</span>
+            <span class="style-tag">🌴 Tropical</span>
+          </div>
+        </div>
+
+        <!-- Category 5 -->
+        <div class="col-divider-r col-divider-b" style="padding: 20px;">
+          <div class="kicker" style="margin-bottom: 10px;">Artistic &amp; Expressive</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+            <span class="style-tag">🎪 Pop Art</span>
+            <span class="style-tag">🍭 Kawaii</span>
+            <span class="style-tag">💥 Manga</span>
+            <span class="style-tag">🌈 Psychedelic</span>
+            <span class="style-tag">🗞️ Zine</span>
+            <span class="style-tag">🔆 Aurora</span>
+          </div>
+        </div>
+
+        <!-- Category 6 -->
+        <div class="col-divider-b" style="padding: 20px 0 20px 20px;">
+          <div class="kicker" style="margin-bottom: 10px;">Elegant &amp; Luxury</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+            <span class="style-tag">👑 Luxury</span>
+            <span class="style-tag">🌸 Art Deco</span>
+            <span class="style-tag">🌺 Cottagecore</span>
+            <span class="style-tag">🌙 Gothic</span>
+            <span class="style-tag">✒️ Japanese</span>
+          </div>
+        </div>
+
+        <!-- Category 7 -->
+        <div class="col-divider-r" style="padding: 20px 20px 20px 0;">
+          <div class="kicker" style="margin-bottom: 10px;">Technical &amp; Structured</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+            <span class="style-tag">🔷 Blueprint</span>
+            <span class="style-tag">🔴 Dot Grid</span>
+            <span class="style-tag">🟣 Pink Neo</span>
+            <span class="style-tag">📊 Dashboard</span>
+            <span class="style-tag">🤖 Sci-Fi HUD</span>
+            <span class="style-tag">⚠️ Cyberpunk</span>
+          </div>
+        </div>
+
+        <!-- Category 8 -->
+        <div class="col-divider-r" style="padding: 20px;">
+          <div class="kicker" style="margin-bottom: 10px;">Specialty &amp; Immersive</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+            <span class="style-tag">💎 Glassmorphism</span>
+            <span class="style-tag">🏛️ Neumorphism</span>
+            <span class="style-tag">📦 Clay</span>
+            <span class="style-tag">🖨️ Newspaper</span>
+            <span class="style-tag">📖 Longform</span>
+            <span class="style-tag">🎵 Skeuomorphic</span>
+            <span class="style-tag">🌸 Organic</span>
+            <span class="style-tag">✍️ Handwritten</span>
+          </div>
+        </div>
+
+        <!-- Category 9 -->
+        <div style="padding: 20px 0 20px 20px;">
+          <div class="kicker" style="margin-bottom: 10px;">Energy &amp; Motion</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+            <span class="style-tag">🏆 Athletic</span>
+            <span class="style-tag">🌍 Grunge</span>
+            <span class="style-tag">🔮 Isometric</span>
+            <span class="style-tag">🎭 Maximalist</span>
+            <span class="style-tag">🔣 Enterprise Editorial</span>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════
+         USE CASES — 2-COL EDITORIAL
+    ══════════════════════════════════════ -->
+    <section class="reveal" style="padding: 32px 0 0;">
+
+      <div style="display: flex; align-items: center; gap: 16px; padding-bottom: 10px; border-bottom: var(--border-heavy);">
+        <span class="flag">Use Cases</span>
+        <h3 class="font-display" style="font-size: 1.05rem; font-weight: 700; font-style: italic; flex: 1;">
+          Three Ways Practitioners Are Putting It to Work
+        </h3>
+      </div>
+
+      <div class="col-grid-3" style="border-bottom: var(--border-heavy);">
+
+        <div class="col-divider-r" style="padding: 24px 20px 24px 0;">
+          <div class="byline" style="margin-bottom: 10px;">USE CASE 01</div>
+          <h4 class="article-hed" style="font-size: 1.2rem; margin-bottom: 10px;">
+            From Scratch, in Seconds
+          </h4>
+          <p class="body-copy" style="font-size: 13.5px; margin-bottom: 12px;">
+            Describe your product — name, features, CTA — and name a style. Claude builds a complete landing page without any template wrangling.
+          </p>
+          <div style="background: rgba(26,26,26,0.05); border-left: 3px solid var(--red); padding: 10px 12px;">
+            <p class="font-sans" style="font-size: 11px; color: var(--muted); font-style: italic; line-height: 1.6;">
+              "Read CLAUDE.md and build a landing page using bento style. Product: Pinpoint…"
+            </p>
+          </div>
+        </div>
+
+        <div class="col-divider-r" style="padding: 24px 20px;">
+          <div class="byline" style="margin-bottom: 10px;">USE CASE 02</div>
+          <h4 class="article-hed" style="font-size: 1.2rem; margin-bottom: 10px;">
+            From an Existing README
+          </h4>
+          <p class="body-copy" style="font-size: 13.5px; margin-bottom: 12px;">
+            Point Claude at your project's README.md. It extracts the product name, feature list, and description automatically — no copywriting needed.
+          </p>
+          <div style="background: rgba(26,26,26,0.05); border-left: 3px solid var(--red); padding: 10px 12px;">
+            <p class="font-sans" style="font-size: 11px; color: var(--muted); font-style: italic; line-height: 1.6;">
+              "Read CLAUDE.md and README.md. Build a landing page using neobrutalist style based on the features in README.md."
+            </p>
+          </div>
+        </div>
+
+        <div style="padding: 24px 0 24px 20px;">
+          <div class="byline" style="margin-bottom: 10px;">USE CASE 03</div>
+          <h4 class="article-hed" style="font-size: 1.2rem; margin-bottom: 10px;">
+            Restyling Existing Pages
+          </h4>
+          <p class="body-copy" style="font-size: 13.5px; margin-bottom: 12px;">
+            Pass in an HTML file and a new style name. Claude rebuilds it preserving all content and copy — useful for A/B testing visual directions without touching text.
+          </p>
+          <div style="background: rgba(26,26,26,0.05); border-left: 3px solid var(--red); padding: 10px 12px;">
+            <p class="font-sans" style="font-size: 11px; color: var(--muted); font-style: italic; line-height: 1.6;">
+              "Read CLAUDE.md and landingpage.html. Rebuild using dark cinema style. Keep all existing sections, copy, and CTAs."
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════
+         CTA — FULL WIDTH
+    ══════════════════════════════════════ -->
+    <section id="cta" class="reveal" style="padding: 52px 0 56px; text-align: center; border-bottom: var(--border-heavy);">
+
+      <div style="max-width: 600px; margin: 0 auto;">
+        <span class="flag flag-red" style="margin-bottom: 20px; display: inline-block;">Get Started</span>
+
+        <h2 class="font-display" style="font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 900; font-style: italic; line-height: 1.05; margin-bottom: 16px;">
+          Copy One File.<br>Build in Any Style.
+        </h2>
+
+        <div style="border-top: 3px double var(--ink); border-bottom: var(--border-light); padding: 16px 0; margin: 20px auto; max-width: 400px;">
+          <p class="deck" style="font-size: 15px;">
+            Drop <code style="font-size: 13px; background: rgba(26,26,26,0.07); padding: 1px 5px;">CLAUDE.md</code> into any project, specify a style by name, and get a production-ready frontend in one pass.
+          </p>
+        </div>
+
+        <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 24px;">
+          <a href="#" class="cta-btn">
+            <i class="fa-brands fa-github" style="margin-right: 8px;"></i>
+            Get CLAUDE.md on GitHub
+          </a>
+          <a href="#" class="cta-btn cta-btn-outline">
+            Browse All 54 Styles →
+          </a>
+        </div>
+
+        <p class="byline" style="margin-top: 20px; color: var(--muted);">
+          Free &nbsp;·&nbsp; Open Source &nbsp;·&nbsp; MIT License
+        </p>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ══════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════ -->
+  <footer style="background: var(--paper); border-top: var(--border-heavy);">
+    <div style="max-width: 1140px; margin: 0 auto; padding: 28px 24px 16px;">
+
+      <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 0; border-bottom: var(--border-light); padding-bottom: 20px; margin-bottom: 14px;">
+
+        <div style="padding-right: 32px; border-right: var(--border-light);">
+          <div class="font-display" style="font-size: 1.5rem; font-weight: 900; font-style: italic; margin-bottom: 8px;">CLAUDE.md</div>
+          <p class="body-copy" style="font-size: 13px; color: var(--muted); line-height: 1.6;">
+            A design system library for Claude — drop it into any project and instantly give the AI a complete visual language for building landing pages, UIs, and frontends in over 50 distinct styles.
+          </p>
+        </div>
+
+        <div style="padding: 0 24px; border-right: var(--border-light);">
+          <div class="byline" style="margin-bottom: 10px;">Repository</div>
+          <ul class="body-copy" style="font-size: 13px; list-style: none; display: flex; flex-direction: column; gap: 5px;">
+            <li><a href="#" style="color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--muted);">> CLAUDE.md File</a></li>
+            <li><a href="#" style="color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--muted);">> All 54 Styles</a></li>
+            <li><a href="#" style="color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--muted);">> README</a></li>
+            <li><a href="#" style="color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--muted);">> Issues</a></li>
+          </ul>
+        </div>
+
+        <div style="padding-left: 24px;">
+          <div class="byline" style="margin-bottom: 10px;">Community</div>
+          <ul class="body-copy" style="font-size: 13px; list-style: none; display: flex; flex-direction: column; gap: 5px;">
+            <li><a href="#" style="color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--muted);">> GitHub Discussions</a></li>
+            <li><a href="#" style="color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--muted);">> Submit a Style</a></li>
+            <li><a href="#" style="color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--muted);">> Star on GitHub</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+        <p class="byline" style="color: var(--muted);">© 2026 CLAUDE.md · MIT License · All styles free to use</p>
+        <p class="byline" style="color: var(--muted);">Designed to be read by Claude · Built by developers, for developers</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ── Marquee: clone content for seamless loop ──
+    (function () {
+      const track = document.querySelector('.marquee-track');
+      if (!track) return;
+      const tmpl = document.getElementById('marquee-items');
+      if (tmpl) {
+        const content = tmpl.innerHTML;
+        track.innerHTML = content;
+      }
+    })();
+
+    // ── Scroll reveal ──
+    (function () {
+      const els = document.querySelectorAll('.reveal');
+      if (!els.length) return;
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add('visible');
+              observer.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.08 }
+      );
+      els.forEach((el) => observer.observe(el));
+    })();
+
+    // ── Feature grid: responsive columns ──
+    (function () {
+      const grid = document.getElementById('feature-grid');
+      if (!grid) return;
+      function updateGrid() {
+        if (window.innerWidth < 768) {
+          grid.style.gridTemplateColumns = '1fr';
+        } else if (window.innerWidth < 1024) {
+          grid.style.gridTemplateColumns = 'repeat(2, 1fr)';
+        } else {
+          grid.style.gridTemplateColumns = 'repeat(4, 1fr)';
+        }
+      }
+      updateGrid();
+      window.addEventListener('resize', updateGrid);
+    })();
+  </script>
+
+</body>
+</html>

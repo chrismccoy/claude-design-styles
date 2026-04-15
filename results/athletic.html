@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Design Styles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;1,700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: #1a1a1a;
+    color: #f5f5f5;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .font-condensed { font-family: 'Barlow Condensed', sans-serif; }
+
+  /* Nav */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: #1a1a1a;
+    border-bottom: 3px solid #e61e2b;
+    padding: 0 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+
+  .nav-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    color: #fff;
+  }
+  .nav-logo span { color: #e61e2b; }
+
+  .nav-links { display: flex; gap: 32px; align-items: center; }
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: #f5e642; }
+
+  .nav-cta {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    background: #e61e2b; color: #fff;
+    padding: 10px 24px; border: none; cursor: pointer;
+    clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+    transition: background 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+  }
+  .nav-cta:hover {
+    background: #cc1a26;
+    box-shadow: 0 0 20px rgba(230,30,43,0.5);
+  }
+
+  /* Ticker */
+  .ticker {
+    background: #e61e2b;
+    border-bottom: 3px solid #cc1a26;
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 10px 0;
+  }
+  .ticker-track {
+    display: inline-flex; gap: 48px;
+    animation: ticker 30s linear infinite;
+  }
+  .ticker-item {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.15em;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    background: #1a1a1a;
+    padding: 80px 32px 100px;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(230,30,43,0.12) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  /* Diagonal cut bottom */
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -2px; left: 0; right: 0; height: 70px;
+    background: #111;
+    clip-path: polygon(0 100%, 100% 0, 100% 100%);
+  }
+
+  .hero-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 48px; align-items: center;
+    position: relative; z-index: 1;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.25em;
+    color: #e61e2b; margin-bottom: 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 32px; height: 3px;
+    background: #e61e2b;
+  }
+
+  h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(60px, 8vw, 100px);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    line-height: 0.92;
+    color: #fff;
+    margin-bottom: 24px;
+  }
+  h1 .accent { color: #e61e2b; }
+  h1 .outline {
+    -webkit-text-stroke: 2px #fff;
+    color: transparent;
+  }
+
+  .hero-sub {
+    font-size: 17px; font-weight: 400;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.6; margin-bottom: 36px;
+    max-width: 440px;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.12em;
+    background: #e61e2b; color: #fff;
+    padding: 16px 44px; border: none; cursor: pointer;
+    clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+    box-shadow: 0 6px 24px rgba(230,30,43,0.4);
+    text-decoration: none;
+    transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
+  }
+  .hero-cta:hover {
+    background: #cc1a26;
+    box-shadow: 0 10px 36px rgba(230,30,43,0.55);
+    transform: translateY(-2px);
+  }
+
+  /* Hero stat grid */
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+  }
+  .stat-block {
+    background: rgba(255,255,255,0.04);
+    border-top: 3px solid #e61e2b;
+    padding: 20px 20px 16px;
+  }
+  .stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 52px; font-weight: 800;
+    line-height: 1; color: #fff;
+  }
+  .stat-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.45);
+    margin-top: 4px;
+  }
+
+  /* Jersey watermark */
+  .jersey-bg {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 28vw; font-weight: 800;
+    text-transform: uppercase; line-height: 1;
+    color: rgba(255,255,255,0.025);
+    position: absolute;
+    top: -0.1em; right: -0.05em;
+    user-select: none; pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Divider section */
+  .section-dark { background: #111; }
+  .section-light { background: #f5f5f5; color: #1a1a1a; }
+  .section-red { background: #e61e2b; }
+
+  /* Styles grid section */
+  .styles-section {
+    background: #111;
+    padding: 96px 32px;
+  }
+
+  .section-header {
+    max-width: 1200px; margin: 0 auto 60px;
+  }
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.25em;
+    color: #e61e2b; margin-bottom: 12px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::after {
+    content: ''; flex: 1; height: 2px;
+    background: rgba(230,30,43,0.3);
+    max-width: 80px;
+  }
+
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: 800; text-transform: uppercase;
+    line-height: 0.95; color: #fff;
+  }
+  .section-title .accent { color: #e61e2b; }
+
+  .styles-grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 2px;
+    background: rgba(255,255,255,0.06);
+  }
+
+  .style-card {
+    background: #1a1a1a;
+    padding: 24px 22px;
+    border-top: 3px solid transparent;
+    transition: border-color 0.2s, background 0.2s, transform 0.2s;
+    cursor: default;
+  }
+  .style-card:hover {
+    background: #222;
+    border-top-color: #e61e2b;
+    transform: translateY(-3px);
+  }
+
+  .style-emoji {
+    font-size: 22px; margin-bottom: 10px;
+    display: block;
+  }
+  .style-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 17px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.05em;
+    color: #fff; margin-bottom: 6px;
+  }
+  .style-desc {
+    font-size: 13px; font-weight: 400;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.5;
+  }
+
+  /* Features section (light) */
+  .features-section {
+    background: #f5f5f5;
+    color: #1a1a1a;
+    padding: 96px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .features-section::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 6px;
+    background: repeating-linear-gradient(
+      -45deg,
+      #e61e2b 0px, #e61e2b 10px,
+      #1a1a1a 10px, #1a1a1a 20px
+    );
+  }
+
+  .features-section .section-title { color: #1a1a1a; }
+
+  .features-grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    background: #1a1a1a;
+  }
+
+  .feature-card {
+    background: #fff;
+    padding: 36px 28px;
+    border-top: 4px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .feature-card:hover { border-top-color: #e61e2b; }
+
+  .feature-icon {
+    width: 48px; height: 48px;
+    background: #1a1a1a;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 18px;
+    clip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%);
+  }
+  .feature-icon i { color: #e61e2b; font-size: 18px; }
+
+  .feature-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.05em;
+    color: #1a1a1a; margin-bottom: 10px;
+  }
+  .feature-body {
+    font-size: 14px; color: #555;
+    line-height: 1.65;
+  }
+
+  /* How-to section */
+  .how-section {
+    background: #1a1a1a;
+    padding: 96px 32px;
+    position: relative; overflow: hidden;
+  }
+
+  .steps-row {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2px; background: rgba(255,255,255,0.06);
+  }
+
+  .step-card {
+    background: #1a1a1a;
+    padding: 40px 28px;
+    position: relative;
+  }
+
+  .step-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 80px; font-weight: 800;
+    line-height: 1; color: rgba(230,30,43,0.12);
+    position: absolute; top: 12px; right: 16px;
+    user-select: none;
+  }
+
+  .step-badge {
+    display: inline-block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.2em;
+    background: #e61e2b; color: #fff;
+    padding: 4px 12px; margin-bottom: 16px;
+    clip-path: polygon(3px 0, 100% 0, calc(100% - 3px) 100%, 0 100%);
+  }
+
+  .step-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 24px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.05em;
+    color: #fff; margin-bottom: 10px;
+  }
+
+  .step-body {
+    font-size: 14px; color: rgba(255,255,255,0.5);
+    line-height: 1.65;
+  }
+
+  .step-code {
+    margin-top: 16px;
+    background: #111; border-left: 3px solid #e61e2b;
+    padding: 12px 16px;
+    font-family: monospace; font-size: 12px;
+    color: #f5e642; line-height: 1.7;
+    overflow-x: auto;
+  }
+
+  /* CTA section */
+  .cta-section {
+    background: #e61e2b;
+    padding: 80px 32px;
+    position: relative; overflow: hidden;
+    text-align: center;
+  }
+  .cta-section::before {
+    content: 'GO';
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 40vw; font-weight: 800;
+    color: rgba(0,0,0,0.08);
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    user-select: none; pointer-events: none;
+    line-height: 1;
+  }
+
+  .cta-inner {
+    position: relative; z-index: 1;
+    max-width: 700px; margin: 0 auto;
+  }
+
+  .cta-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(48px, 7vw, 88px);
+    font-weight: 800; text-transform: uppercase;
+    line-height: 0.92; color: #fff; margin-bottom: 20px;
+  }
+
+  .cta-sub {
+    font-size: 16px; color: rgba(255,255,255,0.8);
+    line-height: 1.6; margin-bottom: 36px;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 17px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    background: #1a1a1a; color: #fff;
+    padding: 18px 52px; border: none; cursor: pointer;
+    clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+    box-shadow: 0 6px 24px rgba(0,0,0,0.3);
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  }
+  .cta-btn:hover {
+    background: #000;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 36px rgba(0,0,0,0.45);
+  }
+
+  /* Footer */
+  footer {
+    background: #111;
+    border-top: 3px solid #e61e2b;
+    padding: 40px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 16px;
+  }
+
+  .footer-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    color: #fff;
+  }
+  .footer-logo span { color: #e61e2b; }
+
+  .footer-copy {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* Hazard stripe */
+  .hazard {
+    height: 6px;
+    background: repeating-linear-gradient(
+      -45deg,
+      #f5e642 0px, #f5e642 10px,
+      #1a1a1a 10px, #1a1a1a 20px
+    );
+  }
+
+  @media (max-width: 768px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .features-grid { grid-template-columns: 1fr; }
+    .steps-row { grid-template-columns: 1fr; }
+    .styles-grid { grid-template-columns: repeat(2, 1fr); }
+    .nav-links { display: none; }
+    .hero-stats { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav>
+  <div class="nav-logo">Claude <span>Design</span> Styles</div>
+  <div class="nav-links">
+    <a href="#styles">Styles</a>
+    <a href="#features">Features</a>
+    <a href="#how">How It Works</a>
+  </div>
+  <a href="#cta" class="nav-cta">Get Started</a>
+</nav>
+
+<!-- Ticker -->
+<div class="ticker">
+  <div class="ticker-track">
+    <!-- Duplicated for seamless loop -->
+    <span class="ticker-item"><i class="fa-solid fa-bolt"></i> 50+ STYLES</span>
+    <span class="ticker-item">// BENTO // NEOBRUTALIST // DARK COSMIC // VAPORWAVE // LUXURY //</span>
+    <span class="ticker-item"><i class="fa-solid fa-fire"></i> SINGLE HTML FILE</span>
+    <span class="ticker-item">// GLASSMORPHISM // RETRO TERMINAL // KAWAII // SWISS // MANGA //</span>
+    <span class="ticker-item"><i class="fa-solid fa-bolt"></i> NO BUILD STEP</span>
+    <span class="ticker-item">// ART DECO // CYBERPUNK // ORGANIC // AURORA // GRUNGE //</span>
+    <span class="ticker-item"><i class="fa-solid fa-fire"></i> 50+ STYLES</span>
+    <span class="ticker-item">// BENTO // NEOBRUTALIST // DARK COSMIC // VAPORWAVE // LUXURY //</span>
+    <span class="ticker-item"><i class="fa-solid fa-bolt"></i> SINGLE HTML FILE</span>
+    <span class="ticker-item">// GLASSMORPHISM // RETRO TERMINAL // KAWAII // SWISS // MANGA //</span>
+    <span class="ticker-item"><i class="fa-solid fa-fire"></i> NO BUILD STEP</span>
+    <span class="ticker-item">// ART DECO // CYBERPUNK // ORGANIC // AURORA // GRUNGE //</span>
+  </div>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="jersey-bg">50+</div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">Design System for Claude</div>
+      <h1>
+        Build Any<br>
+        <span class="accent">Visual</span><br>
+        <span class="outline">Style.</span>
+      </h1>
+      <p class="hero-sub">
+        One CLAUDE.md. 50+ named design styles. Drop it in your project and ship production-ready landing pages, UIs, and frontends — instantly.
+      </p>
+      <a href="#cta" class="hero-cta">
+        <i class="fa-solid fa-arrow-right" style="margin-right:8px;"></i>
+        Copy CLAUDE.md
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-block">
+        <div class="stat-num">50+</div>
+        <div class="stat-label">Named Styles</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-num">1</div>
+        <div class="stat-label">File to Drop In</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-num">0</div>
+        <div class="stat-label">Build Steps</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Possibilities</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hazard"></div>
+
+<!-- Styles Grid -->
+<section class="styles-section" id="styles">
+  <div class="section-header">
+    <div class="section-label">The Playbook</div>
+    <div class="section-title">50+ Styles.<br><span class="accent">All Loaded.</span></div>
+  </div>
+
+  <div class="styles-grid">
+    <div class="style-card">
+      <span class="style-emoji">🍎</span>
+      <div class="style-name">Bento</div>
+      <div class="style-desc">Apple/macOS-inspired grid, clean and minimal</div>
+    </div>
+    <div class="style-card">
+      <span class="style-emoji">🌌</span>
+      <div class="style-name">Dark Cosmic</div>
+      <div class="style-desc">Glowing indigo/cyan, radial dot grid, glassmorphism</div>
+    </div>
+    <div class="style-card">
+      <span class="style-emoji">⚡</span>
+      <div class="style-name">Neobrutalist</div>
+      <div class="style-desc">Hard black shadows with vivid neon color accents</div>
+    </div>
+    <div class="style-card">
+      <span class="style-emoji">💾</span>
+      <div class="style-name">Dark Mono</div>
+      <div class="style-desc">Dark zinc, cyan + pink accents, monospace scanlines</div>
+    </div>
+    <div class="style-card">
+      <span class="style-emoji">🌠</span>
+      <div class="style-name">Vaporwave</div>
+      <div class="style-desc">Purple/teal gradients, retro grid floors, synthwave glow</div>
+    </div>
+    <div class="style-card">
+      <span class="style-emoji">👑</span>
+      <div class="style-name">Luxury</div>
+      <div class="style-desc">Cream, serif display, gold accents, generous whitespace</div>
+    </div>
+    <div class="style-card">
+      <span class="style-emoji">🎬</span>
+      <div class="style-name">Dark Cinema</div>
+      <div class="style-desc">Near-black, red glow, Bebas Neue, noise overlay</div>
+    </div>
+    <div class="style-card">
+      <span class="style-emoji">⚠️</span>
+      <div class="style-name">Cyberpunk</div>
+      <div class="style-desc">Yellow/black warning stripes, HUD overlays, neon on dark</div>
+    </div>
+    <div class="style-card">
+      <span class="style-emoji">📺</span>
+      <div class="style-name">Retro Terminal</div>
+      <div class="style-desc">Green-on-black CRT monitor with phosphor glow effects</div>
+    </div>
+    <div class="style-card">
+      <span class="style-emoji">💎</span>
+      <div class="style-name">Glassmorphism</div>
+      <div class="style-desc">Frosted glass cards on vivid gradient mesh backgrounds</div>
+    </div>
+    <div class="style-card">
+      <span class="style-emoji">🌸</span>
+      <div class="style-name">Art Deco</div>
+      <div class="style-desc">Geometric gold ornaments, symmetry, 1920s glamour</div>
+    </div>
+    <div class="style-card">
+      <span class="style-emoji">🔷</span>
+      <div class="style-name">Blueprint</div>
+      <div class="style-desc">Deep blueprint blue, white grid lines, technical drawing</div>
+    </div>
+    <div class="style-card">
+      <span class="style-emoji">🏆</span>
+      <div class="style-name">Athletic</div>
+      <div class="style-desc">Diagonal cuts, bold color blocks, high-impact sport energy</div>
+    </div>
+    <div class="style-card">
+      <span class="style-emoji">🎵</span>
+      <div class="style-name">Skeuomorphic</div>
+      <div class="style-desc">Realistic material textures, physical depth and shadows</div>
+    </div>
+    <div class="style-card">
+      <span class="style-emoji">🌈</span>
+      <div class="style-name">Psychedelic</div>
+      <div class="style-desc">Acid swirls, melting text, rainbow overflow, distortion</div>
+    </div>
+    <div class="style-card">
+      <span class="style-emoji">🔆</span>
+      <div class="style-name">Aurora</div>
+      <div class="style-desc">Flowing multi-color gradients, silk light, soft and dreamy</div>
+    </div>
+  </div>
+</section>
+
+<div class="hazard"></div>
+
+<!-- Features -->
+<section class="features-section" id="features">
+  <div class="section-header" style="max-width:1200px;margin:0 auto 48px;">
+    <div class="section-label" style="color:#e61e2b;">What's Inside</div>
+    <div class="section-title">Every Style. <span style="color:#e61e2b;">Fully Spec'd.</span></div>
+  </div>
+
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fa-solid fa-font"></i></div>
+      <div class="feature-title">Typography System</div>
+      <p class="feature-body">Font families, weights, sizes, and letter-spacing — all specified. Claude loads the right Google Fonts and applies them correctly every time.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fa-solid fa-palette"></i></div>
+      <div class="feature-title">Color Palettes</div>
+      <p class="feature-body">Complete CSS custom properties with exact hex values. Every shade, surface, border, and shadow color defined and named for consistency.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fa-solid fa-layer-group"></i></div>
+      <div class="feature-title">Shadow System</div>
+      <p class="feature-body">Named shadow levels from xs to lg — hard brutalist offsets, soft modern elevations, or neon glows depending on the style.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fa-solid fa-square"></i></div>
+      <div class="feature-title">Card Variants</div>
+      <p class="feature-body">Base, featured, hover, and pressed states. Every style defines exactly how cards should look, feel, and animate on interaction.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fa-solid fa-cursor"></i></div>
+      <div class="feature-title">Button Variants</div>
+      <p class="feature-body">Primary, secondary, ghost, outline — all with rest, hover, and active states. Buttons that feel right for each aesthetic.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+      <div class="feature-title">Animations & FX</div>
+      <p class="feature-body">Keyframes, transitions, scroll effects, scanlines, glow pulses, floating labels, and more — all defined and ready to ship.</p>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section class="how-section" id="how">
+  <div class="section-header">
+    <div class="section-label">Playbook</div>
+    <div class="section-title">Three Moves.<br><span class="accent">One File.</span></div>
+  </div>
+
+  <div class="steps-row">
+    <div class="step-card">
+      <div class="step-num">01</div>
+      <div class="step-badge">Step One</div>
+      <div class="step-title">Drop the File</div>
+      <p class="step-body">Copy CLAUDE.md into your project root or reference this repo via Claude Projects. That's the entire setup.</p>
+      <div class="step-code">cp CLAUDE.md ./my-project/</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">02</div>
+      <div class="step-badge">Step Two</div>
+      <div class="step-title">Name Your Style</div>
+      <p class="step-body">Tell Claude what to build and which style to use. Describe your product inline or point to an existing README.</p>
+      <div class="step-code">
+        "Read CLAUDE.md and build a<br>
+        landing page using dark cosmic<br>
+        style for [your product]."
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">03</div>
+      <div class="step-badge">Step Three</div>
+      <div class="step-title">Open in Browser</div>
+      <p class="step-body">Claude outputs a single self-contained HTML file — inline CSS, Tailwind CDN, Google Fonts, Font Awesome. No build step. Just open it.</p>
+      <div class="step-code">open landing.html</div>
+    </div>
+  </div>
+</section>
+
+<div class="hazard"></div>
+
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <div class="cta-inner">
+    <div class="cta-title">
+      Pick a Style.<br>Ship It.
+    </div>
+    <p class="cta-sub">
+      One file. 50+ styles. Production-ready HTML, every time.
+    </p>
+    <a href="https://github.com" class="cta-btn">
+      <i class="fa-brands fa-github" style="margin-right:10px;"></i>
+      Copy CLAUDE.md on GitHub
+    </a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-logo">Claude <span>Design</span> Styles</div>
+  <div class="footer-copy">Built for Claude &bull; Open Source &bull; No Build Step Required</div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Styles for Claude — 50+ Visual Styles in One File</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'neo-bg':     '#f3f4f6',
+            'neo-black':  '#0a0a0a',
+            'neo-purple': '#a855f7',
+            'neo-green':  '#a3e635',
+            'neo-pink':   '#fb7185',
+            'neo-yellow': '#facc15',
+            'neo-blue':   '#60a5fa',
+          },
+          fontFamily: {
+            grotesk: ['Space Grotesk', 'sans-serif'],
+            mono:    ['Space Mono', 'monospace'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    ::selection { background: #0a0a0a; color: #a3e635; }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background-color: #f3f4f6;
+      background-image: radial-gradient(rgba(10,10,10,0.12) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    /* ─── Neo shadow system ─── */
+    .shadow-neo    { box-shadow: 5px 5px 0px 0px #0a0a0a; }
+    .shadow-neo-lg { box-shadow: 8px 8px 0px 0px #0a0a0a; }
+    .shadow-neo-sm { box-shadow: 3px 3px 0px 0px #0a0a0a; }
+
+    /* ─── Card with backing ─── */
+    .nb-card-wrap { position: relative; }
+    .nb-card-back {
+      position: absolute; inset: 0;
+      background: #0a0a0a;
+      transform: translate(7px, 7px);
+      transition: transform 0.2s ease;
+      z-index: 0;
+    }
+    .nb-card-wrap:hover .nb-card-back { transform: translate(12px, 12px); }
+    .nb-card {
+      position: relative; z-index: 1;
+      background: #fff;
+      border: 2.5px solid #0a0a0a;
+      padding: 28px;
+    }
+    .nb-card-dark {
+      position: relative; z-index: 1;
+      background: #0a0a0a;
+      border: 2.5px solid #0a0a0a;
+      padding: 28px;
+    }
+
+    /* ─── Buttons ─── */
+    .neo-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 2.5px solid #0a0a0a;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      box-shadow: 5px 5px 0px 0px #0a0a0a;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      cursor: pointer; text-decoration: none;
+    }
+    .neo-btn:hover  { transform: translate(2px, 2px); box-shadow: 3px 3px 0px 0px #0a0a0a; }
+    .neo-btn:active { transform: translate(5px, 5px); box-shadow: 0px 0px 0px 0px #0a0a0a; }
+    .neo-btn-white  { border-color: #fff; box-shadow: 5px 5px 0px 0px #fff; }
+    .neo-btn-white:hover  { box-shadow: 3px 3px 0px 0px #fff; }
+    .neo-btn-white:active { box-shadow: none; }
+
+    /* ─── Badge ─── */
+    .neo-badge {
+      display: inline-block;
+      background: #0a0a0a; color: #fff;
+      font-family: 'Space Mono', monospace;
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 6px 14px;
+      transform: rotate(-1.5deg);
+    }
+    .neo-badge-yellow { background: #facc15; color: #0a0a0a; border: 2px solid #0a0a0a; }
+
+    /* ─── Section number watermark ─── */
+    .sec-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(80px, 18vw, 160px);
+      font-weight: 700; line-height: 1;
+      opacity: 0.05;
+      position: absolute; top: -0.1em; left: -0.05em;
+      pointer-events: none; user-select: none; z-index: 0;
+    }
+
+    /* ─── Marquee ─── */
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .marquee-track {
+      display: flex; align-items: center; white-space: nowrap;
+      animation: marquee 36s linear infinite;
+      width: max-content;
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+
+    /* ─── Code block ─── */
+    .code-blk {
+      background: #111;
+      border-left: 4px solid #facc15;
+      font-family: 'Space Mono', monospace;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+    .code-blk .c  { color: #555; }
+    .code-blk .kw { color: #facc15; }
+    .code-blk .st { color: #a3e635; }
+    .code-blk .mt { color: #fb7185; }
+    .code-blk .df { color: #e2e8f0; }
+
+    /* ─── Style tag pill ─── */
+    .style-pill {
+      display: inline-block;
+      border: 2px solid currentColor;
+      font-family: 'Space Mono', monospace;
+      font-size: 11px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      padding: 4px 10px;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+    .style-pill:hover { background: currentColor; }
+    .style-pill:hover span { mix-blend-mode: difference; color: white; }
+
+    /* ─── Nav underline hover ─── */
+    .nav-link {
+      font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em;
+      padding: 4px 2px;
+      text-decoration: none; color: #0a0a0a;
+      background-image: linear-gradient(currentColor, currentColor);
+      background-size: 0 3px; background-position: 0 100%; background-repeat: no-repeat;
+      transition: background-size 0.2s ease;
+    }
+    .nav-link:hover { background-size: 100% 3px; }
+    .nav-link-purple { color: #a855f7; }
+    .nav-link-green  { color: #a3e635; }
+
+    /* ─── Decorative corner ─── */
+    .deco-box {
+      position: absolute; border: 3px solid rgba(10,10,10,0.07);
+      pointer-events: none;
+    }
+
+    /* ─── Fade-up reveal ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.5s ease forwards; opacity: 0; }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.15s; }
+    .d3 { animation-delay: 0.25s; }
+    .d4 { animation-delay: 0.35s; }
+    .d5 { animation-delay: 0.45s; }
+  </style>
+</head>
+<body class="text-neo-black antialiased overflow-x-hidden">
+
+  <!-- ════════════════════════════════════
+       NAVIGATION
+  ════════════════════════════════════ -->
+  <nav class="sticky top-0 z-50 bg-white border-b-4 border-neo-black">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-3 no-underline">
+        <div class="w-9 h-9 bg-neo-black flex items-center justify-center">
+          <span class="font-mono font-bold text-neo-yellow text-xs leading-none">DS</span>
+        </div>
+        <span class="font-grotesk font-bold uppercase tracking-tight text-sm text-neo-black">Design Styles</span>
+        <span class="font-mono text-[10px] text-gray-400 border border-gray-300 px-2 py-0.5 leading-none pt-1">for Claude</span>
+      </a>
+
+      <!-- Nav links -->
+      <div class="hidden md:flex items-center gap-6">
+        <a href="#styles"   class="nav-link nav-link-purple">Styles</a>
+        <a href="#features" class="nav-link nav-link-green">Features</a>
+        <a href="#usage"    class="nav-link">Usage</a>
+      </div>
+
+      <!-- CTA -->
+      <a href="#" class="neo-btn bg-neo-black text-white text-sm px-5 py-2.5">
+        <i class="fab fa-github text-xs"></i>GitHub
+      </a>
+    </div>
+  </nav>
+
+
+  <!-- ════════════════════════════════════
+       HERO
+  ════════════════════════════════════ -->
+  <section class="relative py-20 md:py-28 overflow-hidden">
+
+    <!-- Decorative rotating boxes -->
+    <div class="deco-box w-48 h-48 top-10 -right-10 rotate-12 bg-neo-yellow/20"></div>
+    <div class="deco-box w-36 h-36 -bottom-8 -left-8 -rotate-6 bg-neo-purple/10"></div>
+    <div class="deco-box w-20 h-20 top-1/2 right-1/4 rotate-45 bg-neo-pink/15"></div>
+
+    <div class="max-w-6xl mx-auto px-6 relative z-10">
+
+      <!-- Angled badge -->
+      <div class="mb-7 fade-up d1">
+        <span class="neo-badge">v1.0 &nbsp;·&nbsp; 50+ styles included</span>
+      </div>
+
+      <!-- Main headline -->
+      <h1 class="font-grotesk font-bold uppercase tracking-tight leading-[0.9] text-neo-black mb-7 fade-up d2"
+          style="font-size: clamp(52px, 9.5vw, 108px);">
+        Give Claude<br/>
+        <span class="relative inline-block">
+          a Design Brain.
+          <span class="absolute left-0 bottom-2 w-full h-5 bg-neo-yellow -z-10" style="transform: skewX(-2deg); opacity: 0.7;"></span>
+        </span>
+      </h1>
+
+      <!-- Sub -->
+      <p class="font-grotesk text-lg md:text-xl text-gray-600 max-w-2xl mb-10 leading-relaxed fade-up d3">
+        Drop <code class="font-mono bg-neo-black text-neo-green px-2 py-0.5 text-sm mx-1">CLAUDE.md</code> into any project.
+        Name a style. Claude outputs production-ready HTML with the right fonts,
+        colors, shadows, layouts — all of it, every time.
+      </p>
+
+      <!-- CTAs -->
+      <div class="flex flex-wrap gap-4 mb-16 fade-up d4">
+        <a href="#" class="neo-btn bg-neo-green text-neo-black text-base px-8 py-4">
+          Copy CLAUDE.md <i class="fas fa-arrow-right text-xs ml-1"></i>
+        </a>
+        <a href="#" class="neo-btn bg-white text-neo-black text-base px-8 py-4">
+          <i class="fab fa-github"></i>View on GitHub
+        </a>
+      </div>
+
+      <!-- Code snippet card -->
+      <div class="nb-card-wrap max-w-xl fade-up d5">
+        <div class="nb-card-back" style="background: #facc15;"></div>
+        <div class="code-blk relative z-10 border-2 border-neo-black p-6">
+          <div class="font-mono text-[10px] text-gray-500 mb-4 uppercase tracking-[0.2em]">── How it works ──</div>
+          <div><span class="c"># 1. Drop the file into your project</span></div>
+          <div class="mt-1"><span class="df">cp </span><span class="st">CLAUDE.md</span><span class="df"> ./my-project/</span></div>
+
+          <div class="mt-4"><span class="c"># 2. Prompt Claude</span></div>
+          <div class="mt-1"><span class="df">"Build a landing page using </span><span class="kw">neobrutalist style</span><span class="df">"</span></div>
+
+          <div class="mt-4"><span class="c"># 3. Receive complete HTML</span></div>
+          <div class="mt-1">
+            <span class="mt">✓</span><span class="df"> fonts  </span>
+            <span class="mt">✓</span><span class="df"> colors  </span>
+            <span class="mt">✓</span><span class="df"> shadows  </span>
+            <span class="mt">✓</span><span class="df"> layout  </span>
+            <span class="mt">✓</span><span class="df"> done</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════
+       MARQUEE — Style names
+  ════════════════════════════════════ -->
+  <div class="bg-neo-yellow border-y-4 border-neo-black py-3 overflow-hidden">
+    <div class="marquee-track">
+      <!-- First copy -->
+      <span class="font-mono font-bold text-xs uppercase tracking-widest px-5">BENTO</span><span class="px-2 font-bold">•</span>
+      <span class="font-mono font-bold text-xs uppercase tracking-widest px-5">CLAY</span><span class="px-2 font-bold">•</span>
+      <span class="font-mono font-bold text-xs uppercase tracking-widest px-5">DARK COSMIC</span><span class="px-2 font-bold">•</span>
+      <span class="font-mono font-bold text-xs uppercase tracking-widest px-5">NEOBRUTALIST</span><span class="px-2 font-bold">•</span>
+      <span class="font-mono font-bold text-xs uppercase tracking-widest px-5">VAPORWAVE</span><span class="px-2 font-bold">•</span>
+      <span class="font-mono font-bold text-xs uppercase tracking-widest px-5">GLASSMORPHISM</span><span class="px-2 font-bold">•</span>
+      <span class="font-mono font-bold text-xs uppercase tracking-widest px-5">NEWSPAPER</span><span class="px-2 font-bold">•</span>
+      <span class="font-mono font-bold text-xs uppercase tracking-widest px-5">RETRO TERMINAL</span><span class="px-2 font-bold">•</span>
+      <span class="font-mono font-bold text-xs uppercase tracking-widest px-5">LUXURY</span><span class="px-2 font-bold">•</span>
+      <span class="font-mono font-bold text-xs uppercase tracking-widest px-5">CYBERPUNK</span><span class="px-2 font-bold">•</span>
+      <span class="font-mono font-bold text-xs uppercase tracking-widest px-5">SWISS</span><span class="px-2 font-bold">•</span>
+      <span class="font-mono font-bold text-xs uppercase tracking-widest px-5">MEMPHIS</span><span class="px-2 font-bold">•</span>
+      <span class="font-mono font-bold text-xs uppercase tracking-widest px-5">DARK CINEMA</span><span class="px-2 font-bold">•</span>
+      <span class="font-mono font-bold text-xs uppercase tracking-widest px-5">MANGA</span><span class="px-2 font-bold">•</span>
+      <span class="font-mono font-bold text-xs uppercase tracking-widest px-5">AURORA</span><span class="px-2 font-bold">•</span>
+      <span class="font-mono font-bold text-xs uppercase tracking-widest px-5">PIXEL</span><span class="px-2 font-bold">•</span>
+      <span class="font-mono font-bold text-xs uppercase tracking-widest px-5">GOTHIC</span><span class="px-2 font-bold">•</span>
+      <span class="font-mono font-bold text-xs uppercase tracking-widest px-5">BLUEPRINT</span><span class="px-2 font-bold">•</span>
+      <span class="font-mono font-bold text-xs uppercase tracking-widest px-5">KAWAII</span><span class="px-2 font-bold">•</span>
+      <span class="font-mono font-bold text-xs uppercase tracking-widest px-5">ISOMETRIC</span><span class="px-2 font-bold">•</span>
+      <!-- Second copy for seamless loop -->
+      <span class="font-mono font-bold text-xs uppercase tracking-widest px-5">BENTO</span><span class="px-2 font-bold">•</span>
+      <span class="font-mono font-bold text-xs uppercase tracking-widest px-5">CLAY</span><span class="px-2 font-bold">•</span>
+      <span class="font-mono font-bold text-xs uppercase tracking-widest px-5">DARK COSMIC</span><span class="px-2 font-bold">•</span>
+      <span class="font-mono font-bold text-xs uppercase tracking-widest px-5">NEOBRUTALIST</span><span class="px-2 font-bold">•</span>
+      <span class="font-mono font-bold text-xs uppercase tracking-widest px-5">VAPORWAVE</span><span class="px-2 font-bold">•</span>
+      <span class="font-mono font-bold text-xs uppercase tracking-widest px-5">GLASSMORPHISM</span><span class="px-2 font-bold">•</span>
+      <span class="font-mono font-bold text-xs uppercase tracking-widest px-5">NEWSPAPER</span><span class="px-2 font-bold">•</span>
+      <span class="font-mono font-bold text-xs uppercase tracking-widest px-5">RETRO TERMINAL</span><span class="px-2 font-bold">•</span>
+      <span class="font-mono font-bold text-xs uppercase tracking-widest px-5">LUXURY</span><span class="px-2 font-bold">•</span>
+      <span class="font-mono font-bold text-xs uppercase tracking-widest px-5">CYBERPUNK</span><span class="px-2 font-bold">•</span>
+      <span class="font-mono font-bold text-xs uppercase tracking-widest px-5">SWISS</span><span class="px-2 font-bold">•</span>
+      <span class="font-mono font-bold text-xs uppercase tracking-widest px-5">MEMPHIS</span><span class="px-2 font-bold">•</span>
+      <span class="font-mono font-bold text-xs uppercase tracking-widest px-5">DARK CINEMA</span><span class="px-2 font-bold">•</span>
+      <span class="font-mono font-bold text-xs uppercase tracking-widest px-5">MANGA</span><span class="px-2 font-bold">•</span>
+      <span class="font-mono font-bold text-xs uppercase tracking-widest px-5">AURORA</span><span class="px-2 font-bold">•</span>
+      <span class="font-mono font-bold text-xs uppercase tracking-widest px-5">PIXEL</span><span class="px-2 font-bold">•</span>
+      <span class="font-mono font-bold text-xs uppercase tracking-widest px-5">GOTHIC</span><span class="px-2 font-bold">•</span>
+      <span class="font-mono font-bold text-xs uppercase tracking-widest px-5">BLUEPRINT</span><span class="px-2 font-bold">•</span>
+      <span class="font-mono font-bold text-xs uppercase tracking-widest px-5">KAWAII</span><span class="px-2 font-bold">•</span>
+      <span class="font-mono font-bold text-xs uppercase tracking-widest px-5">ISOMETRIC</span><span class="px-2 font-bold">•</span>
+    </div>
+  </div>
+
+
+  <!-- ════════════════════════════════════
+       FEATURES
+  ════════════════════════════════════ -->
+  <section id="features" class="py-24 relative">
+    <div class="max-w-6xl mx-auto px-6">
+
+      <!-- Section header -->
+      <div class="relative mb-16">
+        <span class="sec-num">01</span>
+        <div class="relative z-10">
+          <span class="font-mono text-[11px] font-bold uppercase tracking-[0.25em] text-neo-purple border-l-4 border-neo-purple pl-3">What's included</span>
+          <h2 class="font-grotesk font-bold uppercase tracking-tight leading-[0.88] mt-3 text-neo-black"
+              style="font-size: clamp(38px, 5.5vw, 62px);">
+            Everything Claude needs.<br/>Nothing you don't.
+          </h2>
+        </div>
+      </div>
+
+      <!-- 6-card feature grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+
+        <!-- 1. 50+ Styles -->
+        <div class="nb-card-wrap">
+          <div class="nb-card-back" style="background: #a855f7;"></div>
+          <div class="nb-card">
+            <span class="absolute top-5 right-6 font-mono font-bold text-5xl leading-none text-neo-purple opacity-10 select-none">01</span>
+            <div class="w-10 h-10 bg-neo-purple flex items-center justify-center mb-5">
+              <i class="fas fa-palette text-white text-sm"></i>
+            </div>
+            <h3 class="font-grotesk font-bold uppercase text-lg tracking-tight mb-3">50+ Named Styles</h3>
+            <p class="font-grotesk text-gray-500 text-sm leading-relaxed">
+              Bento to Brutalist. Cosmic to Cottagecore. Dashboard to Dot Grid. Every aesthetic has a name Claude understands instantly.
+            </p>
+          </div>
+        </div>
+
+        <!-- 2. Single file -->
+        <div class="nb-card-wrap">
+          <div class="nb-card-back" style="background: #a3e635;"></div>
+          <div class="nb-card">
+            <span class="absolute top-5 right-6 font-mono font-bold text-5xl leading-none text-neo-green opacity-15 select-none">02</span>
+            <div class="w-10 h-10 bg-neo-green flex items-center justify-center mb-5">
+              <i class="fas fa-file-code text-neo-black text-sm"></i>
+            </div>
+            <h3 class="font-grotesk font-bold uppercase text-lg tracking-tight mb-3">One File Drop-In</h3>
+            <p class="font-grotesk text-gray-500 text-sm leading-relaxed">
+              A single <code class="font-mono bg-gray-100 border border-gray-200 px-1.5 text-xs">CLAUDE.md</code> file holds the entire design library. Drop it in any project root or Claude Projects workspace.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3. Complete specs -->
+        <div class="nb-card-wrap">
+          <div class="nb-card-back" style="background: #fb7185;"></div>
+          <div class="nb-card">
+            <span class="absolute top-5 right-6 font-mono font-bold text-5xl leading-none text-neo-pink opacity-15 select-none">03</span>
+            <div class="w-10 h-10 bg-neo-pink flex items-center justify-center mb-5">
+              <i class="fas fa-layer-group text-white text-sm"></i>
+            </div>
+            <h3 class="font-grotesk font-bold uppercase text-lg tracking-tight mb-3">Full Spec Per Style</h3>
+            <p class="font-grotesk text-gray-500 text-sm leading-relaxed">
+              Fonts · Colors · Shadows · Cards · Buttons · Layouts · Nav · Marquee · Footer · Animations. Every detail defined.
+            </p>
+          </div>
+        </div>
+
+        <!-- 4. Zero config -->
+        <div class="nb-card-wrap">
+          <div class="nb-card-back" style="background: #facc15;"></div>
+          <div class="nb-card">
+            <span class="absolute top-5 right-6 font-mono font-bold text-5xl leading-none text-neo-yellow opacity-20 select-none">04</span>
+            <div class="w-10 h-10 bg-neo-yellow flex items-center justify-center mb-5">
+              <i class="fas fa-bolt text-neo-black text-sm"></i>
+            </div>
+            <h3 class="font-grotesk font-bold uppercase text-lg tracking-tight mb-3">Zero Config Output</h3>
+            <p class="font-grotesk text-gray-500 text-sm leading-relaxed">
+              No npm. No build step. No config files. Claude outputs a single self-contained HTML file. Open it in a browser. It works.
+            </p>
+          </div>
+        </div>
+
+        <!-- 5. Restyle existing -->
+        <div class="nb-card-wrap">
+          <div class="nb-card-back" style="background: #60a5fa;"></div>
+          <div class="nb-card">
+            <span class="absolute top-5 right-6 font-mono font-bold text-5xl leading-none text-neo-blue opacity-15 select-none">05</span>
+            <div class="w-10 h-10 bg-neo-blue flex items-center justify-center mb-5">
+              <i class="fas fa-rotate text-white text-sm"></i>
+            </div>
+            <h3 class="font-grotesk font-bold uppercase text-lg tracking-tight mb-3">Restyle Anything</h3>
+            <p class="font-grotesk text-gray-500 text-sm leading-relaxed">
+              Pass an existing HTML file and switch styles in one prompt. All content preserved — only the visual language changes.
+            </p>
+          </div>
+        </div>
+
+        <!-- 6. Dark stat card -->
+        <div class="nb-card-wrap">
+          <div class="nb-card-back" style="background: #a3e635;"></div>
+          <div class="nb-card-dark">
+            <div class="mb-3">
+              <span class="font-grotesk font-bold leading-none text-neo-green" style="font-size: 80px;">50+</span>
+            </div>
+            <h3 class="font-grotesk font-bold uppercase text-lg tracking-tight mb-2 text-white">Styles &amp; Counting</h3>
+            <p class="font-grotesk text-gray-500 text-sm leading-relaxed mb-5">
+              Minimal · Dark · Brutalist · Retro · Artistic · Luxury · Technical · and more.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="font-mono text-[10px] border border-neo-purple  text-neo-purple  px-2 py-1 uppercase tracking-wider">BENTO</span>
+              <span class="font-mono text-[10px] border border-neo-green   text-neo-green   px-2 py-1 uppercase tracking-wider">COSMIC</span>
+              <span class="font-mono text-[10px] border border-neo-pink    text-neo-pink    px-2 py-1 uppercase tracking-wider">PIXEL</span>
+              <span class="font-mono text-[10px] border border-neo-yellow  text-neo-yellow  px-2 py-1 uppercase tracking-wider">SWISS</span>
+              <span class="font-mono text-[10px] border border-neo-blue    text-neo-blue    px-2 py-1 uppercase tracking-wider">GOTHIC</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════
+       STYLE CATALOG — dark panel
+  ════════════════════════════════════ -->
+  <section id="styles" class="py-24 bg-neo-black relative overflow-hidden">
+
+    <!-- Subtle decorative grid overlay -->
+    <div class="absolute inset-0 opacity-5 pointer-events-none"
+         style="background-image: linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px); background-size: 40px 40px;"></div>
+
+    <div class="max-w-6xl mx-auto px-6 relative z-10">
+
+      <div class="mb-12">
+        <span class="font-mono text-[11px] font-bold uppercase tracking-[0.25em] text-neo-yellow border-l-4 border-neo-yellow pl-3">Style Catalog</span>
+        <h2 class="font-grotesk font-bold uppercase tracking-tight leading-[0.88] mt-3 text-white"
+            style="font-size: clamp(38px, 5.5vw, 62px);">
+          One name.<br/><span class="text-neo-green">Infinite looks.</span>
+        </h2>
+        <p class="font-grotesk text-gray-400 text-base mt-4 max-w-xl">
+          Every style below is fully specified — Claude knows exactly which fonts, shadows, and layouts to use.
+        </p>
+      </div>
+
+      <!-- Category groups -->
+      <div class="space-y-6">
+
+        <!-- Minimal & Clean -->
+        <div>
+          <div class="font-mono text-[10px] uppercase tracking-[0.25em] text-neo-yellow mb-3">Minimal &amp; Clean</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="style-pill text-neo-yellow">🍎 <span>Bento</span></span>
+            <span class="style-pill text-neo-yellow">🌿 <span>Soft Modern</span></span>
+            <span class="style-pill text-neo-yellow">❄️ <span>Scandinavian</span></span>
+            <span class="style-pill text-neo-yellow">🏢 <span>Corporate</span></span>
+            <span class="style-pill text-neo-yellow">📐 <span>Swiss</span></span>
+          </div>
+        </div>
+
+        <!-- Dark & Atmospheric -->
+        <div>
+          <div class="font-mono text-[10px] uppercase tracking-[0.25em] text-neo-purple mb-3">Dark &amp; Atmospheric</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="style-pill text-neo-purple">🌌 <span>Dark Cosmic</span></span>
+            <span class="style-pill text-neo-purple">🎬 <span>Dark Action</span></span>
+            <span class="style-pill text-neo-purple">🚀 <span>Dark SaaS</span></span>
+            <span class="style-pill text-neo-purple">🎭 <span>Dark Cinema</span></span>
+            <span class="style-pill text-neo-purple">💾 <span>Dark Mono</span></span>
+            <span class="style-pill text-neo-purple">🌠 <span>Dark Neon</span></span>
+            <span class="style-pill text-neo-purple">🌌 <span>Vaporwave</span></span>
+          </div>
+        </div>
+
+        <!-- Brutalist & Bold -->
+        <div>
+          <div class="font-mono text-[10px] uppercase tracking-[0.25em] text-neo-green mb-3">Brutalist &amp; Bold</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="style-pill text-neo-green">⬛ <span>Pure Brutalist</span></span>
+            <span class="style-pill text-neo-green">⚡ <span>Neobrutalist</span></span>
+            <span class="style-pill text-neo-green">☢️ <span>Acid Brutalist</span></span>
+            <span class="style-pill text-neo-green">🔧 <span>Utility Terminal</span></span>
+            <span class="style-pill text-neo-green">🏗️ <span>Monolith</span></span>
+          </div>
+        </div>
+
+        <!-- Retro & Nostalgic -->
+        <div>
+          <div class="font-mono text-[10px] uppercase tracking-[0.25em] text-neo-pink mb-3">Retro &amp; Nostalgic</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="style-pill text-neo-pink">📺 <span>Retro Terminal</span></span>
+            <span class="style-pill text-neo-pink">🕹️ <span>Pixel</span></span>
+            <span class="style-pill text-neo-pink">🖥️ <span>Y2K</span></span>
+            <span class="style-pill text-neo-pink">🌊 <span>Groovy</span></span>
+            <span class="style-pill text-neo-pink">🎨 <span>Memphis</span></span>
+            <span class="style-pill text-neo-pink">🌴 <span>Tropical</span></span>
+          </div>
+        </div>
+
+        <!-- More rows -->
+        <div>
+          <div class="font-mono text-[10px] uppercase tracking-[0.25em] text-neo-blue mb-3">Artistic &amp; Expressive</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="style-pill text-neo-blue">🎪 <span>Pop Art</span></span>
+            <span class="style-pill text-neo-blue">🍭 <span>Kawaii</span></span>
+            <span class="style-pill text-neo-blue">💥 <span>Manga</span></span>
+            <span class="style-pill text-neo-blue">🌈 <span>Psychedelic</span></span>
+            <span class="style-pill text-neo-blue">🗞️ <span>Zine</span></span>
+            <span class="style-pill text-neo-blue">🔆 <span>Aurora</span></span>
+          </div>
+        </div>
+
+        <div>
+          <div class="font-mono text-[10px] uppercase tracking-[0.25em] text-gray-400 mb-3">Elegant · Technical · Specialty · Energy &amp; Motion</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="style-pill text-gray-400">👑 <span>Luxury</span></span>
+            <span class="style-pill text-gray-400">🌸 <span>Art Deco</span></span>
+            <span class="style-pill text-gray-400">✒️ <span>Japanese</span></span>
+            <span class="style-pill text-gray-400">🔷 <span>Blueprint</span></span>
+            <span class="style-pill text-gray-400">📊 <span>Dashboard</span></span>
+            <span class="style-pill text-gray-400">⚠️ <span>Cyberpunk</span></span>
+            <span class="style-pill text-gray-400">🤖 <span>Sci-Fi HUD</span></span>
+            <span class="style-pill text-gray-400">💎 <span>Glassmorphism</span></span>
+            <span class="style-pill text-gray-400">🏛️ <span>Neumorphism</span></span>
+            <span class="style-pill text-gray-400">📦 <span>Clay</span></span>
+            <span class="style-pill text-gray-400">🖨️ <span>Newspaper</span></span>
+            <span class="style-pill text-gray-400">📖 <span>Longform</span></span>
+            <span class="style-pill text-gray-400">🌸 <span>Organic</span></span>
+            <span class="style-pill text-gray-400">✍️ <span>Handwritten</span></span>
+            <span class="style-pill text-gray-400">🏆 <span>Athletic</span></span>
+            <span class="style-pill text-gray-400">🌍 <span>Grunge</span></span>
+            <span class="style-pill text-gray-400">🔮 <span>Isometric</span></span>
+            <span class="style-pill text-gray-400">🎭 <span>Maximalist</span></span>
+            <span class="style-pill text-gray-400">🔣 <span>Enterprise Editorial</span></span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════
+       HOW TO USE — 3 patterns
+  ════════════════════════════════════ -->
+  <section id="usage" class="py-24 relative">
+    <div class="max-w-6xl mx-auto px-6">
+
+      <div class="relative mb-16">
+        <span class="sec-num">02</span>
+        <div class="relative z-10">
+          <span class="font-mono text-[11px] font-bold uppercase tracking-[0.25em] text-neo-green border-l-4 border-neo-green pl-3">Usage</span>
+          <h2 class="font-grotesk font-bold uppercase tracking-tight leading-[0.88] mt-3 text-neo-black"
+              style="font-size: clamp(38px, 5.5vw, 62px);">
+            Three prompts.<br/>That's it.
+          </h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+
+        <!-- Pattern 1 -->
+        <div class="nb-card-wrap">
+          <div class="nb-card-back" style="background: #a855f7;"></div>
+          <div class="nb-card">
+            <span class="font-mono font-bold text-6xl leading-none text-neo-purple opacity-10 absolute top-3 right-5 select-none">1</span>
+            <div class="font-mono text-[10px] text-neo-purple uppercase tracking-wider font-bold mb-3">Style from scratch</div>
+            <h3 class="font-grotesk font-bold uppercase text-base tracking-tight mb-4">Describe your product inline</h3>
+            <div class="bg-gray-50 border border-gray-200 p-4 font-mono text-xs text-gray-600 leading-relaxed">
+              Read CLAUDE.md and build a landing page using <span class="text-neo-purple font-bold">bento style</span>.<br/><br/>
+              Product: Pinpoint — time tracking for freelancers. Automatic time tracking, invoices, Stripe sync.
+            </div>
+          </div>
+        </div>
+
+        <!-- Pattern 2 -->
+        <div class="nb-card-wrap">
+          <div class="nb-card-back" style="background: #a3e635;"></div>
+          <div class="nb-card">
+            <span class="font-mono font-bold text-6xl leading-none text-neo-green opacity-10 absolute top-3 right-5 select-none">2</span>
+            <div class="font-mono text-[10px] text-neo-green uppercase tracking-wider font-bold mb-3">From README</div>
+            <h3 class="font-grotesk font-bold uppercase text-base tracking-tight mb-4">Pull copy from your README</h3>
+            <div class="bg-gray-50 border border-gray-200 p-4 font-mono text-xs text-gray-600 leading-relaxed">
+              Read CLAUDE.md and README.md. Build a landing page using <span class="text-neo-green font-bold">neobrutalist style</span>. Keep copy tight.
+            </div>
+          </div>
+        </div>
+
+        <!-- Pattern 3 -->
+        <div class="nb-card-wrap">
+          <div class="nb-card-back" style="background: #fb7185;"></div>
+          <div class="nb-card">
+            <span class="font-mono font-bold text-6xl leading-none text-neo-pink opacity-10 absolute top-3 right-5 select-none">3</span>
+            <div class="font-mono text-[10px] text-neo-pink uppercase tracking-wider font-bold mb-3">Restyle existing page</div>
+            <h3 class="font-grotesk font-bold uppercase text-base tracking-tight mb-4">Switch styles in seconds</h3>
+            <div class="bg-gray-50 border border-gray-200 p-4 font-mono text-xs text-gray-600 leading-relaxed">
+              Read CLAUDE.md and landingpage.html. Rebuild using <span class="text-neo-pink font-bold">dark cinema style</span>. Keep all sections and copy.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════
+       CTA
+  ════════════════════════════════════ -->
+  <section class="py-28 bg-neo-black relative overflow-hidden">
+
+    <!-- Corner decorations -->
+    <div class="absolute top-0 right-0 w-72 h-72 border-4 border-neo-yellow opacity-10 -translate-y-1/2 translate-x-1/2 rotate-12 pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 w-56 h-56 border-4 border-neo-purple opacity-15 translate-y-1/2 -translate-x-1/2 -rotate-6 pointer-events-none"></div>
+    <div class="absolute top-1/2 left-1/2 w-32 h-32 border-4 border-neo-pink opacity-10 -translate-x-1/2 -translate-y-1/2 rotate-45 pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto px-6 text-center relative z-10">
+
+      <div class="mb-6">
+        <span class="neo-badge neo-badge-yellow">Free &amp; Open Source — MIT License</span>
+      </div>
+
+      <h2 class="font-grotesk font-bold uppercase tracking-tight leading-[0.88] text-white mb-6"
+          style="font-size: clamp(52px, 10vw, 110px);">
+        Start building<br/><span class="text-neo-green">better</span> UIs.
+      </h2>
+
+      <p class="font-grotesk text-gray-400 text-lg mb-12 max-w-lg mx-auto leading-relaxed">
+        Copy <code class="font-mono text-neo-yellow text-base">CLAUDE.md</code> into your project.
+        Tell Claude which style to use. Ship faster.
+      </p>
+
+      <div class="flex flex-wrap gap-5 justify-center">
+        <a href="#" class="neo-btn bg-neo-green text-neo-black text-lg px-10 py-5">
+          Copy CLAUDE.md <i class="fas fa-arrow-right text-sm ml-1"></i>
+        </a>
+        <a href="#" class="neo-btn neo-btn-white bg-transparent text-white text-lg px-10 py-5">
+          <i class="fab fa-github"></i>Star on GitHub
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════ -->
+  <footer class="bg-neo-black border-t border-white/10 py-10">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 bg-neo-yellow flex items-center justify-center">
+          <span class="font-mono font-bold text-xs text-neo-black leading-none">DS</span>
+        </div>
+        <span class="font-grotesk font-bold uppercase text-white text-sm tracking-tight">Design Styles for Claude</span>
+      </div>
+
+      <p class="font-mono text-[11px] text-gray-600 uppercase tracking-widest">
+        MIT License · Free to use · Free to modify
+      </p>
+
+      <a href="#" class="font-mono text-[11px] text-neo-yellow hover:underline uppercase tracking-widest no-underline">
+        <i class="fab fa-github mr-1.5"></i>GitHub →
+      </a>
+
+    </div>
+  </footer>
+
+</body>
+</html>

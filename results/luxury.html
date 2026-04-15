@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:      #f8f4ef;
+    --surface: #ffffff;
+    --text:    #1c1917;
+    --muted:   #78716c;
+    --gold:    #b8942a;
+    --gold-lt: #d4af6a;
+    --border:  #e5ddd3;
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans:  'Jost', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--gold); color: #fff; }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 0 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+
+  .nav-logo {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 18px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .nav-logo span {
+    display: block;
+    width: 40px; height: 1px;
+    background: var(--gold);
+    margin-top: 3px;
+  }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 40px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-cta {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+    border: 1px solid var(--gold);
+    padding: 10px 28px;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .nav-cta:hover { background: var(--gold); color: #fff; }
+
+  /* ── HERO ── */
+  .hero {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 120px 48px 100px;
+    text-align: center;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 40px;
+    display: flex; align-items: center; justify-content: center; gap: 20px;
+  }
+
+  .hero-eyebrow::before,
+  .hero-eyebrow::after {
+    content: '';
+    width: 40px; height: 1px;
+    background: var(--gold);
+    opacity: 0.6;
+  }
+
+  .hero h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(52px, 7vw, 88px);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: 0.04em;
+    color: var(--text);
+    margin-bottom: 32px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.9;
+    color: var(--muted);
+    max-width: 560px;
+    margin: 0 auto 56px;
+    letter-spacing: 0.02em;
+  }
+
+  .hero-divider {
+    display: flex; align-items: center; justify-content: center; gap: 16px;
+    margin-bottom: 56px;
+  }
+
+  .hero-divider-line { flex: 1; max-width: 80px; height: 1px; background: var(--border); }
+  .hero-divider-diamond {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    transform: rotate(45deg);
+  }
+  .hero-divider-dot {
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  .hero-cta {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--text);
+    text-decoration: none;
+    padding: 18px 56px;
+    transition: background 0.2s;
+  }
+
+  .hero-cta:hover { background: var(--gold); }
+
+  .hero-meta {
+    margin-top: 40px;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    opacity: 0.7;
+  }
+
+  /* ── ORNAMENT DIVIDER ── */
+  .ornament {
+    display: flex; align-items: center; justify-content: center;
+    gap: 12px;
+    padding: 0 48px;
+    margin: 0 auto;
+    max-width: 1080px;
+  }
+
+  .ornament-line { flex: 1; height: 1px; background: var(--border); }
+  .ornament-center {
+    display: flex; align-items: center; gap: 8px;
+    color: var(--gold);
+    font-size: 18px;
+  }
+
+  /* ── STAT STRIP ── */
+  .stats {
+    max-width: 860px;
+    margin: 72px auto;
+    padding: 0 48px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .stat {
+    background: var(--bg);
+    padding: 40px 32px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: var(--font-serif);
+    font-size: 52px;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+
+  .stat-num em { color: var(--gold); font-style: normal; }
+
+  .stat-label {
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 72px;
+    padding: 0 24px;
+  }
+
+  .section-eyebrow {
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  .section-title {
+    font-family: var(--font-serif);
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 300;
+    letter-spacing: 0.06em;
+    line-height: 1.2;
+    color: var(--text);
+  }
+
+  .section-title em { font-style: italic; }
+
+  /* ── FEATURES ── */
+  .features-section {
+    padding: 96px 48px;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 96px;
+  }
+
+  .feature {
+    background: var(--bg);
+    padding: 44px 36px;
+    position: relative;
+    transition: background 0.3s;
+  }
+
+  .feature:hover { background: #fff; }
+  .feature:hover .feature-accent { opacity: 1; }
+
+  .feature-accent {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .feature-num {
+    font-family: var(--font-serif);
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+
+  .feature h3 {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--text);
+    margin-bottom: 14px;
+    line-height: 1.3;
+  }
+
+  .feature p {
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--muted);
+    letter-spacing: 0.01em;
+  }
+
+  /* ── STYLES SHOWCASE ── */
+  .styles-section {
+    background: var(--text);
+    padding: 96px 48px;
+  }
+
+  .styles-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  .styles-section .section-eyebrow { color: var(--gold-lt); }
+  .styles-section .section-title { color: #f8f4ef; }
+
+  .styles-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.08);
+    margin-top: 64px;
+  }
+
+  .style-cell {
+    background: var(--text);
+    padding: 24px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    transition: background 0.2s;
+    cursor: default;
+  }
+
+  .style-cell:hover { background: rgba(255,255,255,0.04); }
+
+  .style-cell-icon {
+    font-size: 18px;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .style-cell-name {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(248,244,239,0.5);
+    line-height: 1.4;
+  }
+
+  /* ── WORKFLOW ── */
+  .workflow-section {
+    padding: 96px 48px;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  .workflow-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 64px;
+    margin-top: 72px;
+  }
+
+  .step {
+    position: relative;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  .step:hover { border-top-color: var(--gold); }
+
+  .step-num {
+    font-family: var(--font-serif);
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-bottom: 20px;
+    font-weight: 400;
+  }
+
+  .step h3 {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 12px;
+    letter-spacing: 0.03em;
+  }
+
+  .step p {
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--muted);
+  }
+
+  .step code {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: 12px;
+    font-family: 'Courier New', monospace;
+    color: var(--gold);
+    background: rgba(184,148,42,0.08);
+    border: 1px solid rgba(184,148,42,0.2);
+    padding: 6px 12px;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    padding: 120px 48px;
+    text-align: center;
+    background: var(--bg);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: 'CLAUDE';
+    position: absolute;
+    font-family: var(--font-serif);
+    font-size: clamp(120px, 20vw, 220px);
+    font-weight: 300;
+    color: rgba(184,148,42,0.04);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    letter-spacing: 0.2em;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  .cta-inner {
+    position: relative; z-index: 1;
+    max-width: 580px;
+    margin: 0 auto;
+  }
+
+  .cta-section .section-eyebrow { margin-bottom: 28px; }
+
+  .cta-title {
+    font-family: var(--font-serif);
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 300;
+    letter-spacing: 0.06em;
+    line-height: 1.15;
+    color: var(--text);
+    margin-bottom: 24px;
+  }
+
+  .cta-title em { font-style: italic; color: var(--gold); }
+
+  .cta-sub {
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.9;
+    color: var(--muted);
+    margin-bottom: 52px;
+    letter-spacing: 0.02em;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--text);
+    text-decoration: none;
+    padding: 20px 64px;
+    transition: background 0.2s;
+  }
+
+  .cta-btn:hover { background: var(--gold); }
+
+  .cta-note {
+    margin-top: 28px;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    opacity: 0.6;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  .footer-logo {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  .footer-copy {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    opacity: 0.5;
+  }
+
+  .footer-links {
+    display: flex; gap: 32px; list-style: none;
+  }
+
+  .footer-links a {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+  }
+
+  .footer-links a:hover { opacity: 1; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+
+    .hero { padding: 80px 24px 72px; }
+
+    .stats {
+      grid-template-columns: 1fr;
+      margin: 48px auto;
+      padding: 0 24px;
+    }
+
+    .features-section,
+    .workflow-section { padding: 64px 24px; }
+
+    .features-grid { grid-template-columns: 1fr; }
+
+    .styles-section { padding: 64px 24px; }
+    .styles-grid { grid-template-columns: repeat(2, 1fr); }
+
+    .workflow-steps { grid-template-columns: 1fr; gap: 40px; }
+
+    .cta-section { padding: 80px 24px; }
+
+    footer {
+      flex-direction: column;
+      gap: 24px;
+      text-align: center;
+      padding: 40px 24px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .styles-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    Claude.md
+    <span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#styles">Styles</a></li>
+    <li><a href="#usage">Usage</a></li>
+  </ul>
+  <a href="#cta" class="nav-cta">Get the File</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">A Design System for Claude</p>
+  <h1>
+    Fifty-Four Styles.<br>
+    One <em>File.</em>
+  </h1>
+  <p class="hero-sub">
+    Drop <code style="font-family: 'Courier New', monospace; font-size: 14px; color: var(--gold);">CLAUDE.md</code> into any project and give Claude a complete visual language — typography, color, components, and animation — for building production-ready frontends instantly.
+  </p>
+
+  <div class="hero-divider">
+    <div class="hero-divider-line"></div>
+    <div class="hero-divider-dot"></div>
+    <div class="hero-divider-diamond"></div>
+    <div class="hero-divider-dot"></div>
+    <div class="hero-divider-line"></div>
+  </div>
+
+  <a href="#cta" class="hero-cta">Copy to Your Project</a>
+  <p class="hero-meta">Single HTML output &nbsp;·&nbsp; No build step &nbsp;·&nbsp; Open in browser</p>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num"><em>54</em></div>
+    <div class="stat-label">Named Design Styles</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">1</div>
+    <div class="stat-label">File to Drop In</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num"><em>∞</em></div>
+    <div class="stat-label">Pages You Can Build</div>
+  </div>
+</div>
+
+<!-- ORNAMENT -->
+<div class="ornament" style="padding: 0 48px; max-width: 1080px; margin: 0 auto;">
+  <div class="ornament-line"></div>
+  <div class="ornament-center">
+    <span style="font-size:10px; letter-spacing: 0.3em; font-weight: 400; color: var(--gold); text-transform: uppercase; font-family: var(--font-sans);">Features</span>
+  </div>
+  <div class="ornament-line"></div>
+</div>
+
+<!-- FEATURES -->
+<section class="features-section" id="features">
+  <div class="section-header">
+    <p class="section-eyebrow">What Each Style Includes</p>
+    <h2 class="section-title">Every specification<br><em>Claude needs to build it right</em></h2>
+  </div>
+
+  <div class="features-grid">
+
+    <div class="feature">
+      <div class="feature-accent"></div>
+      <div class="feature-num">01</div>
+      <h3>Typography System</h3>
+      <p>Font families, weights, sizes, and letter-spacing defined for every text role — display, body, label, and caption.</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-accent"></div>
+      <div class="feature-num">02</div>
+      <h3>Color Palette</h3>
+      <p>All CSS custom properties with exact values. Background surfaces, text hierarchy, accents, and shadow tints.</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-accent"></div>
+      <div class="feature-num">03</div>
+      <h3>Shadow &amp; Depth</h3>
+      <p>Named shadow levels from xs to lg — soft diffuse, hard offset brutalist, glow neon, or neumorphic dual-tone.</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-accent"></div>
+      <div class="feature-num">04</div>
+      <h3>Component Library</h3>
+      <p>Cards, buttons, pills, badges, stat blocks, nav, marquee strips, pricing panels, and footer — all specified.</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-accent"></div>
+      <div class="feature-num">05</div>
+      <h3>Layout Patterns</h3>
+      <p>Grid structures, hero compositions, bento layouts, column flows, and sidebar arrangements for every style.</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-accent"></div>
+      <div class="feature-num">06</div>
+      <h3>Animations &amp; Motion</h3>
+      <p>Keyframe definitions, stagger delays, scroll reveals, hover states, and ambient loops where the style demands them.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- STYLES SHOWCASE -->
+<section class="styles-section" id="styles">
+  <div class="styles-inner">
+    <div class="section-header" style="margin-left: 0; text-align: left;">
+      <p class="section-eyebrow">The Full Catalog</p>
+      <h2 class="section-title" style="color: #f8f4ef;">Fifty-four distinct<br><em>visual languages</em></h2>
+    </div>
+
+    <div class="styles-grid">
+      <div class="style-cell"><span class="style-cell-icon">🍎</span><div class="style-cell-name">Bento</div></div>
+      <div class="style-cell"><span class="style-cell-icon">📦</span><div class="style-cell-name">Clay</div></div>
+      <div class="style-cell"><span class="style-cell-icon">⬛</span><div class="style-cell-name">Pure Brutalist</div></div>
+      <div class="style-cell"><span class="style-cell-icon">⚡</span><div class="style-cell-name">Neobrutalist</div></div>
+      <div class="style-cell"><span class="style-cell-icon">🎪</span><div class="style-cell-name">Pop Art</div></div>
+      <div class="style-cell"><span class="style-cell-icon">🌿</span><div class="style-cell-name">Soft Modern</div></div>
+      <div class="style-cell"><span class="style-cell-icon">🌌</span><div class="style-cell-name">Dark Cosmic</div></div>
+      <div class="style-cell"><span class="style-cell-icon">🎬</span><div class="style-cell-name">Dark Action</div></div>
+      <div class="style-cell"><span class="style-cell-icon">🚀</span><div class="style-cell-name">Dark SaaS</div></div>
+      <div class="style-cell"><span class="style-cell-icon">☢️</span><div class="style-cell-name">Acid Brutalist</div></div>
+      <div class="style-cell"><span class="style-cell-icon">🔣</span><div class="style-cell-name">Enterprise Editorial</div></div>
+      <div class="style-cell"><span class="style-cell-icon">🔧</span><div class="style-cell-name">Utility Terminal</div></div>
+      <div class="style-cell"><span class="style-cell-icon">🎭</span><div class="style-cell-name">Dark Cinema</div></div>
+      <div class="style-cell"><span class="style-cell-icon">💾</span><div class="style-cell-name">Dark Mono</div></div>
+      <div class="style-cell"><span class="style-cell-icon">🔷</span><div class="style-cell-name">Blueprint</div></div>
+      <div class="style-cell"><span class="style-cell-icon">🏗️</span><div class="style-cell-name">Monolith</div></div>
+      <div class="style-cell"><span class="style-cell-icon">🔴</span><div class="style-cell-name">Dot Grid</div></div>
+      <div class="style-cell"><span class="style-cell-icon">🟣</span><div class="style-cell-name">Pink Neo</div></div>
+      <div class="style-cell"><span class="style-cell-icon">💎</span><div class="style-cell-name">Glassmorphism</div></div>
+      <div class="style-cell"><span class="style-cell-icon">🗞️</span><div class="style-cell-name">Newspaper</div></div>
+      <div class="style-cell"><span class="style-cell-icon">📺</span><div class="style-cell-name">Retro Terminal</div></div>
+      <div class="style-cell"><span class="style-cell-icon">🎨</span><div class="style-cell-name">Memphis</div></div>
+      <div class="style-cell"><span class="style-cell-icon">👑</span><div class="style-cell-name">Luxury</div></div>
+      <div class="style-cell"><span class="style-cell-icon">🎵</span><div class="style-cell-name">Skeuomorphic</div></div>
+      <div class="style-cell"><span class="style-cell-icon">🌊</span><div class="style-cell-name">Vaporwave</div></div>
+      <div class="style-cell"><span class="style-cell-icon">📐</span><div class="style-cell-name">Swiss</div></div>
+      <div class="style-cell"><span class="style-cell-icon">🌠</span><div class="style-cell-name">Dark Neon</div></div>
+      <div class="style-cell"><span class="style-cell-icon">🌸</span><div class="style-cell-name">Organic</div></div>
+      <div class="style-cell"><span class="style-cell-icon">🏛️</span><div class="style-cell-name">Neumorphism</div></div>
+      <div class="style-cell"><span class="style-cell-icon">⚠️</span><div class="style-cell-name">Cyberpunk</div></div>
+      <div class="style-cell"><span class="style-cell-icon">🌺</span><div class="style-cell-name">Art Deco</div></div>
+      <div class="style-cell"><span class="style-cell-icon">🔮</span><div class="style-cell-name">Isometric</div></div>
+      <div class="style-cell"><span class="style-cell-icon">🌴</span><div class="style-cell-name">Groovy</div></div>
+      <div class="style-cell"><span class="style-cell-icon">🗞️</span><div class="style-cell-name">Zine</div></div>
+      <div class="style-cell"><span class="style-cell-icon">🤖</span><div class="style-cell-name">Sci-Fi HUD</div></div>
+      <div class="style-cell"><span class="style-cell-icon">🕹️</span><div class="style-cell-name">Pixel</div></div>
+      <div class="style-cell"><span class="style-cell-icon">❄️</span><div class="style-cell-name">Scandinavian</div></div>
+      <div class="style-cell"><span class="style-cell-icon">🌙</span><div class="style-cell-name">Gothic</div></div>
+      <div class="style-cell"><span class="style-cell-icon">✍️</span><div class="style-cell-name">Handwritten</div></div>
+      <div class="style-cell"><span class="style-cell-icon">🔆</span><div class="style-cell-name">Aurora</div></div>
+      <div class="style-cell"><span class="style-cell-icon">🌴</span><div class="style-cell-name">Tropical</div></div>
+      <div class="style-cell"><span class="style-cell-icon">🌍</span><div class="style-cell-name">Grunge</div></div>
+      <div class="style-cell"><span class="style-cell-icon">🖥️</span><div class="style-cell-name">Y2K</div></div>
+      <div class="style-cell"><span class="style-cell-icon">🍭</span><div class="style-cell-name">Kawaii</div></div>
+      <div class="style-cell"><span class="style-cell-icon">💥</span><div class="style-cell-name">Manga</div></div>
+      <div class="style-cell"><span class="style-cell-icon">📊</span><div class="style-cell-name">Dashboard</div></div>
+      <div class="style-cell"><span class="style-cell-icon">🎭</span><div class="style-cell-name">Maximalist</div></div>
+      <div class="style-cell"><span class="style-cell-icon">🏢</span><div class="style-cell-name">Corporate</div></div>
+      <div class="style-cell"><span class="style-cell-icon">🌈</span><div class="style-cell-name">Psychedelic</div></div>
+      <div class="style-cell"><span class="style-cell-icon">🏆</span><div class="style-cell-name">Athletic</div></div>
+      <div class="style-cell"><span class="style-cell-icon">🌺</span><div class="style-cell-name">Cottagecore</div></div>
+      <div class="style-cell"><span class="style-cell-icon">✒️</span><div class="style-cell-name">Japanese</div></div>
+      <div class="style-cell"><span class="style-cell-icon">📖</span><div class="style-cell-name">Longform</div></div>
+      <div class="style-cell"><span class="style-cell-icon">🌸</span><div class="style-cell-name">Y2K</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKFLOW -->
+<section class="workflow-section" id="usage">
+  <div class="section-header" style="margin: 0 auto 72px;">
+    <p class="section-eyebrow">How to Use It</p>
+    <h2 class="section-title">Three steps<br><em>to a finished page</em></h2>
+  </div>
+
+  <div class="workflow-steps">
+    <div class="step">
+      <div class="step-num">Step I</div>
+      <h3>Drop the File</h3>
+      <p>Copy <code>CLAUDE.md</code> into your project root. Or reference it once via Claude Projects — every conversation inherits the full style catalog.</p>
+      <code>cp CLAUDE.md ./your-project/</code>
+    </div>
+
+    <div class="step">
+      <div class="step-num">Step II</div>
+      <h3>Name a Style</h3>
+      <p>Tell Claude your product and pick a style from the catalog. Describe features inline, point to your README, or pass an existing page to restyle.</p>
+      <code>"Build using dark cosmic style"</code>
+    </div>
+
+    <div class="step">
+      <div class="step-num">Step III</div>
+      <h3>Open the Output</h3>
+      <p>Claude returns a single self-contained HTML file. Tailwind, Google Fonts, and Font Awesome included via CDN. No build step. Just open it.</p>
+      <code>open landing.html</code>
+    </div>
+  </div>
+</section>
+
+<!-- ORNAMENT -->
+<div class="ornament" style="padding: 0 48px; max-width: 1080px; margin: 0 auto;">
+  <div class="ornament-line"></div>
+  <div class="ornament-center">
+    <span style="color: var(--gold); font-size: 16px;">✦</span>
+  </div>
+  <div class="ornament-line"></div>
+</div>
+
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <div class="cta-inner">
+    <p class="section-eyebrow">Begin</p>
+    <h2 class="cta-title">Your next page,<br><em>in any style.</em></h2>
+    <p class="cta-sub">
+      One file. Fifty-four styles. Production-ready HTML in a single output. No configuration, no dependencies, no build step.
+    </p>
+    <a href="https://github.com" class="cta-btn">Copy CLAUDE.md to Your Project</a>
+    <p class="cta-note">Free &nbsp;·&nbsp; Open source &nbsp;·&nbsp; Works with Claude Projects</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Claude.md</div>
+  <ul class="footer-links">
+    <li><a href="#">GitHub</a></li>
+    <li><a href="#">Styles</a></li>
+    <li><a href="#">Docs</a></li>
+  </ul>
+  <p class="footer-copy">&copy; 2026</p>
+</footer>
+
+</body>
+</html>

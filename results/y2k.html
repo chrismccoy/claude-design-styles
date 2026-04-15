@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Design Styles — CLAUDE.md</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #008080;
+    font-family: 'MS Sans Serif', system-ui, -apple-system, sans-serif;
+    font-size: 12px;
+    color: #000;
+    min-height: 100vh;
+    padding: 8px;
+    cursor: default;
+  }
+
+  /* ─── Bevel system ─── */
+  .win-raised {
+    background: #d4d0c8;
+    border-top: 2px solid #ffffff;
+    border-left: 2px solid #ffffff;
+    border-right: 2px solid #808080;
+    border-bottom: 2px solid #808080;
+  }
+  .win-sunken {
+    background: #ffffff;
+    border-top: 2px solid #808080;
+    border-left: 2px solid #808080;
+    border-right: 2px solid #ffffff;
+    border-bottom: 2px solid #ffffff;
+  }
+  .win-window {
+    border: 2px solid #000;
+    outline: 2px solid #dfdfdf;
+  }
+
+  /* ─── Title bar ─── */
+  .win-titlebar {
+    background: linear-gradient(to right, #000080, #1084d0);
+    color: #fff;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 3px 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+    gap: 4px;
+  }
+  .titlebar-left {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .titlebar-icon {
+    width: 16px;
+    height: 16px;
+    background: #d4d0c8;
+    border: 1px solid #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+  }
+  .titlebar-btns {
+    display: flex;
+    gap: 2px;
+  }
+  .win-titlebar-btn {
+    width: 16px;
+    height: 14px;
+    background: #d4d0c8;
+    border-top: 1px solid #fff;
+    border-left: 1px solid #fff;
+    border-right: 1px solid #808080;
+    border-bottom: 1px solid #808080;
+    font-size: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-weight: 700;
+    color: #000;
+    line-height: 1;
+  }
+  .win-titlebar-btn:active {
+    border-top: 1px solid #808080;
+    border-left: 1px solid #808080;
+    border-right: 1px solid #fff;
+    border-bottom: 1px solid #fff;
+  }
+
+  /* ─── Buttons ─── */
+  .win-btn {
+    background: #d4d0c8;
+    border-top: 2px solid #fff;
+    border-left: 2px solid #fff;
+    border-right: 2px solid #808080;
+    border-bottom: 2px solid #808080;
+    padding: 4px 16px;
+    font-size: 12px;
+    font-family: inherit;
+    min-width: 80px;
+    cursor: pointer;
+    font-weight: 400;
+    color: #000;
+  }
+  .win-btn:active {
+    border-top: 2px solid #808080;
+    border-left: 2px solid #808080;
+    border-right: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+  }
+  .win-btn-default {
+    outline: 2px solid #000;
+    outline-offset: -4px;
+    font-weight: 700;
+  }
+
+  /* ─── Progress bar ─── */
+  .progress-track {
+    height: 16px;
+    background: #fff;
+    border-top: 2px solid #808080;
+    border-left: 2px solid #808080;
+    border-right: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+    overflow: hidden;
+    position: relative;
+  }
+  .progress-fill {
+    height: 100%;
+    background: #000080;
+    width: 0;
+    animation: loadprog 2.5s ease forwards 0.5s;
+  }
+  @keyframes loadprog {
+    0%   { width: 0; }
+    20%  { width: 18%; }
+    45%  { width: 42%; }
+    60%  { width: 61%; }
+    80%  { width: 79%; }
+    100% { width: 100%; }
+  }
+
+  /* ─── Taskbar ─── */
+  .taskbar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    height: 32px;
+    background: #d4d0c8;
+    border-top: 2px solid #fff;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 4px;
+    z-index: 100;
+  }
+  .start-btn {
+    background: #d4d0c8;
+    border-top: 2px solid #fff;
+    border-left: 2px solid #fff;
+    border-right: 2px solid #808080;
+    border-bottom: 2px solid #808080;
+    padding: 2px 10px;
+    font-weight: 700;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    font-family: inherit;
+    color: #000;
+  }
+  .start-btn:active {
+    border-top: 2px solid #808080;
+    border-left: 2px solid #808080;
+    border-right: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+  }
+  .taskbar-win {
+    background: #d4d0c8;
+    border-top: 2px solid #808080;
+    border-left: 2px solid #808080;
+    border-right: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+    padding: 2px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    color: #000;
+    min-width: 120px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .taskbar-clock {
+    margin-left: auto;
+    background: #d4d0c8;
+    border-top: 2px solid #808080;
+    border-left: 2px solid #808080;
+    border-right: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+    padding: 2px 10px;
+    font-size: 11px;
+    font-family: inherit;
+  }
+
+  /* ─── Windows ─── */
+  .desktop {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 960px;
+    margin: 0 auto;
+    padding-bottom: 40px;
+  }
+
+  .window {
+    background: #d4d0c8;
+    border: 2px solid #000;
+    outline: 2px solid #dfdfdf;
+  }
+  .window-body {
+    padding: 12px;
+  }
+
+  /* ─── Menu bar ─── */
+  .menubar {
+    background: #d4d0c8;
+    border-bottom: 1px solid #808080;
+    padding: 2px 4px;
+    display: flex;
+    gap: 0;
+  }
+  .menu-item {
+    padding: 2px 8px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .menu-item:hover {
+    background: #000080;
+    color: #fff;
+  }
+
+  /* ─── Horizontal rule ─── */
+  .win-hr {
+    border: none;
+    border-top: 1px solid #808080;
+    border-bottom: 1px solid #fff;
+    margin: 8px 0;
+  }
+
+  /* ─── Style grid ─── */
+  .style-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: #808080;
+    border: 1px solid #808080;
+  }
+  .style-cell {
+    background: #d4d0c8;
+    padding: 8px;
+    border-top: 1px solid #fff;
+    border-left: 1px solid #fff;
+    border-right: 1px solid #808080;
+    border-bottom: 1px solid #808080;
+    cursor: pointer;
+    transition: none;
+  }
+  .style-cell:hover {
+    background: #000080;
+    color: #fff;
+  }
+  .style-cell:hover .style-emoji {
+    filter: none;
+  }
+  .style-cell:active {
+    border-top: 1px solid #808080;
+    border-left: 1px solid #808080;
+    border-right: 1px solid #fff;
+    border-bottom: 1px solid #fff;
+    background: #000080;
+    color: #fff;
+  }
+  .style-emoji {
+    font-size: 20px;
+    display: block;
+    margin-bottom: 3px;
+  }
+  .style-name {
+    font-weight: 700;
+    font-size: 11px;
+    display: block;
+  }
+  .style-desc {
+    font-size: 10px;
+    color: #444;
+    display: block;
+    margin-top: 2px;
+    line-height: 1.3;
+  }
+  .style-cell:hover .style-desc {
+    color: #ccc;
+  }
+
+  /* ─── Feature rows ─── */
+  .feature-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 6px 0;
+    border-bottom: 1px solid #d4d0c8;
+  }
+  .feature-row:last-child {
+    border-bottom: none;
+  }
+  .feature-icon {
+    width: 24px;
+    height: 24px;
+    background: #000080;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ─── About text ─── */
+  .about-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  /* ─── Stat chips ─── */
+  .stat-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .stat-chip {
+    background: #fff;
+    border-top: 2px solid #808080;
+    border-left: 2px solid #808080;
+    border-right: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+    padding: 6px 12px;
+    text-align: center;
+    flex: 1;
+    min-width: 80px;
+  }
+  .stat-num {
+    font-size: 20px;
+    font-weight: 700;
+    color: #000080;
+    display: block;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 10px;
+    color: #444;
+    display: block;
+    margin-top: 2px;
+  }
+
+  /* ─── Scrollable list ─── */
+  .win-listbox {
+    background: #fff;
+    border-top: 2px solid #808080;
+    border-left: 2px solid #808080;
+    border-right: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+    padding: 4px;
+    height: 120px;
+    overflow-y: auto;
+    font-size: 11px;
+    line-height: 1.8;
+  }
+  .win-listbox::-webkit-scrollbar { width: 16px; }
+  .win-listbox::-webkit-scrollbar-track {
+    background: #d4d0c8;
+    border-left: 1px solid #808080;
+  }
+  .win-listbox::-webkit-scrollbar-thumb {
+    background: #d4d0c8;
+    border-top: 1px solid #fff;
+    border-left: 1px solid #fff;
+    border-right: 1px solid #808080;
+    border-bottom: 1px solid #808080;
+  }
+  .list-item { padding: 1px 4px; cursor: default; }
+  .list-item:hover { background: #000080; color: #fff; }
+
+  /* ─── Tab bar ─── */
+  .tabbar {
+    display: flex;
+    gap: 2px;
+    border-bottom: 2px solid #808080;
+    padding: 0 8px;
+    margin-bottom: -2px;
+    position: relative;
+    z-index: 1;
+  }
+  .tab {
+    background: #d4d0c8;
+    border-top: 2px solid #fff;
+    border-left: 2px solid #fff;
+    border-right: 2px solid #808080;
+    border-bottom: none;
+    padding: 3px 12px;
+    font-size: 11px;
+    cursor: pointer;
+    margin-bottom: -2px;
+    font-family: inherit;
+    font-weight: 400;
+  }
+  .tab.active {
+    background: #d4d0c8;
+    border-bottom: 2px solid #d4d0c8;
+    font-weight: 700;
+    z-index: 2;
+  }
+  .tab-content {
+    border-top: 2px solid #808080;
+    padding: 10px;
+    background: #d4d0c8;
+  }
+
+  /* ─── Tooltip-style badge ─── */
+  .badge {
+    display: inline-block;
+    background: #000080;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 1px 5px;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+
+  /* ─── CTA dialog ─── */
+  .cta-dialog {
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  .dialog-content {
+    padding: 20px;
+    text-align: center;
+    background: #d4d0c8;
+  }
+  .dialog-icon {
+    font-size: 48px;
+    margin-bottom: 10px;
+  }
+  .dialog-btns {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  /* ─── Desktop icons ─── */
+  .desktop-icons {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .desk-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 64px;
+    cursor: pointer;
+    padding: 4px;
+    gap: 4px;
+  }
+  .desk-icon:hover .icon-label {
+    background: #000080;
+    color: #fff;
+    outline: 1px dotted #fff;
+    outline-offset: 1px;
+  }
+  .desk-icon-img {
+    font-size: 32px;
+    line-height: 1;
+  }
+  .icon-label {
+    font-size: 11px;
+    text-align: center;
+    color: #fff;
+    text-shadow: 1px 1px 0 #000;
+    word-break: break-word;
+    padding: 1px 2px;
+    background: transparent;
+    line-height: 1.2;
+  }
+
+  /* ─── Blinking cursor ─── */
+  .blink {
+    animation: blink 1s step-end infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  /* ─── Responsive ─── */
+  @media (max-width: 700px) {
+    .style-grid { grid-template-columns: repeat(2, 1fr); }
+    .about-body { grid-template-columns: 1fr; }
+    .stat-row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Desktop Icons -->
+<div class="desktop-icons">
+  <div class="desk-icon">
+    <div class="desk-icon-img">🖥️</div>
+    <div class="icon-label">My Computer</div>
+  </div>
+  <div class="desk-icon">
+    <div class="desk-icon-img">🗂️</div>
+    <div class="icon-label">CLAUDE.md</div>
+  </div>
+  <div class="desk-icon">
+    <div class="desk-icon-img">🌐</div>
+    <div class="icon-label">Internet Explorer</div>
+  </div>
+  <div class="desk-icon">
+    <div class="desk-icon-img">🗑️</div>
+    <div class="icon-label">Recycle Bin</div>
+  </div>
+</div>
+
+<div class="desktop">
+
+  <!-- ═══ HERO WINDOW ═══ -->
+  <div class="window">
+    <div class="win-titlebar">
+      <div class="titlebar-left">
+        <div class="titlebar-icon">🎨</div>
+        <span>Claude Design Styles — CLAUDE.md v1.0</span>
+      </div>
+      <div class="titlebar-btns">
+        <div class="win-titlebar-btn">_</div>
+        <div class="win-titlebar-btn">□</div>
+        <div class="win-titlebar-btn">✕</div>
+      </div>
+    </div>
+    <div class="menubar">
+      <div class="menu-item">File</div>
+      <div class="menu-item">Edit</div>
+      <div class="menu-item">View</div>
+      <div class="menu-item">Help</div>
+    </div>
+    <div class="window-body">
+      <div style="display:flex; gap:16px; align-items:flex-start;">
+        <div style="flex:1;">
+          <div style="font-size:28px; font-weight:700; line-height:1.1; margin-bottom:6px;">
+            50+ Design Styles.<br>One Drop-In File.
+          </div>
+          <div style="font-size:13px; color:#333; margin-bottom:14px; line-height:1.6;">
+            Drop <code style="background:#fff; border:1px solid #808080; padding:0 4px;">CLAUDE.md</code> into any project and give Claude a complete visual language — fonts, colors, layouts, components, and animations — for building production-ready landing pages instantly.
+          </div>
+          <div class="stat-row" style="margin-bottom:14px;">
+            <div class="stat-chip">
+              <span class="stat-num">50+</span>
+              <span class="stat-label">Named Styles</span>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-num">1</span>
+              <span class="stat-label">File to Copy</span>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-num">0</span>
+              <span class="stat-label">Build Steps</span>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-num">∞</span>
+              <span class="stat-label">Possibilities</span>
+            </div>
+          </div>
+          <!-- Loading bar -->
+          <div style="font-size:11px; margin-bottom:4px; color:#444;">Loading awesome designs…</div>
+          <div class="progress-track">
+            <div class="progress-fill"></div>
+          </div>
+        </div>
+        <div style="width:180px; flex-shrink:0;">
+          <div class="win-sunken" style="padding:12px; text-align:center; font-size:11px; line-height:1.8;">
+            <div style="font-size:40px; margin-bottom:6px;">📁</div>
+            <div style="font-weight:700; margin-bottom:4px;">CLAUDE.md</div>
+            <div style="color:#444;">Type: Markdown File</div>
+            <div style="color:#444;">Size: ~120 KB</div>
+            <div style="color:#444;">Modified: Today</div>
+            <hr class="win-hr">
+            <div style="color:#000080; font-weight:700;">Ready to use!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ HOW IT WORKS WINDOW ═══ -->
+  <div class="window">
+    <div class="win-titlebar">
+      <div class="titlebar-left">
+        <div class="titlebar-icon">❓</div>
+        <span>How to Use — Setup Wizard</span>
+      </div>
+      <div class="titlebar-btns">
+        <div class="win-titlebar-btn">_</div>
+        <div class="win-titlebar-btn">□</div>
+        <div class="win-titlebar-btn">✕</div>
+      </div>
+    </div>
+    <div class="window-body">
+      <div class="tabbar">
+        <button class="tab active" onclick="switchTab(this,'tab1')">Step 1: Install</button>
+        <button class="tab" onclick="switchTab(this,'tab2')">Step 2: Prompt</button>
+        <button class="tab" onclick="switchTab(this,'tab3')">Step 3: Deploy</button>
+      </div>
+      <div class="tab-content">
+        <div id="tab1">
+          <div style="display:flex; gap:12px; align-items:center;">
+            <div style="font-size:32px;">📋</div>
+            <div>
+              <div style="font-weight:700; margin-bottom:4px;">Copy CLAUDE.md to your project root</div>
+              <div style="font-size:11px; color:#444; line-height:1.6;">Place the file in your project directory, or reference it via Claude Projects. Claude will automatically detect and read the style definitions.</div>
+              <div class="win-sunken" style="padding:6px 10px; margin-top:8px; font-size:11px; font-family:monospace; color:#000080;">
+                cp CLAUDE.md /your-project/<span class="blink">█</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="tab2" style="display:none;">
+          <div style="display:flex; gap:12px; align-items:center;">
+            <div style="font-size:32px;">💬</div>
+            <div>
+              <div style="font-weight:700; margin-bottom:4px;">Ask Claude to build with a named style</div>
+              <div style="font-size:11px; color:#444; line-height:1.6;">Specify your product details and pick any style from the catalog. Claude handles typography, colors, components, and animations.</div>
+              <div class="win-sunken" style="padding:6px 10px; margin-top:8px; font-size:11px; font-family:monospace; color:#000080;">
+                "Read CLAUDE.md and build a landing page<br>using neobrutalist style. Product: Pinpoint…"
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="tab3" style="display:none;">
+          <div style="display:flex; gap:12px; align-items:center;">
+            <div style="font-size:32px;">🚀</div>
+            <div>
+              <div style="font-weight:700; margin-bottom:4px;">Get a single self-contained HTML file</div>
+              <div style="font-size:11px; color:#444; line-height:1.6;">No build step. No dependencies to install. Open in any browser and it works — inline CSS, Tailwind CDN, Google Fonts, and Font Awesome all included.</div>
+              <div class="win-sunken" style="padding:6px 10px; margin-top:8px; font-size:11px; font-family:monospace; color:#006400;">
+                ✓ landing-page.html — 1 file, opens immediately
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ FEATURES WINDOW ═══ -->
+  <div class="window">
+    <div class="win-titlebar">
+      <div class="titlebar-left">
+        <div class="titlebar-icon">⭐</div>
+        <span>Features — Properties</span>
+      </div>
+      <div class="titlebar-btns">
+        <div class="win-titlebar-btn">_</div>
+        <div class="win-titlebar-btn">□</div>
+        <div class="win-titlebar-btn">✕</div>
+      </div>
+    </div>
+    <div class="window-body">
+      <div class="about-body">
+        <div>
+          <div class="feature-row">
+            <div class="feature-icon">🔤</div>
+            <div>
+              <div style="font-weight:700;">Complete Style Specs</div>
+              <div style="font-size:11px; color:#444; margin-top:2px;">Every style includes typography, color palettes, shadow systems, card variants, button states, and layout patterns.</div>
+            </div>
+          </div>
+          <div class="feature-row">
+            <div class="feature-icon">📦</div>
+            <div>
+              <div style="font-weight:700;">Zero Build Step</div>
+              <div style="font-size:11px; color:#444; margin-top:2px;">Output is a single HTML file with inline CSS, Tailwind CDN, Google Fonts, and Font Awesome. Open and done.</div>
+            </div>
+          </div>
+          <div class="feature-row">
+            <div class="feature-icon">🔄</div>
+            <div>
+              <div style="font-weight:700;">Restyle Any Page</div>
+              <div style="font-size:11px; color:#444; margin-top:2px;">Pass in an existing HTML file and Claude rebuilds it in any new style — all copy and structure preserved.</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="feature-row">
+            <div class="feature-icon">📖</div>
+            <div>
+              <div style="font-weight:700;">README Auto-Extract</div>
+              <div style="font-size:11px; color:#444; margin-top:2px;">Point Claude at your README.md and it pulls product name, features, and copy automatically. No writing needed.</div>
+            </div>
+          </div>
+          <div class="feature-row">
+            <div class="feature-icon">🎨</div>
+            <div>
+              <div style="font-weight:700;">50+ Distinct Styles</div>
+              <div style="font-size:11px; color:#444; margin-top:2px;">From Bento to Vaporwave, Corporate to Kawaii — a named style for every brand, mood, and aesthetic direction.</div>
+            </div>
+          </div>
+          <div class="feature-row">
+            <div class="feature-icon">✨</div>
+            <div>
+              <div style="font-weight:700;">Animations Included</div>
+              <div style="font-size:11px; color:#444; margin-top:2px;">Stagger reveals, hover effects, scroll animations, and keyframes — all defined per-style, ready to use.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ STYLE CATALOG WINDOW ═══ -->
+  <div class="window">
+    <div class="win-titlebar">
+      <div class="titlebar-left">
+        <div class="titlebar-icon">🗃️</div>
+        <span>Style Catalog — All Items (54)</span>
+      </div>
+      <div class="titlebar-btns">
+        <div class="win-titlebar-btn">_</div>
+        <div class="win-titlebar-btn">□</div>
+        <div class="win-titlebar-btn">✕</div>
+      </div>
+    </div>
+    <div class="menubar">
+      <div class="menu-item">View</div>
+      <div class="menu-item">Sort By</div>
+      <div class="menu-item">Filter</div>
+    </div>
+    <div class="window-body" style="padding:6px;">
+      <div style="font-size:10px; color:#444; margin-bottom:6px; padding:0 4px;">
+        54 objects &nbsp;|&nbsp; Double-click any style to apply
+      </div>
+      <div class="style-grid">
+        <div class="style-cell"><span class="style-emoji">🍎</span><span class="style-name">Bento</span><span class="style-desc">Apple/macOS grid</span></div>
+        <div class="style-cell"><span class="style-emoji">🌿</span><span class="style-name">Soft Modern</span><span class="style-desc">Blurred orb accents</span></div>
+        <div class="style-cell"><span class="style-emoji">❄️</span><span class="style-name">Scandinavian</span><span class="style-desc">Hygge minimalism</span></div>
+        <div class="style-cell"><span class="style-emoji">🏢</span><span class="style-name">Corporate</span><span class="style-desc">B2B trust blues</span></div>
+        <div class="style-cell"><span class="style-emoji">📐</span><span class="style-name">Swiss</span><span class="style-desc">Helvetica grid, B&amp;W</span></div>
+        <div class="style-cell"><span class="style-emoji">🌌</span><span class="style-name">Dark Cosmic</span><span class="style-desc">Glassmorphism SaaS</span></div>
+        <div class="style-cell"><span class="style-emoji">🎬</span><span class="style-name">Dark Action</span><span class="style-desc">Gold, cinematic</span></div>
+        <div class="style-cell"><span class="style-emoji">🚀</span><span class="style-name">Dark SaaS</span><span class="style-desc">Sky blue, stagger</span></div>
+        <div class="style-cell"><span class="style-emoji">🎭</span><span class="style-name">Dark Cinema</span><span class="style-desc">Red glow, Bebas</span></div>
+        <div class="style-cell"><span class="style-emoji">💾</span><span class="style-name">Dark Mono</span><span class="style-desc">Cyan + pink mono</span></div>
+        <div class="style-cell"><span class="style-emoji">🌠</span><span class="style-name">Dark Neon</span><span class="style-desc">Vivid neon bloom</span></div>
+        <div class="style-cell"><span class="style-emoji">🌌</span><span class="style-name">Vaporwave</span><span class="style-desc">Retro grid, synth</span></div>
+        <div class="style-cell"><span class="style-emoji">⬛</span><span class="style-name">Pure Brutalist</span><span class="style-desc">Monochrome only</span></div>
+        <div class="style-cell"><span class="style-emoji">⚡</span><span class="style-name">Neobrutalist</span><span class="style-desc">Hard shadows + neon</span></div>
+        <div class="style-cell"><span class="style-emoji">☢️</span><span class="style-name">Acid Brutalist</span><span class="style-desc">Acid yellow + red</span></div>
+        <div class="style-cell"><span class="style-emoji">🔧</span><span class="style-name">Utility Terminal</span><span class="style-desc">1px borders, mono</span></div>
+        <div class="style-cell"><span class="style-emoji">🏗️</span><span class="style-name">Monolith</span><span class="style-desc">Navy shadows, mono</span></div>
+        <div class="style-cell"><span class="style-emoji">📺</span><span class="style-name">Retro Terminal</span><span class="style-desc">CRT phosphor glow</span></div>
+        <div class="style-cell"><span class="style-emoji">🕹️</span><span class="style-name">Pixel</span><span class="style-desc">8-bit game UI</span></div>
+        <div class="style-cell"><span class="style-emoji">🖥️</span><span class="style-name">Y2K</span><span class="style-desc">Windows 95 bevel</span></div>
+        <div class="style-cell"><span class="style-emoji">🌊</span><span class="style-name">Groovy</span><span class="style-desc">70s swirls, retro</span></div>
+        <div class="style-cell"><span class="style-emoji">🎨</span><span class="style-name">Memphis</span><span class="style-desc">80s/90s geometric</span></div>
+        <div class="style-cell"><span class="style-emoji">🌴</span><span class="style-name">Tropical</span><span class="style-desc">Coral, Miami vibes</span></div>
+        <div class="style-cell"><span class="style-emoji">🎪</span><span class="style-name">Pop Art</span><span class="style-desc">Cyan/pink/yellow</span></div>
+        <div class="style-cell"><span class="style-emoji">🍭</span><span class="style-name">Kawaii</span><span class="style-desc">Super cute pastel</span></div>
+        <div class="style-cell"><span class="style-emoji">💥</span><span class="style-name">Manga</span><span class="style-desc">Speed lines, ink</span></div>
+        <div class="style-cell"><span class="style-emoji">🌈</span><span class="style-name">Psychedelic</span><span class="style-desc">Melting rainbow</span></div>
+        <div class="style-cell"><span class="style-emoji">🗞️</span><span class="style-name">Zine</span><span class="style-desc">DIY photocopy</span></div>
+        <div class="style-cell"><span class="style-emoji">🔆</span><span class="style-name">Aurora</span><span class="style-desc">Silk gradients</span></div>
+        <div class="style-cell"><span class="style-emoji">👑</span><span class="style-name">Luxury</span><span class="style-desc">Gold, generous space</span></div>
+        <div class="style-cell"><span class="style-emoji">🌸</span><span class="style-name">Art Deco</span><span class="style-desc">1920s glamour</span></div>
+        <div class="style-cell"><span class="style-emoji">🌺</span><span class="style-name">Cottagecore</span><span class="style-desc">Floral, watercolor</span></div>
+        <div class="style-cell"><span class="style-emoji">🌙</span><span class="style-name">Gothic</span><span class="style-desc">Dark, ornate serif</span></div>
+        <div class="style-cell"><span class="style-emoji">✒️</span><span class="style-name">Japanese</span><span class="style-desc">Wabi-sabi, ink</span></div>
+        <div class="style-cell"><span class="style-emoji">🔷</span><span class="style-name">Blueprint</span><span class="style-desc">Technical drawing</span></div>
+        <div class="style-cell"><span class="style-emoji">🔴</span><span class="style-name">Dot Grid</span><span class="style-desc">Hot pink, Archivo</span></div>
+        <div class="style-cell"><span class="style-emoji">🟣</span><span class="style-name">Pink Neo</span><span class="style-desc">Hot pink dotted bg</span></div>
+        <div class="style-cell"><span class="style-emoji">📊</span><span class="style-name">Dashboard</span><span class="style-desc">Charts, metrics</span></div>
+        <div class="style-cell"><span class="style-emoji">🤖</span><span class="style-name">Sci-Fi HUD</span><span class="style-desc">HUD brackets, radar</span></div>
+        <div class="style-cell"><span class="style-emoji">⚠️</span><span class="style-name">Cyberpunk</span><span class="style-desc">Warning stripes</span></div>
+        <div class="style-cell"><span class="style-emoji">💎</span><span class="style-name">Glassmorphism</span><span class="style-desc">Frosted glass mesh</span></div>
+        <div class="style-cell"><span class="style-emoji">🏛️</span><span class="style-name">Neumorphism</span><span class="style-desc">Soft extruded UI</span></div>
+        <div class="style-cell"><span class="style-emoji">📦</span><span class="style-name">Clay</span><span class="style-desc">Chunky 3D depth</span></div>
+        <div class="style-cell"><span class="style-emoji">🖨️</span><span class="style-name">Newspaper</span><span class="style-desc">Ink on newsprint</span></div>
+        <div class="style-cell"><span class="style-emoji">📖</span><span class="style-name">Longform</span><span class="style-desc">Magazine editorial</span></div>
+        <div class="style-cell"><span class="style-emoji">🎵</span><span class="style-name">Skeuomorphic</span><span class="style-desc">Physical textures</span></div>
+        <div class="style-cell"><span class="style-emoji">🌸</span><span class="style-name">Organic</span><span class="style-desc">Earthy, natural</span></div>
+        <div class="style-cell"><span class="style-emoji">✍️</span><span class="style-name">Handwritten</span><span class="style-desc">Sketch, pencil lines</span></div>
+        <div class="style-cell"><span class="style-emoji">🏆</span><span class="style-name">Athletic</span><span class="style-desc">Diagonal cuts, sport</span></div>
+        <div class="style-cell"><span class="style-emoji">🌍</span><span class="style-name">Grunge</span><span class="style-desc">Distressed, worn</span></div>
+        <div class="style-cell"><span class="style-emoji">🔮</span><span class="style-name">Isometric</span><span class="style-desc">3D flat grid</span></div>
+        <div class="style-cell"><span class="style-emoji">🎭</span><span class="style-name">Maximalist</span><span class="style-desc">Pattern on pattern</span></div>
+        <div class="style-cell"><span class="style-emoji">🔣</span><span class="style-name">Enterprise</span><span class="style-desc">Alternating sections</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ STYLE SPEC CONTENTS (scrollable list) ═══ -->
+  <div class="window">
+    <div class="win-titlebar">
+      <div class="titlebar-left">
+        <div class="titlebar-icon">📄</div>
+        <span>Style Spec Contents — What Each Definition Includes</span>
+      </div>
+      <div class="titlebar-btns">
+        <div class="win-titlebar-btn">_</div>
+        <div class="win-titlebar-btn">□</div>
+        <div class="win-titlebar-btn">✕</div>
+      </div>
+    </div>
+    <div class="window-body">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+        <div>
+          <div style="font-weight:700; margin-bottom:6px;">Each style spec includes:</div>
+          <div class="win-listbox">
+            <div class="list-item">🔤 Typography — fonts, weights, sizes, spacing</div>
+            <div class="list-item">🎨 Color palette — all CSS custom properties</div>
+            <div class="list-item">🪞 Shadow system — named levels for components</div>
+            <div class="list-item">🃏 Card variants — bg, border, hover states</div>
+            <div class="list-item">🔘 Button variants — primary, secondary, ghost</div>
+            <div class="list-item">📐 Layout patterns — grid structures, hero flows</div>
+            <div class="list-item">🧩 Components — pills, badges, nav, marquee</div>
+            <div class="list-item">✨ Animations — transitions, keyframes, scroll</div>
+            <div class="list-item">⚙️ Implementation notes — CDN links, CSS tricks</div>
+          </div>
+        </div>
+        <div>
+          <div style="font-weight:700; margin-bottom:6px;">Output always contains:</div>
+          <div class="win-listbox">
+            <div class="list-item">📄 Single self-contained .html file</div>
+            <div class="list-item">🎨 Inline CSS — no external stylesheet needed</div>
+            <div class="list-item">💨 Tailwind CSS via CDN</div>
+            <div class="list-item">🔤 Google Fonts via CDN</div>
+            <div class="list-item">⚡ Font Awesome 6 via CDN</div>
+            <div class="list-item">🟡 Vanilla JS for interactions</div>
+            <div class="list-item">🌐 Open in browser — works immediately</div>
+            <div class="list-item">🔧 No build step required</div>
+            <div class="list-item">✅ Production-ready from first output</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ CTA DIALOG ═══ -->
+  <div class="window cta-dialog">
+    <div class="win-titlebar">
+      <div class="titlebar-left">
+        <div class="titlebar-icon">💡</div>
+        <span>Get Started — Confirm</span>
+      </div>
+      <div class="titlebar-btns">
+        <div class="win-titlebar-btn">✕</div>
+      </div>
+    </div>
+    <div class="dialog-content">
+      <div class="dialog-icon">🎨</div>
+      <div style="font-weight:700; font-size:16px; margin-bottom:6px;">
+        Ready to install Claude Design Styles?
+      </div>
+      <div style="font-size:11px; color:#444; margin-bottom:12px; line-height:1.6;">
+        Copy <code style="background:#fff; border:1px solid #808080; padding:0 4px;">CLAUDE.md</code> into your project root and start building beautiful landing pages in any of 50+ named styles — no setup, no dependencies.
+      </div>
+      <hr class="win-hr">
+      <div class="dialog-btns">
+        <button class="win-btn win-btn-default" onclick="alert('Installing... just kidding! Copy CLAUDE.md to your project. ✅')">
+          ✔ Copy CLAUDE.md Now
+        </button>
+        <button class="win-btn" onclick="window.open('https://github.com','_blank')">
+          View on GitHub
+        </button>
+        <button class="win-btn">
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /.desktop -->
+
+<!-- ─── Taskbar ─── -->
+<div class="taskbar">
+  <button class="start-btn">🪟 Start</button>
+  <div style="width:1px; height:20px; background:#808080; margin:0 2px;"></div>
+  <div style="width:1px; height:20px; background:#fff; margin:0 2px;"></div>
+  <div class="taskbar-win">🎨 Claude Design Styles</div>
+  <div class="taskbar-clock" id="clock">12:00 PM</div>
+</div>
+
+<script>
+  // Clock
+  function updateClock() {
+    const now = new Date();
+    let h = now.getHours(), m = now.getMinutes();
+    const ampm = h >= 12 ? 'PM' : 'AM';
+    h = h % 12 || 12;
+    document.getElementById('clock').textContent =
+      `${h}:${String(m).padStart(2,'0')} ${ampm}`;
+  }
+  updateClock();
+  setInterval(updateClock, 30000);
+
+  // Tab switching
+  function switchTab(el, targetId) {
+    const tabContent = el.closest('.window-body');
+    tabContent.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    const ids = ['tab1','tab2','tab3'];
+    ids.forEach(id => {
+      const el2 = tabContent.querySelector('#' + id);
+      if (el2) el2.style.display = id === targetId ? '' : 'none';
+    });
+  }
+</script>
+</body>
+</html>

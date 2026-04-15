@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLAUDE.md — Design Style Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --white: #ffffff;
+    --black: #0a0a0a;
+    --halftone: #f0f0f0;
+    --red: #e8001a;
+    --yellow: #ffe600;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    overflow-x: hidden;
+  }
+
+  /* ── FONTS ── */
+  .font-display { font-family: 'Bangers', cursive; }
+
+  /* ── HALFTONE ── */
+  .halftone-bg {
+    background-image: radial-gradient(circle, #0a0a0a 1.5px, transparent 1.5px);
+    background-size: 8px 8px;
+    opacity: 0.07;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  /* ── SPEED LINES ── */
+  .speed-lines {
+    background: repeating-conic-gradient(
+      from 0deg at 50% 50%,
+      transparent 0deg, transparent 3.5deg,
+      rgba(0,0,0,0.06) 3.5deg, rgba(0,0,0,0.06) 4deg
+    );
+  }
+
+  /* ── MANGA PANELS ── */
+  .manga-panel {
+    background: white;
+    border: 4px solid var(--black);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .manga-panel-skew {
+    border: 4px solid var(--black);
+    clip-path: polygon(0 0, 96% 0, 100% 100%, 4% 100%);
+    background: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ── SFX TEXT ── */
+  .sfx {
+    font-family: 'Bangers', cursive;
+    color: var(--red);
+    -webkit-text-stroke: 3px var(--black);
+    text-shadow: 6px 6px 0 var(--black);
+    display: inline-block;
+  }
+
+  /* ── FEATURE CARDS ── */
+  .feature-card {
+    background: white;
+    border: 4px solid var(--black);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .feature-card:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 7px 7px 0 var(--black);
+  }
+  .feature-card .card-halftone {
+    background-image: radial-gradient(circle, #0a0a0a 1.5px, transparent 1.5px);
+    background-size: 7px 7px;
+    opacity: 0.06;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  /* ── BUTTONS ── */
+  .manga-btn {
+    background: var(--black);
+    color: white;
+    border: 3px solid var(--black);
+    font-family: 'Bangers', cursive;
+    font-size: 22px;
+    letter-spacing: 0.05em;
+    padding: 14px 36px;
+    clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+    box-shadow: 5px 5px 0 #555;
+    cursor: pointer;
+    transition: background 0.15s, box-shadow 0.15s, transform 0.1s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .manga-btn:hover {
+    background: var(--red);
+    box-shadow: 8px 8px 0 var(--black);
+    transform: translate(-2px, -2px);
+  }
+  .manga-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--black);
+  }
+  .manga-btn-outline {
+    background: transparent;
+    color: var(--black);
+    border: 3px solid var(--black);
+    font-family: 'Bangers', cursive;
+    font-size: 20px;
+    letter-spacing: 0.05em;
+    padding: 12px 32px;
+    cursor: pointer;
+    transition: background 0.15s;
+    text-decoration: none;
+    display: inline-block;
+    clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+    box-shadow: 4px 4px 0 var(--black);
+  }
+  .manga-btn-outline:hover {
+    background: var(--yellow);
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: white;
+    border-bottom: 4px solid var(--black);
+  }
+
+  /* ── THOUGHT BUBBLE ── */
+  .thought-bubble {
+    border: 3px solid var(--black);
+    border-radius: 50%;
+    background: white;
+    position: relative;
+  }
+
+  /* ── STYLE BADGE ── */
+  .style-badge {
+    border: 2px solid var(--black);
+    font-family: 'Bangers', cursive;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    padding: 3px 10px;
+    display: inline-block;
+    transition: background 0.15s, color 0.15s;
+  }
+  .style-badge:hover {
+    background: var(--red);
+    color: white;
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-track {
+    display: flex;
+    gap: 0;
+    animation: marquee 30s linear infinite;
+    white-space: nowrap;
+  }
+  @keyframes marquee {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ── PANEL BORDER DECORATIONS ── */
+  .panel-num {
+    font-family: 'Bangers', cursive;
+    font-size: 140px;
+    line-height: 1;
+    color: rgba(0,0,0,0.04);
+    position: absolute;
+    bottom: -20px;
+    right: -10px;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* ── IMPACT LINES on hero ── */
+  .impact-burst {
+    background: repeating-conic-gradient(
+      from 0deg at 50% 50%,
+      var(--yellow) 0deg, var(--yellow) 2deg,
+      transparent 2deg, transparent 5deg
+    );
+    position: absolute;
+    inset: -50%;
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  /* ── DIAGONAL STRIPE ── */
+  .diag-stripe {
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--yellow) 0px, var(--yellow) 6px,
+      transparent 6px, transparent 24px
+    );
+  }
+
+  /* ── SELECTION ── */
+  ::selection { background: var(--red); color: white; }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════
+     NAV
+════════════════════════════════════════════ -->
+<nav>
+  <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <span class="font-display text-2xl tracking-wider">CLAUDE<span style="color:var(--red);">.md</span></span>
+      <span class="style-badge" style="background:var(--yellow);transform:rotate(-2deg);">DESIGN LIBRARY</span>
+    </div>
+    <div class="hidden md:flex items-center gap-6">
+      <a href="#styles" class="font-bold text-sm uppercase tracking-widest hover:text-red-600 transition-colors">Styles</a>
+      <a href="#features" class="font-bold text-sm uppercase tracking-widest hover:text-red-600 transition-colors">Features</a>
+      <a href="#how" class="font-bold text-sm uppercase tracking-widest hover:text-red-600 transition-colors">How to Use</a>
+      <a href="#cta" class="manga-btn" style="font-size:16px; padding:10px 24px;">GET IT</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════════════
+     HERO PANEL
+════════════════════════════════════════════ -->
+<section class="relative overflow-hidden" style="background:#fff; border-bottom: 4px solid var(--black); min-height: 88vh; display:flex; align-items:center;">
+
+  <!-- Speed lines background -->
+  <div class="speed-lines absolute inset-0 pointer-events-none" style="opacity:0.5;"></div>
+
+  <!-- Impact burst behind headline -->
+  <div class="impact-burst" style="z-index:0;"></div>
+
+  <div class="max-w-7xl mx-auto px-6 py-20 relative z-10 w-full">
+    <div class="grid md:grid-cols-2 gap-0 items-center">
+
+      <!-- LEFT: Headline content -->
+      <div class="manga-panel p-8 md:p-12 relative" style="z-index:2;">
+        <div class="card-halftone absolute inset-0" style="opacity:0.05;"></div>
+
+        <!-- Chapter label -->
+        <div class="flex items-center gap-3 mb-6">
+          <div class="diag-stripe" style="width:40px; height:8px;"></div>
+          <span class="font-bold text-xs uppercase tracking-[0.3em]">Chapter 001 — Drop It In</span>
+          <div class="diag-stripe" style="width:40px; height:8px;"></div>
+        </div>
+
+        <!-- SFX -->
+        <div class="sfx mb-2" style="font-size: clamp(48px, 10vw, 90px); transform: rotate(-2deg);">
+          50+ STYLES.
+        </div>
+
+        <!-- Main headline -->
+        <h1 class="font-display text-4xl md:text-6xl leading-none tracking-wide uppercase mb-6" style="line-height:1.05;">
+          ONE FILE.<br>
+          <span style="color:var(--red); -webkit-text-stroke: 1px var(--black);">INFINITE</span><br>
+          LANDING PAGES.
+        </h1>
+
+        <p class="font-bold text-base md:text-lg leading-relaxed text-gray-700 mb-8 max-w-md">
+          Drop <code style="background:#f0f0f0; border:2px solid var(--black); padding:2px 8px; font-size:14px;">CLAUDE.md</code> into any project. 
+          Tell Claude which style to use. Get a production-ready HTML landing page — no build step, no config, no nonsense.
+        </p>
+
+        <div class="flex flex-wrap gap-4 items-center">
+          <a href="#cta" class="manga-btn">COPY CLAUDE.md <i class="fa-solid fa-arrow-right ml-2"></i></a>
+          <a href="#styles" class="manga-btn-outline">SEE ALL STYLES</a>
+        </div>
+
+        <!-- Trust chips -->
+        <div class="flex flex-wrap gap-3 mt-8">
+          <span class="style-badge" style="background:#f0f0f0;">50+ STYLES</span>
+          <span class="style-badge" style="background:#f0f0f0;">SINGLE HTML FILE</span>
+          <span class="style-badge" style="background:#f0f0f0;">NO BUILD STEP</span>
+          <span class="style-badge" style="background:var(--yellow);">OPEN IN BROWSER</span>
+        </div>
+      </div>
+
+      <!-- RIGHT: Stacked style panels -->
+      <div class="relative pl-0 md:pl-8 pt-8 md:pt-0" style="z-index:1;">
+
+        <!-- Panel stack visual -->
+        <div class="relative" style="height:480px;">
+
+          <!-- Panel 3 (back) -->
+          <div class="manga-panel absolute" style="
+            top: 40px; left: 40px; right: 0; bottom: 0;
+            background: #ffe600;
+            transform: rotate(4deg);
+          ">
+            <div class="p-6">
+              <div class="font-display text-6xl uppercase" style="opacity:0.15;">BENTO</div>
+            </div>
+          </div>
+
+          <!-- Panel 2 (mid) -->
+          <div class="manga-panel absolute" style="
+            top: 20px; left: 20px; right: 20px; bottom: 20px;
+            background: #f0f0f0;
+            transform: rotate(-2deg);
+          ">
+            <div class="p-6">
+              <div class="font-display text-5xl uppercase" style="opacity:0.12; color:var(--red);">VAPORWAVE</div>
+            </div>
+          </div>
+
+          <!-- Panel 1 (front) — active style preview -->
+          <div class="manga-panel absolute inset-0" style="background:white;">
+            <div class="card-halftone" style="position:absolute; inset:0; background-image: radial-gradient(circle, #0a0a0a 1.5px, transparent 1.5px); background-size:8px 8px; opacity:0.06;"></div>
+
+            <!-- Mock style preview -->
+            <div class="relative z-10 p-6 h-full flex flex-col">
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-display text-lg uppercase tracking-wide">MANGA STYLE</span>
+                <span class="style-badge" style="background:var(--red); color:white; transform:rotate(3deg);">ACTIVE</span>
+              </div>
+
+              <!-- Mini fake UI preview -->
+              <div style="border:3px solid var(--black); flex:1; padding:16px; position:relative; overflow:hidden;">
+                <div class="speed-lines absolute inset-0" style="opacity:0.3;"></div>
+                <div class="relative z-10">
+                  <div class="sfx" style="font-size:36px; -webkit-text-stroke:2px var(--black);">BOOM!</div>
+                  <div class="font-bold text-xs mt-2 uppercase tracking-widest">Product Hero Panel</div>
+                  <div style="height:4px; background:var(--black); margin-top:8px; width:60%;"></div>
+                  <div style="height:4px; background:#ccc; margin-top:6px; width:80%;"></div>
+                  <div style="height:4px; background:#ccc; margin-top:6px; width:40%;"></div>
+                  <div class="flex gap-2 mt-4">
+                    <div style="height:28px; width:80px; background:var(--black); clip-path:polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%);"></div>
+                    <div style="height:28px; width:60px; border:2px solid var(--black);"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex gap-2 mt-4">
+                <div class="style-badge" style="background:#f0f0f0; font-size:11px;">Bangers</div>
+                <div class="style-badge" style="background:#f0f0f0; font-size:11px;">B&W + Red</div>
+                <div class="style-badge" style="background:#f0f0f0; font-size:11px;">Speed Lines</div>
+              </div>
+            </div>
+
+            <div class="panel-num">1</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     MARQUEE
+════════════════════════════════════════════ -->
+<div style="background:var(--black); border-bottom:4px solid var(--black); padding:14px 0; overflow:hidden;">
+  <div class="marquee-track">
+    <!-- Duplicate for seamless loop -->
+    <span style="color:white;" class="font-display text-xl tracking-widest px-8">
+      BENTO&nbsp;&nbsp;✦&nbsp;&nbsp;NEOBRUTALIST&nbsp;&nbsp;✦&nbsp;&nbsp;DARK COSMIC&nbsp;&nbsp;✦&nbsp;&nbsp;VAPORWAVE&nbsp;&nbsp;✦&nbsp;&nbsp;GLASSMORPHISM&nbsp;&nbsp;✦&nbsp;&nbsp;RETRO TERMINAL&nbsp;&nbsp;✦&nbsp;&nbsp;MEMPHIS&nbsp;&nbsp;✦&nbsp;&nbsp;LUXURY&nbsp;&nbsp;✦&nbsp;&nbsp;CYBERPUNK&nbsp;&nbsp;✦&nbsp;&nbsp;MANGA&nbsp;&nbsp;✦&nbsp;&nbsp;KAWAII&nbsp;&nbsp;✦&nbsp;&nbsp;Y2K&nbsp;&nbsp;✦&nbsp;&nbsp;GRUNGE&nbsp;&nbsp;✦&nbsp;&nbsp;SWISS&nbsp;&nbsp;✦&nbsp;&nbsp;ART DECO&nbsp;&nbsp;✦&nbsp;&nbsp;AURORA&nbsp;&nbsp;✦&nbsp;&nbsp;ISOMETRIC&nbsp;&nbsp;✦&nbsp;&nbsp;GOTHIC&nbsp;&nbsp;✦&nbsp;&nbsp;SCANDINAVIAN&nbsp;&nbsp;✦&nbsp;&nbsp;NEWSPAPER&nbsp;&nbsp;✦&nbsp;&nbsp;
+    </span>
+    <span style="color:white;" class="font-display text-xl tracking-widest px-8">
+      BENTO&nbsp;&nbsp;✦&nbsp;&nbsp;NEOBRUTALIST&nbsp;&nbsp;✦&nbsp;&nbsp;DARK COSMIC&nbsp;&nbsp;✦&nbsp;&nbsp;VAPORWAVE&nbsp;&nbsp;✦&nbsp;&nbsp;GLASSMORPHISM&nbsp;&nbsp;✦&nbsp;&nbsp;RETRO TERMINAL&nbsp;&nbsp;✦&nbsp;&nbsp;MEMPHIS&nbsp;&nbsp;✦&nbsp;&nbsp;LUXURY&nbsp;&nbsp;✦&nbsp;&nbsp;CYBERPUNK&nbsp;&nbsp;✦&nbsp;&nbsp;MANGA&nbsp;&nbsp;✦&nbsp;&nbsp;KAWAII&nbsp;&nbsp;✦&nbsp;&nbsp;Y2K&nbsp;&nbsp;✦&nbsp;&nbsp;GRUNGE&nbsp;&nbsp;✦&nbsp;&nbsp;SWISS&nbsp;&nbsp;✦&nbsp;&nbsp;ART DECO&nbsp;&nbsp;✦&nbsp;&nbsp;AURORA&nbsp;&nbsp;✦&nbsp;&nbsp;ISOMETRIC&nbsp;&nbsp;✦&nbsp;&nbsp;GOTHIC&nbsp;&nbsp;✦&nbsp;&nbsp;SCANDINAVIAN&nbsp;&nbsp;✦&nbsp;&nbsp;NEWSPAPER&nbsp;&nbsp;✦&nbsp;&nbsp;
+    </span>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     FEATURES PANEL GRID
+════════════════════════════════════════════ -->
+<section id="features" style="background:#fff; border-bottom:4px solid var(--black); padding: 80px 0;">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <!-- Section header -->
+    <div class="flex items-center gap-6 mb-14">
+      <div class="diag-stripe" style="width:60px; height:10px; flex-shrink:0;"></div>
+      <div>
+        <div class="font-bold text-xs uppercase tracking-[0.3em] mb-1" style="color:var(--red);">Chapter 002</div>
+        <h2 class="font-display text-5xl md:text-7xl uppercase leading-none tracking-wide">WHAT'S IN THE BOX?</h2>
+      </div>
+    </div>
+
+    <!-- 3-column feature grid -->
+    <div class="grid md:grid-cols-3 gap-0" style="border:4px solid var(--black);">
+
+      <!-- Feature 1 -->
+      <div class="feature-card" style="border-right:4px solid var(--black); border-bottom:4px solid var(--black);">
+        <div class="card-halftone"></div>
+        <div class="relative z-10 p-8">
+          <div class="sfx mb-4" style="font-size:40px; -webkit-text-stroke:2px var(--black);">50+</div>
+          <h3 class="font-display text-2xl uppercase tracking-wide mb-3">Named Styles</h3>
+          <p class="font-bold text-sm text-gray-600 leading-relaxed">
+            Bento, neobrutalist, dark cosmic, vaporwave, kawaii, glassmorphism — every visual direction covered. Each with full specs: fonts, colors, shadows, components.
+          </p>
+        </div>
+        <div class="panel-num">01</div>
+      </div>
+
+      <!-- Feature 2 -->
+      <div class="feature-card" style="border-right:4px solid var(--black); border-bottom:4px solid var(--black);">
+        <div class="card-halftone"></div>
+        <div class="relative z-10 p-8">
+          <div style="background:var(--yellow); border:3px solid var(--black); display:inline-block; padding:6px 16px; margin-bottom:16px; transform:rotate(-1deg);">
+            <span class="font-display text-xl uppercase">Single File</span>
+          </div>
+          <h3 class="font-display text-2xl uppercase tracking-wide mb-3">Zero Build Step</h3>
+          <p class="font-bold text-sm text-gray-600 leading-relaxed">
+            Every page is one self-contained HTML file. Inline CSS, CDN Tailwind, Google Fonts, Font Awesome. Open in a browser — it works. No webpack. No npm. No nonsense.
+          </p>
+        </div>
+        <div class="panel-num">02</div>
+      </div>
+
+      <!-- Feature 3 -->
+      <div class="feature-card" style="border-bottom:4px solid var(--black);">
+        <div class="card-halftone"></div>
+        <div class="relative z-10 p-8">
+          <div style="background:var(--red); border:3px solid var(--black); display:inline-block; padding:6px 16px; margin-bottom:16px; transform:rotate(2deg);">
+            <span class="font-display text-xl uppercase" style="color:white;">README.md</span>
+          </div>
+          <h3 class="font-display text-2xl uppercase tracking-wide mb-3">Auto-Extract Copy</h3>
+          <p class="font-bold text-sm text-gray-600 leading-relaxed">
+            Point Claude at your existing README.md. It pulls the product name, features, and description — writes the page around your content. No copywriting required.
+          </p>
+        </div>
+        <div class="panel-num">03</div>
+      </div>
+
+      <!-- Feature 4 -->
+      <div class="feature-card" style="border-right:4px solid var(--black);">
+        <div class="card-halftone"></div>
+        <div class="relative z-10 p-8">
+          <div class="font-display text-lg uppercase tracking-wide mb-2" style="color:var(--red);">Complete Specs</div>
+          <h3 class="font-display text-2xl uppercase tracking-wide mb-3">Every Detail Defined</h3>
+          <p class="font-bold text-sm text-gray-600 leading-relaxed mb-4">
+            Typography, color palette, shadow system, card variants, button states, layout patterns, components, animations — every style covers it all.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="style-badge" style="background:#f0f0f0; font-size:11px;">Typography</span>
+            <span class="style-badge" style="background:#f0f0f0; font-size:11px;">Colors</span>
+            <span class="style-badge" style="background:#f0f0f0; font-size:11px;">Shadows</span>
+            <span class="style-badge" style="background:#f0f0f0; font-size:11px;">Animations</span>
+          </div>
+        </div>
+        <div class="panel-num">04</div>
+      </div>
+
+      <!-- Feature 5 -->
+      <div class="feature-card" style="border-right:4px solid var(--black);">
+        <div class="card-halftone"></div>
+        <div class="relative z-10 p-8">
+          <div class="font-display text-lg uppercase tracking-wide mb-2" style="color:var(--red);">Restyle Anything</div>
+          <h3 class="font-display text-2xl uppercase tracking-wide mb-3">A/B in Minutes</h3>
+          <p class="font-bold text-sm text-gray-600 leading-relaxed">
+            Pass in an existing HTML file. Claude rebuilds it in any new style while preserving every section, headline, and CTA. Visual A/B testing without touching copy.
+          </p>
+        </div>
+        <div class="panel-num">05</div>
+      </div>
+
+      <!-- Feature 6 -->
+      <div class="feature-card">
+        <div class="card-halftone"></div>
+        <div class="relative z-10 p-8">
+          <div class="font-display text-lg uppercase tracking-wide mb-2" style="color:var(--red);">Production Ready</div>
+          <h3 class="font-display text-2xl uppercase tracking-wide mb-3">Ship It Immediately</h3>
+          <p class="font-bold text-sm text-gray-600 leading-relaxed">
+            Every output is clean, accessible, responsive HTML. Proper focus rings, ARIA labels, mobile layouts, smooth scroll. Paste into Webflow, Vercel, or anywhere.
+          </p>
+        </div>
+        <div class="panel-num">06</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     STYLE CATEGORIES — Panel layout
+════════════════════════════════════════════ -->
+<section id="styles" style="background:#fafafa; border-bottom:4px solid var(--black); padding: 80px 0;">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <!-- Section header -->
+    <div class="flex items-center gap-6 mb-14">
+      <div class="diag-stripe" style="width:60px; height:10px; flex-shrink:0;"></div>
+      <div>
+        <div class="font-bold text-xs uppercase tracking-[0.3em] mb-1" style="color:var(--red);">Chapter 003</div>
+        <h2 class="font-display text-5xl md:text-7xl uppercase leading-none tracking-wide">THE STYLE ROSTER</h2>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- Category: Minimal & Clean -->
+      <div class="manga-panel relative overflow-hidden">
+        <div style="background:var(--black); padding:8px 16px; border-bottom:4px solid var(--black);">
+          <span class="font-display text-lg uppercase tracking-wide" style="color:white;">Minimal &amp; Clean</span>
+        </div>
+        <div class="p-6 relative">
+          <div class="card-halftone" style="position:absolute; inset:0; background-image: radial-gradient(circle, #0a0a0a 1.5px, transparent 1.5px); background-size:8px 8px; opacity:0.04;"></div>
+          <div class="relative z-10 flex flex-wrap gap-2">
+            <span class="style-badge">🍎 Bento</span>
+            <span class="style-badge">🌿 Soft Modern</span>
+            <span class="style-badge">❄️ Scandinavian</span>
+            <span class="style-badge">🏢 Corporate</span>
+            <span class="style-badge">📐 Swiss</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category: Dark & Atmospheric -->
+      <div class="manga-panel relative overflow-hidden" style="background:var(--black);">
+        <div style="background:var(--red); padding:8px 16px; border-bottom:4px solid var(--black);">
+          <span class="font-display text-lg uppercase tracking-wide" style="color:white;">Dark &amp; Atmospheric</span>
+        </div>
+        <div class="p-6 relative">
+          <div class="relative z-10 flex flex-wrap gap-2">
+            <span class="style-badge" style="background:transparent; color:white; border-color:white;">🌌 Dark Cosmic</span>
+            <span class="style-badge" style="background:transparent; color:white; border-color:white;">🎬 Dark Action</span>
+            <span class="style-badge" style="background:transparent; color:white; border-color:white;">🚀 Dark SaaS</span>
+            <span class="style-badge" style="background:transparent; color:white; border-color:white;">🎭 Dark Cinema</span>
+            <span class="style-badge" style="background:transparent; color:white; border-color:white;">💾 Dark Mono</span>
+            <span class="style-badge" style="background:var(--yellow); color:var(--black); border-color:var(--yellow);">🌌 Vaporwave</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category: Brutalist & Bold -->
+      <div class="manga-panel relative overflow-hidden" style="background:var(--yellow);">
+        <div style="background:var(--black); padding:8px 16px; border-bottom:4px solid var(--black);">
+          <span class="font-display text-lg uppercase tracking-wide" style="color:var(--yellow);">Brutalist &amp; Bold</span>
+        </div>
+        <div class="p-6 relative">
+          <div class="relative z-10 flex flex-wrap gap-2">
+            <span class="style-badge" style="background:white;">⬛ Pure Brutalist</span>
+            <span class="style-badge" style="background:white;">⚡ Neobrutalist</span>
+            <span class="style-badge" style="background:white;">☢️ Acid Brutalist</span>
+            <span class="style-badge" style="background:white;">🔧 Utility Terminal</span>
+            <span class="style-badge" style="background:white;">🏗️ Monolith</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category: Retro & Nostalgic -->
+      <div class="manga-panel relative overflow-hidden">
+        <div style="background:var(--black); padding:8px 16px; border-bottom:4px solid var(--black);">
+          <span class="font-display text-lg uppercase tracking-wide" style="color:white;">Retro &amp; Nostalgic</span>
+        </div>
+        <div class="p-6 relative">
+          <div class="card-halftone" style="position:absolute; inset:0; background-image: radial-gradient(circle, #0a0a0a 1.5px, transparent 1.5px); background-size:8px 8px; opacity:0.04;"></div>
+          <div class="relative z-10 flex flex-wrap gap-2">
+            <span class="style-badge">📺 Retro Terminal</span>
+            <span class="style-badge">🕹️ Pixel</span>
+            <span class="style-badge">🖥️ Y2K</span>
+            <span class="style-badge">🌊 Groovy</span>
+            <span class="style-badge">🎨 Memphis</span>
+            <span class="style-badge">🌴 Tropical</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category: Elegant & Luxury -->
+      <div class="manga-panel relative overflow-hidden">
+        <div style="background:var(--black); padding:8px 16px; border-bottom:4px solid var(--black);">
+          <span class="font-display text-lg uppercase tracking-wide" style="color:#ffe600;">Elegant &amp; Luxury</span>
+        </div>
+        <div class="p-6 relative">
+          <div class="card-halftone" style="position:absolute; inset:0; background-image: radial-gradient(circle, #0a0a0a 1.5px, transparent 1.5px); background-size:8px 8px; opacity:0.04;"></div>
+          <div class="relative z-10 flex flex-wrap gap-2">
+            <span class="style-badge">👑 Luxury</span>
+            <span class="style-badge">🌸 Art Deco</span>
+            <span class="style-badge">🌺 Cottagecore</span>
+            <span class="style-badge">🌙 Gothic</span>
+            <span class="style-badge">✒️ Japanese</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category: Technical & Specialty -->
+      <div class="manga-panel relative overflow-hidden" style="background:var(--red);">
+        <div style="background:var(--black); padding:8px 16px; border-bottom:4px solid var(--black);">
+          <span class="font-display text-lg uppercase tracking-wide" style="color:white;">Technical &amp; More</span>
+        </div>
+        <div class="p-6 relative">
+          <div class="relative z-10 flex flex-wrap gap-2">
+            <span class="style-badge" style="background:white;">🔷 Blueprint</span>
+            <span class="style-badge" style="background:white;">🤖 Sci-Fi HUD</span>
+            <span class="style-badge" style="background:white;">⚠️ Cyberpunk</span>
+            <span class="style-badge" style="background:white;">💎 Glassmorphism</span>
+            <span class="style-badge" style="background:white;">📊 Dashboard</span>
+            <span class="style-badge" style="background:white;">🎵 Skeuomorphic</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     HOW TO USE — Comic panel steps
+════════════════════════════════════════════ -->
+<section id="how" style="background:#fff; border-bottom:4px solid var(--black); padding: 80px 0;">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <!-- Section header -->
+    <div class="flex items-center gap-6 mb-14">
+      <div class="diag-stripe" style="width:60px; height:10px; flex-shrink:0;"></div>
+      <div>
+        <div class="font-bold text-xs uppercase tracking-[0.3em] mb-1" style="color:var(--red);">Chapter 004</div>
+        <h2 class="font-display text-5xl md:text-7xl uppercase leading-none tracking-wide">HOW IT WORKS</h2>
+      </div>
+    </div>
+
+    <!-- 3-panel step sequence -->
+    <div class="grid md:grid-cols-3 gap-0" style="border:4px solid var(--black);">
+
+      <!-- Step 1 -->
+      <div class="manga-panel relative" style="border-right:4px solid var(--black); border-radius:0;">
+        <div class="speed-lines absolute inset-0 pointer-events-none" style="opacity:0.2;"></div>
+        <div class="relative z-10 p-8">
+          <div class="sfx mb-4" style="font-size:72px; -webkit-text-stroke:2px var(--black); line-height:1;">01</div>
+          <h3 class="font-display text-3xl uppercase tracking-wide mb-4">DROP THE FILE</h3>
+          <p class="font-bold text-sm text-gray-600 leading-relaxed mb-4">
+            Copy <code style="background:#f0f0f0; border:2px solid var(--black); padding:2px 6px;">CLAUDE.md</code> into your project root, or reference it via Claude Projects. No installation needed.
+          </p>
+          <div class="diag-stripe" style="height:6px; width:100%;"></div>
+        </div>
+        <div class="panel-num" style="font-size:100px; opacity:0.03;">I</div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="manga-panel relative" style="border-right:4px solid var(--black); border-radius:0;">
+        <div class="relative z-10 p-8">
+          <div class="sfx mb-4" style="font-size:72px; -webkit-text-stroke:2px var(--black); line-height:1; color:var(--red);">02</div>
+          <h3 class="font-display text-3xl uppercase tracking-wide mb-4">PICK A STYLE</h3>
+          <p class="font-bold text-sm text-gray-600 leading-relaxed mb-4">
+            Tell Claude: <em>"Build a landing page using <strong>neobrutalist style</strong> for [your product]."</em> Give it your features, your CTA, and stand back.
+          </p>
+          <div style="background:var(--yellow); border:2px solid var(--black); padding:8px 12px; font-family:'Bangers',cursive; font-size:14px; letter-spacing:0.05em; transform:rotate(-1deg); display:inline-block;">
+            50+ STYLES TO CHOOSE FROM
+          </div>
+        </div>
+        <div class="panel-num" style="font-size:100px; opacity:0.03;">II</div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="manga-panel relative" style="border-radius:0; background:var(--black);">
+        <div class="relative z-10 p-8">
+          <div class="sfx mb-4" style="font-size:72px; line-height:1; color:var(--yellow);">03</div>
+          <h3 class="font-display text-3xl uppercase tracking-wide mb-4" style="color:white;">SHIP IT</h3>
+          <p class="font-bold text-sm leading-relaxed mb-4" style="color:#aaa;">
+            One self-contained HTML file lands in your chat. Open it in a browser. Done. No frameworks, no config, no build pipeline.
+          </p>
+          <div style="background:var(--red); border:2px solid var(--yellow); padding:8px 12px; font-family:'Bangers',cursive; font-size:14px; color:white; letter-spacing:0.05em; display:inline-block; transform:rotate(1deg);">
+            ✦ PRODUCTION READY ✦
+          </div>
+        </div>
+        <div class="panel-num" style="font-size:100px; opacity:0.05; color:white;">III</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     CTA PANEL
+════════════════════════════════════════════ -->
+<section id="cta" style="background:var(--black); border-bottom:4px solid var(--black); padding: 100px 0; position:relative; overflow:hidden;">
+
+  <!-- Background burst -->
+  <div class="impact-burst" style="opacity:0.12; z-index:0;"></div>
+
+  <div class="max-w-5xl mx-auto px-6 text-center relative z-10">
+
+    <!-- SFX -->
+    <div class="sfx mb-6" style="font-size:clamp(60px,14vw,120px); -webkit-text-stroke:3px var(--yellow); color:var(--yellow); transform:rotate(-1.5deg);">
+      GET IT NOW!!
+    </div>
+
+    <h2 class="font-display text-4xl md:text-6xl uppercase tracking-wide mb-6 leading-none" style="color:white;">
+      50+ DESIGN STYLES.<br>
+      <span style="color:var(--red); -webkit-text-stroke:1px white;">ONE CLAUDE.md FILE.</span>
+    </h2>
+
+    <p class="font-bold text-lg mb-10 leading-relaxed" style="color:#aaa; max-width:560px; margin-left:auto; margin-right:auto;">
+      Drop it in. Name a style. Get a production-ready landing page in a single Claude response. No build step. No friction.
+    </p>
+
+    <div class="flex flex-wrap gap-4 justify-center mb-10">
+      <a href="#" class="manga-btn" style="font-size:24px; padding:18px 48px;">
+        <i class="fa-brands fa-github mr-2"></i>COPY CLAUDE.md
+      </a>
+      <a href="#styles" class="manga-btn-outline" style="color:white; border-color:white; font-size:20px; padding:16px 40px;">
+        VIEW ALL 50+ STYLES
+      </a>
+    </div>
+
+    <!-- Final trust badges -->
+    <div class="flex flex-wrap gap-3 justify-center">
+      <span class="style-badge" style="background:transparent; color:white; border-color:white;">FREE &amp; OPEN SOURCE</span>
+      <span class="style-badge" style="background:var(--yellow); color:var(--black); border-color:var(--yellow);">SINGLE FILE</span>
+      <span class="style-badge" style="background:transparent; color:white; border-color:white;">NO BUILD STEP</span>
+      <span class="style-badge" style="background:var(--red); color:white; border-color:var(--red);">50+ STYLES</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════ -->
+<footer style="background:#111; border-top:4px solid var(--black); padding:32px 0;">
+  <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+    <span class="font-display text-2xl tracking-wider" style="color:white;">
+      CLAUDE<span style="color:var(--red);">.md</span>
+    </span>
+    <p class="font-bold text-xs uppercase tracking-widest" style="color:#555;">
+      A Design Style Library for Claude — 50+ Styles — Single File — No Build Step
+    </p>
+    <div class="flex gap-4">
+      <a href="#" class="font-bold text-xs uppercase tracking-widest hover:text-red-500 transition-colors" style="color:#555;">GitHub</a>
+      <span style="color:#333;">|</span>
+      <a href="#" class="font-bold text-xs uppercase tracking-widest hover:text-red-500 transition-colors" style="color:#555;">Docs</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLAUDE.md — Design Styles</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --text: #f0ede8;
+    --red: #dc2626;
+    --red-hover: #ef4444;
+    --yellow: #facc15;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Noise overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.035;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #0a0a0a; }
+  ::-webkit-scrollbar-thumb { background: #dc2626; border-radius: 3px; }
+
+  ::selection { background: #dc2626; color: #f0ede8; }
+
+  /* Fonts */
+  .font-display { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.02em; }
+  .font-body { font-family: 'DM Sans', sans-serif; }
+
+  /* Nav blur */
+  .nav-blur {
+    background: rgba(10,10,10,0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  /* Red glow */
+  .red-glow {
+    box-shadow: 0 0 60px rgba(220,38,38,0.35), 0 0 120px rgba(220,38,38,0.15);
+  }
+  .text-red-glow {
+    text-shadow: 0 0 40px rgba(220,38,38,0.6);
+  }
+
+  /* Fade up animation */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(32px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { opacity: 0; animation: fadeUp 0.7s ease forwards; }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.35s; }
+  .delay-4 { animation-delay: 0.5s; }
+  .delay-5 { animation-delay: 0.65s; }
+
+  /* Float animations */
+  @keyframes float  { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-14px) rotate(-3deg); } }
+  @keyframes float2 { 0%,100% { transform: translateY(0) rotate(2deg);  } 50% { transform: translateY(-10px) rotate(2deg);  } }
+  .float-1 { animation: float  5s ease-in-out infinite; }
+  .float-2 { animation: float2 6s ease-in-out infinite 1s; }
+
+  /* Word cycle */
+  .word-cycle { position: relative; display: inline-block; }
+  .word-cycle span {
+    position: absolute;
+    left: 0; top: 0;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: none;
+    white-space: nowrap;
+  }
+  .word-cycle span.active {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+  .word-cycle span.exit {
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  /* Feature card */
+  .feat-card {
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    background: rgba(255,255,255,0.03);
+    padding: 28px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+  .feat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    border-color: rgba(220,38,38,0.25);
+  }
+
+  /* Tape strip */
+  .tape {
+    background: #dc2626;
+    border-top: 4px solid #991b1b;
+    border-bottom: 4px solid #991b1b;
+    transform: rotate(-1.2deg);
+    margin: 0 -40px;
+    overflow: hidden;
+  }
+
+  /* Zigzag */
+  .zigzag {
+    background:
+      linear-gradient(135deg, #0a0a0a 25%, transparent 25%) -20px 0,
+      linear-gradient(225deg, #0a0a0a 25%, transparent 25%) -20px 0,
+      linear-gradient(315deg, #0a0a0a 25%, transparent 25%),
+      linear-gradient(45deg,  #0a0a0a 25%, transparent 25%);
+    background-size: 40px 40px;
+    background-color: #111;
+  }
+
+  /* Stripe diagonal bg */
+  .stripe-bg {
+    background-image: repeating-linear-gradient(
+      -45deg, transparent, transparent 8px,
+      rgba(255,255,255,0.018) 8px, rgba(255,255,255,0.018) 9px
+    );
+  }
+
+  /* CTA button */
+  .btn-cta {
+    background: #dc2626;
+    color: #f0ede8;
+    border: none;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    padding: 16px 40px;
+    cursor: pointer;
+    transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  .btn-cta:hover {
+    background: #ef4444;
+    box-shadow: 0 0 60px rgba(220,38,38,0.35), 0 0 120px rgba(220,38,38,0.15);
+    transform: translateY(-2px);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: rgba(240,237,232,0.65);
+    border: 1px solid rgba(240,237,232,0.15);
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 15px;
+    padding: 16px 32px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+  .btn-ghost:hover {
+    border-color: rgba(240,237,232,0.35);
+    color: #f0ede8;
+  }
+
+  /* Stat chip */
+  .stat-chip {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 13px;
+  }
+
+  /* Marquee */
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .marquee-track { animation: marquee 30s linear infinite; }
+
+  /* Text outline */
+  .text-outline {
+    -webkit-text-stroke: 1.5px #f0ede8;
+    color: transparent;
+  }
+
+  /* Pulse dot */
+  @keyframes pulse-dot {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: 0.5; transform: scale(1.5); }
+  }
+  .pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
+
+  /* Section grid bg */
+  .grid-lines {
+    background-image: linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px),
+                      linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+
+  /* Style category badge */
+  .cat-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(220,38,38,0.12);
+    border: 1px solid rgba(220,38,38,0.25);
+    border-radius: 100px;
+    padding: 4px 14px;
+    font-size: 11px;
+    font-weight: 500;
+    color: #fca5a5;
+    letter-spacing: 0.05em;
+  }
+
+  /* Style pill in grid */
+  .style-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 8px;
+    background: rgba(255,255,255,0.02);
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(240,237,232,0.7);
+    transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+  }
+  .style-pill:hover {
+    border-color: rgba(220,38,38,0.3);
+    background: rgba(220,38,38,0.06);
+    color: #f0ede8;
+  }
+  .style-pill .emoji {
+    font-size: 16px;
+    line-height: 1;
+  }
+
+  /* How it works step */
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    line-height: 1;
+    color: rgba(220,38,38,0.15);
+    letter-spacing: 0.02em;
+  }
+
+  /* Code block */
+  .code-block {
+    background: #111;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-left: 3px solid #dc2626;
+    border-radius: 8px;
+    padding: 20px 24px;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.8;
+    color: rgba(240,237,232,0.75);
+    overflow-x: auto;
+  }
+  .code-block .prompt { color: #dc2626; }
+  .code-block .str    { color: #86efac; }
+  .code-block .cmd    { color: #f0ede8; }
+  .code-block .cmt    { color: #555; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════ NAV -->
+<nav class="nav-blur fixed top-0 left-0 right-0 z-50 border-b border-white/5">
+  <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <span class="font-display text-xl tracking-widest text-[var(--text)]">CLAUDE.MD</span>
+      <span class="cat-badge">
+        <span class="w-1.5 h-1.5 rounded-full bg-red-400 pulse-dot"></span>
+        DESIGN STYLES
+      </span>
+    </div>
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#styles"   class="text-sm text-white/50 hover:text-white transition-colors">Styles</a>
+      <a href="#how"      class="text-sm text-white/50 hover:text-white transition-colors">How It Works</a>
+      <a href="#features" class="text-sm text-white/50 hover:text-white transition-colors">Features</a>
+      <a href="#cta" class="btn-cta" style="padding: 8px 22px; font-size: 13px;">Get Started</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════ HERO -->
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
+
+  <!-- Background glow blobs -->
+  <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full bg-red-900/20 blur-[140px] pointer-events-none"></div>
+  <div class="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full bg-red-800/10 blur-[100px] pointer-events-none"></div>
+  <div class="absolute top-10 right-10 w-[300px] h-[300px] rounded-full bg-red-700/8 blur-[80px] pointer-events-none"></div>
+
+  <!-- Grid lines -->
+  <div class="absolute inset-0 grid-lines opacity-100 pointer-events-none"></div>
+
+  <!-- Floating labels (desktop only) -->
+  <div class="hidden lg:block absolute left-16 top-1/3 float-1">
+    <div class="bg-red-600 text-white font-display text-xl px-5 py-3 rounded-2xl shadow-2xl">
+      DARK CINEMA
+    </div>
+  </div>
+  <div class="hidden lg:block absolute right-20 top-1/2 float-2">
+    <div class="bg-yellow-400 text-black font-display text-xl px-5 py-3 rounded-2xl shadow-2xl">
+      NEOBRUTALIST
+    </div>
+  </div>
+  <div class="hidden lg:block absolute right-32 top-1/3 float-1" style="animation-delay: 2s;">
+    <div style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);" class="text-white font-display text-xl px-5 py-3 rounded-2xl shadow-2xl backdrop-blur-sm">
+      GLASSMORPHISM
+    </div>
+  </div>
+  <div class="hidden lg:block absolute left-24 bottom-1/3 float-2" style="animation-delay: 3s;">
+    <div class="bg-indigo-600 text-white font-display text-xl px-5 py-3 rounded-2xl shadow-2xl">
+      VAPORWAVE
+    </div>
+  </div>
+
+  <!-- Hero content -->
+  <div class="relative z-10 max-w-4xl mx-auto px-6 text-center">
+
+    <!-- Badge -->
+    <div class="fade-up delay-1 inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-5 py-2 text-xs tracking-widest uppercase text-white/50 mb-10">
+      <i class="fa-solid fa-file-code text-red-500 text-[10px]"></i>
+      Drop it in. Ship it.
+    </div>
+
+    <!-- Headline -->
+    <h1 class="fade-up delay-2 font-display leading-none mb-6">
+      <span class="block text-[clamp(64px,12vw,140px)] text-[var(--text)]">ONE FILE.</span>
+      <span class="block text-[clamp(64px,12vw,140px)]">
+        <span class="text-[var(--red)] text-red-glow">50+</span>
+        <span class="text-outline ml-4">STYLES.</span>
+      </span>
+    </h1>
+
+    <!-- Subheadline -->
+    <p class="fade-up delay-3 text-white/50 font-light text-lg md:text-xl max-w-xl mx-auto leading-relaxed mb-10">
+      Drop <code style="background:rgba(255,255,255,0.07); padding: 2px 8px; border-radius:4px; color:#fca5a5; font-size:14px;">CLAUDE.md</code> into any project. Tell Claude a style name. Get production-ready HTML — instantly.
+    </p>
+
+    <!-- CTAs -->
+    <div class="fade-up delay-4 flex flex-col sm:flex-row items-center justify-center gap-4 mb-14">
+      <button class="btn-cta red-glow">
+        <i class="fa-brands fa-github mr-2"></i>
+        Copy CLAUDE.md
+      </button>
+      <button class="btn-ghost">
+        Browse All Styles <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+      </button>
+    </div>
+
+    <!-- Stat chips -->
+    <div class="fade-up delay-5 flex flex-wrap items-center justify-center gap-3">
+      <div class="stat-chip">
+        <span class="text-red-400 font-bold">50+</span>
+        <span class="text-white/40 ml-1">named styles</span>
+      </div>
+      <div class="stat-chip">
+        <span class="text-yellow-400 font-bold">1</span>
+        <span class="text-white/40 ml-1">file to copy</span>
+      </div>
+      <div class="stat-chip">
+        <span class="text-green-400 font-bold">0</span>
+        <span class="text-white/40 ml-1">build steps</span>
+      </div>
+      <div class="stat-chip">
+        <span class="text-blue-400 font-bold">∞</span>
+        <span class="text-white/40 ml-1">variations</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ TAPE DIVIDER -->
+<div class="relative my-4 py-2">
+  <div class="tape py-3 overflow-hidden">
+    <div class="flex whitespace-nowrap">
+      <div class="marquee-track flex gap-12 items-center" style="min-width: max-content;">
+        <span class="font-display text-lg tracking-widest text-white">BENTO STYLE</span>
+        <span class="text-white/40">✦</span>
+        <span class="font-display text-lg tracking-widest text-white">DARK CINEMA</span>
+        <span class="text-white/40">✦</span>
+        <span class="font-display text-lg tracking-widest text-white">NEOBRUTALIST</span>
+        <span class="text-white/40">✦</span>
+        <span class="font-display text-lg tracking-widest text-white">VAPORWAVE</span>
+        <span class="text-white/40">✦</span>
+        <span class="font-display text-lg tracking-widest text-white">GLASSMORPHISM</span>
+        <span class="text-white/40">✦</span>
+        <span class="font-display text-lg tracking-widest text-white">CYBERPUNK</span>
+        <span class="text-white/40">✦</span>
+        <span class="font-display text-lg tracking-widest text-white">DARK COSMIC</span>
+        <span class="text-white/40">✦</span>
+        <span class="font-display text-lg tracking-widest text-white">MEMPHIS</span>
+        <span class="text-white/40">✦</span>
+        <span class="font-display text-lg tracking-widest text-white">LUXURY</span>
+        <span class="text-white/40">✦</span>
+        <span class="font-display text-lg tracking-widest text-white">ART DECO</span>
+        <span class="text-white/40">✦</span>
+        <!-- duplicate for seamless loop -->
+        <span class="font-display text-lg tracking-widest text-white">BENTO STYLE</span>
+        <span class="text-white/40">✦</span>
+        <span class="font-display text-lg tracking-widest text-white">DARK CINEMA</span>
+        <span class="text-white/40">✦</span>
+        <span class="font-display text-lg tracking-widest text-white">NEOBRUTALIST</span>
+        <span class="text-white/40">✦</span>
+        <span class="font-display text-lg tracking-widest text-white">VAPORWAVE</span>
+        <span class="text-white/40">✦</span>
+        <span class="font-display text-lg tracking-widest text-white">GLASSMORPHISM</span>
+        <span class="text-white/40">✦</span>
+        <span class="font-display text-lg tracking-widest text-white">CYBERPUNK</span>
+        <span class="text-white/40">✦</span>
+        <span class="font-display text-lg tracking-widest text-white">DARK COSMIC</span>
+        <span class="text-white/40">✦</span>
+        <span class="font-display text-lg tracking-widest text-white">MEMPHIS</span>
+        <span class="text-white/40">✦</span>
+        <span class="font-display text-lg tracking-widest text-white">LUXURY</span>
+        <span class="text-white/40">✦</span>
+        <span class="font-display text-lg tracking-widest text-white">ART DECO</span>
+        <span class="text-white/40">✦</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ HOW IT WORKS -->
+<section id="how" class="py-24 stripe-bg">
+  <div class="max-w-6xl mx-auto px-6">
+
+    <div class="mb-16">
+      <div class="cat-badge mb-4">HOW IT WORKS</div>
+      <h2 class="font-display text-[clamp(40px,7vw,80px)] text-[var(--text)] leading-none">
+        THREE STEPS.<br>
+        <span class="text-outline">INFINITE PAGES.</span>
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+
+      <!-- Step 1 -->
+      <div class="feat-card relative overflow-hidden">
+        <div class="step-num mb-2">01</div>
+        <h3 class="font-display text-3xl text-[var(--text)] mb-3">DROP THE FILE</h3>
+        <p class="text-white/45 text-sm leading-relaxed mb-5">
+          Copy <code style="color:#fca5a5; font-size:12px; background:rgba(255,255,255,0.06); padding:2px 6px; border-radius:3px;">CLAUDE.md</code> into your project root or link it via a Claude Project. No install, no config.
+        </p>
+        <div class="code-block text-xs">
+          <span class="prompt">$</span> <span class="cmd">cp CLAUDE.md ./my-project/</span>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="feat-card relative overflow-hidden">
+        <div class="step-num mb-2">02</div>
+        <h3 class="font-display text-3xl text-[var(--text)] mb-3">NAME A STYLE</h3>
+        <p class="text-white/45 text-sm leading-relaxed mb-5">
+          Tell Claude what to build and which style to use. Describe your product inline or point at an existing file.
+        </p>
+        <div class="code-block text-xs">
+          <span class="cmt"># in your prompt</span><br>
+          <span class="cmd">Read CLAUDE.md and build a landing page<br>using <span class="str">dark cinema style</span>.</span>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="feat-card relative overflow-hidden">
+        <div class="step-num mb-2">03</div>
+        <h3 class="font-display text-3xl text-[var(--text)] mb-3">SHIP HTML</h3>
+        <p class="text-white/45 text-sm leading-relaxed mb-5">
+          Claude outputs a single self-contained HTML file — fonts, styles, animations, interactions included. Open in browser. Done.
+        </p>
+        <div class="code-block text-xs">
+          <span class="cmt"># output</span><br>
+          <span class="str">index.html</span> <span class="cmd">← open &amp; ship</span><br>
+          <span class="cmd">No build. No deps.</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ FEATURES -->
+<section id="features" class="py-24">
+  <div class="max-w-6xl mx-auto px-6">
+
+    <div class="mb-16">
+      <div class="cat-badge mb-4">WHAT YOU GET</div>
+      <h2 class="font-display text-[clamp(40px,7vw,80px)] text-[var(--text)] leading-none">
+        EVERY STYLE.<br>
+        <span class="text-red-400 text-red-glow">FULLY SPEC'D.</span>
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+      <div class="feat-card">
+        <div class="w-10 h-10 rounded-lg bg-red-600/15 border border-red-600/20 flex items-center justify-center mb-4">
+          <i class="fa-solid fa-palette text-red-400 text-sm"></i>
+        </div>
+        <h3 class="font-display text-2xl text-[var(--text)] mb-2">COLOR SYSTEMS</h3>
+        <p class="text-white/40 text-sm leading-relaxed">Every palette defined as CSS custom properties with exact hex values — backgrounds, surfaces, accents, shadows.</p>
+      </div>
+
+      <div class="feat-card">
+        <div class="w-10 h-10 rounded-lg bg-red-600/15 border border-red-600/20 flex items-center justify-center mb-4">
+          <i class="fa-solid fa-font text-red-400 text-sm"></i>
+        </div>
+        <h3 class="font-display text-2xl text-[var(--text)] mb-2">TYPOGRAPHY</h3>
+        <p class="text-white/40 text-sm leading-relaxed">Font families, weights, sizes, letter-spacing, and line-heights. Google Fonts CDN links included per style.</p>
+      </div>
+
+      <div class="feat-card">
+        <div class="w-10 h-10 rounded-lg bg-red-600/15 border border-red-600/20 flex items-center justify-center mb-4">
+          <i class="fa-solid fa-layer-group text-red-400 text-sm"></i>
+        </div>
+        <h3 class="font-display text-2xl text-[var(--text)] mb-2">SHADOW SYSTEM</h3>
+        <p class="text-white/40 text-sm leading-relaxed">Named shadow levels from xs to lg — hard offsets, soft blurs, neon glows, inset presses. Style-consistent throughout.</p>
+      </div>
+
+      <div class="feat-card">
+        <div class="w-10 h-10 rounded-lg bg-red-600/15 border border-red-600/20 flex items-center justify-center mb-4">
+          <i class="fa-solid fa-square text-red-400 text-sm"></i>
+        </div>
+        <h3 class="font-display text-2xl text-[var(--text)] mb-2">CARD VARIANTS</h3>
+        <p class="text-white/40 text-sm leading-relaxed">Background, border, radius, and hover states. Featured, wide, tall, and alternate variants per layout grid.</p>
+      </div>
+
+      <div class="feat-card">
+        <div class="w-10 h-10 rounded-lg bg-red-600/15 border border-red-600/20 flex items-center justify-center mb-4">
+          <i class="fa-solid fa-hand-pointer text-red-400 text-sm"></i>
+        </div>
+        <h3 class="font-display text-2xl text-[var(--text)] mb-2">BUTTON STATES</h3>
+        <p class="text-white/40 text-sm leading-relaxed">Primary, secondary, ghost, outline, and active/pressed states. Hover transforms, focus rings, and shadow mechanics.</p>
+      </div>
+
+      <div class="feat-card">
+        <div class="w-10 h-10 rounded-lg bg-red-600/15 border border-red-600/20 flex items-center justify-center mb-4">
+          <i class="fa-solid fa-wand-magic-sparkles text-red-400 text-sm"></i>
+        </div>
+        <h3 class="font-display text-2xl text-[var(--text)] mb-2">ANIMATIONS</h3>
+        <p class="text-white/40 text-sm leading-relaxed">Keyframes, stagger delays, scroll reveals, marquees, floats, and cycling text effects — all ready to paste.</p>
+      </div>
+
+      <div class="feat-card">
+        <div class="w-10 h-10 rounded-lg bg-red-600/15 border border-red-600/20 flex items-center justify-center mb-4">
+          <i class="fa-solid fa-grid-2 text-red-400 text-sm"></i>
+        </div>
+        <h3 class="font-display text-2xl text-[var(--text)] mb-2">LAYOUT PATTERNS</h3>
+        <p class="text-white/40 text-sm leading-relaxed">Grid structures, hero layouts, section flows, bento grids, sidebar configs, and two-column splits.</p>
+      </div>
+
+      <div class="feat-card">
+        <div class="w-10 h-10 rounded-lg bg-red-600/15 border border-red-600/20 flex items-center justify-center mb-4">
+          <i class="fa-solid fa-puzzle-piece text-red-400 text-sm"></i>
+        </div>
+        <h3 class="font-display text-2xl text-[var(--text)] mb-2">COMPONENTS</h3>
+        <p class="text-white/40 text-sm leading-relaxed">Pills, badges, stat cards, nav bars, marquee strips, pricing blocks, and footers — all style-matched.</p>
+      </div>
+
+      <div class="feat-card">
+        <div class="w-10 h-10 rounded-lg bg-red-600/15 border border-red-600/20 flex items-center justify-center mb-4">
+          <i class="fa-solid fa-bolt text-red-400 text-sm"></i>
+        </div>
+        <h3 class="font-display text-2xl text-[var(--text)] mb-2">ZERO BUILD</h3>
+        <p class="text-white/40 text-sm leading-relaxed">Output is a single HTML file with inline CSS, Tailwind CDN, Font Awesome, and vanilla JS. Open it. Ship it.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ ZIGZAG DIVIDER -->
+<div class="zigzag h-16 w-full"></div>
+
+<!-- ═══════════════════════════════════════════════ STYLE GRID -->
+<section id="styles" class="py-24 bg-[#0d0d0d]">
+  <div class="max-w-6xl mx-auto px-6">
+
+    <div class="mb-12">
+      <div class="cat-badge mb-4">THE CATALOG</div>
+      <h2 class="font-display text-[clamp(40px,7vw,80px)] text-[var(--text)] leading-none">
+        <span class="text-outline">50+</span> STYLES<br>
+        <span class="text-red-400">READY TO USE</span>
+      </h2>
+    </div>
+
+    <!-- Categories -->
+    <div class="space-y-10">
+
+      <!-- Minimal & Clean -->
+      <div>
+        <p class="text-[10px] font-semibold uppercase tracking-[0.3em] text-white/30 mb-4 border-b border-white/5 pb-3">Minimal & Clean</p>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2">
+          <div class="style-pill"><span class="emoji">🍎</span> Bento Style</div>
+          <div class="style-pill"><span class="emoji">🌿</span> Soft Modern</div>
+          <div class="style-pill"><span class="emoji">❄️</span> Scandinavian</div>
+          <div class="style-pill"><span class="emoji">🏢</span> Corporate</div>
+          <div class="style-pill"><span class="emoji">📐</span> Swiss Style</div>
+        </div>
+      </div>
+
+      <!-- Dark & Atmospheric -->
+      <div>
+        <p class="text-[10px] font-semibold uppercase tracking-[0.3em] text-white/30 mb-4 border-b border-white/5 pb-3">Dark & Atmospheric</p>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
+          <div class="style-pill"><span class="emoji">🌌</span> Dark Cosmic</div>
+          <div class="style-pill"><span class="emoji">🎬</span> Dark Action</div>
+          <div class="style-pill"><span class="emoji">🚀</span> Dark SaaS</div>
+          <div class="style-pill"><span class="emoji">🎭</span> Dark Cinema</div>
+          <div class="style-pill"><span class="emoji">💾</span> Dark Mono</div>
+          <div class="style-pill"><span class="emoji">🌠</span> Dark Neon</div>
+          <div class="style-pill"><span class="emoji">🌌</span> Vaporwave</div>
+        </div>
+      </div>
+
+      <!-- Brutalist & Bold -->
+      <div>
+        <p class="text-[10px] font-semibold uppercase tracking-[0.3em] text-white/30 mb-4 border-b border-white/5 pb-3">Brutalist & Bold</p>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2">
+          <div class="style-pill"><span class="emoji">⬛</span> Pure Brutalist</div>
+          <div class="style-pill"><span class="emoji">⚡</span> Neobrutalist</div>
+          <div class="style-pill"><span class="emoji">☢️</span> Acid Brutalist</div>
+          <div class="style-pill"><span class="emoji">🔧</span> Utility Terminal</div>
+          <div class="style-pill"><span class="emoji">🏗️</span> Monolith</div>
+        </div>
+      </div>
+
+      <!-- Retro & Nostalgic -->
+      <div>
+        <p class="text-[10px] font-semibold uppercase tracking-[0.3em] text-white/30 mb-4 border-b border-white/5 pb-3">Retro & Nostalgic</p>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
+          <div class="style-pill"><span class="emoji">📺</span> Retro Terminal</div>
+          <div class="style-pill"><span class="emoji">🕹️</span> Pixel Style</div>
+          <div class="style-pill"><span class="emoji">🖥️</span> Y2K Style</div>
+          <div class="style-pill"><span class="emoji">🌊</span> Groovy Style</div>
+          <div class="style-pill"><span class="emoji">🎨</span> Memphis Style</div>
+          <div class="style-pill"><span class="emoji">🌴</span> Tropical Style</div>
+        </div>
+      </div>
+
+      <!-- Artistic -->
+      <div>
+        <p class="text-[10px] font-semibold uppercase tracking-[0.3em] text-white/30 mb-4 border-b border-white/5 pb-3">Artistic & Expressive</p>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
+          <div class="style-pill"><span class="emoji">🎪</span> Pop Art</div>
+          <div class="style-pill"><span class="emoji">🍭</span> Kawaii</div>
+          <div class="style-pill"><span class="emoji">💥</span> Manga</div>
+          <div class="style-pill"><span class="emoji">🌈</span> Psychedelic</div>
+          <div class="style-pill"><span class="emoji">🗞️</span> Zine Style</div>
+          <div class="style-pill"><span class="emoji">🔆</span> Aurora</div>
+        </div>
+      </div>
+
+      <!-- Elegant -->
+      <div>
+        <p class="text-[10px] font-semibold uppercase tracking-[0.3em] text-white/30 mb-4 border-b border-white/5 pb-3">Elegant & Luxury</p>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2">
+          <div class="style-pill"><span class="emoji">👑</span> Luxury</div>
+          <div class="style-pill"><span class="emoji">🌸</span> Art Deco</div>
+          <div class="style-pill"><span class="emoji">🌺</span> Cottagecore</div>
+          <div class="style-pill"><span class="emoji">🌙</span> Gothic</div>
+          <div class="style-pill"><span class="emoji">✒️</span> Japanese</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ CTA -->
+<section id="cta" class="py-28 relative overflow-hidden">
+
+  <!-- Background -->
+  <div class="absolute inset-0 bg-gradient-to-br from-red-950/60 via-[#0a0a0a] to-[#0a0a0a]"></div>
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] rounded-full bg-red-900/25 blur-[100px] pointer-events-none"></div>
+  <div class="absolute inset-0 grid-lines opacity-60"></div>
+
+  <!-- Content -->
+  <div class="relative z-10 max-w-4xl mx-auto px-6 text-center">
+
+    <div class="cat-badge mx-auto mb-8" style="width: fit-content;">GET STARTED NOW</div>
+
+    <h2 class="font-display text-[clamp(52px,10vw,110px)] text-[var(--text)] leading-none mb-6">
+      YOUR NEXT PAGE.<br>
+      <span class="text-red-400 text-red-glow">ONE PROMPT AWAY.</span>
+    </h2>
+
+    <p class="text-white/40 font-light text-lg max-w-lg mx-auto leading-relaxed mb-12">
+      Copy the file. Pick a style. Let Claude handle typography, color, layout, and every interaction. Zero build steps.
+    </p>
+
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
+      <button class="btn-cta red-glow text-base px-12 py-5">
+        <i class="fa-brands fa-github mr-2"></i>
+        Copy CLAUDE.md Free
+      </button>
+    </div>
+
+    <p class="text-white/20 text-xs tracking-widest uppercase">
+      Works with Claude 3.5, Claude 4, and Projects
+    </p>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ FOOTER -->
+<footer class="border-t border-white/5 py-12">
+  <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+
+    <div class="flex items-center gap-3">
+      <span class="font-display text-lg tracking-widest text-white/80">CLAUDE.MD</span>
+      <span class="text-white/20 text-xs">—</span>
+      <span class="text-white/30 text-xs">Design Style Library</span>
+    </div>
+
+    <div class="flex items-center gap-8">
+      <a href="#styles"   class="text-white/30 hover:text-white/60 text-xs uppercase tracking-widest transition-colors">Styles</a>
+      <a href="#how"      class="text-white/30 hover:text-white/60 text-xs uppercase tracking-widest transition-colors">How It Works</a>
+      <a href="#features" class="text-white/30 hover:text-white/60 text-xs uppercase tracking-widest transition-colors">Features</a>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <a href="#" class="w-8 h-8 rounded-lg bg-white/5 border border-white/8 flex items-center justify-center text-white/30 hover:text-white hover:bg-white/10 transition-all">
+        <i class="fa-brands fa-github text-sm"></i>
+      </a>
+      <a href="#" class="w-8 h-8 rounded-lg bg-white/5 border border-white/8 flex items-center justify-center text-white/30 hover:text-white hover:bg-white/10 transition-all">
+        <i class="fa-brands fa-x-twitter text-sm"></i>
+      </a>
+    </div>
+
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════ JS -->
+<script>
+  // Word cycling in hero (if we want to add a cycling word, hook here)
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.feat-card');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  reveals.forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = `opacity 0.5s ease ${i * 0.05}s, transform 0.5s ease ${i * 0.05}s, box-shadow 0.3s ease, border-color 0.3s ease`;
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>

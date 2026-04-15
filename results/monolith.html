@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design Styles for Claude</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    border-top: 8px solid #111827;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace;
+    background: #ffffff;
+    color: #111827;
+    -webkit-font-smoothing: antialiased;
+    leading-trim: both;
+  }
+  ::selection { background: #111827; color: #ffffff; }
+
+  /* Shadow System */
+  .shadow-monolith    { box-shadow: 4px 4px 0px #111827; }
+  .shadow-monolith-lg { box-shadow: 8px 8px 0px #111827; }
+
+  /* Brutal Button */
+  .brutal-btn {
+    border: 2px solid #111827;
+    box-shadow: 3px 3px 0px #111827;
+    transition: all 0.1s ease-out;
+    display: inline-block;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+  }
+  .brutal-btn:hover  { box-shadow: 4px 4px 0px #111827; transform: translate(-1px, -1px); }
+  .brutal-btn:active { box-shadow: 1px 1px 0px #111827; transform: translate(2px, 2px); }
+
+  /* Nav */
+  .nav-link {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #4b5563;
+    transition: color 0.1s;
+  }
+  .nav-link:hover { color: #111827; }
+
+  /* Cards */
+  .mono-card {
+    border: 4px solid #111827;
+    box-shadow: 4px 4px 0px #111827;
+    background: #ffffff;
+  }
+  .mono-card:hover {
+    box-shadow: 6px 6px 0px #111827;
+    transform: translate(-2px, -2px);
+    transition: all 0.15s ease-out;
+  }
+
+  /* Icon box */
+  .icon-box {
+    background: #111827;
+    border: 2px solid #111827;
+    box-shadow: 2px 2px 0px #111827;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    color: #ffffff;
+    flex-shrink: 0;
+  }
+
+  /* Section heading underline */
+  .section-heading {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    text-align: center;
+    border-bottom: 4px solid #4b5563;
+    padding-bottom: 1rem;
+    letter-spacing: -0.02em;
+  }
+
+  /* Divider */
+  .mono-divider { border: none; border-top: 4px solid #111827; }
+
+  /* Hero visual grid overlay */
+  .grid-overlay {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    opacity: 0.07;
+    pointer-events: none;
+  }
+  .grid-overlay > div {
+    border-right: 1px solid #111827;
+    border-bottom: 1px solid #111827;
+  }
+
+  /* Marquee */
+  .marquee-track {
+    display: flex;
+    gap: 0;
+    animation: marquee 30s linear infinite;
+    white-space: nowrap;
+  }
+  @keyframes marquee {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* Style count badge */
+  .style-badge {
+    background: #111827;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 2px 8px;
+    display: inline-block;
+  }
+
+  /* Pricing row separator */
+  .feature-row {
+    border-bottom: 1px solid #4b5563;
+    padding: 10px 0;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .feature-row:last-child { border-bottom: none; }
+
+  /* Code snippet */
+  .code-block {
+    background: #111827;
+    color: #e5e7eb;
+    font-family: ui-monospace, monospace;
+    font-size: 12px;
+    padding: 16px 20px;
+    line-height: 1.7;
+    border: 2px solid #111827;
+    overflow-x: auto;
+  }
+  .code-comment { color: #6b7280; }
+  .code-key     { color: #9ca3af; }
+  .code-val     { color: #d1d5db; }
+
+  /* Category pill */
+  .cat-pill {
+    border: 2px solid #111827;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 3px 10px;
+    display: inline-block;
+  }
+
+  /* Step number */
+  .step-num {
+    font-size: clamp(4rem, 10vw, 7rem);
+    font-weight: 900;
+    line-height: 1;
+    color: rgba(17,24,39,0.06);
+    position: absolute;
+    top: -0.15em;
+    left: -0.05em;
+    pointer-events: none;
+    user-select: none;
+    letter-spacing: -0.04em;
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════ NAV ══ -->
+<header class="sticky top-0 bg-white border-b-4 border-[#111827] z-50">
+  <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="#" class="flex items-center gap-3">
+      <div class="icon-box" style="width:32px;height:32px;">
+        <i class="fa-solid fa-palette text-xs"></i>
+      </div>
+      <span class="font-black uppercase tracking-tight text-sm">Design&nbsp;Styles<span class="text-[#4b5563] font-normal">.md</span></span>
+    </a>
+    <nav class="hidden md:flex items-center gap-8">
+      <a href="#styles" class="nav-link">Styles</a>
+      <a href="#how" class="nav-link">How It Works</a>
+      <a href="#examples" class="nav-link">Examples</a>
+      <a href="#pricing" class="nav-link">Pricing</a>
+    </nav>
+    <a href="https://github.com" class="brutal-btn bg-[#111827] text-white text-xs px-5 py-2.5">
+      Get It Free
+    </a>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════ HERO ══ -->
+<section class="border-b-4 border-[#111827] py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid md:grid-cols-12 gap-0 items-stretch">
+
+      <!-- Left: content -->
+      <div class="md:col-span-7 pr-0 md:pr-12 flex flex-col justify-center">
+        <p class="text-[11px] font-bold uppercase tracking-[0.25em] text-[#4b5563] mb-4">
+          Claude.md Design System
+        </p>
+        <h1 class="font-black uppercase text-[clamp(2.5rem,7vw,5rem)] leading-none tracking-tight border-b-4 border-[#111827] pb-6 mb-6">
+          50+&nbsp;Design<br>Styles.<br>One&nbsp;File.
+        </h1>
+        <p class="border-l-4 border-[#4b5563] pl-4 text-base text-[#4b5563] leading-relaxed mb-10 max-w-lg">
+          Drop <code class="bg-[#f3f4f6] px-1 py-0.5 text-sm">CLAUDE.md</code> into any project and give Claude a complete visual language for building landing pages, UIs, and frontends — instantly, in any style.
+        </p>
+        <div class="flex flex-wrap gap-4 items-center">
+          <a href="https://github.com" class="brutal-btn bg-[#111827] text-white px-8 py-3.5 text-sm">
+            <i class="fa-brands fa-github mr-2"></i>Get on GitHub
+          </a>
+          <a href="#how" class="brutal-btn bg-white text-[#111827] px-8 py-3.5 text-sm">
+            See How It Works
+          </a>
+        </div>
+        <div class="flex flex-wrap gap-6 mt-10 pt-8 border-t-2 border-[#e5e7eb]">
+          <div>
+            <div class="font-black text-3xl tracking-tight">50+</div>
+            <div class="text-[11px] uppercase tracking-widest text-[#4b5563] font-bold mt-0.5">Named Styles</div>
+          </div>
+          <div class="border-l-2 border-[#e5e7eb] pl-6">
+            <div class="font-black text-3xl tracking-tight">1</div>
+            <div class="text-[11px] uppercase tracking-widest text-[#4b5563] font-bold mt-0.5">File to Drop In</div>
+          </div>
+          <div class="border-l-2 border-[#e5e7eb] pl-6">
+            <div class="font-black text-3xl tracking-tight">0</div>
+            <div class="text-[11px] uppercase tracking-widest text-[#4b5563] font-bold mt-0.5">Build Steps</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: visual panel -->
+      <div class="md:col-span-5 mt-12 md:mt-0">
+        <div class="mono-card relative overflow-hidden h-full min-h-[340px]">
+          <div class="grid-overlay">
+            <!-- 16 cells -->
+            <div></div><div></div><div></div><div></div>
+            <div></div><div></div><div></div><div></div>
+            <div></div><div></div><div></div><div></div>
+            <div></div><div></div><div></div><div></div>
+          </div>
+          <div class="p-8 relative z-10 h-full flex flex-col justify-between">
+            <div class="style-badge mb-6">CLAUDE.md</div>
+            <div class="space-y-3">
+              <div class="code-block text-xs">
+                <span class="code-comment"># Design Styles</span><br>
+                <span class="code-comment">## Available styles:</span><br>
+                <span class="code-key">- </span><span class="code-val">`bento style`</span><br>
+                <span class="code-key">- </span><span class="code-val">`clay style`</span><br>
+                <span class="code-key">- </span><span class="code-val">`dark cosmic style`</span><br>
+                <span class="code-key">- </span><span class="code-val">`neobrutalist style`</span><br>
+                <span class="code-comment">  ...50+ more</span>
+              </div>
+            </div>
+            <div class="mt-6 flex flex-wrap gap-2">
+              <span class="cat-pill">Typography</span>
+              <span class="cat-pill">Colors</span>
+              <span class="cat-pill">Shadows</span>
+              <span class="cat-pill">Components</span>
+              <span class="cat-pill">Animations</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════════════════════ MARQUEE ══ -->
+<div class="overflow-hidden border-b-4 border-[#111827] bg-[#111827] py-3">
+  <div class="marquee-track">
+    <!-- Repeated twice for seamless loop -->
+    <template id="items">
+      <span class="text-white font-black text-xs uppercase tracking-widest px-6">Bento Style</span>
+      <span class="text-[#4b5563] px-2">///</span>
+      <span class="text-white font-black text-xs uppercase tracking-widest px-6">Clay Style</span>
+      <span class="text-[#4b5563] px-2">///</span>
+      <span class="text-white font-black text-xs uppercase tracking-widest px-6">Dark Cosmic</span>
+      <span class="text-[#4b5563] px-2">///</span>
+      <span class="text-white font-black text-xs uppercase tracking-widest px-6">Neobrutalist</span>
+      <span class="text-[#4b5563] px-2">///</span>
+      <span class="text-white font-black text-xs uppercase tracking-widest px-6">Vaporwave</span>
+      <span class="text-[#4b5563] px-2">///</span>
+      <span class="text-white font-black text-xs uppercase tracking-widest px-6">Acid Brutalist</span>
+      <span class="text-[#4b5563] px-2">///</span>
+      <span class="text-white font-black text-xs uppercase tracking-widest px-6">Luxury</span>
+      <span class="text-[#4b5563] px-2">///</span>
+      <span class="text-white font-black text-xs uppercase tracking-widest px-6">Glassmorphism</span>
+      <span class="text-[#4b5563] px-2">///</span>
+      <span class="text-white font-black text-xs uppercase tracking-widest px-6">Retro Terminal</span>
+      <span class="text-[#4b5563] px-2">///</span>
+      <span class="text-white font-black text-xs uppercase tracking-widest px-6">Cyberpunk</span>
+      <span class="text-[#4b5563] px-2">///</span>
+      <span class="text-white font-black text-xs uppercase tracking-widest px-6">Memphis</span>
+      <span class="text-[#4b5563] px-2">///</span>
+      <span class="text-white font-black text-xs uppercase tracking-widest px-6">Manga</span>
+      <span class="text-[#4b5563] px-2">///</span>
+    </template>
+    <script>
+      const tmpl = document.getElementById('items');
+      const track = tmpl.parentElement;
+      const frag1 = tmpl.content.cloneNode(true);
+      const frag2 = tmpl.content.cloneNode(true);
+      track.insertBefore(frag1, tmpl);
+      track.insertBefore(frag2, tmpl);
+      tmpl.remove();
+    </script>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ HOW IT WORKS ══ -->
+<section id="how" class="py-20 md:py-28 border-b-4 border-[#111827]">
+  <div class="max-w-7xl mx-auto px-6">
+    <p class="text-[11px] font-bold uppercase tracking-[0.25em] text-[#4b5563] text-center mb-3">How It Works</p>
+    <h2 class="section-heading mb-16">Three Steps. Done.</h2>
+
+    <div class="grid md:grid-cols-3 gap-0 border-4 border-[#111827] shadow-monolith-lg">
+
+      <!-- Step 1 -->
+      <div class="p-8 md:p-10 border-b-4 md:border-b-0 md:border-r-4 border-[#111827] relative overflow-hidden">
+        <div class="step-num">01</div>
+        <div class="relative z-10">
+          <div class="icon-box mb-6"><i class="fa-solid fa-file-arrow-down text-sm"></i></div>
+          <h3 class="font-extrabold uppercase text-lg tracking-wide mb-3">Drop In the File</h3>
+          <p class="text-[#4b5563] text-sm leading-relaxed">
+            Copy <code class="bg-[#f3f4f6] px-1 py-0.5">CLAUDE.md</code> into your project root or add it to a Claude Project. Claude reads it once and knows every style.
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="p-8 md:p-10 border-b-4 md:border-b-0 md:border-r-4 border-[#111827] relative overflow-hidden">
+        <div class="step-num">02</div>
+        <div class="relative z-10">
+          <div class="icon-box mb-6"><i class="fa-solid fa-terminal text-sm"></i></div>
+          <h3 class="font-extrabold uppercase text-lg tracking-wide mb-3">Name Your Style</h3>
+          <p class="text-[#4b5563] text-sm leading-relaxed">
+            Ask Claude to build something and specify a style by name — <em>"dark cosmic style"</em>, <em>"neobrutalist style"</em>, any of the 50+ in the catalog.
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="p-8 md:p-10 relative overflow-hidden">
+        <div class="step-num">03</div>
+        <div class="relative z-10">
+          <div class="icon-box mb-6"><i class="fa-solid fa-bolt text-sm"></i></div>
+          <h3 class="font-extrabold uppercase text-lg tracking-wide mb-3">Get a Full Page</h3>
+          <p class="text-[#4b5563] text-sm leading-relaxed">
+            Claude outputs a single self-contained HTML file — fonts, colors, layout, components, animations. Open it in a browser and it works immediately.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ STYLES ══ -->
+<section id="styles" class="py-20 md:py-28 bg-[#f9fafb] border-b-4 border-[#111827]">
+  <div class="max-w-7xl mx-auto px-6">
+    <p class="text-[11px] font-bold uppercase tracking-[0.25em] text-[#4b5563] text-center mb-3">The Catalog</p>
+    <h2 class="section-heading mb-4">50+ Named Styles</h2>
+    <p class="text-center text-[#4b5563] text-sm mb-14 max-w-xl mx-auto">
+      Every style ships with a complete spec — typography, palette, shadows, components, and animations. Nothing left to guess.
+    </p>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+      <!-- Category: Minimal & Clean -->
+      <div class="mono-card p-6">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="icon-box" style="width:36px;height:36px;"><i class="fa-solid fa-apple-whole text-xs"></i></div>
+          <div>
+            <div class="font-black uppercase text-sm tracking-wide">Minimal & Clean</div>
+            <div class="text-[10px] text-[#4b5563] uppercase tracking-widest font-bold">5 Styles</div>
+          </div>
+        </div>
+        <hr class="mono-divider mb-4">
+        <ul class="space-y-1.5">
+          <li class="text-xs font-bold uppercase tracking-wide text-[#4b5563]">→ Bento Style</li>
+          <li class="text-xs font-bold uppercase tracking-wide text-[#4b5563]">→ Soft Modern Style</li>
+          <li class="text-xs font-bold uppercase tracking-wide text-[#4b5563]">→ Scandinavian Style</li>
+          <li class="text-xs font-bold uppercase tracking-wide text-[#4b5563]">→ Corporate Style</li>
+          <li class="text-xs font-bold uppercase tracking-wide text-[#4b5563]">→ Swiss Style</li>
+        </ul>
+      </div>
+
+      <!-- Category: Dark & Atmospheric -->
+      <div class="mono-card p-6">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="icon-box" style="width:36px;height:36px;"><i class="fa-solid fa-moon text-xs"></i></div>
+          <div>
+            <div class="font-black uppercase text-sm tracking-wide">Dark & Atmospheric</div>
+            <div class="text-[10px] text-[#4b5563] uppercase tracking-widest font-bold">7 Styles</div>
+          </div>
+        </div>
+        <hr class="mono-divider mb-4">
+        <ul class="space-y-1.5">
+          <li class="text-xs font-bold uppercase tracking-wide text-[#4b5563]">→ Dark Cosmic Style</li>
+          <li class="text-xs font-bold uppercase tracking-wide text-[#4b5563]">→ Dark Action Style</li>
+          <li class="text-xs font-bold uppercase tracking-wide text-[#4b5563]">→ Dark SaaS Style</li>
+          <li class="text-xs font-bold uppercase tracking-wide text-[#4b5563]">→ Dark Cinema Style</li>
+          <li class="text-xs font-bold uppercase tracking-wide text-[#4b5563]">→ Dark Mono Style</li>
+          <li class="text-xs font-bold uppercase tracking-wide text-[#4b5563]">→ Dark Neon Style</li>
+          <li class="text-xs font-bold uppercase tracking-wide text-[#4b5563]">→ Vaporwave Style</li>
+        </ul>
+      </div>
+
+      <!-- Category: Brutalist & Bold -->
+      <div class="mono-card p-6">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="icon-box" style="width:36px;height:36px;"><i class="fa-solid fa-square text-xs"></i></div>
+          <div>
+            <div class="font-black uppercase text-sm tracking-wide">Brutalist & Bold</div>
+            <div class="text-[10px] text-[#4b5563] uppercase tracking-widest font-bold">5 Styles</div>
+          </div>
+        </div>
+        <hr class="mono-divider mb-4">
+        <ul class="space-y-1.5">
+          <li class="text-xs font-bold uppercase tracking-wide text-[#4b5563]">→ Pure Brutalist Style</li>
+          <li class="text-xs font-bold uppercase tracking-wide text-[#4b5563]">→ Neobrutalist Style</li>
+          <li class="text-xs font-bold uppercase tracking-wide text-[#4b5563]">→ Acid Brutalist Style</li>
+          <li class="text-xs font-bold uppercase tracking-wide text-[#4b5563]">→ Utility Terminal Style</li>
+          <li class="text-xs font-bold uppercase tracking-wide text-[#4b5563]">→ Monolith Style</li>
+        </ul>
+      </div>
+
+      <!-- Category: Retro & Nostalgic -->
+      <div class="mono-card p-6">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="icon-box" style="width:36px;height:36px;"><i class="fa-solid fa-gamepad text-xs"></i></div>
+          <div>
+            <div class="font-black uppercase text-sm tracking-wide">Retro & Nostalgic</div>
+            <div class="text-[10px] text-[#4b5563] uppercase tracking-widest font-bold">6 Styles</div>
+          </div>
+        </div>
+        <hr class="mono-divider mb-4">
+        <ul class="space-y-1.5">
+          <li class="text-xs font-bold uppercase tracking-wide text-[#4b5563]">→ Retro Terminal Style</li>
+          <li class="text-xs font-bold uppercase tracking-wide text-[#4b5563]">→ Pixel Style</li>
+          <li class="text-xs font-bold uppercase tracking-wide text-[#4b5563]">→ Y2K Style</li>
+          <li class="text-xs font-bold uppercase tracking-wide text-[#4b5563]">→ Groovy Style</li>
+          <li class="text-xs font-bold uppercase tracking-wide text-[#4b5563]">→ Memphis Style</li>
+          <li class="text-xs font-bold uppercase tracking-wide text-[#4b5563]">→ Tropical Style</li>
+        </ul>
+      </div>
+
+      <!-- Category: Technical & Structured -->
+      <div class="mono-card p-6">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="icon-box" style="width:36px;height:36px;"><i class="fa-solid fa-drafting-compass text-xs"></i></div>
+          <div>
+            <div class="font-black uppercase text-sm tracking-wide">Technical & Structured</div>
+            <div class="text-[10px] text-[#4b5563] uppercase tracking-widest font-bold">6 Styles</div>
+          </div>
+        </div>
+        <hr class="mono-divider mb-4">
+        <ul class="space-y-1.5">
+          <li class="text-xs font-bold uppercase tracking-wide text-[#4b5563]">→ Blueprint Style</li>
+          <li class="text-xs font-bold uppercase tracking-wide text-[#4b5563]">→ Dot Grid Style</li>
+          <li class="text-xs font-bold uppercase tracking-wide text-[#4b5563]">→ Dashboard Style</li>
+          <li class="text-xs font-bold uppercase tracking-wide text-[#4b5563]">→ Sci-Fi HUD Style</li>
+          <li class="text-xs font-bold uppercase tracking-wide text-[#4b5563]">→ Cyberpunk Style</li>
+          <li class="text-xs font-bold uppercase tracking-wide text-[#4b5563]">→ Pink Neo Style</li>
+        </ul>
+      </div>
+
+      <!-- Category: Elegant & Luxury -->
+      <div class="mono-card p-6">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="icon-box" style="width:36px;height:36px;"><i class="fa-solid fa-crown text-xs"></i></div>
+          <div>
+            <div class="font-black uppercase text-sm tracking-wide">Elegant & Luxury</div>
+            <div class="text-[10px] text-[#4b5563] uppercase tracking-widest font-bold">5 Styles</div>
+          </div>
+        </div>
+        <hr class="mono-divider mb-4">
+        <ul class="space-y-1.5">
+          <li class="text-xs font-bold uppercase tracking-wide text-[#4b5563]">→ Luxury Style</li>
+          <li class="text-xs font-bold uppercase tracking-wide text-[#4b5563]">→ Art Deco Style</li>
+          <li class="text-xs font-bold uppercase tracking-wide text-[#4b5563]">→ Cottagecore Style</li>
+          <li class="text-xs font-bold uppercase tracking-wide text-[#4b5563]">→ Gothic Style</li>
+          <li class="text-xs font-bold uppercase tracking-wide text-[#4b5563]">→ Japanese Style</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Full count -->
+    <div class="mt-12 border-4 border-[#111827] shadow-monolith p-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="text-sm font-bold uppercase tracking-wide">
+        + Artistic, Specialty, Energy, and more categories — <span class="text-[#4b5563]">50+ styles total</span>
+      </div>
+      <a href="https://github.com" class="brutal-btn bg-[#111827] text-white text-xs px-6 py-2.5 whitespace-nowrap">
+        View Full Catalog →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ WHAT'S INCLUDED ══ -->
+<section class="py-20 md:py-28 border-b-4 border-[#111827]">
+  <div class="max-w-7xl mx-auto px-6">
+    <p class="text-[11px] font-bold uppercase tracking-[0.25em] text-[#4b5563] text-center mb-3">Every Style Spec Includes</p>
+    <h2 class="section-heading mb-16">Nothing Left to Guess</h2>
+
+    <div class="grid md:grid-cols-2 gap-0 border-4 border-[#111827] shadow-monolith-lg">
+      <div class="border-b-4 md:border-b-0 md:border-r-4 border-[#111827]">
+        <div class="p-6 border-b-2 border-[#111827] bg-[#f9fafb]">
+          <span class="font-black uppercase text-xs tracking-widest">Visual System</span>
+        </div>
+        <div class="p-6 space-y-0">
+          <div class="feature-row">
+            <div class="icon-box" style="width:28px;height:28px;flex-shrink:0;"><i class="fa-solid fa-font text-[9px]"></i></div>
+            <div>
+              <div class="font-bold text-xs uppercase tracking-wide">Typography</div>
+              <div class="text-[11px] text-[#4b5563] mt-0.5">Font families, weights, sizes, letter-spacing</div>
+            </div>
+          </div>
+          <div class="feature-row">
+            <div class="icon-box" style="width:28px;height:28px;flex-shrink:0;"><i class="fa-solid fa-palette text-[9px]"></i></div>
+            <div>
+              <div class="font-bold text-xs uppercase tracking-wide">Color Palette</div>
+              <div class="text-[11px] text-[#4b5563] mt-0.5">All CSS custom properties with exact values</div>
+            </div>
+          </div>
+          <div class="feature-row">
+            <div class="icon-box" style="width:28px;height:28px;flex-shrink:0;"><i class="fa-solid fa-layer-group text-[9px]"></i></div>
+            <div>
+              <div class="font-bold text-xs uppercase tracking-wide">Shadow System</div>
+              <div class="text-[11px] text-[#4b5563] mt-0.5">Named shadow levels used across all components</div>
+            </div>
+          </div>
+          <div class="feature-row">
+            <div class="icon-box" style="width:28px;height:28px;flex-shrink:0;"><i class="fa-solid fa-wand-magic-sparkles text-[9px]"></i></div>
+            <div>
+              <div class="font-bold text-xs uppercase tracking-wide">Animations</div>
+              <div class="text-[11px] text-[#4b5563] mt-0.5">Keyframes, transitions, scroll effects</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="p-6 border-b-2 border-[#111827] bg-[#f9fafb]">
+          <span class="font-black uppercase text-xs tracking-widest">Components & Layout</span>
+        </div>
+        <div class="p-6 space-y-0">
+          <div class="feature-row">
+            <div class="icon-box" style="width:28px;height:28px;flex-shrink:0;"><i class="fa-solid fa-square text-[9px]"></i></div>
+            <div>
+              <div class="font-bold text-xs uppercase tracking-wide">Card Variants</div>
+              <div class="text-[11px] text-[#4b5563] mt-0.5">Background, border, hover states for every type</div>
+            </div>
+          </div>
+          <div class="feature-row">
+            <div class="icon-box" style="width:28px;height:28px;flex-shrink:0;"><i class="fa-solid fa-hand-pointer text-[9px]"></i></div>
+            <div>
+              <div class="font-bold text-xs uppercase tracking-wide">Button Variants</div>
+              <div class="text-[11px] text-[#4b5563] mt-0.5">Primary, secondary, ghost, active/pressed states</div>
+            </div>
+          </div>
+          <div class="feature-row">
+            <div class="icon-box" style="width:28px;height:28px;flex-shrink:0;"><i class="fa-solid fa-grid-2 text-[9px]"></i></div>
+            <div>
+              <div class="font-bold text-xs uppercase tracking-wide">Layout Patterns</div>
+              <div class="text-[11px] text-[#4b5563] mt-0.5">Grid structures, hero layouts, section flows</div>
+            </div>
+          </div>
+          <div class="feature-row">
+            <div class="icon-box" style="width:28px;height:28px;flex-shrink:0;"><i class="fa-solid fa-puzzle-piece text-[9px]"></i></div>
+            <div>
+              <div class="font-bold text-xs uppercase tracking-wide">Components</div>
+              <div class="text-[11px] text-[#4b5563] mt-0.5">Pills, badges, stat cards, nav, marquee, footer</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ EXAMPLES ══ -->
+<section id="examples" class="py-20 md:py-28 bg-[#f9fafb] border-b-4 border-[#111827]">
+  <div class="max-w-7xl mx-auto px-6">
+    <p class="text-[11px] font-bold uppercase tracking-[0.25em] text-[#4b5563] text-center mb-3">Usage</p>
+    <h2 class="section-heading mb-6">Three Ways to Use It</h2>
+    <p class="text-center text-[#4b5563] text-sm mb-16 max-w-lg mx-auto">
+      Works with any Claude workflow — fresh builds, README-driven pages, or style swaps on existing HTML.
+    </p>
+
+    <div class="space-y-8">
+
+      <!-- Example 1 -->
+      <div class="mono-card overflow-hidden">
+        <div class="bg-[#111827] p-4 flex items-center justify-between">
+          <span class="text-white font-black text-xs uppercase tracking-widest">Example 01 — Build from Scratch</span>
+          <span class="style-badge" style="background:#4b5563;">Prompt</span>
+        </div>
+        <div class="p-6 md:p-8">
+          <p class="text-[#4b5563] text-xs uppercase tracking-widest font-bold mb-4">Describe your product inline</p>
+          <div class="code-block">
+            <span class="code-comment"># Paste this into Claude</span><br><br>
+            Read CLAUDE.md and build a landing page using <span class="text-white font-bold">dark cosmic style</span>.<br><br>
+            Product: Beacon<br>
+            Uptime monitoring for developers. Pings endpoints every 60s<br>
+            and alerts via Slack, email, or PagerDuty.<br><br>
+            <span class="code-comment">CTA: "Monitor Free for 14 Days"</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Example 2 -->
+      <div class="mono-card overflow-hidden">
+        <div class="bg-[#111827] p-4 flex items-center justify-between">
+          <span class="text-white font-black text-xs uppercase tracking-widest">Example 02 — From README</span>
+          <span class="style-badge" style="background:#4b5563;">Prompt</span>
+        </div>
+        <div class="p-6 md:p-8">
+          <p class="text-[#4b5563] text-xs uppercase tracking-widest font-bold mb-4">Point Claude at your existing README.md</p>
+          <div class="code-block">
+            Read CLAUDE.md and README.md.<br>
+            Build a landing page using <span class="text-white font-bold">neobrutalist style</span> based on<br>
+            the features in README.md. Keep copy tight —<br>
+            headline, subheadline, feature grid, and a single CTA.
+          </div>
+        </div>
+      </div>
+
+      <!-- Example 3 -->
+      <div class="mono-card overflow-hidden">
+        <div class="bg-[#111827] p-4 flex items-center justify-between">
+          <span class="text-white font-black text-xs uppercase tracking-widest">Example 03 — Restyle Existing Page</span>
+          <span class="style-badge" style="background:#4b5563;">Prompt</span>
+        </div>
+        <div class="p-6 md:p-8">
+          <p class="text-[#4b5563] text-xs uppercase tracking-widest font-bold mb-4">Rebuild an existing HTML file in a new style</p>
+          <div class="code-block">
+            Read CLAUDE.md and landingpage.html.<br>
+            Rebuild the landing page using <span class="text-white font-bold">dark cinema style</span>.<br>
+            Keep all existing sections, copy, and CTAs —<br>
+            only change the visual design.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ OUTPUT ══ -->
+<section class="py-20 md:py-28 border-b-4 border-[#111827]">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <p class="text-[11px] font-bold uppercase tracking-[0.25em] text-[#4b5563] mb-3">Output Format</p>
+        <h2 class="font-black uppercase text-[clamp(2rem,5vw,3.5rem)] leading-none tracking-tight border-b-4 border-[#111827] pb-6 mb-6">
+          One File.<br>Works Now.
+        </h2>
+        <p class="border-l-4 border-[#4b5563] pl-4 text-sm text-[#4b5563] leading-relaxed mb-8">
+          Claude generates a single self-contained HTML file. No build step, no configuration, no dependencies to install.
+        </p>
+        <div class="space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="icon-box" style="width:28px;height:28px;flex-shrink:0;"><i class="fa-brands fa-css3-alt text-[9px]"></i></div>
+            <span class="text-sm font-bold uppercase tracking-wide">Inline CSS — no external stylesheet</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="icon-box" style="width:28px;height:28px;flex-shrink:0;"><i class="fa-solid fa-wind text-[9px]"></i></div>
+            <span class="text-sm font-bold uppercase tracking-wide">Tailwind CSS via CDN</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="icon-box" style="width:28px;height:28px;flex-shrink:0;"><i class="fa-solid fa-font text-[9px]"></i></div>
+            <span class="text-sm font-bold uppercase tracking-wide">Google Fonts via CDN</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="icon-box" style="width:28px;height:28px;flex-shrink:0;"><i class="fa-brands fa-font-awesome text-[9px]"></i></div>
+            <span class="text-sm font-bold uppercase tracking-wide">Font Awesome 6 via CDN</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="icon-box" style="width:28px;height:28px;flex-shrink:0;"><i class="fa-brands fa-js text-[9px]"></i></div>
+            <span class="text-sm font-bold uppercase tracking-wide">Vanilla JS for interactions</span>
+          </div>
+        </div>
+      </div>
+      <div class="mono-card p-8 shadow-monolith-lg">
+        <div class="style-badge mb-5">output.html</div>
+        <div class="code-block">
+          &lt;!DOCTYPE html&gt;<br>
+          &lt;html lang="en"&gt;<br>
+          &lt;head&gt;<br>
+          &nbsp; &lt;!-- Tailwind CDN --&gt;<br>
+          &nbsp; &lt;!-- Google Fonts --&gt;<br>
+          &nbsp; &lt;!-- Font Awesome 6 --&gt;<br>
+          &nbsp; &lt;style&gt;<span class="code-comment"> /* all styles inline */</span>&lt;/style&gt;<br>
+          &lt;/head&gt;<br>
+          &lt;body&gt;<br>
+          &nbsp; <span class="code-comment">&lt;!-- complete page --&gt;</span><br>
+          &lt;/body&gt;<br>
+          &lt;/html&gt;
+        </div>
+        <div class="mt-6 border-t-2 border-[#e5e7eb] pt-5">
+          <div class="flex gap-6 text-center">
+            <div class="flex-1">
+              <div class="font-black text-xl">0</div>
+              <div class="text-[10px] uppercase tracking-widest text-[#4b5563] font-bold mt-0.5">Build Steps</div>
+            </div>
+            <div class="flex-1 border-l-2 border-[#e5e7eb]">
+              <div class="font-black text-xl">0</div>
+              <div class="text-[10px] uppercase tracking-widest text-[#4b5563] font-bold mt-0.5">Deps to Install</div>
+            </div>
+            <div class="flex-1 border-l-2 border-[#e5e7eb]">
+              <div class="font-black text-xl">1</div>
+              <div class="text-[10px] uppercase tracking-widest text-[#4b5563] font-bold mt-0.5">File Output</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ PRICING ══ -->
+<section id="pricing" class="py-20 md:py-28 bg-[#f9fafb] border-b-4 border-[#111827]">
+  <div class="max-w-7xl mx-auto px-6 flex flex-col items-center">
+    <p class="text-[11px] font-bold uppercase tracking-[0.25em] text-[#4b5563] mb-3">Pricing</p>
+    <h2 class="section-heading mb-16 w-full">Free. Forever.</h2>
+
+    <div class="mono-card shadow-monolith-lg w-full max-w-lg overflow-hidden">
+      <!-- Top accent bar -->
+      <div class="bg-[#111827] p-5 text-center">
+        <span class="text-white font-black uppercase text-lg tracking-tight">Open Source</span>
+      </div>
+
+      <div class="p-8 md:p-10">
+        <div class="text-center mb-8">
+          <div class="font-black text-[clamp(3rem,10vw,5rem)] leading-none tracking-tight">$0</div>
+          <div class="text-[11px] uppercase tracking-widest text-[#4b5563] font-bold mt-1">Forever Free on GitHub</div>
+        </div>
+
+        <hr class="mono-divider mb-6">
+
+        <div class="space-y-0">
+          <div class="feature-row">
+            <div class="icon-box" style="width:22px;height:22px;flex-shrink:0;"><i class="fa-solid fa-check text-[8px]"></i></div>
+            <span class="text-sm font-bold uppercase tracking-wide">50+ named design styles</span>
+          </div>
+          <div class="feature-row">
+            <div class="icon-box" style="width:22px;height:22px;flex-shrink:0;"><i class="fa-solid fa-check text-[8px]"></i></div>
+            <span class="text-sm font-bold uppercase tracking-wide">Complete spec per style</span>
+          </div>
+          <div class="feature-row">
+            <div class="icon-box" style="width:22px;height:22px;flex-shrink:0;"><i class="fa-solid fa-check text-[8px]"></i></div>
+            <span class="text-sm font-bold uppercase tracking-wide">Works with any Claude workflow</span>
+          </div>
+          <div class="feature-row">
+            <div class="icon-box" style="width:22px;height:22px;flex-shrink:0;"><i class="fa-solid fa-check text-[8px]"></i></div>
+            <span class="text-sm font-bold uppercase tracking-wide">Single file, no build step</span>
+          </div>
+          <div class="feature-row">
+            <div class="icon-box" style="width:22px;height:22px;flex-shrink:0;"><i class="fa-solid fa-check text-[8px]"></i></div>
+            <span class="text-sm font-bold uppercase tracking-wide">MIT License — use anywhere</span>
+          </div>
+        </div>
+
+        <hr class="mono-divider mt-6 mb-8">
+
+        <a href="https://github.com" class="brutal-btn bg-[#111827] text-white text-sm px-8 py-4 w-full text-center block">
+          <i class="fa-brands fa-github mr-2"></i>Get It on GitHub — Free
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ CTA ══ -->
+<section class="py-20 md:py-28 bg-[#111827] border-b-4 border-[#111827]">
+  <div class="max-w-7xl mx-auto px-6 text-center">
+    <p class="text-[11px] font-bold uppercase tracking-[0.25em] text-[#4b5563] mb-4">Get Started</p>
+    <h2 class="font-black uppercase text-[clamp(2.5rem,7vw,5rem)] leading-none tracking-tight text-white mb-6">
+      Drop It In.<br>Start Building.
+    </h2>
+    <p class="text-[#4b5563] text-sm max-w-md mx-auto mb-12">
+      One file. Every style. Claude handles the rest — fonts, colors, layout, and animations all in a single output.
+    </p>
+    <div class="flex flex-wrap gap-5 justify-center">
+      <a href="https://github.com" class="brutal-btn bg-white text-[#111827] px-10 py-4 text-sm">
+        <i class="fa-brands fa-github mr-2"></i>Get CLAUDE.md Free
+      </a>
+      <a href="#how" class="brutal-btn bg-transparent text-white border-white px-10 py-4 text-sm">
+        See How It Works
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ FOOTER ══ -->
+<footer class="bg-[#f9fafb] border-t-0">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid md:grid-cols-3 gap-0 border-x-0 divide-y md:divide-y-0 md:divide-x-2 divide-[#e5e7eb] py-14">
+
+      <!-- Brand -->
+      <div class="pb-10 md:pb-0 md:pr-12">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="icon-box" style="width:32px;height:32px;"><i class="fa-solid fa-palette text-xs"></i></div>
+          <span class="font-black uppercase tracking-tight text-sm">Design Styles.md</span>
+        </div>
+        <p class="text-xs text-[#4b5563] leading-relaxed max-w-xs">
+          A CLAUDE.md design system library. Drop it in, name your style, get a complete landing page.
+        </p>
+      </div>
+
+      <!-- Links -->
+      <div class="py-10 md:py-0 md:px-12">
+        <div class="text-[10px] font-black uppercase tracking-[0.2em] text-[#4b5563] mb-4">Links</div>
+        <ul class="space-y-2">
+          <li><a href="#styles" class="text-xs font-bold uppercase tracking-wide text-[#111827] hover:text-[#4b5563]">→ Style Catalog</a></li>
+          <li><a href="#how" class="text-xs font-bold uppercase tracking-wide text-[#111827] hover:text-[#4b5563]">→ How It Works</a></li>
+          <li><a href="#examples" class="text-xs font-bold uppercase tracking-wide text-[#111827] hover:text-[#4b5563]">→ Usage Examples</a></li>
+          <li><a href="https://github.com" class="text-xs font-bold uppercase tracking-wide text-[#111827] hover:text-[#4b5563]">→ GitHub Repo</a></li>
+        </ul>
+      </div>
+
+      <!-- Social -->
+      <div class="pt-10 md:pt-0 md:pl-12">
+        <div class="text-[10px] font-black uppercase tracking-[0.2em] text-[#4b5563] mb-4">Follow</div>
+        <div class="flex gap-3">
+          <a href="#" class="brutal-btn bg-[#111827] text-white px-3 py-2 text-xs">
+            <i class="fa-brands fa-github"></i>
+          </a>
+          <a href="#" class="brutal-btn bg-white text-[#111827] px-3 py-2 text-xs">
+            <i class="fa-brands fa-x-twitter"></i>
+          </a>
+        </div>
+      </div>
+
+    </div>
+    <div class="border-t-2 border-[#e5e7eb] py-5 flex flex-col md:flex-row items-center justify-between gap-2">
+      <span class="text-[10px] text-[#4b5563] uppercase tracking-widest font-bold">© 2025 Design Styles for Claude — MIT License</span>
+      <span class="text-[10px] text-[#4b5563] uppercase tracking-widest font-bold">50+ Styles / 1 File / 0 Build Steps</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

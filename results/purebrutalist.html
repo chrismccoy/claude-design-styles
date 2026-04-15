@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLAUDE.md — Design Style Library</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace;
+    background: #ffffff;
+    color: #000000;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: #000; color: #fff; }
+
+  /* Shadow system */
+  .shadow-brutal-lg { box-shadow: 8px 8px 0 0 #000; }
+  .shadow-brutal     { box-shadow: 5px 5px 0 0 #000; }
+  .shadow-brutal-sm  { box-shadow: 3px 3px 0 0 #000; }
+
+  /* Cards */
+  .card {
+    border: 2px solid #000;
+    box-shadow: 8px 8px 0 0 #000;
+    background: #fff;
+  }
+
+  /* Buttons */
+  .btn {
+    border: 2px solid #000;
+    background: #fff;
+    font-weight: 900;
+    text-transform: uppercase;
+    font-family: inherit;
+    box-shadow: 3px 3px 0 0 #000;
+    cursor: pointer;
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
+    display: inline-block;
+  }
+  .btn:hover  { transform: translate(0.5px, 0.5px); box-shadow: 2px 2px 0 0 #000; }
+  .btn:active { transform: translate(2px, 2px); box-shadow: none; }
+  .btn-primary { background: #000; color: #fff; }
+  .btn-primary:hover  { box-shadow: 2px 2px 0 0 #555; }
+  .btn-primary:active { box-shadow: none; }
+
+  /* Grid gap trick for 1px lines */
+  .grid-ruled { display: grid; gap: 1px; background: #000; }
+  .grid-ruled > * { background: #fff; }
+
+  /* Utility bar */
+  .util-bar {
+    border-bottom: 4px solid #000;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+
+  /* Nav */
+  .nav-main {
+    border-bottom: 4px solid #000;
+    background: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  /* Section dividers */
+  .section-rule { border-bottom: 4px solid #000; }
+
+  /* Hero */
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 8fr 4fr;
+    min-height: 520px;
+    border-bottom: 4px solid #000;
+  }
+  @media (max-width: 768px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-terminal { display: none; }
+  }
+
+  /* Terminal panel scanlines */
+  .scanlines {
+    background: linear-gradient(to bottom, rgba(0,0,0,0) 50%, rgba(0,0,0,0.05) 50%);
+    background-size: 100% 4px;
+  }
+
+  /* Feature grid cells */
+  .feat-cell {
+    padding: 28px 24px;
+    border: none;
+    background: #fff;
+    transition: background 0.12s ease;
+  }
+  .feat-cell:hover { background: #f5f5f5; }
+
+  /* Stats row */
+  .stat-num {
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  /* Marquee */
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .marquee-track { animation: marquee 28s linear infinite; white-space: nowrap; display: inline-flex; }
+
+  /* CTA section */
+  .cta-section {
+    border-top: 4px solid #000;
+    border-bottom: 4px solid #000;
+    background: #000;
+    color: #fff;
+  }
+
+  /* Footer */
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid #000;
+  }
+  @media (max-width: 768px) {
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .footer-col { border-right: 1px solid #000; padding: 28px 20px; }
+  .footer-col:last-child { border-right: none; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: #f1f1f1; }
+  ::-webkit-scrollbar-thumb { background: #000; border-radius: 0; }
+</style>
+</head>
+<body>
+
+<!-- Utility bar -->
+<div class="util-bar bg-white px-6 py-1.5 flex justify-between items-center">
+  <span>SYS_STATUS: ONLINE &nbsp;///&nbsp; SINGLE_FILE_OUTPUT &nbsp;///&nbsp; NO_BUILD_STEP</span>
+  <span>v.1.0.0 &nbsp;///&nbsp; 55+ STYLES</span>
+</div>
+
+<!-- Nav -->
+<nav class="nav-main px-6 py-0 h-16 flex items-center justify-between">
+  <div class="flex items-center gap-0" style="border-right: 1px solid #000; padding-right: 24px; height: 64px; align-items: center;">
+    <span class="font-black text-lg uppercase tracking-tight">CLAUDE.md</span>
+  </div>
+  <div class="hidden md:flex items-center gap-8 text-xs font-bold uppercase tracking-widest">
+    <a href="#styles" class="hover:underline">Styles</a>
+    <a href="#features" class="hover:underline">Features</a>
+    <a href="#cta" class="hover:underline">Get It</a>
+  </div>
+  <div style="border-left: 1px solid #000; padding-left: 24px; height: 64px; display: flex; align-items: center;">
+    <a href="#cta" class="btn btn-primary px-5 py-2 text-xs tracking-widest">[ COPY NOW ]</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero-grid">
+  <!-- Left: content -->
+  <div class="p-10 md:p-16 flex flex-col justify-center border-r-2 border-black">
+    <div class="text-xs font-bold uppercase tracking-[0.2em] mb-6 flex items-center gap-3">
+      <span>DESIGN SYSTEM LIBRARY</span>
+      <span style="width:40px; height:2px; background:#000; display:inline-block;"></span>
+      <span>FOR CLAUDE</span>
+    </div>
+
+    <h1 class="font-black uppercase tracking-tight leading-none mb-6" style="font-size: clamp(48px, 7vw, 96px);">
+      DROP ONE FILE.<br>GET EVERY<br>STYLE.
+    </h1>
+
+    <p class="text-sm leading-relaxed mb-8 max-w-lg" style="color: rgba(0,0,0,0.72);">
+      A single <code style="background:#f5f5f5; border:1px solid #ccc; padding:1px 5px;">CLAUDE.md</code> file that gives Claude a complete visual language — fonts, colors, shadows, layouts, components, animations — for 55+ named design styles. Paste it. Name a style. Get production-ready HTML.
+    </p>
+
+    <div class="flex flex-wrap gap-4 mb-10">
+      <a href="#cta" class="btn btn-primary px-8 py-3 text-sm tracking-widest">COPY CLAUDE.MD</a>
+      <a href="#styles" class="btn px-8 py-3 text-sm tracking-widest">VIEW ALL STYLES</a>
+    </div>
+
+    <!-- Stats -->
+    <div class="grid-ruled" style="grid-template-columns: repeat(3, 1fr); border: 2px solid #000; box-shadow: 5px 5px 0 0 #000;">
+      <div class="p-5 text-center">
+        <div class="stat-num">55+</div>
+        <div class="text-xs font-bold uppercase tracking-widest mt-1" style="color: rgba(0,0,0,0.6);">Named Styles</div>
+      </div>
+      <div class="p-5 text-center" style="border-left: 1px solid #000; border-right: 1px solid #000;">
+        <div class="stat-num">1</div>
+        <div class="text-xs font-bold uppercase tracking-widest mt-1" style="color: rgba(0,0,0,0.6);">File to Copy</div>
+      </div>
+      <div class="p-5 text-center">
+        <div class="stat-num">0</div>
+        <div class="text-xs font-bold uppercase tracking-widest mt-1" style="color: rgba(0,0,0,0.6);">Build Steps</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right: terminal panel -->
+  <div class="hero-terminal scanlines border-l-0 p-8 flex flex-col justify-center" style="background: #fafafa;">
+    <div class="text-xs font-bold uppercase tracking-widest mb-4 pb-2" style="border-bottom: 1px solid #000; color: rgba(0,0,0,0.5);">// TERMINAL</div>
+    <pre class="text-xs leading-loose" style="color: rgba(0,0,0,0.8);"><code><span style="color:#aaa;"># Step 1</span>
+<span style="color:#000; font-weight:700;">> cp CLAUDE.md ./project</span>
+
+<span style="color:#aaa;"># Step 2 — pick a style</span>
+<span style="color:#000; font-weight:700;">> "build landing page
+  using neobrutalist style.
+  Product: Pinpoint..."</span>
+
+<span style="color:#aaa;"># Step 3</span>
+<span style="color:#000; font-weight:700;">> open output.html</span>
+
+<span style="color:#aaa; display:block; margin-top:12px;"># ✓ done. no npm install.</span>
+<span style="color:#aaa;"># ✓ no webpack.</span>
+<span style="color:#aaa;"># ✓ no crying.</span></code></pre>
+    <div style="margin-top: 24px; border-top: 1px solid #000; padding-top: 12px;">
+      <div class="w-full" style="background: #e5e5e5; height: 4px;">
+        <div style="background: #000; height: 100%; width: 100%; animation: none;"></div>
+      </div>
+      <div class="text-xs mt-1" style="color: rgba(0,0,0,0.4);">LOAD_COMPLETE</div>
+    </div>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div style="background: #000; border-bottom: 4px solid #000; overflow: hidden; padding: 12px 0;">
+  <div class="marquee-track">
+    <span class="text-white text-xs font-bold uppercase tracking-[0.15em] px-4">BENTO &nbsp;/// NEOBRUTALIST &nbsp;/// DARK COSMIC &nbsp;/// GLASSMORPHISM &nbsp;/// VAPORWAVE &nbsp;/// ART DECO &nbsp;/// SCI-FI HUD &nbsp;/// PIXEL &nbsp;/// RETRO TERMINAL &nbsp;/// CYBERPUNK &nbsp;/// NEWSPAPER &nbsp;/// LUXURY &nbsp;/// MEMPHIS &nbsp;/// SWISS &nbsp;/// GOTHIC &nbsp;/// KAWAII &nbsp;/// MANGA &nbsp;/// AURORA &nbsp;/// GROOVY &nbsp;/// Y2K &nbsp;/// NEUMORPHISM &nbsp;/// ORGANIC &nbsp;/// ISOMETRIC &nbsp;/// ATHLETIC &nbsp;/// ZINE &nbsp;/// GRUNGE &nbsp;/// MAXIMALIST &nbsp;///&nbsp;</span>
+    <span class="text-white text-xs font-bold uppercase tracking-[0.15em] px-4">BENTO &nbsp;/// NEOBRUTALIST &nbsp;/// DARK COSMIC &nbsp;/// GLASSMORPHISM &nbsp;/// VAPORWAVE &nbsp;/// ART DECO &nbsp;/// SCI-FI HUD &nbsp;/// PIXEL &nbsp;/// RETRO TERMINAL &nbsp;/// CYBERPUNK &nbsp;/// NEWSPAPER &nbsp;/// LUXURY &nbsp;/// MEMPHIS &nbsp;/// SWISS &nbsp;/// GOTHIC &nbsp;/// KAWAII &nbsp;/// MANGA &nbsp;/// AURORA &nbsp;/// GROOVY &nbsp;/// Y2K &nbsp;/// NEUMORPHISM &nbsp;/// ORGANIC &nbsp;/// ISOMETRIC &nbsp;/// ATHLETIC &nbsp;/// ZINE &nbsp;/// GRUNGE &nbsp;/// MAXIMALIST &nbsp;///&nbsp;</span>
+  </div>
+</div>
+
+<!-- How It Works -->
+<section id="features" class="section-rule">
+  <div class="px-6 md:px-12 py-4 flex items-center gap-6" style="border-bottom: 1px solid #000;">
+    <span class="text-xs font-bold uppercase tracking-widest" style="color: rgba(0,0,0,0.5);">HOW IT WORKS</span>
+    <div style="flex:1; border-top: 1px dashed #aaa;"></div>
+    <span class="text-xs font-bold uppercase tracking-widest" style="color: rgba(0,0,0,0.5);">INDEX: 001</span>
+  </div>
+
+  <div class="grid-ruled" style="grid-template-columns: repeat(3, 1fr);">
+    <div class="feat-cell">
+      <div class="text-5xl font-light mb-4" style="opacity: 0.15;">01</div>
+      <div style="background: #000; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin-bottom: 16px;">
+        <i class="fa fa-copy text-white text-sm"></i>
+      </div>
+      <h3 class="font-black uppercase tracking-wide text-sm mb-2">COPY THE FILE</h3>
+      <p class="text-xs leading-relaxed" style="color: rgba(0,0,0,0.65);">Drop <code>CLAUDE.md</code> into your project root or reference it via Claude Projects. One file. That's the whole install.</p>
+    </div>
+    <div class="feat-cell">
+      <div class="text-5xl font-light mb-4" style="opacity: 0.15;">02</div>
+      <div style="background: #000; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin-bottom: 16px;">
+        <i class="fa fa-pen text-white text-sm"></i>
+      </div>
+      <h3 class="font-black uppercase tracking-wide text-sm mb-2">NAME YOUR STYLE</h3>
+      <p class="text-xs leading-relaxed" style="color: rgba(0,0,0,0.65);">Ask Claude to build something and specify a style by name. "Build a landing page using dark cosmic style." Done.</p>
+    </div>
+    <div class="feat-cell">
+      <div class="text-5xl font-light mb-4" style="opacity: 0.15;">03</div>
+      <div style="background: #000; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin-bottom: 16px;">
+        <i class="fa fa-bolt text-white text-sm"></i>
+      </div>
+      <h3 class="font-black uppercase tracking-wide text-sm mb-2">GET THE HTML</h3>
+      <p class="text-xs leading-relaxed" style="color: rgba(0,0,0,0.65);">Claude outputs a single self-contained HTML file. Inline CSS, Tailwind CDN, Google Fonts. Open in browser. Ship it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Feature Grid -->
+<section style="border-bottom: 4px solid #000;">
+  <div class="px-6 md:px-12 py-4 flex items-center gap-6" style="border-bottom: 1px solid #000;">
+    <span class="text-xs font-bold uppercase tracking-widest" style="color: rgba(0,0,0,0.5);">WHAT'S IN THE FILE</span>
+    <div style="flex:1; border-top: 1px dashed #aaa;"></div>
+    <span class="text-xs font-bold uppercase tracking-widest" style="color: rgba(0,0,0,0.5);">INDEX: 002</span>
+  </div>
+
+  <div class="grid-ruled" style="grid-template-columns: repeat(2, 1fr);">
+    <!-- Feature 1 -->
+    <div class="feat-cell flex gap-4 items-start">
+      <div style="background:#000; color:#fff; padding:8px; flex-shrink:0;">
+        <i class="fa fa-font text-xs"></i>
+      </div>
+      <div>
+        <div class="text-[10px] font-bold uppercase tracking-widest mb-1 border border-black inline-block px-1" style="color:rgba(0,0,0,0.5);">MODULE 01</div>
+        <h3 class="font-black uppercase tracking-wide text-sm mb-1">TYPOGRAPHY SYSTEM</h3>
+        <p class="text-xs leading-relaxed" style="color: rgba(0,0,0,0.65);">Font families, weights, sizes, letter-spacing, and CDN import links for every style — from Bebas Neue to Cormorant Garamond.</p>
+      </div>
+    </div>
+    <!-- Feature 2 -->
+    <div class="feat-cell flex gap-4 items-start">
+      <div style="background:#000; color:#fff; padding:8px; flex-shrink:0;">
+        <i class="fa fa-palette text-xs"></i>
+      </div>
+      <div>
+        <div class="text-[10px] font-bold uppercase tracking-widest mb-1 border border-black inline-block px-1" style="color:rgba(0,0,0,0.5);">MODULE 02</div>
+        <h3 class="font-black uppercase tracking-wide text-sm mb-1">FULL COLOR PALETTES</h3>
+        <p class="text-xs leading-relaxed" style="color: rgba(0,0,0,0.65);">Every CSS custom property with exact values. Background, surface, text, muted, accent, border — complete for each style.</p>
+      </div>
+    </div>
+    <!-- Feature 3 -->
+    <div class="feat-cell flex gap-4 items-start">
+      <div style="background:#000; color:#fff; padding:8px; flex-shrink:0;">
+        <i class="fa fa-square text-xs"></i>
+      </div>
+      <div>
+        <div class="text-[10px] font-bold uppercase tracking-widest mb-1 border border-black inline-block px-1" style="color:rgba(0,0,0,0.5);">MODULE 03</div>
+        <h3 class="font-black uppercase tracking-wide text-sm mb-1">SHADOW + CARD SPECS</h3>
+        <p class="text-xs leading-relaxed" style="color: rgba(0,0,0,0.65);">Named shadow levels — from hard brutal offsets to multi-layer glassmorphism — plus card variants, hover states, and border treatments.</p>
+      </div>
+    </div>
+    <!-- Feature 4 -->
+    <div class="feat-cell flex gap-4 items-start">
+      <div style="background:#000; color:#fff; padding:8px; flex-shrink:0;">
+        <i class="fa fa-circle text-xs"></i>
+      </div>
+      <div>
+        <div class="text-[10px] font-bold uppercase tracking-widest mb-1 border border-black inline-block px-1" style="color:rgba(0,0,0,0.5);">MODULE 04</div>
+        <h3 class="font-black uppercase tracking-wide text-sm mb-1">BUTTON VARIANTS</h3>
+        <p class="text-xs leading-relaxed" style="color: rgba(0,0,0,0.65);">Primary, secondary, ghost, outline. Active/pressed states with exact transform and shadow values. Every style has its own button language.</p>
+      </div>
+    </div>
+    <!-- Feature 5 -->
+    <div class="feat-cell flex gap-4 items-start">
+      <div style="background:#000; color:#fff; padding:8px; flex-shrink:0;">
+        <i class="fa fa-table-cells text-xs"></i>
+      </div>
+      <div>
+        <div class="text-[10px] font-bold uppercase tracking-widest mb-1 border border-black inline-block px-1" style="color:rgba(0,0,0,0.5);">MODULE 05</div>
+        <h3 class="font-black uppercase tracking-wide text-sm mb-1">LAYOUT PATTERNS</h3>
+        <p class="text-xs leading-relaxed" style="color: rgba(0,0,0,0.65);">Bento grids, hero structures, feature grids, pricing panels, marquee strips, and footers — all specified per style.</p>
+      </div>
+    </div>
+    <!-- Feature 6 -->
+    <div class="feat-cell flex gap-4 items-start">
+      <div style="background:#000; color:#fff; padding:8px; flex-shrink:0;">
+        <i class="fa fa-wand-magic-sparkles text-xs"></i>
+      </div>
+      <div>
+        <div class="text-[10px] font-bold uppercase tracking-widest mb-1 border border-black inline-block px-1" style="color:rgba(0,0,0,0.5);">MODULE 06</div>
+        <h3 class="font-black uppercase tracking-wide text-sm mb-1">ANIMATIONS + FX</h3>
+        <p class="text-xs leading-relaxed" style="color: rgba(0,0,0,0.65);">Keyframes, scroll reveals, stagger delays, glitch effects, floating labels, scanlines, noise overlays — where the style demands it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Styles Catalog -->
+<section id="styles" style="border-bottom: 4px solid #000;">
+  <div class="px-6 md:px-12 py-4 flex items-center gap-6" style="border-bottom: 1px solid #000;">
+    <span class="text-xs font-bold uppercase tracking-widest" style="color: rgba(0,0,0,0.5);">STYLE CATALOG</span>
+    <div style="flex:1; border-top: 1px dashed #aaa;"></div>
+    <span class="text-xs font-bold uppercase tracking-widest" style="color: rgba(0,0,0,0.5);">INDEX: 003</span>
+  </div>
+
+  <div class="px-6 md:px-12 py-10">
+    <div class="grid gap-0" style="grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); border: 2px solid #000; box-shadow: 8px 8px 0 0 #000;">
+
+      <!-- Category groups -->
+      <div style="grid-column: 1 / -1; background: #000; padding: 10px 16px;">
+        <span class="text-white text-[10px] font-bold uppercase tracking-[0.2em]">MINIMAL &amp; CLEAN</span>
+      </div>
+      <div class="p-4 hover:bg-neutral-50 transition-colors" style="border-right: 1px solid #000; border-bottom: 1px solid #000;">
+        <div class="text-xs font-black uppercase tracking-wide mb-1">🍎 Bento</div>
+        <div class="text-[10px]" style="color:rgba(0,0,0,0.55);">Apple/macOS-inspired grid</div>
+      </div>
+      <div class="p-4 hover:bg-neutral-50 transition-colors" style="border-right: 1px solid #000; border-bottom: 1px solid #000;">
+        <div class="text-xs font-black uppercase tracking-wide mb-1">🌿 Soft Modern</div>
+        <div class="text-[10px]" style="color:rgba(0,0,0,0.55);">Blurred orb accents</div>
+      </div>
+      <div class="p-4 hover:bg-neutral-50 transition-colors" style="border-right: 1px solid #000; border-bottom: 1px solid #000;">
+        <div class="text-xs font-black uppercase tracking-wide mb-1">❄️ Scandinavian</div>
+        <div class="text-[10px]" style="color:rgba(0,0,0,0.55);">Hygge minimalism</div>
+      </div>
+      <div class="p-4 hover:bg-neutral-50 transition-colors" style="border-right: 1px solid #000; border-bottom: 1px solid #000;">
+        <div class="text-xs font-black uppercase tracking-wide mb-1">🏢 Corporate</div>
+        <div class="text-[10px]" style="color:rgba(0,0,0,0.55);">Trust blues, B2B</div>
+      </div>
+      <div class="p-4 hover:bg-neutral-50 transition-colors" style="border-bottom: 1px solid #000;">
+        <div class="text-xs font-black uppercase tracking-wide mb-1">📐 Swiss</div>
+        <div class="text-[10px]" style="color:rgba(0,0,0,0.55);">Helvetica grid, zero dec.</div>
+      </div>
+
+      <div style="grid-column: 1 / -1; background: #000; padding: 10px 16px;">
+        <span class="text-white text-[10px] font-bold uppercase tracking-[0.2em]">DARK &amp; ATMOSPHERIC</span>
+      </div>
+      <div class="p-4 hover:bg-neutral-50 transition-colors" style="border-right: 1px solid #000; border-bottom: 1px solid #000;">
+        <div class="text-xs font-black uppercase tracking-wide mb-1">🌌 Dark Cosmic</div>
+        <div class="text-[10px]" style="color:rgba(0,0,0,0.55);">Indigo glow, glassmorphism</div>
+      </div>
+      <div class="p-4 hover:bg-neutral-50 transition-colors" style="border-right: 1px solid #000; border-bottom: 1px solid #000;">
+        <div class="text-xs font-black uppercase tracking-wide mb-1">🎬 Dark Action</div>
+        <div class="text-[10px]" style="color:rgba(0,0,0,0.55);">Gold accents, cinematic</div>
+      </div>
+      <div class="p-4 hover:bg-neutral-50 transition-colors" style="border-right: 1px solid #000; border-bottom: 1px solid #000;">
+        <div class="text-xs font-black uppercase tracking-wide mb-1">🚀 Dark SaaS</div>
+        <div class="text-[10px]" style="color:rgba(0,0,0,0.55);">Sky blue, stagger anims</div>
+      </div>
+      <div class="p-4 hover:bg-neutral-50 transition-colors" style="border-right: 1px solid #000; border-bottom: 1px solid #000;">
+        <div class="text-xs font-black uppercase tracking-wide mb-1">🎭 Dark Cinema</div>
+        <div class="text-[10px]" style="color:rgba(0,0,0,0.55);">Red glow, Bebas Neue</div>
+      </div>
+      <div class="p-4 hover:bg-neutral-50 transition-colors" style="border-bottom: 1px solid #000;">
+        <div class="text-xs font-black uppercase tracking-wide mb-1">🌠 Dark Neon</div>
+        <div class="text-[10px]" style="color:rgba(0,0,0,0.55);">Multi neon bloom</div>
+      </div>
+
+      <div style="grid-column: 1 / -1; background: #000; padding: 10px 16px;">
+        <span class="text-white text-[10px] font-bold uppercase tracking-[0.2em]">BRUTALIST &amp; BOLD</span>
+      </div>
+      <div class="p-4 hover:bg-neutral-50 transition-colors" style="border-right: 1px solid #000; border-bottom: 1px solid #000;">
+        <div class="text-xs font-black uppercase tracking-wide mb-1">⬛ Pure Brutalist</div>
+        <div class="text-[10px]" style="color:rgba(0,0,0,0.55);">Black/white, monospace</div>
+      </div>
+      <div class="p-4 hover:bg-neutral-50 transition-colors" style="border-right: 1px solid #000; border-bottom: 1px solid #000;">
+        <div class="text-xs font-black uppercase tracking-wide mb-1">⚡ Neobrutalist</div>
+        <div class="text-[10px]" style="color:rgba(0,0,0,0.55);">Hard shadows + neon</div>
+      </div>
+      <div class="p-4 hover:bg-neutral-50 transition-colors" style="border-right: 1px solid #000; border-bottom: 1px solid #000;">
+        <div class="text-xs font-black uppercase tracking-wide mb-1">☢️ Acid Brutalist</div>
+        <div class="text-[10px]" style="color:rgba(0,0,0,0.55);">Acid yellow + noise</div>
+      </div>
+      <div class="p-4 hover:bg-neutral-50 transition-colors" style="border-right: 1px solid #000; border-bottom: 1px solid #000;">
+        <div class="text-xs font-black uppercase tracking-wide mb-1">🔧 Utility Terminal</div>
+        <div class="text-[10px]" style="color:rgba(0,0,0,0.55);">1px borders, grid tex.</div>
+      </div>
+      <div class="p-4 hover:bg-neutral-50 transition-colors" style="border-bottom: 1px solid #000;">
+        <div class="text-xs font-black uppercase tracking-wide mb-1">🏗️ Monolith</div>
+        <div class="text-[10px]" style="color:rgba(0,0,0,0.55);">Navy shadow, mono brutal</div>
+      </div>
+
+      <div style="grid-column: 1 / -1; background: #000; padding: 10px 16px;">
+        <span class="text-white text-[10px] font-bold uppercase tracking-[0.2em]">RETRO, ARTISTIC, LUXURY + MORE</span>
+      </div>
+      <div class="p-4 hover:bg-neutral-50 transition-colors" style="border-right: 1px solid #000; border-bottom: 1px solid #000;">
+        <div class="text-xs font-black uppercase tracking-wide mb-1">📺 Retro Terminal</div>
+        <div class="text-[10px]" style="color:rgba(0,0,0,0.55);">Green phosphor CRT</div>
+      </div>
+      <div class="p-4 hover:bg-neutral-50 transition-colors" style="border-right: 1px solid #000; border-bottom: 1px solid #000;">
+        <div class="text-xs font-black uppercase tracking-wide mb-1">🕹️ Pixel</div>
+        <div class="text-[10px]" style="color:rgba(0,0,0,0.55);">8-bit game UI</div>
+      </div>
+      <div class="p-4 hover:bg-neutral-50 transition-colors" style="border-right: 1px solid #000; border-bottom: 1px solid #000;">
+        <div class="text-xs font-black uppercase tracking-wide mb-1">👑 Luxury</div>
+        <div class="text-[10px]" style="color:rgba(0,0,0,0.55);">Serif, gold, whitespace</div>
+      </div>
+      <div class="p-4 hover:bg-neutral-50 transition-colors" style="border-right: 1px solid #000; border-bottom: 1px solid #000;">
+        <div class="text-xs font-black uppercase tracking-wide mb-1">🌸 Art Deco</div>
+        <div class="text-[10px]" style="color:rgba(0,0,0,0.55);">1920s gold geometry</div>
+      </div>
+      <div class="p-4 hover:bg-neutral-50 transition-colors" style="border-bottom: 1px solid #000;">
+        <div class="text-xs font-black uppercase tracking-wide mb-1">🤖 Sci-Fi HUD</div>
+        <div class="text-[10px]" style="color:rgba(0,0,0,0.55);">Brackets, data readouts</div>
+      </div>
+
+      <!-- Last row fill -->
+      <div class="p-4 hover:bg-neutral-50 transition-colors" style="border-right: 1px solid #000;">
+        <div class="text-xs font-black uppercase tracking-wide mb-1">💎 Glassmorphism</div>
+        <div class="text-[10px]" style="color:rgba(0,0,0,0.55);">Frosted glass cards</div>
+      </div>
+      <div class="p-4 hover:bg-neutral-50 transition-colors" style="border-right: 1px solid #000;">
+        <div class="text-xs font-black uppercase tracking-wide mb-1">🌊 Vaporwave</div>
+        <div class="text-[10px]" style="color:rgba(0,0,0,0.55);">Synth grid, glitch</div>
+      </div>
+      <div class="p-4 hover:bg-neutral-50 transition-colors" style="border-right: 1px solid #000;">
+        <div class="text-xs font-black uppercase tracking-wide mb-1">⚠️ Cyberpunk</div>
+        <div class="text-[10px]" style="color:rgba(0,0,0,0.55);">Yellow/black hazard HUD</div>
+      </div>
+      <div class="p-4 hover:bg-neutral-50 transition-colors" style="border-right: 1px solid #000;">
+        <div class="text-xs font-black uppercase tracking-wide mb-1">🎵 Skeuomorphic</div>
+        <div class="text-[10px]" style="color:rgba(0,0,0,0.55);">Realistic materials</div>
+      </div>
+      <div class="p-4 hover:bg-neutral-50 transition-colors">
+        <div class="text-xs font-black uppercase tracking-wide mb-1">+ 30 MORE →</div>
+        <div class="text-[10px]" style="color:rgba(0,0,0,0.55);">All in CLAUDE.md</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Use Cases -->
+<section style="border-bottom: 4px solid #000;">
+  <div class="px-6 md:px-12 py-4 flex items-center gap-6" style="border-bottom: 1px solid #000;">
+    <span class="text-xs font-bold uppercase tracking-widest" style="color: rgba(0,0,0,0.5);">EXAMPLE PROMPTS</span>
+    <div style="flex:1; border-top: 1px dashed #aaa;"></div>
+    <span class="text-xs font-bold uppercase tracking-widest" style="color: rgba(0,0,0,0.5);">INDEX: 004</span>
+  </div>
+
+  <div class="grid-ruled px-0" style="grid-template-columns: repeat(3, 1fr);">
+    <div class="feat-cell">
+      <div style="background:#000; color:#fff; font-size:10px; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; padding:4px 8px; display:inline-block; margin-bottom:12px;">FROM SCRATCH</div>
+      <p class="text-xs leading-loose font-mono" style="color: rgba(0,0,0,0.75);">"Read CLAUDE.md and build a landing page using <strong>bento style</strong>. Product: Pinpoint, a time-tracking app for freelancers..."</p>
+    </div>
+    <div class="feat-cell">
+      <div style="background:#000; color:#fff; font-size:10px; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; padding:4px 8px; display:inline-block; margin-bottom:12px;">FROM README</div>
+      <p class="text-xs leading-loose font-mono" style="color: rgba(0,0,0,0.75);">"Read CLAUDE.md and README.md. Build a landing page using <strong>neobrutalist style</strong> based on the features in README.md..."</p>
+    </div>
+    <div class="feat-cell">
+      <div style="background:#000; color:#fff; font-size:10px; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; padding:4px 8px; display:inline-block; margin-bottom:12px;">RESTYLE HTML</div>
+      <p class="text-xs leading-loose font-mono" style="color: rgba(0,0,0,0.75);">"Read CLAUDE.md and landingpage.html. Rebuild using <strong>dark cinema style</strong>. Keep all existing sections and copy..."</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta" class="cta-section px-6 md:px-16 py-20">
+  <div class="max-w-3xl">
+    <div class="text-xs font-bold uppercase tracking-[0.25em] mb-6" style="color: rgba(255,255,255,0.5);">// GET STARTED</div>
+    <h2 class="font-black uppercase leading-none mb-6" style="font-size: clamp(40px, 6vw, 80px);">
+      ONE FILE.<br>EVERY STYLE.<br>SHIP FASTER.
+    </h2>
+    <p class="text-sm leading-relaxed mb-10" style="color: rgba(255,255,255,0.65); max-width: 520px;">
+      Copy <code style="background: rgba(255,255,255,0.1); padding: 1px 6px; border: 1px solid rgba(255,255,255,0.2);">CLAUDE.md</code> into your project. No npm. No config. No dependencies. Just name a style and let Claude build.
+    </p>
+    <div class="flex flex-wrap gap-4">
+      <a href="https://github.com" target="_blank" class="btn px-10 py-4 text-sm tracking-widest" style="background:#fff; color:#000; border-color:#fff; box-shadow: 4px 4px 0 0 rgba(255,255,255,0.3);">
+        <i class="fa-brands fa-github mr-2"></i>COPY ON GITHUB
+      </a>
+      <a href="#styles" class="btn px-10 py-4 text-sm tracking-widest" style="background:transparent; color:#fff; border-color: rgba(255,255,255,0.4); box-shadow: 4px 4px 0 0 rgba(255,255,255,0.15);">
+        VIEW ALL 55 STYLES →
+      </a>
+    </div>
+
+    <!-- Mini stat row -->
+    <div class="flex flex-wrap gap-8 mt-12 pt-10" style="border-top: 1px solid rgba(255,255,255,0.15);">
+      <div>
+        <div class="text-2xl font-light" style="color:rgba(255,255,255,0.9);">55+</div>
+        <div class="text-[10px] font-bold uppercase tracking-widest" style="color:rgba(255,255,255,0.4);">Named Styles</div>
+      </div>
+      <div>
+        <div class="text-2xl font-light" style="color:rgba(255,255,255,0.9);">8</div>
+        <div class="text-[10px] font-bold uppercase tracking-widest" style="color:rgba(255,255,255,0.4);">Style Categories</div>
+      </div>
+      <div>
+        <div class="text-2xl font-light" style="color:rgba(255,255,255,0.9);">1</div>
+        <div class="text-[10px] font-bold uppercase tracking-widest" style="color:rgba(255,255,255,0.4);">File to Copy</div>
+      </div>
+      <div>
+        <div class="text-2xl font-light" style="color:rgba(255,255,255,0.9);">0</div>
+        <div class="text-[10px] font-bold uppercase tracking-widest" style="color:rgba(255,255,255,0.4);">Build Steps</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer style="background: #f5f5f5;">
+  <div class="footer-grid" style="border-bottom: 1px solid #000;">
+    <div class="footer-col">
+      <div class="font-black uppercase text-sm tracking-tight mb-3">CLAUDE.md</div>
+      <p class="text-xs leading-relaxed" style="color: rgba(0,0,0,0.6);">A design system library for Claude. Drop it in. Name a style. Get production HTML.</p>
+    </div>
+    <div class="footer-col">
+      <div class="text-[10px] font-bold uppercase tracking-widest mb-3" style="color: rgba(0,0,0,0.4);">STYLES</div>
+      <ul class="text-xs space-y-1.5" style="color: rgba(0,0,0,0.7);">
+        <li><a href="#" class="hover:underline">> Minimal &amp; Clean</a></li>
+        <li><a href="#" class="hover:underline">> Dark &amp; Atmospheric</a></li>
+        <li><a href="#" class="hover:underline">> Brutalist &amp; Bold</a></li>
+        <li><a href="#" class="hover:underline">> Retro &amp; Nostalgic</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="text-[10px] font-bold uppercase tracking-widest mb-3" style="color: rgba(0,0,0,0.4);">MORE STYLES</div>
+      <ul class="text-xs space-y-1.5" style="color: rgba(0,0,0,0.7);">
+        <li><a href="#" class="hover:underline">> Artistic &amp; Expressive</a></li>
+        <li><a href="#" class="hover:underline">> Elegant &amp; Luxury</a></li>
+        <li><a href="#" class="hover:underline">> Technical &amp; Structured</a></li>
+        <li><a href="#" class="hover:underline">> Specialty &amp; Immersive</a></li>
+      </ul>
+    </div>
+    <div class="footer-col" style="border-right: none;">
+      <div class="text-[10px] font-bold uppercase tracking-widest mb-3" style="color: rgba(0,0,0,0.4);">PROJECT</div>
+      <ul class="text-xs space-y-1.5" style="color: rgba(0,0,0,0.7);">
+        <li><a href="#" class="hover:underline">> GitHub Repo</a></li>
+        <li><a href="#" class="hover:underline">> View CLAUDE.md</a></li>
+        <li><a href="#" class="hover:underline">> Submit a Style</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="flex justify-between items-center px-6 py-3" style="background: #fff; border-top: 1px solid #000;">
+    <span class="text-[10px] font-mono" style="color: rgba(0,0,0,0.5);">© 2025 CLAUDE.MD — OPEN SOURCE</span>
+    <span class="text-[10px] font-mono" style="color: rgba(0,0,0,0.5);">SYS: NOMINAL &nbsp;///&nbsp; BUILD: STABLE</span>
+  </div>
+</footer>
+
+</body>
+</html>

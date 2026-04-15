@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Design Styles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:      #f9f9f7;
+    --surface: #f2f1ef;
+    --border:  #e5e3df;
+    --text:    #1c1c1a;
+    --muted:   #8a8880;
+    --accent:  #c4854a;
+    --max:     64rem;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Sora', system-ui, sans-serif;
+    font-weight: 300;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: var(--accent); color: white; }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+  }
+
+  .nav-inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-cta {
+    background: var(--text);
+    color: var(--bg) !important;
+    padding: 0.5rem 1.25rem;
+    border-radius: 2px;
+    font-size: 0.8rem !important;
+    letter-spacing: 0.04em;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--accent) !important; color: white !important; }
+
+  /* ── HERO ── */
+  .hero {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 9rem 2rem 7rem;
+  }
+
+  .hero-kicker {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 2rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    max-width: 20ch;
+    margin-bottom: 1.75rem;
+  }
+
+  .hero p {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 48ch;
+    margin-bottom: 3rem;
+    line-height: 1.9;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--text);
+    color: var(--bg);
+    border: none;
+    border-radius: 2px;
+    padding: 0.85rem 2.25rem;
+    font-family: 'Sora', sans-serif;
+    font-weight: 400;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: background 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--accent); }
+
+  .hero-note {
+    font-size: 0.8rem;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+  }
+
+  /* ── DIVIDER ── */
+  hr {
+    border: none;
+    border-top: 1px solid var(--border);
+  }
+
+  .section-divider {
+    max-width: var(--max);
+    margin: 0 auto;
+  }
+
+  /* ── COUNTS STRIP ── */
+  .counts {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 4rem 2rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .count-item {
+    border-top: 1px solid var(--border);
+    padding-top: 1.5rem;
+  }
+
+  .count-num {
+    font-size: 2.4rem;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .count-num span { color: var(--accent); }
+
+  .count-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  /* ── HOW IT WORKS ── */
+  .how {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 6rem 2rem;
+  }
+
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+    margin-bottom: 3.5rem;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+  }
+
+  .step-num {
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+
+  .step h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 0.6rem;
+    line-height: 1.4;
+  }
+
+  .step p {
+    font-size: 0.875rem;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  /* ── STYLES GRID ── */
+  .styles-section {
+    background: var(--surface);
+    padding: 6rem 2rem;
+  }
+
+  .styles-inner {
+    max-width: var(--max);
+    margin: 0 auto;
+  }
+
+  .styles-header {
+    margin-bottom: 3.5rem;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .styles-header h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .styles-header p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    max-width: 36ch;
+    text-align: right;
+  }
+
+  .styles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .style-card {
+    background: var(--surface);
+    padding: 1.5rem;
+    transition: background 0.2s, border-color 0.2s;
+    cursor: default;
+  }
+
+  .style-card:hover {
+    background: var(--bg);
+  }
+
+  .style-card:hover .style-name {
+    color: var(--accent);
+  }
+
+  .style-emoji {
+    font-size: 1.1rem;
+    margin-bottom: 0.6rem;
+    display: block;
+  }
+
+  .style-name {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 0.3rem;
+    transition: color 0.2s;
+  }
+
+  .style-desc {
+    font-size: 0.75rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ── USAGE SECTION ── */
+  .usage {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 6rem 2rem;
+  }
+
+  .usage h2 {
+    font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    margin-bottom: 3rem;
+  }
+
+  .code-block {
+    background: var(--text);
+    border-radius: 2px;
+    padding: 1.75rem 2rem;
+    margin-bottom: 2rem;
+    overflow-x: auto;
+  }
+
+  .code-block pre {
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 0.82rem;
+    line-height: 1.7;
+    color: #e8e4dc;
+    white-space: pre;
+  }
+
+  .code-block .comment { color: #8a8070; }
+  .code-block .string  { color: #c4854a; }
+
+  .usage-note {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 52ch;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    border-top: 1px solid var(--border);
+    padding: 8rem 2rem;
+  }
+
+  .cta-inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 3rem;
+  }
+
+  .cta-inner h2 {
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    max-width: 22ch;
+  }
+
+  .cta-inner h2 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 2rem;
+  }
+
+  .footer-inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-inner p {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .footer-links a {
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--text); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .counts { grid-template-columns: 1fr; gap: 1.5rem; }
+    .steps { grid-template-columns: 1fr; gap: 2.5rem; }
+    .styles-header { flex-direction: column; }
+    .styles-header p { text-align: left; }
+    .cta-inner { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 900px) {
+    .steps { grid-template-columns: 1fr 1fr; }
+    .cta-inner { grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Claude Design Styles</a>
+    <ul class="nav-links">
+      <li><a href="#styles">Styles</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#usage">Usage</a></li>
+      <li><a href="https://github.com" class="nav-cta">View on GitHub</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-kicker">CLAUDE.md Design System</p>
+  <h1>50+ visual styles. One file. Zero setup.</h1>
+  <p>Drop a single <code style="font-family: monospace; font-size: 0.9em; background: var(--surface); padding: 0.1em 0.4em; border-radius: 2px;">CLAUDE.md</code> into any project and give Claude a complete visual language for building landing pages and UIs — fonts, colors, layout, components, and animations.</p>
+  <div class="hero-actions">
+    <a href="https://github.com" class="btn-primary">Copy CLAUDE.md</a>
+    <span class="hero-note">No build step &nbsp;·&nbsp; Single HTML output &nbsp;·&nbsp; Free</span>
+  </div>
+</section>
+
+<hr><div class="section-divider"></div>
+
+<!-- COUNTS -->
+<div class="counts">
+  <div class="count-item">
+    <div class="count-num">50<span>+</span></div>
+    <div class="count-label">Named design styles</div>
+  </div>
+  <div class="count-item">
+    <div class="count-num">1</div>
+    <div class="count-label">File to copy</div>
+  </div>
+  <div class="count-item">
+    <div class="count-num">0</div>
+    <div class="count-label">Build steps required</div>
+  </div>
+</div>
+
+<hr><div class="section-divider"></div>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <p class="section-label">How it works</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h3>Copy the file</h3>
+      <p>Add <code style="font-family: monospace; font-size: 0.85em;">CLAUDE.md</code> to your project root or reference it via Claude Projects. No installation.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h3>Name your style</h3>
+      <p>Tell Claude which style to use — bento, neobrutalist, dark cosmic, vaporwave, and 47 more. Each spec is fully defined.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h3>Get production HTML</h3>
+      <p>Claude outputs a single self-contained file with inline CSS, Tailwind via CDN, Google Fonts, and Font Awesome. Open it. Done.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STYLES GRID -->
+<section class="styles-section" id="styles">
+  <div class="styles-inner">
+    <div class="styles-header">
+      <h2>Every style, defined precisely</h2>
+      <p>Typography, palette, shadows, components, animations — each spec leaves nothing to interpretation.</p>
+    </div>
+    <div class="styles-grid">
+
+      <div class="style-card">
+        <span class="style-emoji">🍎</span>
+        <div class="style-name">Bento</div>
+        <div class="style-desc">Apple/macOS-inspired grid, clean and minimal</div>
+      </div>
+      <div class="style-card">
+        <span class="style-emoji">⚡</span>
+        <div class="style-name">Neobrutalist</div>
+        <div class="style-desc">Hard black shadows with vivid neon color accents</div>
+      </div>
+      <div class="style-card">
+        <span class="style-emoji">🌌</span>
+        <div class="style-name">Dark Cosmic</div>
+        <div class="style-desc">Dark slate, glowing indigo/cyan, glassmorphism</div>
+      </div>
+      <div class="style-card">
+        <span class="style-emoji">💾</span>
+        <div class="style-name">Dark Mono</div>
+        <div class="style-desc">Dark zinc, cyan + pink accents, scanline texture</div>
+      </div>
+      <div class="style-card">
+        <span class="style-emoji">🌠</span>
+        <div class="style-name">Vaporwave</div>
+        <div class="style-desc">Purple/teal gradients, retro grid floors, synthwave glow</div>
+      </div>
+      <div class="style-card">
+        <span class="style-emoji">🎬</span>
+        <div class="style-name">Dark Cinema</div>
+        <div class="style-desc">Near-black, red glow, Bebas Neue, noise overlay</div>
+      </div>
+      <div class="style-card">
+        <span class="style-emoji">☢️</span>
+        <div class="style-name">Acid Brutalist</div>
+        <div class="style-desc">Pure black, acid yellow + red, Anton/Bebas, grain</div>
+      </div>
+      <div class="style-card">
+        <span class="style-emoji">📺</span>
+        <div class="style-name">Retro Terminal</div>
+        <div class="style-desc">Green-on-black CRT aesthetic, phosphor glow</div>
+      </div>
+      <div class="style-card">
+        <span class="style-emoji">🖥️</span>
+        <div class="style-name">Y2K</div>
+        <div class="style-desc">Windows 95 beveled UI, system fonts, early internet</div>
+      </div>
+      <div class="style-card">
+        <span class="style-emoji">🔷</span>
+        <div class="style-name">Blueprint</div>
+        <div class="style-desc">Deep blueprint blue, white grid lines, Courier Prime</div>
+      </div>
+      <div class="style-card">
+        <span class="style-emoji">💎</span>
+        <div class="style-name">Glassmorphism</div>
+        <div class="style-desc">Frosted glass cards on vivid gradient mesh backgrounds</div>
+      </div>
+      <div class="style-card">
+        <span class="style-emoji">👑</span>
+        <div class="style-name">Luxury</div>
+        <div class="style-desc">Cream, serif display, gold accents, generous whitespace</div>
+      </div>
+      <div class="style-card">
+        <span class="style-emoji">🌸</span>
+        <div class="style-name">Art Deco</div>
+        <div class="style-desc">Geometric gold ornaments, symmetry, 1920s glamour</div>
+      </div>
+      <div class="style-card">
+        <span class="style-emoji">🌙</span>
+        <div class="style-name">Gothic</div>
+        <div class="style-desc">Dark greens, ornate serif, candle-wax drips, moody</div>
+      </div>
+      <div class="style-card">
+        <span class="style-emoji">❄️</span>
+        <div class="style-name">Scandinavian</div>
+        <div class="style-desc">Cold whites, extreme negative space, quiet luxury</div>
+      </div>
+      <div class="style-card">
+        <span class="style-emoji">✒️</span>
+        <div class="style-name">Japanese</div>
+        <div class="style-desc">Wabi-sabi imperfection, ink brush strokes, negative space</div>
+      </div>
+      <div class="style-card">
+        <span class="style-emoji">🎵</span>
+        <div class="style-name">Skeuomorphic</div>
+        <div class="style-desc">Realistic textures, depth mimicking physical objects</div>
+      </div>
+      <div class="style-card">
+        <span class="style-emoji">🌈</span>
+        <div class="style-name">Psychedelic</div>
+        <div class="style-desc">Melting text, rainbow overflow, morphing blobs</div>
+      </div>
+      <div class="style-card">
+        <span class="style-emoji">🎭</span>
+        <div class="style-name">Maximalist</div>
+        <div class="style-desc">Everything layered, dense pattern-on-pattern chaos</div>
+      </div>
+      <div class="style-card">
+        <span class="style-emoji">📊</span>
+        <div class="style-name">Dashboard</div>
+        <div class="style-desc">Chart-forward, dense metrics, sidebar navigation</div>
+      </div>
+      <div class="style-card">
+        <span class="style-emoji">⚠️</span>
+        <div class="style-name">Cyberpunk</div>
+        <div class="style-desc">Yellow/black warning stripes, HUD overlays, neon on dark</div>
+      </div>
+      <div class="style-card">
+        <span class="style-emoji">🏆</span>
+        <div class="style-name">Athletic</div>
+        <div class="style-desc">Diagonal cuts, bold color blocks, high-impact sport energy</div>
+      </div>
+      <div class="style-card">
+        <span class="style-emoji">🌺</span>
+        <div class="style-name">Cottagecore</div>
+        <div class="style-desc">Floral patterns, watercolor washes, storybook softness</div>
+      </div>
+      <div class="style-card">
+        <span class="style-emoji">📖</span>
+        <div class="style-name">Longform</div>
+        <div class="style-desc">Full-bleed hero, pull quotes, drop caps, magazine flow</div>
+      </div>
+    </div>
+    <p style="margin-top: 2rem; font-size: 0.78rem; color: var(--muted);">
+      + 27 more styles including Memphis, Kawaii, Manga, Zine, Organic, Groovy, Pixel, Aurora, Tropical, Grunge, and others.
+    </p>
+  </div>
+</section>
+
+<!-- USAGE -->
+<section class="usage" id="usage">
+  <p class="section-label">Usage</p>
+  <h2>Three ways to use it</h2>
+
+  <div style="margin-bottom: 3rem;">
+    <p style="font-size: 0.82rem; color: var(--muted); margin-bottom: 1rem; font-weight: 500;">From a product description</p>
+    <div class="code-block"><pre><span class="comment">Read CLAUDE.md and build a landing page using</span> <span class="string">neobrutalist style</span><span class="comment">.</span>
+
+<span class="comment">Product: Pinpoint — time tracking for freelancers.
+Features: auto-tracking, invoicing, Stripe sync.
+CTA: "Start Free Trial"</span></pre></div>
+  </div>
+
+  <div style="margin-bottom: 3rem;">
+    <p style="font-size: 0.82rem; color: var(--muted); margin-bottom: 1rem; font-weight: 500;">From your existing README</p>
+    <div class="code-block"><pre><span class="comment">Read CLAUDE.md and README.md.
+Build a landing page using</span> <span class="string">dark cosmic style</span>
+<span class="comment">based on the features in README.md.</span></pre></div>
+  </div>
+
+  <div style="margin-bottom: 3rem;">
+    <p style="font-size: 0.82rem; color: var(--muted); margin-bottom: 1rem; font-weight: 500;">Restyle an existing page</p>
+    <div class="code-block"><pre><span class="comment">Read CLAUDE.md and landingpage.html.
+Rebuild in</span> <span class="string">luxury style</span><span class="comment">. Keep all
+sections and copy — only change the visuals.</span></pre></div>
+  </div>
+
+  <p class="usage-note">Claude reads the style spec and handles everything — typography, palette, layout grid, components, and interactions. The output is a single self-contained HTML file. No build step. Open in a browser and it works.</p>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <h2>Give Claude a complete visual language <em>today</em>.</h2>
+    <a href="https://github.com" class="btn-primary" style="white-space: nowrap; flex-shrink: 0;">Copy CLAUDE.md →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <p>Claude Design Styles &nbsp;·&nbsp; MIT License</p>
+    <ul class="footer-links">
+      <li><a href="#">GitHub</a></li>
+      <li><a href="#">Styles</a></li>
+      <li><a href="#">Docs</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>

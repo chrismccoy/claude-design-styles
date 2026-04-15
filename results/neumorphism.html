@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claude Design Styles</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #e0e5ec;
+      color: #4a5568;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection { background: #6c63ff33; color: #6c63ff; }
+
+    /* ── Core shadow mechanic ── */
+    .neu-raised {
+      background: #e0e5ec;
+      border-radius: 16px;
+      box-shadow: 6px 6px 12px #a3b1c6, -6px -6px 12px #ffffff;
+    }
+
+    .neu-pressed {
+      background: #e0e5ec;
+      border-radius: 16px;
+      box-shadow: inset 4px 4px 8px #a3b1c6, inset -4px -4px 8px #ffffff;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #e0e5ec;
+      border-bottom: 1px solid rgba(163, 177, 198, 0.3);
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 18px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-weight: 600;
+      font-size: 17px;
+      color: #2d3748;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-logo span {
+      color: #6c63ff;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: #8898aa;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 50px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a.active,
+    .nav-links a:hover {
+      background: #e0e5ec;
+      box-shadow: inset 3px 3px 6px #a3b1c6, inset -3px -3px 6px #ffffff;
+      color: #6c63ff;
+    }
+
+    .nav-cta {
+      background: #6c63ff;
+      color: white !important;
+      border-radius: 50px !important;
+      box-shadow: 5px 5px 10px rgba(108, 99, 255, 0.35),
+                  -2px -2px 8px rgba(255, 255, 255, 0.3) !important;
+    }
+
+    .nav-cta:hover {
+      box-shadow: 7px 7px 14px rgba(108, 99, 255, 0.45),
+                  -2px -2px 8px rgba(255, 255, 255, 0.3) !important;
+      background: #5a52e8 !important;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 100px 28px 80px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #e0e5ec;
+      box-shadow: inset 3px 3px 6px #a3b1c6, inset -3px -3px 6px #ffffff;
+      border-radius: 50px;
+      padding: 8px 20px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #6c63ff;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 36px;
+    }
+
+    .hero-badge i {
+      font-size: 10px;
+    }
+
+    h1 {
+      font-size: clamp(36px, 5vw, 58px);
+      font-weight: 600;
+      color: #2d3748;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin-bottom: 24px;
+    }
+
+    h1 .accent {
+      color: #6c63ff;
+    }
+
+    .hero-sub {
+      font-size: 18px;
+      font-weight: 300;
+      color: #8898aa;
+      line-height: 1.7;
+      max-width: 560px;
+      margin: 0 auto 48px;
+    }
+
+    /* ── CTA Button ── */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #6c63ff;
+      color: white;
+      border: none;
+      border-radius: 50px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 16px 40px;
+      cursor: pointer;
+      box-shadow: 5px 5px 10px rgba(108, 99, 255, 0.4),
+                  -2px -2px 8px rgba(255, 255, 255, 0.3);
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 7px 7px 16px rgba(108, 99, 255, 0.5),
+                  -3px -3px 10px rgba(255, 255, 255, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .btn-primary:active {
+      box-shadow: inset 4px 4px 8px rgba(0,0,0,0.15),
+                  inset -2px -2px 6px rgba(255,255,255,0.1);
+      transform: translateY(0);
+    }
+
+    /* ── Stats row ── */
+    .stats-row {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-top: 64px;
+    }
+
+    .stat-chip {
+      background: #e0e5ec;
+      box-shadow: 4px 4px 8px #a3b1c6, -4px -4px 8px #ffffff;
+      border-radius: 14px;
+      padding: 20px 32px;
+      text-align: center;
+      min-width: 130px;
+    }
+
+    .stat-num {
+      font-size: 28px;
+      font-weight: 600;
+      color: #6c63ff;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: #8898aa;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* ── Section title ── */
+    .section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 80px 28px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .section-title .overline {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #6c63ff;
+      margin-bottom: 14px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(26px, 3.5vw, 38px);
+      font-weight: 600;
+      color: #2d3748;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .section-title p {
+      font-size: 16px;
+      font-weight: 300;
+      color: #8898aa;
+      max-width: 480px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* ── Feature grid ── */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    .feature-card {
+      background: #e0e5ec;
+      border-radius: 20px;
+      box-shadow: 6px 6px 12px #a3b1c6, -6px -6px 12px #ffffff;
+      padding: 32px 28px;
+      transition: box-shadow 0.25s ease, transform 0.25s ease;
+    }
+
+    .feature-card:hover {
+      box-shadow: 8px 8px 16px #a3b1c6, -8px -8px 16px #ffffff;
+      transform: translateY(-3px);
+    }
+
+    .icon-circle {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #e0e5ec;
+      box-shadow: 5px 5px 10px #a3b1c6, -5px -5px 10px #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: #6c63ff;
+      margin-bottom: 20px;
+    }
+
+    .feature-card h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #2d3748;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .feature-card p {
+      font-size: 13.5px;
+      font-weight: 300;
+      color: #8898aa;
+      line-height: 1.65;
+    }
+
+    /* ── Style categories ── */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .category-card {
+      background: #e0e5ec;
+      border-radius: 16px;
+      box-shadow: 5px 5px 10px #a3b1c6, -5px -5px 10px #ffffff;
+      padding: 24px 22px;
+      transition: all 0.2s ease;
+    }
+
+    .category-card:hover {
+      box-shadow: 7px 7px 14px #a3b1c6, -7px -7px 14px #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .category-emoji {
+      font-size: 22px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .category-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: #2d3748;
+      margin-bottom: 6px;
+    }
+
+    .category-count {
+      background: #e0e5ec;
+      box-shadow: inset 2px 2px 4px #a3b1c6, inset -2px -2px 4px #ffffff;
+      border-radius: 50px;
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      color: #6c63ff;
+      padding: 3px 12px;
+    }
+
+    /* ── How it works ── */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+    }
+
+    .step-card {
+      background: #e0e5ec;
+      border-radius: 20px;
+      box-shadow: 6px 6px 12px #a3b1c6, -6px -6px 12px #ffffff;
+      padding: 32px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .step-num {
+      font-size: 72px;
+      font-weight: 600;
+      color: rgba(108, 99, 255, 0.08);
+      position: absolute;
+      top: -10px;
+      right: 16px;
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .step-card h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #2d3748;
+      margin-bottom: 10px;
+      position: relative;
+    }
+
+    .step-card p {
+      font-size: 13.5px;
+      font-weight: 300;
+      color: #8898aa;
+      line-height: 1.65;
+      position: relative;
+    }
+
+    /* ── CTA section ── */
+    .cta-section {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 60px 28px 100px;
+      text-align: center;
+    }
+
+    .cta-card {
+      background: #e0e5ec;
+      border-radius: 28px;
+      box-shadow: 12px 12px 24px #a3b1c6, -12px -12px 24px #ffffff;
+      padding: 56px 48px;
+    }
+
+    .cta-card h2 {
+      font-size: clamp(24px, 4vw, 36px);
+      font-weight: 600;
+      color: #2d3748;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .cta-card p {
+      font-size: 15px;
+      font-weight: 300;
+      color: #8898aa;
+      line-height: 1.7;
+      margin-bottom: 36px;
+    }
+
+    /* ── Toggle pill (decorative) ── */
+    .toggle-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .toggle-pill {
+      background: #e0e5ec;
+      box-shadow: inset 3px 3px 6px #a3b1c6, inset -3px -3px 6px #ffffff;
+      border-radius: 50px;
+      padding: 8px 20px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #8898aa;
+    }
+
+    .toggle-pill.active {
+      background: #e0e5ec;
+      box-shadow: 3px 3px 6px #a3b1c6, -3px -3px 6px #ffffff;
+      color: #6c63ff;
+      font-weight: 600;
+    }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid rgba(163, 177, 198, 0.3);
+      padding: 32px 28px;
+      text-align: center;
+    }
+
+    footer p {
+      font-size: 13px;
+      font-weight: 300;
+      color: #8898aa;
+    }
+
+    footer a {
+      color: #6c63ff;
+      text-decoration: none;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .stats-row { gap: 16px; }
+      .cta-card { padding: 36px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav>
+    <div class="nav-inner">
+      <div class="nav-logo">Claude <span>Design Styles</span></div>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#styles">Styles</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#cta" class="nav-cta">Get Started</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-badge">
+      <i class="fa-solid fa-palette"></i>
+      50+ Design Styles
+    </div>
+
+    <h1>
+      Drop in a file.<br />
+      Build anything <span class="accent">beautifully.</span>
+    </h1>
+
+    <p class="hero-sub">
+      A single <code style="background:#e0e5ec; box-shadow: inset 2px 2px 4px #a3b1c6, inset -2px -2px 4px #fff; border-radius:6px; padding:2px 8px; font-size:14px;">CLAUDE.md</code> that gives Claude a complete visual language — fonts, colors, shadows, components, and animations for over 50 distinct styles.
+    </p>
+
+    <a href="#cta" class="btn-primary">
+      <i class="fa-solid fa-arrow-down"></i>
+      Start Building
+    </a>
+
+    <div class="stats-row">
+      <div class="stat-chip">
+        <div class="stat-num">50+</div>
+        <div class="stat-label">Styles</div>
+      </div>
+      <div class="stat-chip">
+        <div class="stat-num">1</div>
+        <div class="stat-label">File</div>
+      </div>
+      <div class="stat-chip">
+        <div class="stat-num">0</div>
+        <div class="stat-label">Build Steps</div>
+      </div>
+      <div class="stat-chip">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Combinations</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="section">
+    <div class="section-title">
+      <span class="overline">What's Included</span>
+      <h2>Everything Claude needs to build it right</h2>
+      <p>Each style spec is a complete design system — not just colors, but a full language.</p>
+    </div>
+
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="icon-circle"><i class="fa-solid fa-font"></i></div>
+        <h3>Typography System</h3>
+        <p>Font families, weights, sizes, and letter-spacing — all specified with exact values and responsive clamp() scaling.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon-circle"><i class="fa-solid fa-droplet"></i></div>
+        <h3>Color Palettes</h3>
+        <p>Every CSS custom property defined with exact hex values — backgrounds, surfaces, text, accents, and muted variants.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon-circle"><i class="fa-solid fa-layer-group"></i></div>
+        <h3>Shadow System</h3>
+        <p>Named shadow levels from xs to lg, with hover and active states specified for every interactive element.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon-circle"><i class="fa-solid fa-table-cells"></i></div>
+        <h3>Layout Patterns</h3>
+        <p>Bento grids, hero layouts, feature grids, and section flows — ready to compose without guesswork.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon-circle"><i class="fa-solid fa-puzzle-piece"></i></div>
+        <h3>Component Library</h3>
+        <p>Pills, badges, stat cards, navbars, marquees, pricing cards, and footers — all styled consistently per spec.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon-circle"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+        <h3>Animations</h3>
+        <p>Keyframes, transitions, scroll effects, hover states, and entrance animations — specified where the style calls for it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Style Categories -->
+  <section id="styles" class="section" style="padding-top: 0;">
+    <div class="section-title">
+      <span class="overline">The Collection</span>
+      <h2>A style for every vision</h2>
+      <p>From minimal Scandinavian calm to full psychedelic chaos — pick one by name.</p>
+    </div>
+
+    <div class="category-grid">
+      <div class="category-card">
+        <span class="category-emoji">🍎</span>
+        <div class="category-name">Minimal & Clean</div>
+        <span class="category-count">8 styles</span>
+      </div>
+      <div class="category-card">
+        <span class="category-emoji">🌌</span>
+        <div class="category-name">Dark & Atmospheric</div>
+        <span class="category-count">7 styles</span>
+      </div>
+      <div class="category-card">
+        <span class="category-emoji">⬛</span>
+        <div class="category-name">Brutalist & Bold</div>
+        <span class="category-count">5 styles</span>
+      </div>
+      <div class="category-card">
+        <span class="category-emoji">📺</span>
+        <div class="category-name">Retro & Nostalgic</div>
+        <span class="category-count">6 styles</span>
+      </div>
+      <div class="category-card">
+        <span class="category-emoji">🎪</span>
+        <div class="category-name">Artistic & Expressive</div>
+        <span class="category-count">6 styles</span>
+      </div>
+      <div class="category-card">
+        <span class="category-emoji">👑</span>
+        <div class="category-name">Elegant & Luxury</div>
+        <span class="category-count">5 styles</span>
+      </div>
+      <div class="category-card">
+        <span class="category-emoji">🔷</span>
+        <div class="category-name">Technical & Structured</div>
+        <span class="category-count">6 styles</span>
+      </div>
+      <div class="category-card">
+        <span class="category-emoji">💎</span>
+        <div class="category-name">Specialty & Immersive</div>
+        <span class="category-count">8 styles</span>
+      </div>
+      <div class="category-card">
+        <span class="category-emoji">🏆</span>
+        <div class="category-name">Energy & Motion</div>
+        <span class="category-count">5 styles</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section id="how" class="section" style="padding-top: 0;">
+    <div class="section-title">
+      <span class="overline">How It Works</span>
+      <h2>Three ways to use it</h2>
+      <p>Drop it in, point Claude at it, and specify a style. That's it.</p>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="icon-circle" style="margin-bottom:16px;"><i class="fa-solid fa-file-code"></i></div>
+        <h3>Style from scratch</h3>
+        <p>Describe your product inline — name, features, CTA — and ask Claude to build a landing page in any named style.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="icon-circle" style="margin-bottom:16px;"><i class="fa-solid fa-book-open"></i></div>
+        <h3>From your README</h3>
+        <p>Point Claude at your existing README.md. It extracts product name, features, and copy automatically — no rewriting needed.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="icon-circle" style="margin-bottom:16px;"><i class="fa-solid fa-arrows-rotate"></i></div>
+        <h3>Restyle an existing page</h3>
+        <p>Pass in your current HTML and a new style name. Claude preserves all content and structure, only changing the visual design.</p>
+      </div>
+    </div>
+
+    <!-- Output format note -->
+    <div class="step-card" style="margin-top:28px; display:flex; align-items:center; gap:24px; flex-wrap:wrap;">
+      <div class="step-num" style="position:static; font-size:48px; opacity:1; color:#6c63ff;">✦</div>
+      <div style="flex:1; min-width:200px;">
+        <h3 style="position:relative; font-size:15px; font-weight:600; color:#2d3748; margin-bottom:8px;">Single self-contained HTML file</h3>
+        <p style="position:relative; font-size:13.5px; font-weight:300; color:#8898aa; line-height:1.65;">Inline CSS, Tailwind via CDN, Google Fonts, Font Awesome 6, and vanilla JS for interactions. Open in a browser and it works — no build step required.</p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <span class="toggle-pill active">Tailwind CDN</span>
+        <span class="toggle-pill active">Google Fonts</span>
+        <span class="toggle-pill active">Font Awesome</span>
+        <span class="toggle-pill active">Vanilla JS</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta" class="cta-section">
+    <div class="cta-card">
+      <h2>One file. Fifty styles.<br/>Infinite pages.</h2>
+      <p>Copy <code style="background:#e0e5ec; box-shadow: inset 2px 2px 4px #a3b1c6, inset -2px -2px 4px #fff; border-radius:6px; padding:2px 8px; font-size:13px;">CLAUDE.md</code> into your project, specify a style, and let Claude handle the rest — typography, colors, layout, and every component.</p>
+
+      <a href="https://github.com" class="btn-primary" style="justify-content:center;">
+        <i class="fa-brands fa-github"></i>
+        Copy CLAUDE.md
+      </a>
+
+      <div class="toggle-row">
+        <span class="toggle-pill active">Free to use</span>
+        <span class="toggle-pill active">No build step</span>
+        <span class="toggle-pill active">Open source</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>Claude Design Styles &mdash; Drop it in, name a style, ship it. &nbsp;·&nbsp; <a href="#">GitHub</a></p>
+  </footer>
+
+</body>
+</html>

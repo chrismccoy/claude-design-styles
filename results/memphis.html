@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLAUDE.md — 50+ Design Styles for Claude</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #fef9f0;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .memphis-card {
+    background: white;
+    border: 3px solid #2d2d2d;
+    border-radius: 16px;
+    box-shadow: 6px 6px 0px #2d2d2d;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .memphis-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0px #2d2d2d;
+  }
+  .memphis-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: var(--card-accent, #ff6b9d);
+  }
+
+  .memphis-btn {
+    border: 3px solid #2d2d2d;
+    border-radius: 100px;
+    font-weight: 800;
+    text-transform: uppercase;
+    box-shadow: 4px 4px 0px #2d2d2d;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+  }
+  .memphis-btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px #2d2d2d;
+  }
+  .memphis-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px #2d2d2d;
+  }
+
+  .memphis-pill {
+    border: 2px solid #2d2d2d;
+    border-radius: 100px;
+    font-weight: 700;
+    padding: 4px 14px;
+    font-size: 13px;
+    display: inline-block;
+  }
+
+  .feat-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    border: 2px solid #2d2d2d;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+  }
+  .memphis-card:hover .feat-icon {
+    transform: rotate(6deg) scale(1.1);
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 48px;
+    animation: marquee 32s linear infinite;
+    white-space: nowrap;
+    width: max-content;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  .style-chip {
+    border: 2px solid #2d2d2d;
+    border-radius: 100px;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 6px 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    cursor: default;
+  }
+  .style-chip:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 #2d2d2d;
+  }
+
+  .step-card {
+    background: white;
+    border: 3px solid #2d2d2d;
+    border-radius: 16px;
+    box-shadow: 6px 6px 0px #2d2d2d;
+    padding: 32px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .step-num {
+    font-family: 'Fredoka One', sans-serif;
+    font-size: 72px;
+    line-height: 1;
+    opacity: 0.08;
+    position: absolute;
+    top: -8px; right: 12px;
+    color: #2d2d2d;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .code-block {
+    background: #1e1e2e;
+    border: 3px solid #2d2d2d;
+    border-radius: 16px;
+    padding: 24px 28px;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #cdd6f4;
+    overflow-x: auto;
+    box-shadow: 6px 6px 0 #2d2d2d;
+  }
+  .code-block .cm { color: #6c7086; }
+  .code-block .cs { color: #a6e3a1; }
+  .code-block .ck { color: #89b4fa; }
+  .code-block .cv { color: #f38ba8; }
+
+  /* Geometric decorative shapes */
+  .geo { position: absolute; pointer-events: none; }
+
+  ::selection { background: #ff6b9d; color: white; }
+
+  /* Section backgrounds */
+  .sec-cream  { background: #fef9f0; }
+  .sec-pink   { background: #fff0f5; }
+  .sec-yellow { background: #fffde7; }
+  .sec-teal   { background: #f0fffe; }
+  .sec-purple { background: #f5f0ff; }
+  .sec-dark   { background: #2d2d2d; }
+</style>
+</head>
+<body>
+
+<!-- ░░░ FLOATING DECORATIVE SHAPES ░░░ -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden" style="z-index:0;">
+  <div class="geo" style="width:70px;height:70px;background:#ffd93d;border:3px solid #2d2d2d;border-radius:50%;top:6%;left:3%;opacity:0.55;"></div>
+  <div class="geo" style="width:44px;height:44px;background:#ff6b9d;border:3px solid #2d2d2d;border-radius:10px;top:14%;right:4%;opacity:0.5;transform:rotate(22deg);"></div>
+  <div class="geo" style="width:36px;height:36px;background:#4ecdc4;border:3px solid #2d2d2d;border-radius:50%;top:32%;left:1.5%;opacity:0.45;"></div>
+  <div class="geo" style="width:28px;height:28px;background:#a855f7;border:2px solid #2d2d2d;top:52%;right:2%;opacity:0.4;transform:rotate(45deg);"></div>
+  <div class="geo" style="width:56px;height:56px;background:#ff6b35;border:3px solid #2d2d2d;border-radius:50%;bottom:28%;left:4%;opacity:0.35;"></div>
+  <div class="geo" style="width:0;height:0;border-left:22px solid transparent;border-right:22px solid transparent;border-bottom:38px solid #ffd93d;bottom:38%;right:3%;opacity:0.45;"></div>
+  <div class="geo" style="width:20px;height:20px;background:#95e1d3;border:2px solid #2d2d2d;border-radius:50%;top:70%;left:2%;opacity:0.4;"></div>
+</div>
+
+<!-- ░░░ NAV ░░░ -->
+<nav style="background:white;border-bottom:3px solid #2d2d2d;position:sticky;top:0;z-index:50;">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div style="width:38px;height:38px;background:#ffd93d;border:3px solid #2d2d2d;border-radius:10px;display:flex;align-items:center;justify-content:center;">
+        <i class="fa-solid fa-palette" style="color:#2d2d2d;font-size:16px;"></i>
+      </div>
+      <span style="font-family:'Fredoka One',sans-serif;font-size:22px;color:#2d2d2d;letter-spacing:0.01em;">CLAUDE.md</span>
+    </div>
+
+    <div class="hidden md:flex items-center gap-7">
+      <a href="#how" class="font-bold text-sm" style="color:#555;text-decoration:none;" onmouseover="this.style.color='#ff6b9d'" onmouseout="this.style.color='#555'">How It Works</a>
+      <a href="#features" class="font-bold text-sm" style="color:#555;text-decoration:none;" onmouseover="this.style.color='#ff6b9d'" onmouseout="this.style.color='#555'">Features</a>
+      <a href="#styles" class="font-bold text-sm" style="color:#555;text-decoration:none;" onmouseover="this.style.color='#ff6b9d'" onmouseout="this.style.color='#555'">Styles</a>
+    </div>
+
+    <a href="https://github.com" class="memphis-btn text-sm px-5 py-2.5" style="background:#ffd93d;color:#2d2d2d;">
+      <i class="fa-brands fa-github"></i> View on GitHub
+    </a>
+  </div>
+</nav>
+
+<!-- ░░░ HERO ░░░ -->
+<section class="sec-cream relative" style="padding:88px 0 72px;z-index:1;">
+  <div class="max-w-6xl mx-auto px-6 text-center">
+
+    <div class="flex flex-wrap justify-center gap-3 mb-8">
+      <span class="memphis-pill" style="background:#ffd93d;">✦ Drop-in Design System</span>
+      <span class="memphis-pill" style="background:#95e1d3;">50+ Visual Styles</span>
+      <span class="memphis-pill" style="background:#ff6b9d;color:white;">Works with Claude</span>
+    </div>
+
+    <h1 style="font-family:'Fredoka One',sans-serif;font-size:clamp(48px,9vw,100px);line-height:1.05;color:#2d2d2d;margin-bottom:24px;">
+      Give Claude a<br>
+      <span style="display:inline-block;background:#ff6b9d;color:white;padding:4px 20px;border-radius:14px;border:3px solid #2d2d2d;transform:rotate(-1.5deg);">Complete</span>
+      <span style="display:inline-block;background:#ffd93d;color:#2d2d2d;padding:4px 20px;border-radius:14px;border:3px solid #2d2d2d;transform:rotate(1deg);margin-left:8px;">Visual Language</span>
+    </h1>
+
+    <p style="font-size:clamp(17px,2.2vw,21px);color:#555;font-weight:600;max-width:640px;margin:0 auto 44px;line-height:1.65;">
+      One <code style="background:#fffde7;border:2px solid #2d2d2d;border-radius:8px;padding:2px 8px;font-size:0.9em;">CLAUDE.md</code> file. Drop it into any project. Instantly unlock production-ready HTML in over 50 distinct design styles — no build step, no config, no friction.
+    </p>
+
+    <div class="flex flex-wrap justify-center gap-4">
+      <a href="https://github.com" class="memphis-btn text-base px-9 py-4" style="background:#ff6b9d;color:white;font-size:16px;">
+        <i class="fa-solid fa-download"></i> Get CLAUDE.md
+      </a>
+      <a href="#how" class="memphis-btn text-base px-9 py-4" style="background:white;color:#2d2d2d;font-size:16px;">
+        <i class="fa-solid fa-play"></i> See How It Works
+      </a>
+    </div>
+
+    <!-- Trust pills -->
+    <div class="flex flex-wrap justify-center gap-3 mt-10">
+      <span class="memphis-pill" style="background:#f5f0ff;font-size:13px;"><i class="fa-solid fa-check" style="color:#a855f7;margin-right:4px;"></i>Single HTML file output</span>
+      <span class="memphis-pill" style="background:#fff0f5;font-size:13px;"><i class="fa-solid fa-check" style="color:#ff6b9d;margin-right:4px;"></i>Tailwind + FA via CDN</span>
+      <span class="memphis-pill" style="background:#f0fffe;font-size:13px;"><i class="fa-solid fa-check" style="color:#4ecdc4;margin-right:4px;"></i>Open in browser instantly</span>
+      <span class="memphis-pill" style="background:#fffde7;font-size:13px;"><i class="fa-solid fa-check" style="color:#d97706;margin-right:4px;"></i>No build step ever</span>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░ MARQUEE ░░░ -->
+<div style="background:#2d2d2d;border-top:3px solid #2d2d2d;border-bottom:3px solid #2d2d2d;padding:14px 0;overflow:hidden;z-index:1;position:relative;">
+  <div class="marquee-track">
+    <span style="color:#ffd93d;font-weight:800;font-size:14px;letter-spacing:0.08em;">✦ BENTO STYLE</span>
+    <span style="color:#ff6b9d;font-weight:800;font-size:14px;letter-spacing:0.08em;">✦ DARK COSMIC</span>
+    <span style="color:#4ecdc4;font-weight:800;font-size:14px;letter-spacing:0.08em;">✦ NEOBRUTALIST</span>
+    <span style="color:#a855f7;font-weight:800;font-size:14px;letter-spacing:0.08em;">✦ VAPORWAVE</span>
+    <span style="color:#ff6b35;font-weight:800;font-size:14px;letter-spacing:0.08em;">✦ CLAY STYLE</span>
+    <span style="color:#ffd93d;font-weight:800;font-size:14px;letter-spacing:0.08em;">✦ DARK CINEMA</span>
+    <span style="color:white;font-weight:800;font-size:14px;letter-spacing:0.08em;">✦ MEMPHIS</span>
+    <span style="color:#ff6b9d;font-weight:800;font-size:14px;letter-spacing:0.08em;">✦ LUXURY</span>
+    <span style="color:#4ecdc4;font-weight:800;font-size:14px;letter-spacing:0.08em;">✦ BLUEPRINT</span>
+    <span style="color:#a855f7;font-weight:800;font-size:14px;letter-spacing:0.08em;">✦ RETRO TERMINAL</span>
+    <span style="color:#ffd93d;font-weight:800;font-size:14px;letter-spacing:0.08em;">✦ ACID BRUTALIST</span>
+    <span style="color:white;font-weight:800;font-size:14px;letter-spacing:0.08em;">✦ JAPANESE STYLE</span>
+    <!-- duplicate for seamless loop -->
+    <span style="color:#ffd93d;font-weight:800;font-size:14px;letter-spacing:0.08em;">✦ BENTO STYLE</span>
+    <span style="color:#ff6b9d;font-weight:800;font-size:14px;letter-spacing:0.08em;">✦ DARK COSMIC</span>
+    <span style="color:#4ecdc4;font-weight:800;font-size:14px;letter-spacing:0.08em;">✦ NEOBRUTALIST</span>
+    <span style="color:#a855f7;font-weight:800;font-size:14px;letter-spacing:0.08em;">✦ VAPORWAVE</span>
+    <span style="color:#ff6b35;font-weight:800;font-size:14px;letter-spacing:0.08em;">✦ CLAY STYLE</span>
+    <span style="color:#ffd93d;font-weight:800;font-size:14px;letter-spacing:0.08em;">✦ DARK CINEMA</span>
+    <span style="color:white;font-weight:800;font-size:14px;letter-spacing:0.08em;">✦ MEMPHIS</span>
+    <span style="color:#ff6b9d;font-weight:800;font-size:14px;letter-spacing:0.08em;">✦ LUXURY</span>
+    <span style="color:#4ecdc4;font-weight:800;font-size:14px;letter-spacing:0.08em;">✦ BLUEPRINT</span>
+    <span style="color:#a855f7;font-weight:800;font-size:14px;letter-spacing:0.08em;">✦ RETRO TERMINAL</span>
+    <span style="color:#ffd93d;font-weight:800;font-size:14px;letter-spacing:0.08em;">✦ ACID BRUTALIST</span>
+    <span style="color:white;font-weight:800;font-size:14px;letter-spacing:0.08em;">✦ JAPANESE STYLE</span>
+  </div>
+</div>
+
+<!-- ░░░ HOW IT WORKS ░░░ -->
+<section id="how" class="sec-yellow relative" style="padding:80px 0;z-index:1;">
+  <div class="max-w-6xl mx-auto px-6">
+
+    <div class="text-center mb-14">
+      <span class="memphis-pill" style="background:#ff6b9d;color:white;margin-bottom:16px;display:inline-block;">How It Works</span>
+      <h2 style="font-family:'Fredoka One',sans-serif;font-size:clamp(36px,5vw,56px);color:#2d2d2d;line-height:1.1;">Three Steps to Stunning UI</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+      <!-- Step 1 -->
+      <div class="step-card" style="--card-accent:#ff6b9d;">
+        <div class="step-num">1</div>
+        <div class="feat-icon mb-5" style="background:#fff0f5;">
+          <i class="fa-solid fa-file-code" style="color:#ff6b9d;"></i>
+        </div>
+        <h3 style="font-family:'Fredoka One',sans-serif;font-size:22px;color:#2d2d2d;margin-bottom:10px;">Drop CLAUDE.md</h3>
+        <p style="color:#666;font-weight:600;line-height:1.6;font-size:15px;">Copy <code style="background:#fffde7;border:1px solid #2d2d2d;border-radius:6px;padding:1px 6px;">CLAUDE.md</code> into your project root, or reference it via Claude Projects. That's the whole setup.</p>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="step-card" style="--card-accent:#ffd93d;">
+        <div class="step-num">2</div>
+        <div class="feat-icon mb-5" style="background:#fffde7;">
+          <i class="fa-solid fa-wand-magic-sparkles" style="color:#d97706;"></i>
+        </div>
+        <h3 style="font-family:'Fredoka One',sans-serif;font-size:22px;color:#2d2d2d;margin-bottom:10px;">Name a Style</h3>
+        <p style="color:#666;font-weight:600;line-height:1.6;font-size:15px;">Tell Claude what to build and specify a style by name — <em>"build a landing page using dark cosmic style"</em> — and watch it go.</p>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="step-card" style="--card-accent:#4ecdc4;">
+        <div class="step-num">3</div>
+        <div class="feat-icon mb-5" style="background:#f0fffe;">
+          <i class="fa-solid fa-globe" style="color:#0d9488;"></i>
+        </div>
+        <h3 style="font-family:'Fredoka One',sans-serif;font-size:22px;color:#2d2d2d;margin-bottom:10px;">Open in Browser</h3>
+        <p style="color:#666;font-weight:600;line-height:1.6;font-size:15px;">Claude outputs a single self-contained HTML file. No npm, no webpack, no config. Just open it and it works.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ░░░ FEATURES ░░░ -->
+<section id="features" class="sec-pink relative" style="padding:80px 0;z-index:1;">
+  <div class="max-w-6xl mx-auto px-6">
+
+    <div class="text-center mb-14">
+      <span class="memphis-pill" style="background:#4ecdc4;margin-bottom:16px;display:inline-block;">What's Inside</span>
+      <h2 style="font-family:'Fredoka One',sans-serif;font-size:clamp(36px,5vw,56px);color:#2d2d2d;line-height:1.1;">Every Style Spec Includes</h2>
+      <p style="color:#666;font-weight:600;font-size:17px;max-width:520px;margin:12px auto 0;">Each of the 50+ styles is a complete design system, not just a color palette.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <div class="memphis-card p-7" style="--card-accent:#ff6b9d;">
+        <div class="feat-icon mb-5" style="background:#fff0f5;"><i class="fa-solid fa-font" style="color:#ff6b9d;"></i></div>
+        <h3 style="font-weight:800;font-size:18px;color:#2d2d2d;margin-bottom:8px;">Typography System</h3>
+        <p style="color:#666;font-weight:600;line-height:1.6;font-size:14px;">Font families, weights, sizes, letter-spacing, and responsive clamp values — fully specified per style.</p>
+      </div>
+
+      <div class="memphis-card p-7" style="--card-accent:#ffd93d;">
+        <div class="feat-icon mb-5" style="background:#fffde7;"><i class="fa-solid fa-droplet" style="color:#d97706;"></i></div>
+        <h3 style="font-weight:800;font-size:18px;color:#2d2d2d;margin-bottom:8px;">Complete Color Palette</h3>
+        <p style="color:#666;font-weight:600;line-height:1.6;font-size:14px;">All CSS custom properties with exact hex values. Background, surface, border, accent, muted — every token.</p>
+      </div>
+
+      <div class="memphis-card p-7" style="--card-accent:#4ecdc4;">
+        <div class="feat-icon mb-5" style="background:#f0fffe;"><i class="fa-solid fa-layer-group" style="color:#0d9488;"></i></div>
+        <h3 style="font-weight:800;font-size:18px;color:#2d2d2d;margin-bottom:8px;">Shadow & Depth System</h3>
+        <p style="color:#666;font-weight:600;line-height:1.6;font-size:14px;">Named shadow levels used consistently across every component — from xs to xl, hard offset to soft glow.</p>
+      </div>
+
+      <div class="memphis-card p-7" style="--card-accent:#a855f7;">
+        <div class="feat-icon mb-5" style="background:#f5f0ff;"><i class="fa-solid fa-table-cells" style="color:#a855f7;"></i></div>
+        <h3 style="font-weight:800;font-size:18px;color:#2d2d2d;margin-bottom:8px;">Layout Patterns</h3>
+        <p style="color:#666;font-weight:600;line-height:1.6;font-size:14px;">Grid structures, hero layouts, bento grids, alternating sections — the exact scaffolding each style uses.</p>
+      </div>
+
+      <div class="memphis-card p-7" style="--card-accent:#ff6b35;">
+        <div class="feat-icon mb-5" style="background:#fff5f0;"><i class="fa-solid fa-puzzle-piece" style="color:#ff6b35;"></i></div>
+        <h3 style="font-weight:800;font-size:18px;color:#2d2d2d;margin-bottom:8px;">Full Component Library</h3>
+        <p style="color:#666;font-weight:600;line-height:1.6;font-size:14px;">Cards, buttons, pills, badges, navs, marquees, footers, pricing cards — all with hover and active states.</p>
+      </div>
+
+      <div class="memphis-card p-7" style="--card-accent:#95e1d3;">
+        <div class="feat-icon mb-5" style="background:#f0fffe;"><i class="fa-solid fa-bolt" style="color:#0d9488;"></i></div>
+        <h3 style="font-weight:800;font-size:18px;color:#2d2d2d;margin-bottom:8px;">Animations & Effects</h3>
+        <p style="color:#666;font-weight:600;line-height:1.6;font-size:14px;">Keyframes, scroll reveals, stagger delays, marquees, glows, scanlines, and noise overlays where the style calls for them.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ░░░ USAGE EXAMPLES ░░░ -->
+<section class="sec-teal relative" style="padding:80px 0;z-index:1;">
+  <div class="max-w-6xl mx-auto px-6">
+
+    <div class="text-center mb-14">
+      <span class="memphis-pill" style="background:#a855f7;color:white;margin-bottom:16px;display:inline-block;">Three Ways to Use It</span>
+      <h2 style="font-family:'Fredoka One',sans-serif;font-size:clamp(36px,5vw,56px);color:#2d2d2d;line-height:1.1;">Works With Any Workflow</h2>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+      <!-- Example 1 -->
+      <div class="memphis-card p-7" style="--card-accent:#ffd93d;">
+        <span class="memphis-pill mb-4 inline-block" style="background:#fffde7;font-size:12px;">Example 1</span>
+        <h3 style="font-weight:800;font-size:17px;color:#2d2d2d;margin-bottom:12px;">Build from a description</h3>
+        <div class="code-block" style="font-size:12px;padding:16px 18px;border-radius:12px;">
+          <span class="cm">// Describe your product inline</span><br>
+          <span class="cs">Build a landing page using</span><br>
+          <span class="ck">bento style</span><span class="cs">.</span><br><br>
+          <span class="cm">Product: Pinpoint</span><br>
+          <span class="cm">A time-tracking app...</span><br>
+          <span class="cm">CTA: "Start Free Trial"</span>
+        </div>
+        <p style="color:#666;font-weight:600;font-size:13px;margin-top:14px;line-height:1.5;">Describe your product, features, and CTA inline — Claude handles all copy and layout.</p>
+      </div>
+
+      <!-- Example 2 -->
+      <div class="memphis-card p-7" style="--card-accent:#ff6b9d;">
+        <span class="memphis-pill mb-4 inline-block" style="background:#fff0f5;font-size:12px;">Example 2</span>
+        <h3 style="font-weight:800;font-size:17px;color:#2d2d2d;margin-bottom:12px;">Pull from README.md</h3>
+        <div class="code-block" style="font-size:12px;padding:16px 18px;border-radius:12px;">
+          <span class="cm">// Point at your README</span><br>
+          <span class="cs">Read</span> <span class="ck">CLAUDE.md</span> <span class="cs">and</span><br>
+          <span class="ck">README.md</span><span class="cs">.</span><br><br>
+          <span class="cs">Build a landing page using</span><br>
+          <span class="ck">neobrutalist style</span><br>
+          <span class="cs">based on README features.</span>
+        </div>
+        <p style="color:#666;font-weight:600;font-size:13px;margin-top:14px;line-height:1.5;">Claude extracts product name, features, and copy automatically from your existing README.</p>
+      </div>
+
+      <!-- Example 3 -->
+      <div class="memphis-card p-7" style="--card-accent:#4ecdc4;">
+        <span class="memphis-pill mb-4 inline-block" style="background:#f0fffe;font-size:12px;">Example 3</span>
+        <h3 style="font-weight:800;font-size:17px;color:#2d2d2d;margin-bottom:12px;">Restyle an existing page</h3>
+        <div class="code-block" style="font-size:12px;padding:16px 18px;border-radius:12px;">
+          <span class="cm">// Rebuild in a new style</span><br>
+          <span class="cs">Read</span> <span class="ck">CLAUDE.md</span> <span class="cs">and</span><br>
+          <span class="ck">landingpage.html</span><span class="cs">.</span><br><br>
+          <span class="cs">Rebuild using</span><br>
+          <span class="ck">dark cinema style</span><span class="cs">.</span><br>
+          <span class="cs">Keep all sections + copy.</span>
+        </div>
+        <p style="color:#666;font-weight:600;font-size:13px;margin-top:14px;line-height:1.5;">Pass in your existing HTML — Claude rebuilds it pixel-perfect in the target style. Great for A/B testing.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ░░░ STYLES CATALOG ░░░ -->
+<section id="styles" class="sec-purple relative" style="padding:80px 0;z-index:1;">
+  <div class="max-w-6xl mx-auto px-6">
+
+    <div class="text-center mb-14">
+      <span class="memphis-pill" style="background:#ff6b35;color:white;margin-bottom:16px;display:inline-block;">The Catalog</span>
+      <h2 style="font-family:'Fredoka One',sans-serif;font-size:clamp(36px,5vw,56px);color:#2d2d2d;line-height:1.1;">50+ Styles, Ready to Go</h2>
+      <p style="color:#666;font-weight:600;font-size:17px;max-width:520px;margin:12px auto 0;">From brutalist monochrome to dreamy aurora gradients — if you can name it, Claude can build it.</p>
+    </div>
+
+    <!-- Style category cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+
+      <div class="memphis-card p-6" style="--card-accent:#2d2d2d;">
+        <div class="feat-icon mb-4" style="background:#f5f5f5;"><i class="fa-solid fa-minimize" style="color:#2d2d2d;"></i></div>
+        <h3 style="font-weight:800;font-size:16px;color:#2d2d2d;margin-bottom:10px;">Minimal & Clean</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="style-chip" style="background:#f5f5f5;">🍎 Bento</span>
+          <span class="style-chip" style="background:#f5f5f5;">❄️ Scandi</span>
+          <span class="style-chip" style="background:#f5f5f5;">📐 Swiss</span>
+          <span class="style-chip" style="background:#f5f5f5;">🏢 Corporate</span>
+        </div>
+      </div>
+
+      <div class="memphis-card p-6" style="--card-accent:#1e1e2e;">
+        <div class="feat-icon mb-4" style="background:#1e1e2e;"><i class="fa-solid fa-moon" style="color:#89b4fa;"></i></div>
+        <h3 style="font-weight:800;font-size:16px;color:#2d2d2d;margin-bottom:10px;">Dark & Atmospheric</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="style-chip" style="background:#e8eaff;">🌌 Cosmic</span>
+          <span class="style-chip" style="background:#e8eaff;">🎬 Cinema</span>
+          <span class="style-chip" style="background:#e8eaff;">🌠 Neon</span>
+          <span class="style-chip" style="background:#e8eaff;">💾 Mono</span>
+        </div>
+      </div>
+
+      <div class="memphis-card p-6" style="--card-accent:#ffd93d;">
+        <div class="feat-icon mb-4" style="background:#fffde7;"><i class="fa-solid fa-hammer" style="color:#d97706;"></i></div>
+        <h3 style="font-weight:800;font-size:16px;color:#2d2d2d;margin-bottom:10px;">Brutalist & Bold</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="style-chip" style="background:#fffde7;">⬛ Pure Brut</span>
+          <span class="style-chip" style="background:#fffde7;">⚡ Neobrutalist</span>
+          <span class="style-chip" style="background:#fffde7;">☢️ Acid</span>
+          <span class="style-chip" style="background:#fffde7;">🔧 Utility</span>
+        </div>
+      </div>
+
+      <div class="memphis-card p-6" style="--card-accent:#ff6b9d;">
+        <div class="feat-icon mb-4" style="background:#fff0f5;"><i class="fa-solid fa-clock-rotate-left" style="color:#ff6b9d;"></i></div>
+        <h3 style="font-weight:800;font-size:16px;color:#2d2d2d;margin-bottom:10px;">Retro & Nostalgic</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="style-chip" style="background:#fff0f5;">📺 Terminal</span>
+          <span class="style-chip" style="background:#fff0f5;">🕹️ Pixel</span>
+          <span class="style-chip" style="background:#fff0f5;">🖥️ Y2K</span>
+          <span class="style-chip" style="background:#fff0f5;">🌊 Groovy</span>
+        </div>
+      </div>
+
+      <div class="memphis-card p-6" style="--card-accent:#a855f7;">
+        <div class="feat-icon mb-4" style="background:#f5f0ff;"><i class="fa-solid fa-brush" style="color:#a855f7;"></i></div>
+        <h3 style="font-weight:800;font-size:16px;color:#2d2d2d;margin-bottom:10px;">Artistic & Expressive</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="style-chip" style="background:#f5f0ff;">🎪 Pop Art</span>
+          <span class="style-chip" style="background:#f5f0ff;">🌈 Psychedelic</span>
+          <span class="style-chip" style="background:#f5f0ff;">🌠 Aurora</span>
+          <span class="style-chip" style="background:#f5f0ff;">💥 Manga</span>
+        </div>
+      </div>
+
+      <div class="memphis-card p-6" style="--card-accent:#c9a84c;">
+        <div class="feat-icon mb-4" style="background:#fdf8ee;"><i class="fa-solid fa-crown" style="color:#c9a84c;"></i></div>
+        <h3 style="font-weight:800;font-size:16px;color:#2d2d2d;margin-bottom:10px;">Elegant & Luxury</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="style-chip" style="background:#fdf8ee;">👑 Luxury</span>
+          <span class="style-chip" style="background:#fdf8ee;">🌸 Art Deco</span>
+          <span class="style-chip" style="background:#fdf8ee;">🌙 Gothic</span>
+          <span class="style-chip" style="background:#fdf8ee;">✒️ Japanese</span>
+        </div>
+      </div>
+
+      <div class="memphis-card p-6" style="--card-accent:#4ecdc4;">
+        <div class="feat-icon mb-4" style="background:#f0fffe;"><i class="fa-solid fa-ruler-combined" style="color:#0d9488;"></i></div>
+        <h3 style="font-weight:800;font-size:16px;color:#2d2d2d;margin-bottom:10px;">Technical & Structured</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="style-chip" style="background:#f0fffe;">🔷 Blueprint</span>
+          <span class="style-chip" style="background:#f0fffe;">📊 Dashboard</span>
+          <span class="style-chip" style="background:#f0fffe;">🤖 Sci-Fi HUD</span>
+          <span class="style-chip" style="background:#f0fffe;">⚠️ Cyberpunk</span>
+        </div>
+      </div>
+
+      <div class="memphis-card p-6" style="--card-accent:#ff6b35;">
+        <div class="feat-icon mb-4" style="background:#fff5f0;"><i class="fa-solid fa-sparkles" style="color:#ff6b35;"></i></div>
+        <h3 style="font-weight:800;font-size:16px;color:#2d2d2d;margin-bottom:10px;">Specialty & Immersive</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="style-chip" style="background:#fff5f0;">💎 Glassmorphism</span>
+          <span class="style-chip" style="background:#fff5f0;">📦 Clay</span>
+          <span class="style-chip" style="background:#fff5f0;">🖨️ Newspaper</span>
+          <span class="style-chip" style="background:#fff5f0;">🌿 Organic</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Count callout -->
+    <div class="text-center">
+      <div class="memphis-card inline-block px-10 py-6" style="--card-accent:#ffd93d;">
+        <span style="font-family:'Fredoka One',sans-serif;font-size:clamp(48px,7vw,72px);color:#2d2d2d;line-height:1;">50+</span>
+        <p style="font-weight:800;font-size:16px;color:#555;margin-top:4px;">total design styles &amp; counting</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ░░░ STATS ░░░ -->
+<section class="sec-yellow relative" style="padding:80px 0;z-index:1;">
+  <div class="max-w-6xl mx-auto px-6">
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
+
+      <div class="memphis-card p-7 text-center" style="--card-accent:#ff6b9d;">
+        <div style="font-family:'Fredoka One',sans-serif;font-size:clamp(40px,6vw,60px);color:#ff6b9d;line-height:1;">50+</div>
+        <p style="font-weight:800;color:#555;font-size:14px;margin-top:6px;">Visual Styles</p>
+      </div>
+
+      <div class="memphis-card p-7 text-center" style="--card-accent:#4ecdc4;">
+        <div style="font-family:'Fredoka One',sans-serif;font-size:clamp(40px,6vw,60px);color:#0d9488;line-height:1;">1</div>
+        <p style="font-weight:800;color:#555;font-size:14px;margin-top:6px;">File to Drop In</p>
+      </div>
+
+      <div class="memphis-card p-7 text-center" style="--card-accent:#ffd93d;">
+        <div style="font-family:'Fredoka One',sans-serif;font-size:clamp(40px,6vw,60px);color:#d97706;line-height:1;">0</div>
+        <p style="font-weight:800;color:#555;font-size:14px;margin-top:6px;">Build Steps</p>
+      </div>
+
+      <div class="memphis-card p-7 text-center" style="--card-accent:#a855f7;">
+        <div style="font-family:'Fredoka One',sans-serif;font-size:clamp(40px,6vw,60px);color:#a855f7;line-height:1;">∞</div>
+        <p style="font-weight:800;color:#555;font-size:14px;margin-top:6px;">Possibilities</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ░░░ CTA ░░░ -->
+<section id="cta" class="sec-dark relative" style="padding:80px 0;z-index:1;overflow:hidden;">
+  <!-- Memphis shapes on dark -->
+  <div style="position:absolute;width:120px;height:120px;background:#ffd93d;border-radius:50%;opacity:0.12;top:-40px;left:-40px;"></div>
+  <div style="position:absolute;width:80px;height:80px;background:#ff6b9d;opacity:0.1;bottom:-20px;right:60px;transform:rotate(30deg);"></div>
+  <div style="position:absolute;width:0;height:0;border-left:40px solid transparent;border-right:40px solid transparent;border-bottom:70px solid #4ecdc4;opacity:0.1;top:20px;right:10%;"></div>
+
+  <div class="max-w-3xl mx-auto px-6 text-center relative" style="z-index:2;">
+    <span class="memphis-pill mb-6 inline-block" style="background:#ffd93d;color:#2d2d2d;">Free & Open Source</span>
+
+    <h2 style="font-family:'Fredoka One',sans-serif;font-size:clamp(40px,6vw,68px);color:white;line-height:1.1;margin-bottom:20px;">
+      Start Building<br>
+      <span style="display:inline-block;background:#ffd93d;color:#2d2d2d;padding:4px 20px;border-radius:14px;border:3px solid rgba(255,255,255,0.3);transform:rotate(-1deg);">Right Now</span>
+    </h2>
+
+    <p style="color:rgba(255,255,255,0.7);font-weight:600;font-size:18px;line-height:1.6;margin-bottom:40px;">
+      Drop <code style="background:rgba(255,255,255,0.1);border:2px solid rgba(255,255,255,0.2);border-radius:8px;padding:2px 8px;">CLAUDE.md</code> into your project and start naming styles. That's it. Claude handles the rest.
+    </p>
+
+    <div class="flex flex-wrap justify-center gap-4">
+      <a href="https://github.com" class="memphis-btn text-base px-9 py-4" style="background:#ffd93d;color:#2d2d2d;font-size:16px;">
+        <i class="fa-brands fa-github"></i> Get CLAUDE.md on GitHub
+      </a>
+      <a href="#how" class="memphis-btn text-base px-9 py-4" style="background:transparent;color:white;border-color:rgba(255,255,255,0.4);box-shadow:4px 4px 0 rgba(255,255,255,0.2);font-size:16px;">
+        <i class="fa-solid fa-book-open"></i> Read the Docs
+      </a>
+    </div>
+
+    <p style="color:rgba(255,255,255,0.4);font-weight:600;font-size:13px;margin-top:28px;">
+      MIT licensed · Works with Claude Projects · No API key needed
+    </p>
+  </div>
+</section>
+
+<!-- ░░░ FOOTER ░░░ -->
+<footer style="background:white;border-top:3px solid #2d2d2d;padding:32px 0;">
+  <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <div style="width:32px;height:32px;background:#ffd93d;border:2px solid #2d2d2d;border-radius:8px;display:flex;align-items:center;justify-content:center;">
+        <i class="fa-solid fa-palette" style="color:#2d2d2d;font-size:13px;"></i>
+      </div>
+      <span style="font-family:'Fredoka One',sans-serif;font-size:18px;color:#2d2d2d;">CLAUDE.md</span>
+      <span class="memphis-pill" style="background:#fffde7;font-size:11px;border-width:1.5px;">MIT License</span>
+    </div>
+
+    <div class="flex items-center gap-6">
+      <a href="https://github.com" style="color:#555;font-weight:700;font-size:13px;text-decoration:none;" onmouseover="this.style.color='#ff6b9d'" onmouseout="this.style.color='#555'">
+        <i class="fa-brands fa-github mr-1"></i>GitHub
+      </a>
+      <a href="#" style="color:#555;font-weight:700;font-size:13px;text-decoration:none;" onmouseover="this.style.color='#ff6b9d'" onmouseout="this.style.color='#555'">Docs</a>
+      <a href="#styles" style="color:#555;font-weight:700;font-size:13px;text-decoration:none;" onmouseover="this.style.color='#ff6b9d'" onmouseout="this.style.color='#555'">Style Catalog</a>
+    </div>
+
+    <p style="color:#aaa;font-weight:600;font-size:13px;">A design system for Claude ✦ Open source</p>
+  </div>
+</footer>
+
+</body>
+</html>

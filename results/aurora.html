@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Design Styles</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Manrope', sans-serif;
+    background: linear-gradient(135deg, #0d1117 0%, #1a0533 30%, #0a1628 60%, #001a12 100%);
+    min-height: 100vh;
+    color: white;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: #7b2ff7; color: white; }
+
+  /* Aurora blobs */
+  .aurora-blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.55;
+    pointer-events: none;
+    z-index: 0;
+    animation: drift 10s ease-in-out infinite alternate;
+  }
+  .aurora-1 { width: 700px; height: 500px; background: #7b2ff7; top: -150px; left: -150px; }
+  .aurora-2 { width: 600px; height: 400px; background: #00f5a0; bottom: -80px; right: -100px; animation-delay: 3s; opacity: 0.4; }
+  .aurora-3 { width: 450px; height: 450px; background: #f72585; top: 35%; left: 35%; animation-delay: 6s; opacity: 0.25; }
+  .aurora-4 { width: 350px; height: 300px; background: #00d4ff; top: 10%; right: 10%; animation-delay: 1.5s; opacity: 0.3; }
+
+  @keyframes drift {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(50px, 35px) scale(1.12); }
+  }
+
+  /* Glass */
+  .glass {
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+  }
+  .glass:hover {
+    background: rgba(255,255,255,0.10);
+    border-color: rgba(255,255,255,0.22);
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.4);
+  }
+  .glass-nav {
+    background: rgba(0,0,0,0.25);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  /* Aurora gradient text */
+  .aurora-text {
+    background: linear-gradient(90deg, #00f5a0, #7b2ff7, #f72585, #00d4ff, #00f5a0);
+    background-size: 300% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: aurora-shift 6s linear infinite;
+  }
+  @keyframes aurora-shift { to { background-position: 300% center; } }
+
+  /* Buttons */
+  .aurora-btn {
+    background: linear-gradient(135deg, #7b2ff7, #f72585);
+    color: white;
+    border: none;
+    border-radius: 100px;
+    font-weight: 600;
+    padding: 14px 32px;
+    cursor: pointer;
+    font-family: 'Manrope', sans-serif;
+    font-size: 15px;
+    box-shadow: 0 4px 24px rgba(123,47,247,0.45);
+    transition: all 0.25s ease;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .aurora-btn:hover {
+    box-shadow: 0 8px 40px rgba(123,47,247,0.65);
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+  }
+  .aurora-btn-outline {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.22);
+    color: white;
+    border-radius: 100px;
+    padding: 12px 28px;
+    font-weight: 500;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: 'Manrope', sans-serif;
+    backdrop-filter: blur(10px);
+    transition: all 0.25s ease;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .aurora-btn-outline:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(255,255,255,0.4);
+  }
+
+  /* Aurora divider */
+  .aurora-line {
+    height: 1px;
+    background: linear-gradient(to right, transparent, #7b2ff7, #00f5a0, #f72585, transparent);
+    opacity: 0.4;
+    border: none;
+  }
+
+  /* Stat chips */
+  .stat-chip {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 100px;
+    padding: 8px 20px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.75);
+    backdrop-filter: blur(10px);
+  }
+  .stat-chip strong { color: white; }
+
+  /* Category pill */
+  .cat-pill {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border: 1px solid rgba(255,255,255,0.15);
+    backdrop-filter: blur(8px);
+  }
+
+  /* Feature card icon box */
+  .icon-glass {
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    border: 1px solid rgba(255,255,255,0.15);
+    flex-shrink: 0;
+  }
+
+  /* Style tag grid */
+  .style-tag {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    font-weight: 500;
+    transition: all 0.2s ease;
+    cursor: default;
+  }
+  .style-tag:hover {
+    background: rgba(255,255,255,0.1);
+    color: white;
+    border-color: rgba(255,255,255,0.25);
+  }
+
+  /* Marquee */
+  .marquee-track {
+    display: flex;
+    gap: 40px;
+    animation: marquee 35s linear infinite;
+    white-space: nowrap;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* Fade up */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { opacity: 0; animation: fadeUp 0.7s ease forwards; }
+  .d1 { animation-delay: 0.1s; }
+  .d2 { animation-delay: 0.25s; }
+  .d3 { animation-delay: 0.4s; }
+  .d4 { animation-delay: 0.55s; }
+  .d5 { animation-delay: 0.7s; }
+
+  /* Ping dot */
+  @keyframes ping { 75%,100% { transform: scale(2); opacity: 0; } }
+  .ping { animation: ping 1.2s cubic-bezier(0,0,0.2,1) infinite; }
+
+  /* Content above blobs */
+  nav, main, footer { position: relative; z-index: 1; }
+</style>
+</head>
+<body>
+
+<!-- Aurora blobs -->
+<div class="aurora-blob aurora-1"></div>
+<div class="aurora-blob aurora-2"></div>
+<div class="aurora-blob aurora-3"></div>
+<div class="aurora-blob aurora-4"></div>
+
+<!-- NAV -->
+<nav class="glass-nav sticky top-0 z-50">
+  <div style="max-width:1120px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="icon-glass" style="background:rgba(123,47,247,0.2);border-color:rgba(123,47,247,0.4);font-size:20px;">✦</div>
+      <span style="font-weight:700;font-size:16px;letter-spacing:-0.01em;">Claude Design Styles</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <a href="#styles" class="aurora-btn-outline" style="padding:8px 20px;font-size:13px;">Browse Styles</a>
+      <a href="#cta" class="aurora-btn" style="padding:10px 22px;font-size:13px;">Get Started</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <!-- HERO -->
+  <section style="max-width:1120px;margin:0 auto;padding:100px 24px 80px;text-align:center;">
+    <!-- Badge -->
+    <div class="fade-up d1" style="display:inline-flex;align-items:center;gap:8px;margin-bottom:32px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);padding:8px 18px;border-radius:100px;backdrop-filter:blur(12px);">
+      <span style="position:relative;display:flex;width:8px;height:8px;">
+        <span class="ping" style="position:absolute;inset:0;border-radius:50%;background:rgba(0,245,160,0.6);"></span>
+        <span style="position:relative;width:8px;height:8px;border-radius:50%;background:#00f5a0;display:block;"></span>
+      </span>
+      <span style="font-size:12px;font-weight:600;color:rgba(255,255,255,0.8);letter-spacing:0.04em;">50+ Design Styles · Single CLAUDE.md File</span>
+    </div>
+
+    <!-- Headline -->
+    <h1 class="fade-up d2" style="font-size:clamp(42px,7vw,88px);font-weight:800;line-height:1.0;letter-spacing:-0.03em;margin-bottom:28px;">
+      Give Claude a<br>
+      <span class="aurora-text">complete visual language</span>
+    </h1>
+
+    <!-- Subheadline -->
+    <p class="fade-up d3" style="font-size:clamp(16px,2vw,20px);font-weight:300;color:rgba(255,255,255,0.65);max-width:580px;margin:0 auto 44px;line-height:1.7;">
+      Drop one file into your project. Ask for any style by name.
+      Get production-ready HTML in a single output — no build step, no installs.
+    </p>
+
+    <!-- CTAs -->
+    <div class="fade-up d4" style="display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:60px;">
+      <a href="#cta" class="aurora-btn" style="font-size:15px;padding:15px 36px;">
+        <i class="fa-solid fa-bolt" style="margin-right:8px;"></i>Start Building Free
+      </a>
+      <a href="#styles" class="aurora-btn-outline" style="font-size:15px;">
+        Browse All 50+ Styles →
+      </a>
+    </div>
+
+    <!-- Stat chips -->
+    <div class="fade-up d5" style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+      <div class="stat-chip"><strong>50+</strong> named styles</div>
+      <div class="stat-chip"><strong>1</strong> CLAUDE.md file</div>
+      <div class="stat-chip"><strong>0</strong> build steps</div>
+      <div class="stat-chip"><strong>∞</strong> combinations</div>
+    </div>
+  </section>
+
+  <hr class="aurora-line" style="margin:0 24px;">
+
+  <!-- MARQUEE -->
+  <section style="padding:24px 0;overflow:hidden;">
+    <div class="marquee-track" style="font-size:13px;font-weight:600;color:rgba(255,255,255,0.45);letter-spacing:0.08em;text-transform:uppercase;">
+      <!-- duplicated for seamless loop -->
+      <span>Bento ✦</span><span>Dark Cosmic ✦</span><span>Neobrutalist ✦</span><span>Vaporwave ✦</span><span>Glassmorphism ✦</span><span>Art Deco ✦</span><span>Memphis ✦</span><span>Cyberpunk ✦</span><span>Aurora ✦</span><span>Luxury ✦</span><span>Retro Terminal ✦</span><span>Manga ✦</span><span>Isometric ✦</span><span>Cottagecore ✦</span><span>Gothic ✦</span><span>Kawaii ✦</span><span>Swiss ✦</span><span>Groovy ✦</span>
+      <span>Bento ✦</span><span>Dark Cosmic ✦</span><span>Neobrutalist ✦</span><span>Vaporwave ✦</span><span>Glassmorphism ✦</span><span>Art Deco ✦</span><span>Memphis ✦</span><span>Cyberpunk ✦</span><span>Aurora ✦</span><span>Luxury ✦</span><span>Retro Terminal ✦</span><span>Manga ✦</span><span>Isometric ✦</span><span>Cottagecore ✦</span><span>Gothic ✦</span><span>Kawaii ✦</span><span>Swiss ✦</span><span>Groovy ✦</span>
+    </div>
+  </section>
+
+  <hr class="aurora-line" style="margin:0 24px;">
+
+  <!-- HOW IT WORKS -->
+  <section style="max-width:1120px;margin:0 auto;padding:80px 24px;">
+    <div style="text-align:center;margin-bottom:56px;">
+      <p style="font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(0,245,160,0.8);margin-bottom:12px;">How It Works</p>
+      <h2 style="font-size:clamp(28px,4vw,44px);font-weight:800;letter-spacing:-0.02em;">Three steps to any style</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;">
+
+      <div class="glass" style="padding:32px;">
+        <div class="icon-glass" style="background:rgba(0,245,160,0.12);border-color:rgba(0,245,160,0.3);color:#00f5a0;margin-bottom:20px;font-family:monospace;font-weight:800;font-size:16px;">01</div>
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:10px;">Drop in CLAUDE.md</h3>
+        <p style="font-size:14px;color:rgba(255,255,255,0.55);line-height:1.7;">Copy the file into your project root or add it to a Claude Project. No config, no installs.</p>
+      </div>
+
+      <div class="glass" style="padding:32px;">
+        <div class="icon-glass" style="background:rgba(123,47,247,0.15);border-color:rgba(123,47,247,0.35);color:#b967ff;margin-bottom:20px;font-family:monospace;font-weight:800;font-size:16px;">02</div>
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:10px;">Pick a style by name</h3>
+        <p style="font-size:14px;color:rgba(255,255,255,0.55);line-height:1.7;">Say "build a landing page using <em>neobrutalist style</em>" — or point Claude at your README to pull copy automatically.</p>
+      </div>
+
+      <div class="glass" style="padding:32px;">
+        <div class="icon-glass" style="background:rgba(247,37,133,0.12);border-color:rgba(247,37,133,0.3);color:#f72585;margin-bottom:20px;font-family:monospace;font-weight:800;font-size:16px;">03</div>
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:10px;">Get production HTML</h3>
+        <p style="font-size:14px;color:rgba(255,255,255,0.55);line-height:1.7;">Claude outputs a single self-contained file. Open it in a browser — it just works.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FEATURES GRID -->
+  <section style="max-width:1120px;margin:0 auto;padding:0 24px 80px;">
+    <div style="text-align:center;margin-bottom:56px;">
+      <p style="font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(247,37,133,0.9);margin-bottom:12px;">What's Included</p>
+      <h2 style="font-size:clamp(28px,4vw,44px);font-weight:800;letter-spacing:-0.02em;">Everything Claude needs to build it right</h2>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;">
+
+      <div class="glass" style="padding:28px;display:flex;gap:18px;align-items:flex-start;">
+        <div class="icon-glass" style="background:rgba(0,212,255,0.12);border-color:rgba(0,212,255,0.3);color:#00d4ff;">
+          <i class="fa-solid fa-font"></i>
+        </div>
+        <div>
+          <h3 style="font-size:16px;font-weight:700;margin-bottom:6px;">Typography Systems</h3>
+          <p style="font-size:13px;color:rgba(255,255,255,0.5);line-height:1.65;">Font families, weights, sizes, letter-spacing, and responsive clamp() scales — fully specified per style.</p>
+        </div>
+      </div>
+
+      <div class="glass" style="padding:28px;display:flex;gap:18px;align-items:flex-start;">
+        <div class="icon-glass" style="background:rgba(0,245,160,0.12);border-color:rgba(0,245,160,0.3);color:#00f5a0;">
+          <i class="fa-solid fa-palette"></i>
+        </div>
+        <div>
+          <h3 style="font-size:16px;font-weight:700;margin-bottom:6px;">Color Palettes</h3>
+          <p style="font-size:13px;color:rgba(255,255,255,0.5);line-height:1.65;">Named CSS custom properties with exact hex values — backgrounds, surfaces, accents, shadows, and muted variants.</p>
+        </div>
+      </div>
+
+      <div class="glass" style="padding:28px;display:flex;gap:18px;align-items:flex-start;">
+        <div class="icon-glass" style="background:rgba(123,47,247,0.15);border-color:rgba(123,47,247,0.35);color:#b967ff;">
+          <i class="fa-solid fa-layer-group"></i>
+        </div>
+        <div>
+          <h3 style="font-size:16px;font-weight:700;margin-bottom:6px;">Shadow Systems</h3>
+          <p style="font-size:13px;color:rgba(255,255,255,0.5);line-height:1.65;">Named shadow levels — from hard brutalist offsets to soft neumorphic extrusions and glowing neon blooms.</p>
+        </div>
+      </div>
+
+      <div class="glass" style="padding:28px;display:flex;gap:18px;align-items:flex-start;">
+        <div class="icon-glass" style="background:rgba(247,37,133,0.12);border-color:rgba(247,37,133,0.3);color:#f72585;">
+          <i class="fa-solid fa-square-full"></i>
+        </div>
+        <div>
+          <h3 style="font-size:16px;font-weight:700;margin-bottom:6px;">Card & Button Variants</h3>
+          <p style="font-size:13px;color:rgba(255,255,255,0.5);line-height:1.65;">Primary, secondary, ghost, and active states for every component — with hover, focus, and press mechanics.</p>
+        </div>
+      </div>
+
+      <div class="glass" style="padding:28px;display:flex;gap:18px;align-items:flex-start;">
+        <div class="icon-glass" style="background:rgba(245,166,35,0.12);border-color:rgba(245,166,35,0.3);color:#f5a623;">
+          <i class="fa-solid fa-table-cells"></i>
+        </div>
+        <div>
+          <h3 style="font-size:16px;font-weight:700;margin-bottom:6px;">Layout Patterns</h3>
+          <p style="font-size:13px;color:rgba(255,255,255,0.5);line-height:1.65;">Grid structures, hero layouts, section flows, bento grids, column compositions — all defined per style spec.</p>
+        </div>
+      </div>
+
+      <div class="glass" style="padding:28px;display:flex;gap:18px;align-items:flex-start;">
+        <div class="icon-glass" style="background:rgba(0,245,160,0.12);border-color:rgba(0,245,160,0.3);color:#00f5a0;">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+        </div>
+        <div>
+          <h3 style="font-size:16px;font-weight:700;margin-bottom:6px;">Animations & Interactions</h3>
+          <p style="font-size:13px;color:rgba(255,255,255,0.5);line-height:1.65;">Keyframes, transitions, scroll effects, stagger delays — style-appropriate motion built in from the start.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- STYLE CATEGORIES -->
+  <section id="styles" style="max-width:1120px;margin:0 auto;padding:0 24px 80px;">
+    <hr class="aurora-line" style="margin-bottom:64px;">
+    <div style="text-align:center;margin-bottom:52px;">
+      <p style="font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(0,212,255,0.85);margin-bottom:12px;">Style Catalog</p>
+      <h2 style="font-size:clamp(28px,4vw,44px);font-weight:800;letter-spacing:-0.02em;">50+ styles across 9 categories</h2>
+    </div>
+
+    <!-- Category blocks -->
+    <div style="display:grid;gap:16px;">
+
+      <!-- Minimal & Clean -->
+      <div class="glass" style="padding:28px 32px;">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
+          <span style="font-size:22px;">🍎</span>
+          <div>
+            <span class="cat-pill" style="background:rgba(0,245,160,0.1);border-color:rgba(0,245,160,0.25);color:#00f5a0;margin-bottom:4px;">Minimal & Clean</span>
+            <p style="font-size:12px;color:rgba(255,255,255,0.4);margin-top:4px;">Bento · Soft Modern · Scandinavian · Corporate · Swiss</p>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <span class="style-tag">Bento</span><span class="style-tag">Soft Modern</span><span class="style-tag">Scandinavian</span><span class="style-tag">Corporate</span><span class="style-tag">Swiss</span>
+        </div>
+      </div>
+
+      <!-- Dark & Atmospheric -->
+      <div class="glass" style="padding:28px 32px;">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
+          <span style="font-size:22px;">🌌</span>
+          <div>
+            <span class="cat-pill" style="background:rgba(123,47,247,0.15);border-color:rgba(123,47,247,0.3);color:#b967ff;">Dark & Atmospheric</span>
+            <p style="font-size:12px;color:rgba(255,255,255,0.4);margin-top:4px;">Dark Cosmic · Dark Action · Dark SaaS · Dark Cinema · Dark Mono · Dark Neon · Vaporwave</p>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <span class="style-tag">Dark Cosmic</span><span class="style-tag">Dark Action</span><span class="style-tag">Dark SaaS</span><span class="style-tag">Dark Cinema</span><span class="style-tag">Dark Mono</span><span class="style-tag">Dark Neon</span><span class="style-tag">Vaporwave</span>
+        </div>
+      </div>
+
+      <!-- Brutalist & Bold -->
+      <div class="glass" style="padding:28px 32px;">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
+          <span style="font-size:22px;">⬛</span>
+          <div>
+            <span class="cat-pill" style="background:rgba(247,37,133,0.12);border-color:rgba(247,37,133,0.28);color:#f72585;">Brutalist & Bold</span>
+            <p style="font-size:12px;color:rgba(255,255,255,0.4);margin-top:4px;">Pure Brutalist · Neobrutalist · Acid Brutalist · Utility Terminal · Monolith</p>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <span class="style-tag">Pure Brutalist</span><span class="style-tag">Neobrutalist</span><span class="style-tag">Acid Brutalist</span><span class="style-tag">Utility Terminal</span><span class="style-tag">Monolith</span>
+        </div>
+      </div>
+
+      <!-- Two columns for smaller categories -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;">
+
+        <div class="glass" style="padding:24px 28px;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+            <span style="font-size:20px;">📺</span>
+            <span class="cat-pill" style="background:rgba(245,166,35,0.12);border-color:rgba(245,166,35,0.28);color:#f5a623;">Retro & Nostalgic</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <span class="style-tag">Retro Terminal</span><span class="style-tag">Pixel</span><span class="style-tag">Y2K</span><span class="style-tag">Groovy</span><span class="style-tag">Memphis</span><span class="style-tag">Tropical</span>
+          </div>
+        </div>
+
+        <div class="glass" style="padding:24px 28px;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+            <span style="font-size:20px;">🎪</span>
+            <span class="cat-pill" style="background:rgba(0,212,255,0.1);border-color:rgba(0,212,255,0.25);color:#00d4ff;">Artistic & Expressive</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <span class="style-tag">Pop Art</span><span class="style-tag">Kawaii</span><span class="style-tag">Manga</span><span class="style-tag">Psychedelic</span><span class="style-tag">Zine</span><span class="style-tag">Aurora</span>
+          </div>
+        </div>
+
+        <div class="glass" style="padding:24px 28px;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+            <span style="font-size:20px;">👑</span>
+            <span class="cat-pill" style="background:rgba(201,168,76,0.15);border-color:rgba(201,168,76,0.3);color:#c9a84c;">Elegant & Luxury</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <span class="style-tag">Luxury</span><span class="style-tag">Art Deco</span><span class="style-tag">Cottagecore</span><span class="style-tag">Gothic</span><span class="style-tag">Japanese</span>
+          </div>
+        </div>
+
+        <div class="glass" style="padding:24px 28px;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+            <span style="font-size:20px;">🔷</span>
+            <span class="cat-pill" style="background:rgba(0,245,160,0.1);border-color:rgba(0,245,160,0.25);color:#00f5a0;">Technical & Structured</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <span class="style-tag">Blueprint</span><span class="style-tag">Dashboard</span><span class="style-tag">Sci-Fi HUD</span><span class="style-tag">Cyberpunk</span><span class="style-tag">Dot Grid</span>
+          </div>
+        </div>
+
+        <div class="glass" style="padding:24px 28px;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+            <span style="font-size:20px;">💎</span>
+            <span class="cat-pill" style="background:rgba(123,47,247,0.15);border-color:rgba(123,47,247,0.3);color:#b967ff;">Specialty & Immersive</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <span class="style-tag">Glassmorphism</span><span class="style-tag">Neumorphism</span><span class="style-tag">Clay</span><span class="style-tag">Newspaper</span><span class="style-tag">Skeuomorphic</span>
+          </div>
+        </div>
+
+        <div class="glass" style="padding:24px 28px;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+            <span style="font-size:20px;">🏆</span>
+            <span class="cat-pill" style="background:rgba(247,37,133,0.12);border-color:rgba(247,37,133,0.28);color:#f72585;">Energy & Motion</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <span class="style-tag">Athletic</span><span class="style-tag">Grunge</span><span class="style-tag">Isometric</span><span class="style-tag">Maximalist</span><span class="style-tag">Longform</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- OUTPUT FORMAT CALLOUT -->
+  <section style="max-width:1120px;margin:0 auto;padding:0 24px 80px;">
+    <div class="glass" style="padding:48px;text-align:center;background:rgba(123,47,247,0.08);border-color:rgba(123,47,247,0.2);">
+      <p style="font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(123,47,247,0.9);margin-bottom:16px;">Output Format</p>
+      <h3 style="font-size:clamp(22px,3vw,34px);font-weight:800;margin-bottom:16px;letter-spacing:-0.02em;">One file. Open in browser. Done.</h3>
+      <p style="font-size:15px;color:rgba(255,255,255,0.55);max-width:560px;margin:0 auto 36px;line-height:1.7;">
+        Claude generates a self-contained HTML file with inline CSS, Tailwind via CDN, Google Fonts, Font Awesome, and vanilla JS for interactions. No bundler. No npm. No config.
+      </p>
+      <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+        <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:10px 20px;font-size:13px;font-weight:600;color:rgba(255,255,255,0.6);">
+          <i class="fa-brands fa-html5" style="margin-right:6px;color:#f5a623;"></i>Inline CSS
+        </div>
+        <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:10px 20px;font-size:13px;font-weight:600;color:rgba(255,255,255,0.6);">
+          <i class="fa-solid fa-wind" style="margin-right:6px;color:#00d4ff;"></i>Tailwind CDN
+        </div>
+        <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:10px 20px;font-size:13px;font-weight:600;color:rgba(255,255,255,0.6);">
+          <i class="fa-brands fa-google" style="margin-right:6px;color:#f72585;"></i>Google Fonts
+        </div>
+        <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:10px 20px;font-size:13px;font-weight:600;color:rgba(255,255,255,0.6);">
+          <i class="fa-brands fa-js" style="margin-right:6px;color:#f5e642;"></i>Vanilla JS
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta" style="max-width:1120px;margin:0 auto;padding:0 24px 100px;text-align:center;">
+    <hr class="aurora-line" style="margin-bottom:80px;">
+    <p style="font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(247,37,133,0.85);margin-bottom:20px;">Get Started</p>
+    <h2 style="font-size:clamp(32px,5vw,60px);font-weight:800;letter-spacing:-0.03em;margin-bottom:20px;line-height:1.05;">
+      Any style. Any project.<br><span class="aurora-text">One command away.</span>
+    </h2>
+    <p style="font-size:16px;color:rgba(255,255,255,0.55);max-width:480px;margin:0 auto 44px;line-height:1.7;">
+      Copy CLAUDE.md into your project, describe your product, and name the style. Claude handles the rest.
+    </p>
+    <div style="display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;">
+      <a href="https://github.com" class="aurora-btn" style="font-size:15px;padding:16px 40px;">
+        <i class="fa-brands fa-github" style="margin-right:8px;"></i>Get CLAUDE.md Free
+      </a>
+      <a href="#styles" class="aurora-btn-outline" style="font-size:15px;padding:14px 32px;">
+        View All Styles
+      </a>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer style="position:relative;z-index:1;border-top:1px solid rgba(255,255,255,0.07);padding:40px 24px;">
+  <div style="max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="icon-glass" style="width:32px;height:32px;background:rgba(123,47,247,0.2);border-color:rgba(123,47,247,0.4);font-size:14px;">✦</div>
+      <span style="font-weight:600;font-size:14px;color:rgba(255,255,255,0.6);">Claude Design Styles</span>
+    </div>
+    <p style="font-size:12px;color:rgba(255,255,255,0.3);">50+ styles · 1 file · 0 build steps</p>
+  </div>
+</footer>
+
+</body>
+</html>

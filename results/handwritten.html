@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Design Styles — CLAUDE.md</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+  /* SVG displacement filter for sketchy feel */
+  .svg-filters { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    background: #fdfaf4;
+    color: #2c2c2c;
+    overflow-x: hidden;
+  }
+
+  /* Subtle paper lines */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 27px,
+      rgba(44, 44, 44, 0.04) 27px,
+      rgba(44, 44, 44, 0.04) 28px
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  h1, h2, h3, .font-hand {
+    font-family: 'Caveat', cursive;
+  }
+
+  /* Sketchy card borders */
+  .sketch-card {
+    background: white;
+    border: 2px solid #2c2c2c;
+    border-radius: 3px 12px 5px 9px / 9px 4px 11px 5px;
+    box-shadow: 3px 4px 0 #ddd, 5px 6px 0 #ccc;
+    padding: 28px;
+    position: relative;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .sketch-card:hover {
+    transform: rotate(-0.5deg) translateY(-3px);
+    box-shadow: 5px 7px 0 #ccc, 7px 9px 0 #bbb;
+  }
+
+  /* Sketchy button */
+  .sketch-btn {
+    background: #2c2c2c;
+    color: #fdfaf4;
+    border: 2px solid #2c2c2c;
+    border-radius: 4px 12px 10px 8px / 12px 5px 8px 10px;
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
+    font-size: 22px;
+    padding: 12px 36px;
+    box-shadow: 3px 4px 0 #2c2c2c;
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+    display: inline-block;
+    text-decoration: none;
+  }
+
+  .sketch-btn:hover {
+    transform: rotate(-1deg) translateY(-2px);
+    box-shadow: 5px 6px 0 #2c2c2c;
+  }
+
+  .sketch-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 2px 0 #2c2c2c;
+  }
+
+  .sketch-btn-outline {
+    background: transparent;
+    color: #2c2c2c;
+    border: 2px solid #2c2c2c;
+    border-radius: 6px 10px 8px 12px / 10px 6px 12px 8px;
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
+    font-size: 18px;
+    padding: 10px 28px;
+    box-shadow: 3px 3px 0 #2c2c2c;
+    cursor: pointer;
+    transition: all 0.12s ease;
+    display: inline-block;
+    text-decoration: none;
+  }
+
+  .sketch-btn-outline:hover {
+    background: #fdf6d0;
+    transform: rotate(0.5deg) translateY(-2px);
+    box-shadow: 4px 5px 0 #2c2c2c;
+  }
+
+  /* Highlight effect */
+  .sketch-highlight {
+    background: linear-gradient(transparent 55%, #f5e642 55%, #f5e642 88%, transparent 88%);
+    padding: 0 3px;
+  }
+
+  /* Underline sketchy */
+  .sketch-underline {
+    text-decoration: none;
+    background: linear-gradient(to bottom, transparent 68%, #cc3322 68%, #cc3322 82%, transparent 82%);
+    padding-bottom: 2px;
+  }
+
+  /* Tape strip */
+  .tape {
+    background: rgba(255, 220, 100, 0.72);
+    border-top: 1px solid rgba(200, 180, 80, 0.3);
+    border-bottom: 1px solid rgba(200, 180, 80, 0.3);
+    height: 22px;
+    width: 64px;
+    position: absolute;
+    transform: rotate(-3deg);
+  }
+
+  .tape-2 {
+    transform: rotate(2.5deg);
+  }
+
+  /* Nav */
+  nav {
+    background: rgba(253, 250, 244, 0.92);
+    border-bottom: 2px solid #2c2c2c;
+    border-radius: 0 0 2px 6px / 0 0 6px 2px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(4px);
+  }
+
+  /* Annotation arrow */
+  .annotation {
+    font-family: 'Caveat', cursive;
+    font-size: 15px;
+    color: #2255aa;
+    transform: rotate(-4deg);
+    display: inline-block;
+  }
+
+  /* Big decorative number */
+  .deco-num {
+    font-family: 'Caveat', cursive;
+    font-size: 120px;
+    color: rgba(44, 44, 44, 0.05);
+    position: absolute;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* Stamp */
+  .stamp {
+    display: inline-block;
+    border: 3px solid #cc1100;
+    color: #cc1100;
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 3px 10px;
+    transform: rotate(-4deg);
+    opacity: 0.85;
+    letter-spacing: 0.05em;
+    border-radius: 2px;
+  }
+
+  /* Category pill */
+  .sketch-pill {
+    display: inline-block;
+    border: 1.5px solid #2c2c2c;
+    border-radius: 100px;
+    font-family: 'Caveat', cursive;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 3px 12px;
+    background: white;
+  }
+
+  /* Divider */
+  .sketch-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 48px 0;
+  }
+
+  .sketch-divider::before,
+  .sketch-divider::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: #2c2c2c;
+    border-radius: 2px;
+    opacity: 0.25;
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Style category colors */
+  .cat-minimal   { background: #e8f4e8; }
+  .cat-dark      { background: #1a1a1a; color: white; border-color: #1a1a1a; }
+  .cat-dark .sketch-pill { background: #333; color: white; border-color: #555; }
+  .cat-brutalist { background: #fff8e1; }
+  .cat-retro     { background: #e8f0ff; }
+  .cat-artistic  { background: #fce4ec; }
+  .cat-elegant   { background: #f3e5f5; }
+  .cat-technical { background: #e0f2f1; }
+  .cat-specialty { background: #fff3e0; }
+  .cat-energy    { background: #fce4ec; }
+
+  .cat-dark h3 { color: white; }
+  .cat-dark p  { color: rgba(255,255,255,0.7); }
+  .cat-dark .text-gray-500 { color: rgba(255,255,255,0.5); }
+
+  /* Feature section rule line */
+  .section-label {
+    font-family: 'Caveat', cursive;
+    font-size: 22px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #2c2c2c;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(to right, #2c2c2c, transparent);
+    opacity: 0.3;
+    border-radius: 2px;
+  }
+</style>
+</head>
+<body>
+
+<!-- SVG filter for sketchy feel (optional enhancement) -->
+<svg class="svg-filters">
+  <defs>
+    <filter id="sketchy">
+      <feTurbulence type="turbulence" baseFrequency="0.04" numOctaves="2" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+
+<!-- ===================== NAV ===================== -->
+<nav>
+  <div style="max-width:1120px; margin:0 auto; padding:0 24px; height:60px; display:flex; align-items:center; justify-content:space-between;">
+    <div style="display:flex; align-items:center; gap:10px;">
+      <span style="font-family:'Caveat',cursive; font-size:26px; font-weight:700; color:#2c2c2c;">
+        ✏️ CLAUDE.md
+      </span>
+      <span class="stamp" style="font-size:11px; padding:2px 8px;">Design Styles</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:16px;">
+      <a href="#styles" style="font-family:'Caveat',cursive; font-size:18px; color:#2c2c2c; text-decoration:none; opacity:0.7;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.7'">Styles</a>
+      <a href="#how" style="font-family:'Caveat',cursive; font-size:18px; color:#2c2c2c; text-decoration:none; opacity:0.7;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.7'">How it works</a>
+      <a href="#cta" class="sketch-btn" style="font-size:17px; padding:8px 22px; box-shadow:2px 3px 0 #2c2c2c;">
+        Get it →
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<section style="max-width:1120px; margin:0 auto; padding:72px 24px 56px; position:relative;">
+  <!-- Decorative tape bits -->
+  <div class="tape" style="top:40px; left:80px;"></div>
+  <div class="tape tape-2" style="top:40px; right:120px;"></div>
+
+  <div style="max-width:760px; margin:0 auto; text-align:center; position:relative;">
+    <div class="deco-num" style="top:-20px; left:-40px;">50</div>
+
+    <!-- Annotation -->
+    <div style="margin-bottom:16px; display:flex; align-items:center; justify-content:center; gap:8px;">
+      <span class="annotation" style="color:#cc3322;">← drop this in any project</span>
+      <i class="fa-solid fa-arrow-turn-down" style="color:#cc3322; font-size:13px; transform:rotate(20deg);"></i>
+    </div>
+
+    <h1 style="font-size:clamp(52px,8vw,90px); font-weight:700; line-height:1.05; color:#2c2c2c; margin-bottom:20px; letter-spacing:-0.01em;">
+      One file.<br>
+      <span class="sketch-highlight">50+ design styles.</span><br>
+      Instant landing pages.
+    </h1>
+
+    <p style="font-size:19px; line-height:1.75; color:#6b6b6b; max-width:560px; margin:0 auto 36px; font-weight:300;">
+      Drop <code style="font-family:'Caveat',cursive; font-size:20px; background:#f5e8d0; padding:1px 6px; border-radius:4px; font-weight:600;">CLAUDE.md</code> into your project and tell Claude which style to use. Get production-ready HTML with zero build steps.
+    </p>
+
+    <div style="display:flex; align-items:center; justify-content:center; gap:16px; flex-wrap:wrap;">
+      <a href="#cta" class="sketch-btn" style="font-size:22px;">
+        Copy CLAUDE.md &nbsp;→
+      </a>
+      <a href="#styles" class="sketch-btn-outline">
+        Browse styles
+      </a>
+    </div>
+
+    <!-- Trust chips -->
+    <div style="display:flex; align-items:center; justify-content:center; gap:20px; margin-top:36px; flex-wrap:wrap;">
+      <span style="font-family:'Caveat',cursive; font-size:17px; color:#888080; display:flex; align-items:center; gap:6px;">
+        <i class="fa-solid fa-file-code" style="color:#cc3322;"></i> Single HTML output
+      </span>
+      <span style="font-family:'Caveat',cursive; font-size:17px; color:#888080;">·</span>
+      <span style="font-family:'Caveat',cursive; font-size:17px; color:#888080; display:flex; align-items:center; gap:6px;">
+        <i class="fa-solid fa-bolt" style="color:#f5a623;"></i> No build step
+      </span>
+      <span style="font-family:'Caveat',cursive; font-size:17px; color:#888080;">·</span>
+      <span style="font-family:'Caveat',cursive; font-size:17px; color:#888080; display:flex; align-items:center; gap:6px;">
+        <i class="fa-solid fa-palette" style="color:#2255aa;"></i> 50+ named styles
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== HOW IT WORKS ===================== -->
+<section id="how" style="background:#fff; border-top:2px solid rgba(44,44,44,0.12); border-bottom:2px solid rgba(44,44,44,0.12); padding:64px 24px;">
+  <div style="max-width:1120px; margin:0 auto;">
+    <div style="text-align:center; margin-bottom:48px;">
+      <h2 style="font-size:clamp(34px,5vw,52px); font-weight:700; color:#2c2c2c; margin-bottom:8px;">
+        How it works
+      </h2>
+      <p style="font-size:17px; color:#888080; font-weight:300;">Three steps. Seriously, that's it.</p>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:28px; max-width:900px; margin:0 auto;">
+
+      <!-- Step 1 -->
+      <div class="sketch-card reveal" style="text-align:center;">
+        <div class="tape" style="top:-11px; left:50%; transform:translateX(-50%) rotate(-2deg);"></div>
+        <div style="font-family:'Caveat',cursive; font-size:72px; font-weight:700; color:rgba(44,44,44,0.08); line-height:1; margin-bottom:4px;">1</div>
+        <h3 style="font-size:26px; font-weight:700; color:#2c2c2c; margin-bottom:10px;">
+          Drop the file
+        </h3>
+        <p style="font-size:16px; color:#6b6b6b; line-height:1.65;">
+          Copy <code style="font-family:'Caveat',cursive; font-size:17px; background:#f5e8d0; padding:1px 5px; border-radius:3px;">CLAUDE.md</code> into your project root, or reference it via Claude Projects.
+        </p>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="sketch-card reveal" style="text-align:center; background:#fffde7;">
+        <div class="tape tape-2" style="top:-11px; left:50%; transform:translateX(-50%) rotate(2deg);"></div>
+        <div style="font-family:'Caveat',cursive; font-size:72px; font-weight:700; color:rgba(44,44,44,0.08); line-height:1; margin-bottom:4px;">2</div>
+        <h3 style="font-size:26px; font-weight:700; color:#2c2c2c; margin-bottom:10px;">
+          Name your style
+        </h3>
+        <p style="font-size:16px; color:#6b6b6b; line-height:1.65;">
+          Ask Claude to build your page using a style by name — <em style="font-style:italic; font-family:'Caveat',cursive; font-size:18px;">"bento style"</em>, <em style="font-style:italic; font-family:'Caveat',cursive; font-size:18px;">"dark cosmic style"</em>, and 50+ more.
+        </p>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="sketch-card reveal" style="text-align:center;">
+        <div class="tape" style="top:-11px; left:50%; transform:translateX(-50%) rotate(-1deg);"></div>
+        <div style="font-family:'Caveat',cursive; font-size:72px; font-weight:700; color:rgba(44,44,44,0.08); line-height:1; margin-bottom:4px;">3</div>
+        <h3 style="font-size:26px; font-weight:700; color:#2c2c2c; margin-bottom:10px;">
+          Open in browser
+        </h3>
+        <p style="font-size:16px; color:#6b6b6b; line-height:1.65;">
+          Claude outputs a single self-contained HTML file with inline CSS, Tailwind CDN, and Google Fonts. No build step.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Code example -->
+    <div class="sketch-card reveal" style="max-width:680px; margin:40px auto 0; background:#1a1a1a; border-color:#1a1a1a; box-shadow:5px 6px 0 #888, 8px 9px 0 #666;">
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:16px;">
+        <div style="width:12px; height:12px; border-radius:50%; background:#ff5f57;"></div>
+        <div style="width:12px; height:12px; border-radius:50%; background:#febc2e;"></div>
+        <div style="width:12px; height:12px; border-radius:50%; background:#28c840;"></div>
+        <span style="font-family:'Caveat',cursive; font-size:14px; color:#888; margin-left:8px;">Claude prompt</span>
+      </div>
+      <pre style="font-family:monospace; font-size:14px; color:#e8e8d8; line-height:1.75; white-space:pre-wrap; margin:0;"><span style="color:#aaa;">Read CLAUDE.md and build a landing page</span>
+<span style="color:#aaa;">using</span> <span style="color:#f5e642;">neobrutalist style</span><span style="color:#aaa;">.</span>
+
+<span style="color:#88ccff;">Product:</span> <span style="color:#fff;">Pinpoint</span>
+<span style="color:#aaa;">A time-tracking app for freelancers...</span>
+
+<span style="color:#88ccff;">CTA:</span> <span style="color:#fff;">"Start Free Trial"</span></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== STYLE CATEGORIES ===================== -->
+<section id="styles" style="padding:72px 24px;">
+  <div style="max-width:1120px; margin:0 auto;">
+
+    <div style="text-align:center; margin-bottom:56px;" class="reveal">
+      <div style="display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:16px;">
+        <span class="stamp">50+ styles</span>
+        <span class="annotation" style="color:#2255aa; font-size:16px;">all in one file ↓</span>
+      </div>
+      <h2 style="font-size:clamp(38px,6vw,62px); font-weight:700; color:#2c2c2c; line-height:1.1; margin-bottom:12px;">
+        Every visual language,<br><span class="sketch-underline">named and ready.</span>
+      </h2>
+      <p style="font-size:18px; color:#888080; font-weight:300; max-width:480px; margin:0 auto;">
+        Each style includes typography, colors, shadows, components, animations, and implementation notes.
+      </p>
+    </div>
+
+    <!-- Category: Minimal & Clean -->
+    <div class="reveal" style="margin-bottom:40px;">
+      <div class="section-label" style="margin-bottom:20px;">🍃 Minimal &amp; Clean</div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:16px;">
+        <div class="sketch-card cat-minimal" style="padding:20px;">
+          <div style="font-size:22px; margin-bottom:8px;">🍎</div>
+          <h3 style="font-family:'Caveat',cursive; font-size:20px; font-weight:700; margin-bottom:4px;">Bento Style</h3>
+          <p style="font-size:14px; color:#6b6b6b;">Apple/macOS-inspired bento grid</p>
+        </div>
+        <div class="sketch-card cat-minimal" style="padding:20px;">
+          <div style="font-size:22px; margin-bottom:8px;">🌿</div>
+          <h3 style="font-family:'Caveat',cursive; font-size:20px; font-weight:700; margin-bottom:4px;">Soft Modern</h3>
+          <p style="font-size:14px; color:#6b6b6b;">Blurred orbs, rounded, accessible</p>
+        </div>
+        <div class="sketch-card cat-minimal" style="padding:20px;">
+          <div style="font-size:22px; margin-bottom:8px;">❄️</div>
+          <h3 style="font-family:'Caveat',cursive; font-size:20px; font-weight:700; margin-bottom:4px;">Scandinavian</h3>
+          <p style="font-size:14px; color:#6b6b6b;">Cold whites, extreme negative space</p>
+        </div>
+        <div class="sketch-card cat-minimal" style="padding:20px;">
+          <div style="font-size:22px; margin-bottom:8px;">🏢</div>
+          <h3 style="font-family:'Caveat',cursive; font-size:20px; font-weight:700; margin-bottom:4px;">Corporate</h3>
+          <p style="font-size:14px; color:#6b6b6b;">Trust blues, structured B2B</p>
+        </div>
+        <div class="sketch-card cat-minimal" style="padding:20px;">
+          <div style="font-size:22px; margin-bottom:8px;">📐</div>
+          <h3 style="font-family:'Caveat',cursive; font-size:20px; font-weight:700; margin-bottom:4px;">Swiss Style</h3>
+          <p style="font-size:14px; color:#6b6b6b;">Helvetica grid, black/red only</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category: Dark & Atmospheric -->
+    <div class="reveal" style="margin-bottom:40px;">
+      <div class="section-label" style="margin-bottom:20px;">🌑 Dark &amp; Atmospheric</div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:16px;">
+        <div class="sketch-card cat-dark" style="padding:20px;">
+          <div style="font-size:22px; margin-bottom:8px;">🌌</div>
+          <h3 style="font-family:'Caveat',cursive; font-size:20px; font-weight:700; margin-bottom:4px; color:white;">Dark Cosmic</h3>
+          <p style="font-size:14px; color:rgba(255,255,255,0.6);">Glowing indigo, dot grid, glass</p>
+        </div>
+        <div class="sketch-card cat-dark" style="padding:20px;">
+          <div style="font-size:22px; margin-bottom:8px;">🎬</div>
+          <h3 style="font-family:'Caveat',cursive; font-size:20px; font-weight:700; margin-bottom:4px; color:white;">Dark Action</h3>
+          <p style="font-size:14px; color:rgba(255,255,255,0.6);">Yellow/gold accents, Oswald, cinematic</p>
+        </div>
+        <div class="sketch-card cat-dark" style="padding:20px;">
+          <div style="font-size:22px; margin-bottom:8px;">🚀</div>
+          <h3 style="font-family:'Caveat',cursive; font-size:20px; font-weight:700; margin-bottom:4px; color:white;">Dark SaaS</h3>
+          <p style="font-size:14px; color:rgba(255,255,255,0.6);">Slate-950, sky blue, stagger anims</p>
+        </div>
+        <div class="sketch-card cat-dark" style="padding:20px;">
+          <div style="font-size:22px; margin-bottom:8px;">🎭</div>
+          <h3 style="font-family:'Caveat',cursive; font-size:20px; font-weight:700; margin-bottom:4px; color:white;">Dark Cinema</h3>
+          <p style="font-size:14px; color:rgba(255,255,255,0.6);">Red glow, Bebas Neue, noise overlay</p>
+        </div>
+        <div class="sketch-card cat-dark" style="padding:20px;">
+          <div style="font-size:22px; margin-bottom:8px;">🌠</div>
+          <h3 style="font-family:'Caveat',cursive; font-size:20px; font-weight:700; margin-bottom:4px; color:white;">Dark Neon</h3>
+          <p style="font-size:14px; color:rgba(255,255,255,0.6);">Vivid neon bloom, bleed effects</p>
+        </div>
+        <div class="sketch-card cat-dark" style="padding:20px;">
+          <div style="font-size:22px; margin-bottom:8px;">🌌</div>
+          <h3 style="font-family:'Caveat',cursive; font-size:20px; font-weight:700; margin-bottom:4px; color:white;">Vaporwave</h3>
+          <p style="font-size:14px; color:rgba(255,255,255,0.6);">Retro grid, synthwave glow, glitch</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category: Brutalist & Bold -->
+    <div class="reveal" style="margin-bottom:40px;">
+      <div class="section-label" style="margin-bottom:20px;">⬛ Brutalist &amp; Bold</div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:16px;">
+        <div class="sketch-card cat-brutalist" style="padding:20px;">
+          <div style="font-size:22px; margin-bottom:8px;">⬛</div>
+          <h3 style="font-family:'Caveat',cursive; font-size:20px; font-weight:700; margin-bottom:4px;">Pure Brutalist</h3>
+          <p style="font-size:14px; color:#6b6b6b;">Monochrome, hard shadows, no color</p>
+        </div>
+        <div class="sketch-card cat-brutalist" style="padding:20px;">
+          <div style="font-size:22px; margin-bottom:8px;">⚡</div>
+          <h3 style="font-family:'Caveat',cursive; font-size:20px; font-weight:700; margin-bottom:4px;">Neobrutalist</h3>
+          <p style="font-size:14px; color:#6b6b6b;">Hard shadows + vivid neon accents</p>
+        </div>
+        <div class="sketch-card cat-brutalist" style="padding:20px;">
+          <div style="font-size:22px; margin-bottom:8px;">☢️</div>
+          <h3 style="font-family:'Caveat',cursive; font-size:20px; font-weight:700; margin-bottom:4px;">Acid Brutalist</h3>
+          <p style="font-size:14px; color:#6b6b6b;">Black, acid yellow + red, grain</p>
+        </div>
+        <div class="sketch-card cat-brutalist" style="padding:20px;">
+          <div style="font-size:22px; margin-bottom:8px;">🔧</div>
+          <h3 style="font-family:'Caveat',cursive; font-size:20px; font-weight:700; margin-bottom:4px;">Utility Terminal</h3>
+          <p style="font-size:14px; color:#6b6b6b;">1px borders, monospace, grid texture</p>
+        </div>
+        <div class="sketch-card cat-brutalist" style="padding:20px;">
+          <div style="font-size:22px; margin-bottom:8px;">🏗️</div>
+          <h3 style="font-family:'Caveat',cursive; font-size:20px; font-weight:700; margin-bottom:4px;">Monolith</h3>
+          <p style="font-size:14px; color:#6b6b6b;">Navy shadows, thick top border</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category: Retro & Technical (combined for visual variety) -->
+    <div class="reveal" style="margin-bottom:40px;">
+      <div class="section-label" style="margin-bottom:20px;">🕹️ Retro &amp; Nostalgic</div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:16px;">
+        <div class="sketch-card cat-retro" style="padding:20px;">
+          <div style="font-size:22px; margin-bottom:8px;">📺</div>
+          <h3 style="font-family:'Caveat',cursive; font-size:20px; font-weight:700; margin-bottom:4px;">Retro Terminal</h3>
+          <p style="font-size:14px; color:#6b6b6b;">Green-on-black CRT phosphor glow</p>
+        </div>
+        <div class="sketch-card cat-retro" style="padding:20px;">
+          <div style="font-size:22px; margin-bottom:8px;">🕹️</div>
+          <h3 style="font-family:'Caveat',cursive; font-size:20px; font-weight:700; margin-bottom:4px;">Pixel Style</h3>
+          <p style="font-size:14px; color:#6b6b6b;">8-bit fonts, game UI, sprite feel</p>
+        </div>
+        <div class="sketch-card cat-retro" style="padding:20px;">
+          <div style="font-size:22px; margin-bottom:8px;">🖥️</div>
+          <h3 style="font-family:'Caveat',cursive; font-size:20px; font-weight:700; margin-bottom:4px;">Y2K Style</h3>
+          <p style="font-size:14px; color:#6b6b6b;">Windows 95 bevel, chunky buttons</p>
+        </div>
+        <div class="sketch-card cat-retro" style="padding:20px;">
+          <div style="font-size:22px; margin-bottom:8px;">🌊</div>
+          <h3 style="font-family:'Caveat',cursive; font-size:20px; font-weight:700; margin-bottom:4px;">Groovy Style</h3>
+          <p style="font-size:14px; color:#6b6b6b;">70s swirls, warm oranges, retro</p>
+        </div>
+        <div class="sketch-card cat-retro" style="padding:20px;">
+          <div style="font-size:22px; margin-bottom:8px;">🎨</div>
+          <h3 style="font-family:'Caveat',cursive; font-size:20px; font-weight:700; margin-bottom:4px;">Memphis Style</h3>
+          <p style="font-size:14px; color:#6b6b6b;">80s/90s shapes, pastels, squiggles</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category: Artistic -->
+    <div class="reveal" style="margin-bottom:40px;">
+      <div class="section-label" style="margin-bottom:20px;">🎪 Artistic &amp; Expressive</div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:16px;">
+        <div class="sketch-card cat-artistic" style="padding:20px;">
+          <div style="font-size:22px; margin-bottom:8px;">🎪</div>
+          <h3 style="font-family:'Caveat',cursive; font-size:20px; font-weight:700; margin-bottom:4px;">Pop Art</h3>
+          <p style="font-size:14px; color:#6b6b6b;">Cyan/pink/yellow, floating container</p>
+        </div>
+        <div class="sketch-card cat-artistic" style="padding:20px;">
+          <div style="font-size:22px; margin-bottom:8px;">🍭</div>
+          <h3 style="font-family:'Caveat',cursive; font-size:20px; font-weight:700; margin-bottom:4px;">Kawaii Style</h3>
+          <p style="font-size:14px; color:#6b6b6b;">Pastel, bubble rounded, character accents</p>
+        </div>
+        <div class="sketch-card cat-artistic" style="padding:20px;">
+          <div style="font-size:22px; margin-bottom:8px;">💥</div>
+          <h3 style="font-family:'Caveat',cursive; font-size:20px; font-weight:700; margin-bottom:4px;">Manga Style</h3>
+          <p style="font-size:14px; color:#6b6b6b;">Speed lines, ink outlines, panels</p>
+        </div>
+        <div class="sketch-card cat-artistic" style="padding:20px;">
+          <div style="font-size:22px; margin-bottom:8px;">🗞️</div>
+          <h3 style="font-family:'Caveat',cursive; font-size:20px; font-weight:700; margin-bottom:4px;">Zine Style</h3>
+          <p style="font-size:14px; color:#6b6b6b;">Photocopied DIY, cut-and-paste collage</p>
+        </div>
+        <div class="sketch-card cat-artistic" style="padding:20px;">
+          <div style="font-size:22px; margin-bottom:8px;">🔆</div>
+          <h3 style="font-family:'Caveat',cursive; font-size:20px; font-weight:700; margin-bottom:4px;">Aurora Style</h3>
+          <p style="font-size:14px; color:#6b6b6b;">Flowing gradients, silk light, dreamy</p>
+        </div>
+        <div class="sketch-card cat-artistic" style="padding:20px;">
+          <div style="font-size:22px; margin-bottom:8px;">🌈</div>
+          <h3 style="font-family:'Caveat',cursive; font-size:20px; font-weight:700; margin-bottom:4px;">Psychedelic</h3>
+          <p style="font-size:14px; color:#6b6b6b;">Acid swirls, melting text, rainbow</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Two more categories side by side -->
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:28px;" class="reveal">
+
+      <!-- Elegant -->
+      <div>
+        <div class="section-label" style="margin-bottom:20px;">👑 Elegant &amp; Luxury</div>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div class="sketch-card cat-elegant" style="padding:16px 20px;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span style="font-size:18px;">👑</span>
+              <div>
+                <h3 style="font-family:'Caveat',cursive; font-size:19px; font-weight:700; margin-bottom:2px;">Luxury Style</h3>
+                <p style="font-size:13px; color:#6b6b6b;">Cream, serif display, gold accents</p>
+              </div>
+            </div>
+          </div>
+          <div class="sketch-card cat-elegant" style="padding:16px 20px;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span style="font-size:18px;">🌸</span>
+              <div>
+                <h3 style="font-family:'Caveat',cursive; font-size:19px; font-weight:700; margin-bottom:2px;">Art Deco</h3>
+                <p style="font-size:13px; color:#6b6b6b;">Geometric gold ornaments, 1920s glamour</p>
+              </div>
+            </div>
+          </div>
+          <div class="sketch-card cat-elegant" style="padding:16px 20px;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span style="font-size:18px;">🌺</span>
+              <div>
+                <h3 style="font-family:'Caveat',cursive; font-size:19px; font-weight:700; margin-bottom:2px;">Cottagecore</h3>
+                <p style="font-size:13px; color:#6b6b6b;">Floral, watercolor, storybook softness</p>
+              </div>
+            </div>
+          </div>
+          <div class="sketch-card cat-elegant" style="padding:16px 20px;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span style="font-size:18px;">✒️</span>
+              <div>
+                <h3 style="font-family:'Caveat',cursive; font-size:19px; font-weight:700; margin-bottom:2px;">Japanese Style</h3>
+                <p style="font-size:13px; color:#6b6b6b;">Wabi-sabi, ink brush, negative space</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Technical -->
+      <div>
+        <div class="section-label" style="margin-bottom:20px;">🔷 Technical &amp; Structured</div>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div class="sketch-card cat-technical" style="padding:16px 20px;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span style="font-size:18px;">🔷</span>
+              <div>
+                <h3 style="font-family:'Caveat',cursive; font-size:19px; font-weight:700; margin-bottom:2px;">Blueprint Style</h3>
+                <p style="font-size:13px; color:#6b6b6b;">Deep blue grid, Courier Prime, technical</p>
+              </div>
+            </div>
+          </div>
+          <div class="sketch-card cat-technical" style="padding:16px 20px;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span style="font-size:18px;">📊</span>
+              <div>
+                <h3 style="font-family:'Caveat',cursive; font-size:19px; font-weight:700; margin-bottom:2px;">Dashboard</h3>
+                <p style="font-size:13px; color:#6b6b6b;">Chart-forward, dense metrics, sidebar nav</p>
+              </div>
+            </div>
+          </div>
+          <div class="sketch-card cat-technical" style="padding:16px 20px;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span style="font-size:18px;">🤖</span>
+              <div>
+                <h3 style="font-family:'Caveat',cursive; font-size:19px; font-weight:700; margin-bottom:2px;">Sci-Fi HUD</h3>
+                <p style="font-size:13px; color:#6b6b6b;">Corner brackets, data readouts, radar</p>
+              </div>
+            </div>
+          </div>
+          <div class="sketch-card cat-technical" style="padding:16px 20px;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span style="font-size:18px;">⚠️</span>
+              <div>
+                <h3 style="font-family:'Caveat',cursive; font-size:19px; font-weight:700; margin-bottom:2px;">Cyberpunk</h3>
+                <p style="font-size:13px; color:#6b6b6b;">Yellow/black stripes, HUD overlays, neon</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Style count callout -->
+    <div class="sketch-divider">
+      <span style="font-family:'Caveat',cursive; font-size:18px; color:#888080; white-space:nowrap;">
+        + glassmorphism · neumorphism · clay · newspaper · organic · handwritten · longform · isometric · grunge · athletic · maximalist · gothic · tropical · dark mono · enterprise editorial ...and more
+      </span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== WHAT EACH STYLE INCLUDES ===================== -->
+<section style="background:#fff; border-top:2px solid rgba(44,44,44,0.1); padding:72px 24px;">
+  <div style="max-width:1120px; margin:0 auto;">
+    <div style="text-align:center; margin-bottom:48px;" class="reveal">
+      <h2 style="font-size:clamp(34px,5vw,52px); font-weight:700; color:#2c2c2c; margin-bottom:10px;">
+        Every style spec includes
+      </h2>
+      <p style="font-size:17px; color:#888080; font-weight:300;">No guesswork. Claude knows exactly what to build.</p>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:24px; max-width:960px; margin:0 auto;">
+
+      <div class="sketch-card reveal" style="padding:24px;">
+        <div style="font-size:28px; margin-bottom:10px;">🔤</div>
+        <h3 style="font-family:'Caveat',cursive; font-size:22px; font-weight:700; margin-bottom:6px;">Typography</h3>
+        <p style="font-size:15px; color:#6b6b6b; line-height:1.6;">Font families, weights, sizes, letter-spacing, and responsive clamp values.</p>
+      </div>
+
+      <div class="sketch-card reveal" style="padding:24px; background:#fffde7;">
+        <div style="font-size:28px; margin-bottom:10px;">🎨</div>
+        <h3 style="font-family:'Caveat',cursive; font-size:22px; font-weight:700; margin-bottom:6px;">Color Palette</h3>
+        <p style="font-size:15px; color:#6b6b6b; line-height:1.6;">All CSS custom properties with exact hex values, ready to drop in.</p>
+      </div>
+
+      <div class="sketch-card reveal" style="padding:24px;">
+        <div style="font-size:28px; margin-bottom:10px;">🪞</div>
+        <h3 style="font-family:'Caveat',cursive; font-size:22px; font-weight:700; margin-bottom:6px;">Shadow System</h3>
+        <p style="font-size:15px; color:#6b6b6b; line-height:1.6;">Named shadow levels — sm, md, lg — used consistently across components.</p>
+      </div>
+
+      <div class="sketch-card reveal" style="padding:24px; background:#e8f4e8;">
+        <div style="font-size:28px; margin-bottom:10px;">🃏</div>
+        <h3 style="font-family:'Caveat',cursive; font-size:22px; font-weight:700; margin-bottom:6px;">Card Variants</h3>
+        <p style="font-size:15px; color:#6b6b6b; line-height:1.6;">Background, border, and hover states for every card type in the style.</p>
+      </div>
+
+      <div class="sketch-card reveal" style="padding:24px;">
+        <div style="font-size:28px; margin-bottom:10px;">🔘</div>
+        <h3 style="font-family:'Caveat',cursive; font-size:22px; font-weight:700; margin-bottom:6px;">Button Variants</h3>
+        <p style="font-size:15px; color:#6b6b6b; line-height:1.6;">Primary, secondary, ghost — with hover, active, and focus states.</p>
+      </div>
+
+      <div class="sketch-card reveal" style="padding:24px; background:#fff0f0;">
+        <div style="font-size:28px; margin-bottom:10px;">✨</div>
+        <h3 style="font-family:'Caveat',cursive; font-size:22px; font-weight:700; margin-bottom:6px;">Animations</h3>
+        <p style="font-size:15px; color:#6b6b6b; line-height:1.6;">Keyframes, transitions, scroll effects — all named and consistent with the style.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA ===================== -->
+<section id="cta" style="padding:80px 24px; background:#fdfaf4;">
+  <div style="max-width:680px; margin:0 auto; text-align:center; position:relative;" class="reveal">
+    <!-- Tape accent -->
+    <div class="tape" style="top:-16px; left:50%; transform:translateX(-70%) rotate(-4deg);"></div>
+    <div class="tape tape-2" style="top:-16px; left:50%; transform:translateX(10%) rotate(3deg);"></div>
+
+    <div class="sketch-card" style="padding:56px 48px; border-width:3px; box-shadow:6px 7px 0 #ccc, 9px 10px 0 #bbb;">
+      <div class="deco-num" style="top:-10px; right:-20px; font-size:140px; opacity:0.04;">✏️</div>
+
+      <h2 style="font-size:clamp(38px,6vw,56px); font-weight:700; color:#2c2c2c; line-height:1.1; margin-bottom:16px;">
+        Ready to build <span class="sketch-underline">beautiful UIs</span> in any style?
+      </h2>
+
+      <p style="font-size:18px; color:#888080; font-weight:300; line-height:1.7; margin-bottom:36px; max-width:420px; margin-left:auto; margin-right:auto;">
+        Copy <code style="font-family:'Caveat',cursive; font-size:20px; background:#f5e8d0; padding:1px 7px; border-radius:4px; font-weight:600;">CLAUDE.md</code> into your project. Pick a style. Let Claude do the rest.
+      </p>
+
+      <div style="display:flex; align-items:center; justify-content:center; gap:16px; flex-wrap:wrap; margin-bottom:28px;">
+        <a href="https://github.com" class="sketch-btn" style="font-size:22px;">
+          <i class="fa-brands fa-github" style="margin-right:8px;"></i> View on GitHub →
+        </a>
+      </div>
+
+      <div style="display:flex; align-items:center; justify-content:center; gap:24px; flex-wrap:wrap;">
+        <span style="font-family:'Caveat',cursive; font-size:16px; color:#aaa; display:flex; align-items:center; gap:5px;">
+          <i class="fa-solid fa-check" style="color:#8aaa7a;"></i> Free & open source
+        </span>
+        <span style="font-family:'Caveat',cursive; font-size:16px; color:#aaa; display:flex; align-items:center; gap:5px;">
+          <i class="fa-solid fa-check" style="color:#8aaa7a;"></i> Single file
+        </span>
+        <span style="font-family:'Caveat',cursive; font-size:16px; color:#aaa; display:flex; align-items:center; gap:5px;">
+          <i class="fa-solid fa-check" style="color:#8aaa7a;"></i> Works with Claude Projects
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer style="background:#2c2c2c; color:rgba(255,255,255,0.7); padding:40px 24px; border-top:3px solid #2c2c2c;">
+  <div style="max-width:1120px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;">
+    <div style="display:flex; align-items:center; gap:10px;">
+      <span style="font-family:'Caveat',cursive; font-size:24px; font-weight:700; color:white;">✏️ CLAUDE.md</span>
+      <span style="font-family:'Caveat',cursive; font-size:14px; color:rgba(255,255,255,0.4);">Design Styles</span>
+    </div>
+    <div style="font-family:'Caveat',cursive; font-size:16px; color:rgba(255,255,255,0.4);">
+      50+ styles · Single file · Open source
+    </div>
+    <div style="font-family:'Caveat',cursive; font-size:15px; color:rgba(255,255,255,0.35);">
+      Built with ✏️ and Claude
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = `${(i % 4) * 0.07}s`;
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>

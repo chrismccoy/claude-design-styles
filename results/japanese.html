@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Design Styles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Source+Sans+3:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --washi: #f7f4ef;
+    --sumi: #1a1612;
+    --persimmon: #d9603b;
+    --bamboo: #7a9966;
+    --muted: #8a8070;
+    --gold: #c9922a;
+    --border: rgba(26,22,18,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--washi);
+    color: var(--sumi);
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    background-image: repeating-linear-gradient(
+      0deg, transparent 0px, transparent 3px,
+      rgba(0,0,0,0.008) 3px, rgba(0,0,0,0.008) 4px
+    );
+  }
+
+  ::selection { background: var(--persimmon); color: var(--washi); }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(247,244,239,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 18px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--sumi);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 16px;
+  }
+
+  .nav-logo-mark {
+    width: 32px; height: 32px;
+    border: 1px solid var(--persimmon);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; color: var(--persimmon);
+    font-weight: 300;
+  }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 40px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--sumi); }
+
+  .nav-cta {
+    background: transparent;
+    color: var(--persimmon);
+    border: 1px solid var(--persimmon);
+    border-radius: 2px;
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    font-size: 11px;
+    padding: 10px 28px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+
+  .nav-cta:hover { background: var(--persimmon); color: var(--washi); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    padding: 120px 0 100px;
+    overflow: hidden;
+  }
+
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .kanji-watermark {
+    font-family: serif;
+    font-size: 28vw;
+    line-height: 1;
+    color: rgba(26,22,18,0.03);
+    position: absolute;
+    right: -0.05em;
+    top: -0.1em;
+    writing-mode: vertical-rl;
+    user-select: none;
+    pointer-events: none;
+    letter-spacing: -0.05em;
+  }
+
+  .vertical-label {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    position: absolute;
+    left: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--persimmon);
+    margin-bottom: 32px;
+    display: flex; align-items: center; gap: 16px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px; height: 1px;
+    background: var(--persimmon);
+    flex-shrink: 0;
+  }
+
+  .hero-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(42px, 5vw, 68px);
+    line-height: 1.1;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sumi);
+    margin-bottom: 32px;
+  }
+
+  .hero-headline em {
+    font-style: italic;
+    color: var(--persimmon);
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--muted);
+    max-width: 420px;
+    margin-bottom: 48px;
+    border-left: 2px solid rgba(217,96,59,0.3);
+    padding-left: 20px;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    background: var(--sumi);
+    color: var(--washi);
+    border: 1px solid var(--sumi);
+    border-radius: 2px;
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    font-size: 11px;
+    padding: 16px 48px;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+
+  .hero-cta:hover { background: var(--persimmon); border-color: var(--persimmon); }
+
+  .hero-visual {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .style-count-display {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  .count-cell {
+    background: white;
+    border-top: 2px solid var(--persimmon);
+    padding: 28px 24px;
+    box-shadow: 0 2px 12px rgba(26,22,18,0.05);
+  }
+
+  .count-cell:nth-child(2) { border-top-color: var(--bamboo); }
+  .count-cell:nth-child(3) { border-top-color: var(--gold); }
+  .count-cell:nth-child(4) { border-top-color: var(--sumi); }
+
+  .count-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--sumi);
+  }
+
+  .count-label {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  /* ── SECTION SHARED ── */
+  .section {
+    padding: 100px 0;
+    position: relative;
+  }
+
+  .section-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 80px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 64px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .brush-rule {
+    flex-grow: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--sumi) 40%, transparent 100%);
+    border-radius: 0 0 50% 50%;
+  }
+
+  .section-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: rgba(26,22,18,0.3);
+    white-space: nowrap;
+  }
+
+  /* ── FEATURES ── */
+  .features-section {
+    background: white;
+  }
+
+  .features-intro {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 80px;
+    align-items: start;
+    margin-bottom: 80px;
+  }
+
+  .features-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.15;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .features-body {
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--muted);
+    padding-top: 8px;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: rgba(26,22,18,0.08);
+  }
+
+  .feature-cell {
+    background: white;
+    padding: 40px 32px;
+    position: relative;
+    transition: background 0.3s;
+  }
+
+  .feature-cell:hover { background: #faf7f2; }
+
+  .feature-icon {
+    width: 40px; height: 40px;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--persimmon);
+    font-size: 16px;
+    margin-bottom: 24px;
+    flex-shrink: 0;
+  }
+
+  .feature-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 18px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sumi);
+    margin-bottom: 12px;
+  }
+
+  .feature-desc {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--muted);
+  }
+
+  .feature-num {
+    position: absolute;
+    top: 16px; right: 20px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: rgba(26,22,18,0.2);
+  }
+
+  /* ── STYLES CATALOGUE ── */
+  .catalogue-section {
+    background: var(--washi);
+  }
+
+  .catalogue-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(28px, 3.5vw, 44px);
+    line-height: 1.2;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    max-width: 500px;
+    margin-bottom: 64px;
+  }
+
+  .style-categories {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    background: rgba(26,22,18,0.08);
+  }
+
+  .category-panel {
+    background: var(--washi);
+    padding: 40px 36px;
+    transition: background 0.3s;
+  }
+
+  .category-panel:hover { background: white; }
+
+  .category-label {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .category-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .dot-persimmon { background: var(--persimmon); }
+  .dot-bamboo { background: var(--bamboo); }
+  .dot-gold { background: var(--gold); }
+  .dot-sumi { background: var(--sumi); }
+
+  .category-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .style-list {
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+
+  .style-tag {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--sumi);
+    padding: 4px 0;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s, color 0.2s;
+    cursor: default;
+  }
+
+  .style-tag:not(:last-child)::after {
+    content: '·';
+    margin-left: 8px;
+    color: var(--border);
+  }
+
+  .category-panel:hover .style-tag { border-bottom-color: transparent; }
+  .category-panel:hover .style-tag:hover { color: var(--persimmon); border-bottom-color: var(--persimmon); }
+
+  /* ── HOW IT WORKS ── */
+  .how-section {
+    background: white;
+  }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    position: relative;
+  }
+
+  .steps-grid::before {
+    content: '';
+    position: absolute;
+    top: 32px; left: calc(33.333% - 16px);
+    width: calc(33.333% + 32px); height: 1px;
+    background: linear-gradient(to right, var(--persimmon), var(--persimmon));
+    opacity: 0.2;
+  }
+
+  .step {
+    padding: 0 40px 0 0;
+    position: relative;
+  }
+
+  .step:not(:last-child) {
+    border-right: 1px solid var(--border);
+    margin-right: 40px;
+  }
+
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 64px;
+    font-weight: 300;
+    line-height: 1;
+    color: rgba(26,22,18,0.07);
+    margin-bottom: 16px;
+  }
+
+  .step-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 20px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--sumi);
+    margin-bottom: 16px;
+  }
+
+  .step-desc {
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--muted);
+  }
+
+  .step-code {
+    margin-top: 20px;
+    background: var(--washi);
+    border-left: 2px solid var(--persimmon);
+    padding: 12px 16px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    color: var(--sumi);
+    line-height: 1.7;
+  }
+
+  /* ── ORNAMENT DIVIDER ── */
+  .ornament-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0 80px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .ornament-line {
+    flex-grow: 1; height: 1px;
+    background: linear-gradient(to right, transparent, var(--border));
+  }
+
+  .ornament-line.reverse {
+    background: linear-gradient(to left, transparent, var(--border));
+  }
+
+  .ornament-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: rgba(217,96,59,0.4);
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: var(--sumi);
+    padding: 120px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-kanji {
+    position: absolute;
+    right: -0.05em; top: -0.2em;
+    font-family: serif;
+    font-size: 40vw;
+    color: rgba(247,244,239,0.02);
+    writing-mode: vertical-rl;
+    user-select: none; pointer-events: none;
+    line-height: 1;
+  }
+
+  .cta-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 80px;
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 80px;
+    align-items: center;
+    position: relative; z-index: 1;
+  }
+
+  .cta-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(36px, 4.5vw, 60px);
+    line-height: 1.1;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--washi);
+  }
+
+  .cta-headline em {
+    font-style: italic;
+    color: rgba(217,96,59,0.8);
+  }
+
+  .cta-right {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: flex-start;
+  }
+
+  .cta-sub {
+    font-size: 15px;
+    line-height: 1.9;
+    color: rgba(247,244,239,0.5);
+    border-left: 1px solid rgba(217,96,59,0.3);
+    padding-left: 16px;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: var(--persimmon);
+    color: var(--washi);
+    border: 1px solid var(--persimmon);
+    border-radius: 2px;
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    font-size: 11px;
+    padding: 16px 48px;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+
+  .cta-btn:hover {
+    background: transparent;
+    color: var(--persimmon);
+  }
+
+  .cta-note {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: rgba(247,244,239,0.3);
+    text-transform: uppercase;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--washi);
+    border-top: 1px solid var(--border);
+    padding: 60px 0 40px;
+  }
+
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 48px;
+  }
+
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 16px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--sumi);
+    margin-bottom: 12px;
+  }
+
+  .footer-tagline {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--muted);
+  }
+
+  .footer-col-title {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 10px; }
+  .footer-links a {
+    font-size: 14px;
+    color: var(--sumi);
+    text-decoration: none;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+    letter-spacing: 0.05em;
+  }
+  .footer-links a:hover { opacity: 1; }
+
+  .footer-bottom {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 80px 0;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-copy {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero-inner,
+    .features-intro,
+    .cta-inner {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .features-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .style-categories {
+      grid-template-columns: 1fr;
+    }
+
+    .steps-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .step:not(:last-child) {
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+      margin-right: 0;
+      padding: 0 0 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-inner {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .section-inner,
+    .footer-inner,
+    .footer-bottom,
+    .ornament-divider,
+    .cta-inner {
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+
+    .hero-inner { padding: 0 24px; }
+
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+
+    .kanji-watermark { font-size: 50vw; }
+    .vertical-label { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <span class="nav-logo-mark">文</span>
+    Claude Design Styles
+  </a>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#styles">Styles</a></li>
+    <li><a href="#how">Usage</a></li>
+  </ul>
+  <a href="#cta" class="nav-cta">View on GitHub</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="kanji-watermark">型</span>
+  <span class="vertical-label">Design System · Vol. I</span>
+
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Claude Design Styles</div>
+      <h1 class="hero-headline">
+        Fifty styles.<br>
+        <em>One instruction.</em>
+      </h1>
+      <p class="hero-sub">
+        A CLAUDE.md design library. Name a style,
+        receive a complete, production-ready landing page —
+        no build step, no configuration, no compromise.
+      </p>
+      <a href="#cta" class="hero-cta">Get the Library</a>
+    </div>
+
+    <div class="hero-visual">
+      <div class="style-count-display">
+        <div class="count-cell">
+          <div class="count-num">50+</div>
+          <div class="count-label">Named Styles</div>
+        </div>
+        <div class="count-cell">
+          <div class="count-num">01</div>
+          <div class="count-label">File Required</div>
+        </div>
+        <div class="count-cell">
+          <div class="count-num">∞</div>
+          <div class="count-label">Combinations</div>
+        </div>
+        <div class="count-cell">
+          <div class="count-num">0</div>
+          <div class="count-label">Build Steps</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORNAMENT -->
+<div style="padding: 0; border-top: 1px solid rgba(26,22,18,0.08);">
+  <div class="ornament-divider" style="padding: 20px 80px;">
+    <div class="ornament-line"></div>
+    <span class="ornament-mark">✦</span>
+    <div class="ornament-line reverse"></div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="section features-section" id="features">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-title">What It Provides</span>
+      <div class="brush-rule"></div>
+      <span class="section-num">001</span>
+    </div>
+
+    <div class="features-intro">
+      <h2 class="features-headline">
+        Every spec.<br>
+        Every<br>
+        <em style="font-style:italic;color:var(--persimmon);">detail.</em>
+      </h2>
+      <p class="features-body">
+        Each named style is a complete visual language — not a vague suggestion.
+        Typography stacks, color tokens, shadow systems, component patterns,
+        animation specs, and layout logic. Claude reads the spec and implements it exactly.
+        Drop the file into any project. Ask for a style by name. Receive a finished page.
+      </p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-cell">
+        <span class="feature-num">01</span>
+        <div class="feature-icon">T</div>
+        <div class="feature-name">Typography Systems</div>
+        <p class="feature-desc">Font families, weights, sizes, letter-spacing, and rendering rules — fully specified for every style.</p>
+      </div>
+      <div class="feature-cell">
+        <span class="feature-num">02</span>
+        <div class="feature-icon">◈</div>
+        <div class="feature-name">Color Tokens</div>
+        <p class="feature-desc">Complete CSS custom property palettes — backgrounds, surfaces, text, accents, borders, and shadows.</p>
+      </div>
+      <div class="feature-cell">
+        <span class="feature-num">03</span>
+        <div class="feature-icon">▣</div>
+        <div class="feature-name">Component Patterns</div>
+        <p class="feature-desc">Cards, buttons, pills, badges, navs, marquees, and footers — each with hover and active states.</p>
+      </div>
+      <div class="feature-cell">
+        <span class="feature-num">04</span>
+        <div class="feature-icon">⊞</div>
+        <div class="feature-name">Layout Grids</div>
+        <p class="feature-desc">Hero patterns, feature grids, bento layouts, column systems — structured and responsive.</p>
+      </div>
+      <div class="feature-cell">
+        <span class="feature-num">05</span>
+        <div class="feature-icon">◎</div>
+        <div class="feature-name">Motion & Animation</div>
+        <p class="feature-desc">Keyframe definitions, transition curves, scroll reveals, and micro-interactions where the style demands.</p>
+      </div>
+      <div class="feature-cell">
+        <span class="feature-num">06</span>
+        <div class="feature-icon">⊡</div>
+        <div class="feature-name">Single File Output</div>
+        <p class="feature-desc">Self-contained HTML with inline CSS. Tailwind CDN, Google Fonts, Font Awesome. Open and it works.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORNAMENT -->
+<div style="border-top: 1px solid rgba(26,22,18,0.08);">
+  <div class="ornament-divider" style="padding: 20px 80px;">
+    <div class="ornament-line"></div>
+    <span class="ornament-mark">✦</span>
+    <div class="ornament-line reverse"></div>
+  </div>
+</div>
+
+<!-- STYLES CATALOGUE -->
+<section class="section catalogue-section" id="styles">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-title">Available Styles</span>
+      <div class="brush-rule"></div>
+      <span class="section-num">002</span>
+    </div>
+
+    <h2 class="catalogue-headline">
+      Fifty distinct<br>visual languages
+    </h2>
+
+    <div class="style-categories">
+      <div class="category-panel">
+        <div class="category-label">
+          <div class="category-dot dot-persimmon"></div>
+          <span class="category-name">Minimal · Clean · Structured</span>
+        </div>
+        <div class="style-list">
+          <span class="style-tag">Bento</span>
+          <span class="style-tag">Soft Modern</span>
+          <span class="style-tag">Scandinavian</span>
+          <span class="style-tag">Corporate</span>
+          <span class="style-tag">Swiss</span>
+          <span class="style-tag">Luxury</span>
+          <span class="style-tag">Japanese</span>
+          <span class="style-tag">Newspaper</span>
+          <span class="style-tag">Longform</span>
+        </div>
+      </div>
+
+      <div class="category-panel">
+        <div class="category-label">
+          <div class="category-dot dot-sumi"></div>
+          <span class="category-name">Dark · Atmospheric · Cinematic</span>
+        </div>
+        <div class="style-list">
+          <span class="style-tag">Dark Cosmic</span>
+          <span class="style-tag">Dark Action</span>
+          <span class="style-tag">Dark SaaS</span>
+          <span class="style-tag">Dark Cinema</span>
+          <span class="style-tag">Dark Mono</span>
+          <span class="style-tag">Dark Neon</span>
+          <span class="style-tag">Vaporwave</span>
+          <span class="style-tag">Gothic</span>
+          <span class="style-tag">Retro Terminal</span>
+        </div>
+      </div>
+
+      <div class="category-panel">
+        <div class="category-label">
+          <div class="category-dot dot-bamboo"></div>
+          <span class="category-name">Brutalist · Raw · Technical</span>
+        </div>
+        <div class="style-list">
+          <span class="style-tag">Pure Brutalist</span>
+          <span class="style-tag">Neobrutalist</span>
+          <span class="style-tag">Acid Brutalist</span>
+          <span class="style-tag">Utility Terminal</span>
+          <span class="style-tag">Monolith</span>
+          <span class="style-tag">Blueprint</span>
+          <span class="style-tag">Dot Grid</span>
+          <span class="style-tag">Pink Neo</span>
+          <span class="style-tag">Sci-Fi HUD</span>
+        </div>
+      </div>
+
+      <div class="category-panel">
+        <div class="category-label">
+          <div class="category-dot dot-gold"></div>
+          <span class="category-name">Artistic · Expressive · Playful</span>
+        </div>
+        <div class="style-list">
+          <span class="style-tag">Pop Art</span>
+          <span class="style-tag">Kawaii</span>
+          <span class="style-tag">Manga</span>
+          <span class="style-tag">Memphis</span>
+          <span class="style-tag">Groovy</span>
+          <span class="style-tag">Psychedelic</span>
+          <span class="style-tag">Y2K</span>
+          <span class="style-tag">Zine</span>
+          <span class="style-tag">Pixel</span>
+          <span class="style-tag">Aurora</span>
+          <span class="style-tag">Tropical</span>
+          <span class="style-tag">Athletic</span>
+          <span class="style-tag">Cottagecore</span>
+          <span class="style-tag">Grunge</span>
+          <span class="style-tag">Maximalist</span>
+        </div>
+      </div>
+
+      <div class="category-panel">
+        <div class="category-label">
+          <div class="category-dot dot-persimmon" style="background: var(--gold)"></div>
+          <span class="category-name">Elegant · Material · Tactile</span>
+        </div>
+        <div class="style-list">
+          <span class="style-tag">Art Deco</span>
+          <span class="style-tag">Skeuomorphic</span>
+          <span class="style-tag">Glassmorphism</span>
+          <span class="style-tag">Neumorphism</span>
+          <span class="style-tag">Clay</span>
+          <span class="style-tag">Organic</span>
+          <span class="style-tag">Handwritten</span>
+          <span class="style-tag">Cyberpunk</span>
+          <span class="style-tag">Isometric</span>
+        </div>
+      </div>
+
+      <div class="category-panel">
+        <div class="category-label">
+          <div class="category-dot dot-sumi" style="background: var(--bamboo)"></div>
+          <span class="category-name">Dashboard · Editorial · Enterprise</span>
+        </div>
+        <div class="style-list">
+          <span class="style-tag">Dashboard</span>
+          <span class="style-tag">Enterprise Editorial</span>
+          <span class="style-tag">Dark SaaS</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORNAMENT -->
+<div style="border-top: 1px solid rgba(26,22,18,0.08);">
+  <div class="ornament-divider" style="padding: 20px 80px;">
+    <div class="ornament-line"></div>
+    <span class="ornament-mark">✦</span>
+    <div class="ornament-line reverse"></div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="section how-section" id="how">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-title">Usage</span>
+      <div class="brush-rule"></div>
+      <span class="section-num">003</span>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-num">一</div>
+        <div class="step-title">Add the File</div>
+        <p class="step-desc">
+          Copy CLAUDE.md into your project root, or reference it via Claude Projects.
+          Claude reads the spec automatically on every conversation.
+        </p>
+        <div class="step-code">cp CLAUDE.md ./your-project/</div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">二</div>
+        <div class="step-title">Name Your Style</div>
+        <p class="step-desc">
+          Describe your product and specify a style. Provide feature copy,
+          or point Claude at your README. Claude extracts what it needs.
+        </p>
+        <div class="step-code">Build a landing page<br>using dark cosmic style.</div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">三</div>
+        <div class="step-title">Receive the Page</div>
+        <p class="step-desc">
+          Claude returns a single self-contained HTML file. No build step.
+          No configuration. Open in a browser and it works.
+        </p>
+        <div class="step-code">→ index.html (complete)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <span class="cta-kanji">美</span>
+  <div class="cta-inner">
+    <h2 class="cta-headline">
+      Begin with<br>
+      a single<br>
+      <em>instruction.</em>
+    </h2>
+    <div class="cta-right">
+      <p class="cta-sub">
+        The complete style library. Free, open source,
+        and ready to use with Claude today.
+      </p>
+      <a href="https://github.com" class="cta-btn">View on GitHub</a>
+      <span class="cta-note">Open source · MIT License</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">Claude Design Styles</div>
+      <p class="footer-tagline">A CLAUDE.md design system library for building production-ready frontends with Claude.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Library</div>
+      <ul class="footer-links">
+        <li><a href="#">All Styles</a></li>
+        <li><a href="#">Documentation</a></li>
+        <li><a href="#">Examples</a></li>
+        <li><a href="#">Contributing</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Resources</div>
+      <ul class="footer-links">
+        <li><a href="#">GitHub Repository</a></li>
+        <li><a href="#">Claude Documentation</a></li>
+        <li><a href="#">Changelog</a></li>
+        <li><a href="#">License</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 Claude Design Styles · MIT License</span>
+    <span class="footer-copy">Crafted with intention</span>
+  </div>
+</footer>
+
+</body>
+</html>

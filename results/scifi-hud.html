@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLAUDE.md — Design Style Library</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cyan: #00e5ff;
+    --green: #00ff9d;
+    --warn: #ffcc00;
+    --danger: #ff3366;
+    --surface: rgba(0,229,255,0.04);
+    --border: rgba(0,229,255,0.25);
+    --dim: rgba(0,229,255,0.55);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #000a12;
+    color: #e0f7ff;
+    font-family: 'Share Tech Mono', monospace;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: #00e5ff; color: #000a12; }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #000a12; }
+  ::-webkit-scrollbar-thumb { background: #00e5ff; border-radius: 3px; }
+
+  /* Scan line animation */
+  .scan-line {
+    position: fixed;
+    left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(transparent, rgba(0,229,255,0.35), transparent);
+    animation: scan 5s linear infinite;
+    pointer-events: none;
+    z-index: 9999;
+  }
+  @keyframes scan {
+    0%   { top: -2px; }
+    100% { top: 100vh; }
+  }
+
+  /* HUD panel with corner brackets */
+  .hud-panel {
+    position: relative;
+    border: 1px solid rgba(0,229,255,0.18);
+    background: rgba(0,229,255,0.03);
+  }
+  .hud-panel::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: -1px;
+    width: 14px; height: 14px;
+    border-top: 2px solid var(--cyan);
+    border-left: 2px solid var(--cyan);
+  }
+  .hud-panel::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; right: -1px;
+    width: 14px; height: 14px;
+    border-bottom: 2px solid var(--cyan);
+    border-right: 2px solid var(--cyan);
+  }
+
+  .hud-panel-green::before,
+  .hud-panel-green::after { border-color: var(--green); }
+  .hud-panel-warn::before,
+  .hud-panel-warn::after  { border-color: var(--warn); }
+
+  /* Additional inner corners */
+  .hud-panel-full::before {
+    box-shadow: 14px 0 0 var(--cyan), 0 14px 0 var(--cyan);
+  }
+
+  /* Glows */
+  .glow-cyan  { box-shadow: 0 0 8px var(--cyan), 0 0 24px rgba(0,229,255,0.25); }
+  .glow-green { box-shadow: 0 0 8px var(--green), 0 0 24px rgba(0,255,157,0.25); }
+  .text-glow-cyan  { text-shadow: 0 0 8px var(--cyan), 0 0 20px rgba(0,229,255,0.6); }
+  .text-glow-green { text-shadow: 0 0 8px var(--green), 0 0 20px rgba(0,255,157,0.5); }
+  .text-glow-warn  { text-shadow: 0 0 8px var(--warn), 0 0 20px rgba(255,204,0,0.5); }
+
+  /* HUD button */
+  .hud-btn {
+    background: transparent;
+    color: var(--cyan);
+    border: 1px solid rgba(0,229,255,0.5);
+    font-family: 'Orbitron', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-size: 11px;
+    padding: 12px 28px;
+    clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+    box-shadow: 0 0 14px rgba(0,229,255,0.18), inset 0 0 14px rgba(0,229,255,0.04);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-block;
+    text-decoration: none;
+  }
+  .hud-btn:hover {
+    background: rgba(0,229,255,0.1);
+    box-shadow: 0 0 28px rgba(0,229,255,0.5), inset 0 0 14px rgba(0,229,255,0.08);
+    color: #fff;
+  }
+
+  .hud-btn-filled {
+    background: var(--cyan);
+    color: #000a12;
+    font-weight: 700;
+    border-color: var(--cyan);
+    box-shadow: 0 0 20px rgba(0,229,255,0.4), 0 0 50px rgba(0,229,255,0.15);
+  }
+  .hud-btn-filled:hover {
+    background: #33eeff;
+    color: #000a12;
+    box-shadow: 0 0 32px rgba(0,229,255,0.7), 0 0 60px rgba(0,229,255,0.25);
+  }
+
+  /* Data label */
+  .data-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: rgba(0,229,255,0.55);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+  }
+  .data-value {
+    font-family: 'Orbitron', monospace;
+    color: var(--cyan);
+    font-size: 28px;
+    font-weight: 700;
+  }
+
+  /* Nav */
+  nav {
+    background: rgba(0,10,18,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(0,229,255,0.12);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  /* Progress bar */
+  .hud-bar-track {
+    background: rgba(0,229,255,0.08);
+    border: 1px solid rgba(0,229,255,0.25);
+    height: 6px;
+    border-radius: 0;
+    overflow: hidden;
+  }
+  .hud-bar-fill {
+    background: linear-gradient(to right, var(--green), var(--cyan));
+    height: 100%;
+    transition: width 1.2s ease;
+  }
+
+  /* Reticle */
+  .reticle {
+    width: 48px; height: 48px;
+    border: 1px solid rgba(0,229,255,0.35);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .reticle::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60%; height: 1px;
+    background: rgba(0,229,255,0.4);
+  }
+  .reticle::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 1px; height: 60%;
+    background: rgba(0,229,255,0.4);
+  }
+
+  /* Neon divider */
+  .neon-line {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--cyan), var(--green), transparent);
+    opacity: 0.4;
+  }
+
+  /* Style tag */
+  .style-tag {
+    display: inline-block;
+    border: 1px solid rgba(0,229,255,0.25);
+    background: rgba(0,229,255,0.04);
+    color: rgba(0,229,255,0.7);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    padding: 3px 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    transition: all 0.2s;
+  }
+  .style-tag:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    background: rgba(0,229,255,0.08);
+    box-shadow: 0 0 10px rgba(0,229,255,0.2);
+  }
+
+  /* Pulse dot */
+  @keyframes pulse-dot {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: 0.4; transform: scale(1.6); }
+  }
+  .pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
+
+  /* Fade up */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { opacity: 0; animation: fadeUp 0.7s ease forwards; }
+  .d1 { animation-delay: 0.1s; }
+  .d2 { animation-delay: 0.25s; }
+  .d3 { animation-delay: 0.4s; }
+  .d4 { animation-delay: 0.55s; }
+  .d5 { animation-delay: 0.7s; }
+  .d6 { animation-delay: 0.85s; }
+
+  /* Feature card */
+  .feat-card {
+    border: 1px solid rgba(0,229,255,0.12);
+    background: rgba(0,229,255,0.025);
+    padding: 24px;
+    position: relative;
+    transition: all 0.25s ease;
+  }
+  .feat-card::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: -1px;
+    width: 10px; height: 10px;
+    border-top: 1px solid var(--cyan);
+    border-left: 1px solid var(--cyan);
+    transition: all 0.25s;
+  }
+  .feat-card::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; right: -1px;
+    width: 10px; height: 10px;
+    border-bottom: 1px solid var(--cyan);
+    border-right: 1px solid var(--cyan);
+    transition: all 0.25s;
+  }
+  .feat-card:hover {
+    background: rgba(0,229,255,0.05);
+    border-color: rgba(0,229,255,0.3);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0,229,255,0.08);
+  }
+  .feat-card:hover::before,
+  .feat-card:hover::after {
+    width: 16px; height: 16px;
+  }
+
+  /* Category header */
+  .cat-header {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    color: var(--cyan);
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(0,229,255,0.2);
+    margin-bottom: 16px;
+  }
+
+  /* Stat card */
+  .stat-card {
+    border: 1px solid rgba(0,229,255,0.15);
+    background: rgba(0,229,255,0.025);
+    padding: 20px;
+    position: relative;
+  }
+
+  /* Ticker */
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  .ticker-track {
+    display: flex;
+    animation: ticker 30s linear infinite;
+    white-space: nowrap;
+  }
+  .ticker-wrap { overflow: hidden; }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .data-value { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Scan line -->
+<div class="scan-line"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="reticle" style="width:32px;height:32px;">
+        <i class="fa-solid fa-code text-xs" style="color:var(--cyan);position:relative;z-index:1;"></i>
+      </div>
+      <span class="font-orbitron text-sm font-bold tracking-widest" style="font-family:'Orbitron',sans-serif;color:var(--cyan);" class="text-glow-cyan">CLAUDE.MD</span>
+      <span class="data-label hidden md:inline">// DESIGN_SYS v1.0</span>
+    </div>
+    <div class="flex items-center gap-6">
+      <span class="data-label hidden md:flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full pulse-dot" style="background:var(--green);display:inline-block;"></span>
+        SYS::ONLINE
+      </span>
+      <a href="#deploy" class="hud-btn hud-btn-filled">DEPLOY NOW</a>
+    </div>
+  </div>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker-wrap border-b" style="border-color:rgba(0,229,255,0.12);background:rgba(0,229,255,0.02);padding:8px 0;">
+  <div class="ticker-track gap-12 px-6" style="gap:3rem;">
+    <span class="data-label" style="color:rgba(0,229,255,0.5);">BENTO &nbsp;// DARK_COSMIC &nbsp;// NEOBRUTALIST &nbsp;// VAPORWAVE &nbsp;// SCI-FI_HUD &nbsp;// LUXURY &nbsp;// KAWAII &nbsp;// CYBERPUNK &nbsp;// GLASSMORPHISM &nbsp;// NEWSPAPER &nbsp;// MEMPHIS &nbsp;// GOTHIC &nbsp;// RETRO_TERMINAL &nbsp;// ORGANIC &nbsp;// AURORA &nbsp;// MANGA &nbsp;// Y2K &nbsp;// DASHBOARD &nbsp;// SWISS &nbsp;// GRUNGE &nbsp;// MAXIMALIST &nbsp;// ATOMIC &nbsp;//&nbsp;</span>
+    <span class="data-label" style="color:rgba(0,229,255,0.5);">BENTO &nbsp;// DARK_COSMIC &nbsp;// NEOBRUTALIST &nbsp;// VAPORWAVE &nbsp;// SCI-FI_HUD &nbsp;// LUXURY &nbsp;// KAWAII &nbsp;// CYBERPUNK &nbsp;// GLASSMORPHISM &nbsp;// NEWSPAPER &nbsp;// MEMPHIS &nbsp;// GOTHIC &nbsp;// RETRO_TERMINAL &nbsp;// ORGANIC &nbsp;// AURORA &nbsp;// MANGA &nbsp;// Y2K &nbsp;// DASHBOARD &nbsp;// SWISS &nbsp;// GRUNGE &nbsp;// MAXIMALIST &nbsp;// ATOMIC &nbsp;//&nbsp;</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="relative overflow-hidden" style="padding: 100px 0 80px;">
+
+  <!-- Background glows -->
+  <div style="position:absolute;top:-120px;left:50%;transform:translateX(-50%);width:700px;height:400px;background:radial-gradient(ellipse,rgba(0,229,255,0.07) 0%,transparent 70%);pointer-events:none;"></div>
+  <div style="position:absolute;bottom:0;right:0;width:400px;height:300px;background:radial-gradient(ellipse,rgba(0,255,157,0.05) 0%,transparent 70%);pointer-events:none;"></div>
+
+  <!-- Grid overlay -->
+  <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(0,229,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,0.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;"></div>
+
+  <div class="max-w-7xl mx-auto px-6 text-center relative">
+
+    <!-- Badge -->
+    <div class="fade-up d1 inline-flex items-center gap-3 mb-8 hud-panel" style="padding:8px 20px;">
+      <span class="w-2 h-2 rounded-full pulse-dot" style="background:var(--green);display:inline-block;"></span>
+      <span class="data-label">SIGNAL ACQUIRED // DROP-IN DESIGN SYSTEM</span>
+    </div>
+
+    <!-- Headline -->
+    <h1 class="fade-up d2 text-glow-cyan" style="font-family:'Orbitron',sans-serif;font-size:clamp(32px,6vw,72px);font-weight:700;line-height:1.05;letter-spacing:0.04em;color:#fff;margin-bottom:12px;">
+      ONE FILE.<br>
+      <span style="color:var(--cyan);">50+ STYLES.</span>
+    </h1>
+
+    <!-- Subheadline -->
+    <p class="fade-up d3" style="font-size:clamp(13px,1.6vw,17px);color:rgba(224,247,255,0.6);max-width:580px;margin:0 auto 40px;line-height:1.8;letter-spacing:0.04em;">
+      Drop <span style="color:var(--cyan);">CLAUDE.md</span> into any project. Specify a style by name.
+      Get production-ready HTML in a single output — no build step required.
+    </p>
+
+    <!-- CTA -->
+    <div class="fade-up d4 flex flex-wrap items-center justify-center gap-4 mb-16">
+      <a id="deploy" href="https://github.com" class="hud-btn hud-btn-filled" style="font-size:13px;padding:16px 40px;">
+        <i class="fa-solid fa-download mr-2"></i>GET CLAUDE.MD
+      </a>
+      <a href="#styles" class="hud-btn" style="font-size:13px;padding:16px 40px;">
+        <i class="fa-solid fa-grid-2 mr-2"></i>VIEW STYLES
+      </a>
+    </div>
+
+    <!-- Stats row -->
+    <div class="fade-up d5 grid grid-cols-2 md:grid-cols-4 gap-3 max-w-3xl mx-auto">
+      <div class="stat-card text-left">
+        <div class="data-label mb-1">STYLES</div>
+        <div class="data-value text-glow-cyan">50+</div>
+        <div class="hud-bar-track mt-3"><div class="hud-bar-fill" style="width:100%;"></div></div>
+      </div>
+      <div class="stat-card text-left" style="border-color:rgba(0,255,157,0.15);">
+        <div class="data-label mb-1" style="color:rgba(0,255,157,0.55);">OUTPUT</div>
+        <div class="data-value" style="color:var(--green);text-shadow:0 0 8px var(--green);">1 FILE</div>
+        <div class="hud-bar-track mt-3" style="border-color:rgba(0,255,157,0.2);"><div class="hud-bar-fill" style="width:100%;background:linear-gradient(to right,var(--cyan),var(--green));"></div></div>
+      </div>
+      <div class="stat-card text-left" style="border-color:rgba(255,204,0,0.15);">
+        <div class="data-label mb-1" style="color:rgba(255,204,0,0.55);">BUILD STEP</div>
+        <div class="data-value" style="color:var(--warn);text-shadow:0 0 8px var(--warn);font-size:22px;">NONE</div>
+        <div class="hud-bar-track mt-3" style="border-color:rgba(255,204,0,0.2);"><div class="hud-bar-fill" style="width:100%;background:linear-gradient(to right,var(--warn),#ffaa00);"></div></div>
+      </div>
+      <div class="stat-card text-left">
+        <div class="data-label mb-1">CDN DEPS</div>
+        <div class="data-value text-glow-cyan">3</div>
+        <div class="hud-bar-track mt-3"><div class="hud-bar-fill" style="width:60%;"></div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="neon-line"></div>
+
+<!-- HOW IT WORKS -->
+<section style="padding:80px 0;">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <div class="text-center mb-12 fade-up">
+      <div class="data-label mb-2" style="color:var(--green);">// OPERATIONAL SEQUENCE</div>
+      <h2 style="font-family:'Orbitron',sans-serif;font-size:clamp(20px,3vw,32px);font-weight:700;color:#fff;letter-spacing:0.06em;">
+        DEPLOY IN <span style="color:var(--cyan);" class="text-glow-cyan">3 STEPS</span>
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-4">
+
+      <div class="hud-panel p-8 fade-up d1">
+        <div class="data-label mb-4" style="color:var(--cyan);">STEP // 01</div>
+        <div style="font-family:'Orbitron',sans-serif;font-size:42px;font-weight:700;color:rgba(0,229,255,0.08);line-height:1;margin-bottom:12px;">01</div>
+        <div style="font-family:'Orbitron',sans-serif;font-size:14px;font-weight:600;color:#fff;margin-bottom:10px;letter-spacing:0.08em;">COPY FILE</div>
+        <p style="color:rgba(224,247,255,0.5);font-size:13px;line-height:1.8;">Drop <span style="color:var(--cyan);">CLAUDE.md</span> into your project root or reference it via Claude Projects.</p>
+      </div>
+
+      <div class="hud-panel p-8 fade-up d2" style="border-color:rgba(0,255,157,0.18);">
+        <div class="data-label mb-4" style="color:var(--green);">STEP // 02</div>
+        <div style="font-family:'Orbitron',sans-serif;font-size:42px;font-weight:700;color:rgba(0,255,157,0.08);line-height:1;margin-bottom:12px;">02</div>
+        <div style="font-family:'Orbitron',sans-serif;font-size:14px;font-weight:600;color:#fff;margin-bottom:10px;letter-spacing:0.08em;">SPECIFY STYLE</div>
+        <p style="color:rgba(224,247,255,0.5);font-size:13px;line-height:1.8;">Name a style in your prompt. <span style="color:var(--green);">bento, dark cosmic, neobrutalist</span> — Claude knows them all.</p>
+      </div>
+
+      <div class="hud-panel p-8 fade-up d3" style="border-color:rgba(255,204,0,0.18);">
+        <div class="data-label mb-4" style="color:var(--warn);">STEP // 03</div>
+        <div style="font-family:'Orbitron',sans-serif;font-size:42px;font-weight:700;color:rgba(255,204,0,0.08);line-height:1;margin-bottom:12px;">03</div>
+        <div style="font-family:'Orbitron',sans-serif;font-size:14px;font-weight:600;color:#fff;margin-bottom:10px;letter-spacing:0.08em;">RECEIVE HTML</div>
+        <p style="color:rgba(224,247,255,0.5);font-size:13px;line-height:1.8;">Get a <span style="color:var(--warn);">single self-contained HTML file.</span> Open in browser. Ship it.</p>
+      </div>
+
+    </div>
+
+    <!-- Code example -->
+    <div class="mt-6 hud-panel fade-up d4" style="padding:0;">
+      <div class="flex items-center justify-between px-5 py-3" style="border-bottom:1px solid rgba(0,229,255,0.12);background:rgba(0,229,255,0.03);">
+        <span class="data-label">PROMPT // EXAMPLE_USAGE</span>
+        <div class="flex gap-2">
+          <span style="width:8px;height:8px;border-radius:50%;background:var(--danger);display:inline-block;"></span>
+          <span style="width:8px;height:8px;border-radius:50%;background:var(--warn);display:inline-block;"></span>
+          <span style="width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block;"></span>
+        </div>
+      </div>
+      <pre style="padding:24px;font-size:13px;line-height:2;color:rgba(224,247,255,0.65);overflow-x:auto;"><span style="color:rgba(0,229,255,0.4);">&gt;</span> Read CLAUDE.md and build a landing page using <span style="color:var(--cyan);">dark cosmic style</span>.
+
+  Product: <span style="color:var(--green);">Beacon</span>
+  An uptime monitoring service for developers...
+
+  CTA: <span style="color:var(--warn);">"Monitor Free for 14 Days"</span></pre>
+    </div>
+
+  </div>
+</section>
+
+<div class="neon-line"></div>
+
+<!-- WHAT EACH SPEC INCLUDES -->
+<section style="padding:80px 0;background:rgba(0,229,255,0.015);">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <div class="text-center mb-12">
+      <div class="data-label mb-2">// SPEC PAYLOAD</div>
+      <h2 style="font-family:'Orbitron',sans-serif;font-size:clamp(20px,3vw,32px);font-weight:700;color:#fff;letter-spacing:0.06em;">
+        WHAT EACH STYLE <span style="color:var(--cyan);" class="text-glow-cyan">INCLUDES</span>
+      </h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+
+      <div class="feat-card">
+        <div class="reticle mb-4" style="width:40px;height:40px;">
+          <i class="fa-solid fa-font" style="color:var(--cyan);font-size:13px;position:relative;z-index:1;"></i>
+        </div>
+        <div style="font-family:'Orbitron',sans-serif;font-size:11px;font-weight:600;color:#fff;letter-spacing:0.1em;margin-bottom:8px;">TYPOGRAPHY</div>
+        <p class="data-label" style="color:rgba(224,247,255,0.45);text-transform:none;letter-spacing:0.02em;font-size:12px;line-height:1.8;">Font families, weights, sizes, and letter-spacing defined per style.</p>
+      </div>
+
+      <div class="feat-card" style="border-color:rgba(0,255,157,0.12);">
+        <div class="reticle mb-4" style="width:40px;height:40px;border-color:rgba(0,255,157,0.35);">
+          <i class="fa-solid fa-palette" style="color:var(--green);font-size:13px;position:relative;z-index:1;"></i>
+        </div>
+        <div style="font-family:'Orbitron',sans-serif;font-size:11px;font-weight:600;color:#fff;letter-spacing:0.1em;margin-bottom:8px;">COLOR PALETTE</div>
+        <p class="data-label" style="color:rgba(224,247,255,0.45);text-transform:none;letter-spacing:0.02em;font-size:12px;line-height:1.8;">All CSS custom properties with exact values and semantic naming.</p>
+      </div>
+
+      <div class="feat-card">
+        <div class="reticle mb-4" style="width:40px;height:40px;">
+          <i class="fa-solid fa-layer-group" style="color:var(--cyan);font-size:13px;position:relative;z-index:1;"></i>
+        </div>
+        <div style="font-family:'Orbitron',sans-serif;font-size:11px;font-weight:600;color:#fff;letter-spacing:0.1em;margin-bottom:8px;">SHADOW SYSTEM</div>
+        <p class="data-label" style="color:rgba(224,247,255,0.45);text-transform:none;letter-spacing:0.02em;font-size:12px;line-height:1.8;">Named shadow levels used consistently across all components.</p>
+      </div>
+
+      <div class="feat-card" style="border-color:rgba(255,204,0,0.12);">
+        <div class="reticle mb-4" style="width:40px;height:40px;border-color:rgba(255,204,0,0.35);">
+          <i class="fa-solid fa-cards-blank" style="color:var(--warn);font-size:13px;position:relative;z-index:1;"></i>
+        </div>
+        <div style="font-family:'Orbitron',sans-serif;font-size:11px;font-weight:600;color:#fff;letter-spacing:0.1em;margin-bottom:8px;">CARD VARIANTS</div>
+        <p class="data-label" style="color:rgba(224,247,255,0.45);text-transform:none;letter-spacing:0.02em;font-size:12px;line-height:1.8;">Background, border, and hover states for every card pattern.</p>
+      </div>
+
+      <div class="feat-card" style="border-color:rgba(0,255,157,0.12);">
+        <div class="reticle mb-4" style="width:40px;height:40px;border-color:rgba(0,255,157,0.35);">
+          <i class="fa-solid fa-hand-pointer" style="color:var(--green);font-size:13px;position:relative;z-index:1;"></i>
+        </div>
+        <div style="font-family:'Orbitron',sans-serif;font-size:11px;font-weight:600;color:#fff;letter-spacing:0.1em;margin-bottom:8px;">BUTTON VARIANTS</div>
+        <p class="data-label" style="color:rgba(224,247,255,0.45);text-transform:none;letter-spacing:0.02em;font-size:12px;line-height:1.8;">Primary, secondary, ghost — with active and pressed states.</p>
+      </div>
+
+      <div class="feat-card">
+        <div class="reticle mb-4" style="width:40px;height:40px;">
+          <i class="fa-solid fa-table-cells-large" style="color:var(--cyan);font-size:13px;position:relative;z-index:1;"></i>
+        </div>
+        <div style="font-family:'Orbitron',sans-serif;font-size:11px;font-weight:600;color:#fff;letter-spacing:0.1em;margin-bottom:8px;">LAYOUT PATTERNS</div>
+        <p class="data-label" style="color:rgba(224,247,255,0.45);text-transform:none;letter-spacing:0.02em;font-size:12px;line-height:1.8;">Grid structures, hero layouts, and full section flows.</p>
+      </div>
+
+      <div class="feat-card" style="border-color:rgba(255,204,0,0.12);">
+        <div class="reticle mb-4" style="width:40px;height:40px;border-color:rgba(255,204,0,0.35);">
+          <i class="fa-solid fa-puzzle-piece" style="color:var(--warn);font-size:13px;position:relative;z-index:1;"></i>
+        </div>
+        <div style="font-family:'Orbitron',sans-serif;font-size:11px;font-weight:600;color:#fff;letter-spacing:0.1em;margin-bottom:8px;">COMPONENTS</div>
+        <p class="data-label" style="color:rgba(224,247,255,0.45);text-transform:none;letter-spacing:0.02em;font-size:12px;line-height:1.8;">Pills, badges, stat cards, nav, marquee strips, and footers.</p>
+      </div>
+
+      <div class="feat-card" style="border-color:rgba(0,255,157,0.12);">
+        <div class="reticle mb-4" style="width:40px;height:40px;border-color:rgba(0,255,157,0.35);">
+          <i class="fa-solid fa-film" style="color:var(--green);font-size:13px;position:relative;z-index:1;"></i>
+        </div>
+        <div style="font-family:'Orbitron',sans-serif;font-size:11px;font-weight:600;color:#fff;letter-spacing:0.1em;margin-bottom:8px;">ANIMATIONS</div>
+        <p class="data-label" style="color:rgba(224,247,255,0.45);text-transform:none;letter-spacing:0.02em;font-size:12px;line-height:1.8;">Transitions, keyframes, and scroll effects baked in.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="neon-line"></div>
+
+<!-- STYLE CATALOG -->
+<section id="styles" style="padding:80px 0;">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <div class="text-center mb-12">
+      <div class="data-label mb-2" style="color:var(--green);">// STYLE_CATALOG // 50+ ENTRIES</div>
+      <h2 style="font-family:'Orbitron',sans-serif;font-size:clamp(20px,3vw,32px);font-weight:700;color:#fff;letter-spacing:0.06em;">
+        AVAILABLE <span style="color:var(--cyan);" class="text-glow-cyan">STYLE NODES</span>
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+      <!-- Minimal & Clean -->
+      <div>
+        <div class="cat-header">
+          <i class="fa-solid fa-circle-dot mr-2" style="color:var(--cyan);"></i>MINIMAL &amp; CLEAN
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="style-tag">🍎 Bento</span>
+          <span class="style-tag">🌿 Soft Modern</span>
+          <span class="style-tag">❄️ Scandinavian</span>
+          <span class="style-tag">🏢 Corporate</span>
+          <span class="style-tag">📐 Swiss</span>
+        </div>
+      </div>
+
+      <!-- Dark & Atmospheric -->
+      <div>
+        <div class="cat-header" style="color:var(--green);border-color:rgba(0,255,157,0.2);">
+          <i class="fa-solid fa-circle-dot mr-2" style="color:var(--green);"></i>DARK &amp; ATMOSPHERIC
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="style-tag">🌌 Dark Cosmic</span>
+          <span class="style-tag">🎬 Dark Action</span>
+          <span class="style-tag">🚀 Dark SaaS</span>
+          <span class="style-tag">🎭 Dark Cinema</span>
+          <span class="style-tag">💾 Dark Mono</span>
+          <span class="style-tag">🌠 Dark Neon</span>
+          <span class="style-tag">🌌 Vaporwave</span>
+        </div>
+      </div>
+
+      <!-- Brutalist & Bold -->
+      <div>
+        <div class="cat-header" style="color:var(--warn);border-color:rgba(255,204,0,0.2);">
+          <i class="fa-solid fa-circle-dot mr-2" style="color:var(--warn);"></i>BRUTALIST &amp; BOLD
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="style-tag">⬛ Pure Brutalist</span>
+          <span class="style-tag">⚡ Neobrutalist</span>
+          <span class="style-tag">☢️ Acid Brutalist</span>
+          <span class="style-tag">🔧 Utility Terminal</span>
+          <span class="style-tag">🏗️ Monolith</span>
+        </div>
+      </div>
+
+      <!-- Retro & Nostalgic -->
+      <div>
+        <div class="cat-header">
+          <i class="fa-solid fa-circle-dot mr-2" style="color:var(--cyan);"></i>RETRO &amp; NOSTALGIC
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="style-tag">📺 Retro Terminal</span>
+          <span class="style-tag">🕹️ Pixel</span>
+          <span class="style-tag">🖥️ Y2K</span>
+          <span class="style-tag">🌊 Groovy</span>
+          <span class="style-tag">🎨 Memphis</span>
+          <span class="style-tag">🌴 Tropical</span>
+        </div>
+      </div>
+
+      <!-- Artistic & Expressive -->
+      <div>
+        <div class="cat-header" style="color:var(--green);border-color:rgba(0,255,157,0.2);">
+          <i class="fa-solid fa-circle-dot mr-2" style="color:var(--green);"></i>ARTISTIC &amp; EXPRESSIVE
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="style-tag">🎪 Pop Art</span>
+          <span class="style-tag">🍭 Kawaii</span>
+          <span class="style-tag">💥 Manga</span>
+          <span class="style-tag">🌈 Psychedelic</span>
+          <span class="style-tag">🗞️ Zine</span>
+          <span class="style-tag">🔆 Aurora</span>
+        </div>
+      </div>
+
+      <!-- Elegant & Luxury -->
+      <div>
+        <div class="cat-header" style="color:var(--warn);border-color:rgba(255,204,0,0.2);">
+          <i class="fa-solid fa-circle-dot mr-2" style="color:var(--warn);"></i>ELEGANT &amp; LUXURY
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="style-tag">👑 Luxury</span>
+          <span class="style-tag">🌸 Art Deco</span>
+          <span class="style-tag">🌺 Cottagecore</span>
+          <span class="style-tag">🌙 Gothic</span>
+          <span class="style-tag">✒️ Japanese</span>
+        </div>
+      </div>
+
+      <!-- Technical & Structured -->
+      <div>
+        <div class="cat-header">
+          <i class="fa-solid fa-circle-dot mr-2" style="color:var(--cyan);"></i>TECHNICAL &amp; STRUCTURED
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="style-tag">🔷 Blueprint</span>
+          <span class="style-tag">🔴 Dot Grid</span>
+          <span class="style-tag">🟣 Pink Neo</span>
+          <span class="style-tag">📊 Dashboard</span>
+          <span class="style-tag">🤖 Sci-Fi HUD</span>
+          <span class="style-tag">⚠️ Cyberpunk</span>
+        </div>
+      </div>
+
+      <!-- Specialty & Immersive -->
+      <div>
+        <div class="cat-header" style="color:var(--green);border-color:rgba(0,255,157,0.2);">
+          <i class="fa-solid fa-circle-dot mr-2" style="color:var(--green);"></i>SPECIALTY &amp; IMMERSIVE
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="style-tag">💎 Glassmorphism</span>
+          <span class="style-tag">🏛️ Neumorphism</span>
+          <span class="style-tag">📦 Clay</span>
+          <span class="style-tag">🖨️ Newspaper</span>
+          <span class="style-tag">📖 Longform</span>
+          <span class="style-tag">🎵 Skeuomorphic</span>
+          <span class="style-tag">🌸 Organic</span>
+          <span class="style-tag">✍️ Handwritten</span>
+        </div>
+      </div>
+
+      <!-- Energy & Motion -->
+      <div>
+        <div class="cat-header" style="color:var(--warn);border-color:rgba(255,204,0,0.2);">
+          <i class="fa-solid fa-circle-dot mr-2" style="color:var(--warn);"></i>ENERGY &amp; MOTION
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="style-tag">🏆 Athletic</span>
+          <span class="style-tag">🌍 Grunge</span>
+          <span class="style-tag">🔮 Isometric</span>
+          <span class="style-tag">🎭 Maximalist</span>
+          <span class="style-tag">🔣 Enterprise Editorial</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="neon-line"></div>
+
+<!-- CTA -->
+<section style="padding:100px 0;position:relative;overflow:hidden;">
+
+  <!-- Glow -->
+  <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:300px;background:radial-gradient(ellipse,rgba(0,229,255,0.07) 0%,transparent 70%);pointer-events:none;"></div>
+
+  <div class="max-w-3xl mx-auto px-6 text-center relative">
+
+    <div class="hud-panel" style="padding:60px 40px;border-color:rgba(0,229,255,0.25);">
+
+      <!-- Top corner extras -->
+      <div style="position:absolute;top:-1px;right:-1px;width:14px;height:14px;border-top:2px solid var(--cyan);border-right:2px solid var(--cyan);"></div>
+      <div style="position:absolute;bottom:-1px;left:-1px;width:14px;height:14px;border-bottom:2px solid var(--cyan);border-left:2px solid var(--cyan);"></div>
+
+      <div class="data-label mb-4">// DEPLOYMENT READY</div>
+
+      <h2 class="text-glow-cyan" style="font-family:'Orbitron',sans-serif;font-size:clamp(22px,4vw,42px);font-weight:700;color:#fff;letter-spacing:0.06em;line-height:1.1;margin-bottom:16px;">
+        SHIP BEAUTIFUL UIs<br>
+        <span style="color:var(--cyan);">IN SECONDS.</span>
+      </h2>
+
+      <p style="color:rgba(224,247,255,0.5);font-size:14px;line-height:1.9;margin-bottom:40px;letter-spacing:0.04em;">
+        One file. Any style. Zero setup.
+        Tell Claude what to build and name a style — get production-ready HTML instantly.
+      </p>
+
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="https://github.com" class="hud-btn hud-btn-filled" style="font-size:14px;padding:18px 48px;">
+          <i class="fa-brands fa-github mr-2"></i>GET CLAUDE.MD FREE
+        </a>
+      </div>
+
+      <!-- Metrics below CTA -->
+      <div class="flex flex-wrap justify-center gap-6 mt-10" style="border-top:1px solid rgba(0,229,255,0.1);padding-top:28px;">
+        <div class="text-center">
+          <div class="data-label mb-1">LICENSE</div>
+          <div style="font-family:'Orbitron',sans-serif;font-size:12px;color:var(--green);">OPEN SOURCE</div>
+        </div>
+        <div style="width:1px;background:rgba(0,229,255,0.15);"></div>
+        <div class="text-center">
+          <div class="data-label mb-1">FRAMEWORK</div>
+          <div style="font-family:'Orbitron',sans-serif;font-size:12px;color:var(--cyan);">NONE REQUIRED</div>
+        </div>
+        <div style="width:1px;background:rgba(0,229,255,0.15);"></div>
+        <div class="text-center">
+          <div class="data-label mb-1">FORMAT</div>
+          <div style="font-family:'Orbitron',sans-serif;font-size:12px;color:var(--warn);">SINGLE HTML</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="border-top:1px solid rgba(0,229,255,0.1);padding:24px 0;background:rgba(0,229,255,0.01);">
+  <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <span style="font-family:'Orbitron',sans-serif;font-size:12px;color:var(--cyan);letter-spacing:0.15em;">CLAUDE.MD</span>
+      <span class="data-label">// DESIGN STYLE LIBRARY</span>
+    </div>
+    <div class="data-label">SYS_VERSION 1.0.0 // ALL SYSTEMS NOMINAL</div>
+    <div class="flex items-center gap-2">
+      <span class="w-1.5 h-1.5 rounded-full pulse-dot" style="background:var(--green);display:inline-block;"></span>
+      <span class="data-label">ONLINE</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

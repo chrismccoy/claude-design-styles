@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLAUDE.md Design Styles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --pink:   #ff71ce;
+    --blue:   #01cdfe;
+    --purple: #b967ff;
+    --teal:   #05ffa1;
+    --yellow: #fffb96;
+    --bg:     #0d0015;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: white;
+    font-family: 'Audiowide', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* Scanlines */
+  body::after {
+    content: '';
+    position: fixed; inset: 0;
+    background: repeating-linear-gradient(
+      0deg, rgba(0,0,0,0.12) 0px, rgba(0,0,0,0.12) 1px, transparent 1px, transparent 2px
+    );
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* Retro grid floor */
+  .retro-grid {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    height: 50vh;
+    background-image:
+      linear-gradient(rgba(185,103,255,0.35) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(185,103,255,0.35) 1px, transparent 1px);
+    background-size: 50px 50px;
+    transform: perspective(400px) rotateX(65deg);
+    transform-origin: bottom center;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Synthwave sun */
+  .synth-sun {
+    position: fixed;
+    bottom: 44vh;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 260px;
+    height: 130px;
+    background: linear-gradient(#ff71ce 0%, #fffb96 100%);
+    border-radius: 260px 260px 0 0;
+    -webkit-mask-image: repeating-linear-gradient(
+      to top, black 0px, black 9px, transparent 9px, transparent 16px
+    );
+    mask-image: repeating-linear-gradient(
+      to top, black 0px, black 9px, transparent 9px, transparent 16px
+    );
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(1px);
+  }
+
+  /* Gradient text */
+  .vw-headline {
+    background: linear-gradient(135deg, #ff71ce 0%, #b967ff 40%, #01cdfe 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .vw-headline-shift {
+    background: linear-gradient(90deg, #01cdfe, #b967ff, #ff71ce, #05ffa1, #01cdfe);
+    background-size: 300% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: aurora-shift 5s linear infinite;
+  }
+
+  @keyframes aurora-shift {
+    to { background-position: 300% center; }
+  }
+
+  /* Neon glows */
+  .neon-pink  { text-shadow: 0 0 8px #ff71ce, 0 0 20px #ff71ce; }
+  .neon-blue  { text-shadow: 0 0 8px #01cdfe, 0 0 20px #01cdfe; }
+  .neon-teal  { text-shadow: 0 0 8px #05ffa1, 0 0 20px #05ffa1; }
+  .neon-purple{ text-shadow: 0 0 8px #b967ff, 0 0 20px #b967ff; }
+
+  .glow-box-pink   { box-shadow: 0 0 12px rgba(255,113,206,0.5), 0 0 30px rgba(255,113,206,0.2), inset 0 0 12px rgba(255,113,206,0.08); }
+  .glow-box-blue   { box-shadow: 0 0 12px rgba(1,205,254,0.5), 0 0 30px rgba(1,205,254,0.2), inset 0 0 12px rgba(1,205,254,0.08); }
+  .glow-box-purple { box-shadow: 0 0 12px rgba(185,103,255,0.5), 0 0 30px rgba(185,103,255,0.2), inset 0 0 12px rgba(185,103,255,0.08); }
+  .glow-box-teal   { box-shadow: 0 0 12px rgba(5,255,161,0.5), 0 0 30px rgba(5,255,161,0.2), inset 0 0 12px rgba(5,255,161,0.08); }
+  .glow-box-yellow { box-shadow: 0 0 12px rgba(255,251,150,0.5), 0 0 30px rgba(255,251,150,0.2), inset 0 0 12px rgba(255,251,150,0.08); }
+
+  /* Cards */
+  .vw-card {
+    background: rgba(13,0,21,0.75);
+    border: 1px solid rgba(185,103,255,0.3);
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .vw-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--card-accent, #b967ff), transparent);
+  }
+  .vw-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(255,113,206,0.6);
+    box-shadow: 0 0 30px rgba(255,113,206,0.25), 0 20px 40px rgba(0,0,0,0.4);
+  }
+
+  /* Buttons */
+  .vw-btn {
+    border: 1px solid var(--pink);
+    background: transparent;
+    color: var(--pink);
+    border-radius: 3px;
+    font-family: 'Audiowide', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 13px;
+    padding: 14px 36px;
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(255,113,206,0.4), inset 0 0 12px rgba(255,113,206,0.08);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .vw-btn::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,113,206,0.15), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .vw-btn:hover {
+    background: rgba(255,113,206,0.12);
+    box-shadow: 0 0 28px rgba(255,113,206,0.8), 0 0 60px rgba(255,113,206,0.3), inset 0 0 20px rgba(255,113,206,0.15);
+    transform: translateY(-2px);
+  }
+  .vw-btn:hover::before { opacity: 1; }
+
+  .vw-btn-filled {
+    background: linear-gradient(135deg, #b967ff, #ff71ce);
+    border-color: transparent;
+    color: white;
+    box-shadow: 0 0 20px rgba(185,103,255,0.5), 0 0 40px rgba(255,113,206,0.3);
+  }
+  .vw-btn-filled:hover {
+    box-shadow: 0 0 36px rgba(185,103,255,0.8), 0 0 70px rgba(255,113,206,0.5);
+    background: linear-gradient(135deg, #c980ff, #ff85d4);
+  }
+
+  /* Nav */
+  nav {
+    background: rgba(13,0,21,0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(185,103,255,0.2);
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+  }
+
+  /* Glitch effect */
+  .glitch {
+    position: relative;
+    display: inline-block;
+  }
+  .glitch::before,
+  .glitch::after {
+    content: attr(data-text);
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+  .glitch::before {
+    color: #ff71ce;
+    -webkit-text-fill-color: #ff71ce;
+    animation: glitch-before 5s infinite;
+    opacity: 0.7;
+  }
+  .glitch::after {
+    color: #01cdfe;
+    -webkit-text-fill-color: #01cdfe;
+    animation: glitch-after 5s infinite 0.1s;
+    opacity: 0.7;
+  }
+  @keyframes glitch-before {
+    0%,90%,100% { clip-path: inset(0 0 100% 0); transform: translate(0); }
+    92% { clip-path: inset(20% 0 60% 0); transform: translate(-3px, 1px); }
+    94% { clip-path: inset(55% 0 25% 0); transform: translate(3px, -1px); }
+    96% { clip-path: inset(10% 0 75% 0); transform: translate(-2px, 2px); }
+    98% { clip-path: inset(70% 0 5% 0); transform: translate(2px, -2px); }
+  }
+  @keyframes glitch-after {
+    0%,90%,100% { clip-path: inset(0 0 100% 0); transform: translate(0); }
+    92% { clip-path: inset(60% 0 10% 0); transform: translate(3px, -1px); }
+    94% { clip-path: inset(25% 0 55% 0); transform: translate(-3px, 1px); }
+    96% { clip-path: inset(75% 0 10% 0); transform: translate(2px, -2px); }
+    98% { clip-path: inset(5% 0 70% 0); transform: translate(-2px, 2px); }
+  }
+
+  /* Neon divider */
+  .neon-line {
+    height: 1px;
+    background: linear-gradient(to right, transparent, #b967ff, #01cdfe, #ff71ce, transparent);
+    opacity: 0.6;
+  }
+
+  /* Style pill tags */
+  .style-pill {
+    font-family: 'VT323', monospace;
+    font-size: 15px;
+    border: 1px solid;
+    padding: 3px 10px;
+    border-radius: 2px;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+    letter-spacing: 0.05em;
+  }
+  .style-pill:hover {
+    background: rgba(255,255,255,0.1);
+  }
+
+  /* Floating badge */
+  .vw-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(185,103,255,0.12);
+    border: 1px solid rgba(185,103,255,0.4);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--purple);
+  }
+
+  /* Pulse dot */
+  .pulse-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 6px var(--teal);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); box-shadow: 0 0 6px var(--teal); }
+    50% { opacity: 0.6; transform: scale(1.4); box-shadow: 0 0 14px var(--teal); }
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: #0d0015; border-left: 1px solid rgba(185,103,255,0.2); }
+  ::-webkit-scrollbar-thumb { background: #b967ff; border-radius: 0; }
+  ::-webkit-scrollbar-thumb:hover { background: #ff71ce; }
+
+  ::selection { background: rgba(185,103,255,0.4); color: white; }
+
+  /* Section padding */
+  section { position: relative; z-index: 1; }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  /* Fade up animation */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { opacity: 0; animation: fadeUp 0.7s ease forwards; }
+  .d1 { animation-delay: 0.1s; }
+  .d2 { animation-delay: 0.25s; }
+  .d3 { animation-delay: 0.4s; }
+  .d4 { animation-delay: 0.55s; }
+  .d5 { animation-delay: 0.7s; }
+
+  /* Horizontal marquee */
+  .marquee-track {
+    display: flex;
+    gap: 48px;
+    animation: marquee 30s linear infinite;
+    width: max-content;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Fixed background layers -->
+<div class="retro-grid"></div>
+<div class="synth-sun"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="container" style="display:flex; align-items:center; justify-content:space-between; padding-top:16px; padding-bottom:16px;">
+    <div style="display:flex; align-items:center; gap:10px;">
+      <div class="pulse-dot"></div>
+      <span style="font-family:'Audiowide'; font-size:14px; letter-spacing:0.12em; color:white;">
+        CLAUDE<span style="color:var(--pink);">.md</span>
+      </span>
+    </div>
+    <div style="display:flex; align-items:center; gap:8px;">
+      <span style="font-family:'VT323'; font-size:16px; color:rgba(255,255,255,0.4); letter-spacing:0.1em;">50+ STYLES</span>
+      <a href="#cta">
+        <button class="vw-btn" style="padding:8px 20px; font-size:11px;">Get It Free</button>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section style="min-height:100vh; display:flex; align-items:center; padding-top:100px; padding-bottom:80px;">
+  <div class="container" style="text-align:center; position:relative;">
+
+    <div class="fade-up d1" style="margin-bottom:24px;">
+      <span class="vw-badge">
+        <i class="fa-solid fa-wand-magic-sparkles" style="font-size:10px;"></i>
+        Drop-In Design System for Claude
+      </span>
+    </div>
+
+    <h1 class="fade-up d2 glitch" data-text="INSTANT STYLE." style="
+      font-family:'Audiowide'; 
+      font-size:clamp(42px,9vw,88px); 
+      line-height:1;
+      letter-spacing:0.04em;
+      margin-bottom:8px;
+    ">
+      <span class="vw-headline">INSTANT STYLE.</span>
+    </h1>
+
+    <h1 class="fade-up d2" style="
+      font-family:'VT323';
+      font-size:clamp(48px,11vw,100px);
+      line-height:1;
+      letter-spacing:0.06em;
+      margin-bottom:32px;
+    ">
+      <span class="vw-headline-shift">ONE CLAUDE.MD FILE.</span>
+    </h1>
+
+    <p class="fade-up d3" style="
+      font-family:'VT323';
+      font-size:22px;
+      color:rgba(255,255,255,0.65);
+      max-width:560px;
+      margin:0 auto 40px;
+      line-height:1.6;
+      letter-spacing:0.05em;
+    ">
+      Drop <span style="color:var(--pink);">CLAUDE.md</span> into your project. Tell Claude which style to use. Get production-ready HTML in a single output — no build step, no config.
+    </p>
+
+    <div class="fade-up d4" style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-bottom:56px;">
+      <a href="#cta">
+        <button class="vw-btn vw-btn-filled" style="font-size:13px; padding:16px 44px;">
+          <i class="fa-solid fa-download" style="margin-right:10px;"></i>Get CLAUDE.md Free
+        </button>
+      </a>
+      <a href="#styles">
+        <button class="vw-btn" style="font-size:13px; padding:16px 36px; border-color:var(--blue); color:var(--blue); box-shadow:0 0 12px rgba(1,205,254,0.4), inset 0 0 12px rgba(1,205,254,0.08);">
+          Browse Styles
+        </button>
+      </a>
+    </div>
+
+    <!-- Stats row -->
+    <div class="fade-up d5" style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+      <div style="background:rgba(255,113,206,0.08); border:1px solid rgba(255,113,206,0.25); border-radius:4px; padding:12px 20px; display:flex; align-items:center; gap:10px;">
+        <span style="font-family:'VT323'; font-size:28px; color:var(--pink);" class="neon-pink">50+</span>
+        <span style="font-family:'VT323'; font-size:15px; color:rgba(255,255,255,0.5); letter-spacing:0.08em;">NAMED STYLES</span>
+      </div>
+      <div style="background:rgba(1,205,254,0.08); border:1px solid rgba(1,205,254,0.25); border-radius:4px; padding:12px 20px; display:flex; align-items:center; gap:10px;">
+        <span style="font-family:'VT323'; font-size:28px; color:var(--blue);" class="neon-blue">1</span>
+        <span style="font-family:'VT323'; font-size:15px; color:rgba(255,255,255,0.5); letter-spacing:0.08em;">FILE TO RULE THEM ALL</span>
+      </div>
+      <div style="background:rgba(5,255,161,0.08); border:1px solid rgba(5,255,161,0.25); border-radius:4px; padding:12px 20px; display:flex; align-items:center; gap:10px;">
+        <span style="font-family:'VT323'; font-size:28px; color:var(--teal);" class="neon-teal">0</span>
+        <span style="font-family:'VT323'; font-size:15px; color:rgba(255,255,255,0.5); letter-spacing:0.08em;">BUILD STEPS</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MARQUEE STRIP -->
+<div style="overflow:hidden; border-top:1px solid rgba(185,103,255,0.3); border-bottom:1px solid rgba(185,103,255,0.3); background:rgba(13,0,21,0.8); padding:12px 0; position:relative; z-index:1;">
+  <div class="marquee-track">
+    <!-- Doubled for seamless loop -->
+    <span style="font-family:'VT323'; font-size:18px; color:var(--purple); letter-spacing:0.15em;">BENTO</span>
+    <span style="color:rgba(255,113,206,0.4);">✦</span>
+    <span style="font-family:'VT323'; font-size:18px; color:var(--pink); letter-spacing:0.15em;">NEOBRUTALIST</span>
+    <span style="color:rgba(1,205,254,0.4);">✦</span>
+    <span style="font-family:'VT323'; font-size:18px; color:var(--blue); letter-spacing:0.15em;">DARK COSMIC</span>
+    <span style="color:rgba(5,255,161,0.4);">✦</span>
+    <span style="font-family:'VT323'; font-size:18px; color:var(--teal); letter-spacing:0.15em;">GLASSMORPHISM</span>
+    <span style="color:rgba(255,251,150,0.4);">✦</span>
+    <span style="font-family:'VT323'; font-size:18px; color:var(--yellow); letter-spacing:0.15em;">CYBERPUNK</span>
+    <span style="color:rgba(185,103,255,0.4);">✦</span>
+    <span style="font-family:'VT323'; font-size:18px; color:var(--purple); letter-spacing:0.15em;">LUXURY</span>
+    <span style="color:rgba(255,113,206,0.4);">✦</span>
+    <span style="font-family:'VT323'; font-size:18px; color:var(--pink); letter-spacing:0.15em;">SWISS</span>
+    <span style="color:rgba(1,205,254,0.4);">✦</span>
+    <span style="font-family:'VT323'; font-size:18px; color:var(--blue); letter-spacing:0.15em;">MANGA</span>
+    <span style="color:rgba(5,255,161,0.4);">✦</span>
+    <span style="font-family:'VT323'; font-size:18px; color:var(--teal); letter-spacing:0.15em;">VAPORWAVE</span>
+    <span style="color:rgba(255,251,150,0.4);">✦</span>
+    <span style="font-family:'VT323'; font-size:18px; color:var(--yellow); letter-spacing:0.15em;">RETRO TERMINAL</span>
+    <span style="color:rgba(185,103,255,0.4);">✦</span>
+    <!-- Duplicate -->
+    <span style="font-family:'VT323'; font-size:18px; color:var(--purple); letter-spacing:0.15em;">BENTO</span>
+    <span style="color:rgba(255,113,206,0.4);">✦</span>
+    <span style="font-family:'VT323'; font-size:18px; color:var(--pink); letter-spacing:0.15em;">NEOBRUTALIST</span>
+    <span style="color:rgba(1,205,254,0.4);">✦</span>
+    <span style="font-family:'VT323'; font-size:18px; color:var(--blue); letter-spacing:0.15em;">DARK COSMIC</span>
+    <span style="color:rgba(5,255,161,0.4);">✦</span>
+    <span style="font-family:'VT323'; font-size:18px; color:var(--teal); letter-spacing:0.15em;">GLASSMORPHISM</span>
+    <span style="color:rgba(255,251,150,0.4);">✦</span>
+    <span style="font-family:'VT323'; font-size:18px; color:var(--yellow); letter-spacing:0.15em;">CYBERPUNK</span>
+    <span style="color:rgba(185,103,255,0.4);">✦</span>
+    <span style="font-family:'VT323'; font-size:18px; color:var(--purple); letter-spacing:0.15em;">LUXURY</span>
+    <span style="color:rgba(255,113,206,0.4);">✦</span>
+    <span style="font-family:'VT323'; font-size:18px; color:var(--pink); letter-spacing:0.15em;">SWISS</span>
+    <span style="color:rgba(1,205,254,0.4);">✦</span>
+    <span style="font-family:'VT323'; font-size:18px; color:var(--blue); letter-spacing:0.15em;">MANGA</span>
+    <span style="color:rgba(5,255,161,0.4);">✦</span>
+    <span style="font-family:'VT323'; font-size:18px; color:var(--teal); letter-spacing:0.15em;">VAPORWAVE</span>
+    <span style="color:rgba(255,251,150,0.4);">✦</span>
+    <span style="font-family:'VT323'; font-size:18px; color:var(--yellow); letter-spacing:0.15em;">RETRO TERMINAL</span>
+    <span style="color:rgba(185,103,255,0.4);">✦</span>
+  </div>
+</div>
+
+<div class="neon-line" style="margin:0;"></div>
+
+<!-- HOW IT WORKS -->
+<section style="padding:96px 0 80px;">
+  <div class="container">
+    <div style="text-align:center; margin-bottom:64px;">
+      <p style="font-family:'VT323'; font-size:14px; color:var(--purple); letter-spacing:0.3em; text-transform:uppercase; margin-bottom:12px;" class="neon-purple">// HOW IT WORKS</p>
+      <h2 style="font-family:'Audiowide'; font-size:clamp(24px,4vw,40px); line-height:1.1;">
+        <span class="vw-headline">Three Steps.</span> <span style="color:white;">That's It.</span>
+      </h2>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:24px;">
+
+      <!-- Step 1 -->
+      <div class="vw-card" style="--card-accent: #b967ff; padding:32px;">
+        <div style="font-family:'VT323'; font-size:72px; color:rgba(185,103,255,0.15); line-height:1; position:absolute; top:16px; right:20px; pointer-events:none;">01</div>
+        <div style="width:48px; height:48px; border-radius:4px; background:rgba(185,103,255,0.15); border:1px solid rgba(185,103,255,0.4); display:flex; align-items:center; justify-content:center; margin-bottom:20px;" class="glow-box-purple">
+          <i class="fa-solid fa-file-code" style="color:var(--purple); font-size:18px;"></i>
+        </div>
+        <h3 style="font-family:'Audiowide'; font-size:14px; color:white; letter-spacing:0.08em; margin-bottom:10px;">DROP THE FILE</h3>
+        <p style="font-family:'VT323'; font-size:18px; color:rgba(255,255,255,0.55); line-height:1.6; letter-spacing:0.04em;">Copy <span style="color:var(--purple);">CLAUDE.md</span> into your project root or reference it via Claude Projects.</p>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="vw-card" style="--card-accent: #ff71ce; padding:32px;">
+        <div style="font-family:'VT323'; font-size:72px; color:rgba(255,113,206,0.15); line-height:1; position:absolute; top:16px; right:20px; pointer-events:none;">02</div>
+        <div style="width:48px; height:48px; border-radius:4px; background:rgba(255,113,206,0.15); border:1px solid rgba(255,113,206,0.4); display:flex; align-items:center; justify-content:center; margin-bottom:20px;" class="glow-box-pink">
+          <i class="fa-solid fa-terminal" style="color:var(--pink); font-size:18px;"></i>
+        </div>
+        <h3 style="font-family:'Audiowide'; font-size:14px; color:white; letter-spacing:0.08em; margin-bottom:10px;">NAME YOUR STYLE</h3>
+        <p style="font-family:'VT323'; font-size:18px; color:rgba(255,255,255,0.55); line-height:1.6; letter-spacing:0.04em;">Ask Claude to build in <span style="color:var(--pink);">any named style</span> — bento, cyberpunk, luxury, vaporwave, or 46 others.</p>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="vw-card" style="--card-accent: #05ffa1; padding:32px;">
+        <div style="font-family:'VT323'; font-size:72px; color:rgba(5,255,161,0.15); line-height:1; position:absolute; top:16px; right:20px; pointer-events:none;">03</div>
+        <div style="width:48px; height:48px; border-radius:4px; background:rgba(5,255,161,0.15); border:1px solid rgba(5,255,161,0.4); display:flex; align-items:center; justify-content:center; margin-bottom:20px;" class="glow-box-teal">
+          <i class="fa-solid fa-bolt" style="color:var(--teal); font-size:18px;"></i>
+        </div>
+        <h3 style="font-family:'Audiowide'; font-size:14px; color:white; letter-spacing:0.08em; margin-bottom:10px;">GET HTML INSTANTLY</h3>
+        <p style="font-family:'VT323'; font-size:18px; color:rgba(255,255,255,0.55); line-height:1.6; letter-spacing:0.04em;">One <span style="color:var(--teal);">self-contained HTML file</span>. Open in browser. Done. No build step, no npm install.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="neon-line"></div>
+
+<!-- FEATURES GRID -->
+<section style="padding:96px 0;">
+  <div class="container">
+    <div style="text-align:center; margin-bottom:64px;">
+      <p style="font-family:'VT323'; font-size:14px; color:var(--blue); letter-spacing:0.3em; text-transform:uppercase; margin-bottom:12px;" class="neon-blue">// WHAT'S INSIDE</p>
+      <h2 style="font-family:'Audiowide'; font-size:clamp(22px,3.5vw,38px); line-height:1.15;">
+        Every Style. <span class="vw-headline">Fully Specced.</span>
+      </h2>
+      <p style="font-family:'VT323'; font-size:20px; color:rgba(255,255,255,0.5); margin-top:14px; letter-spacing:0.06em;">Each of the 50+ styles defines everything Claude needs to build perfectly.</p>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:20px;">
+
+      <div class="vw-card" style="--card-accent:#b967ff; padding:24px 24px 28px;">
+        <i class="fa-solid fa-font" style="color:var(--purple); font-size:20px; margin-bottom:16px; display:block;"></i>
+        <h4 style="font-family:'Audiowide'; font-size:12px; letter-spacing:0.1em; color:white; margin-bottom:8px;">TYPOGRAPHY</h4>
+        <p style="font-family:'VT323'; font-size:17px; color:rgba(255,255,255,0.5); line-height:1.6; letter-spacing:0.04em;">Font families, weights, sizes, letter-spacing — every typographic choice, decided.</p>
+      </div>
+
+      <div class="vw-card" style="--card-accent:#ff71ce; padding:24px 24px 28px;">
+        <i class="fa-solid fa-palette" style="color:var(--pink); font-size:20px; margin-bottom:16px; display:block;"></i>
+        <h4 style="font-family:'Audiowide'; font-size:12px; letter-spacing:0.1em; color:white; margin-bottom:8px;">COLOR PALETTES</h4>
+        <p style="font-family:'VT323'; font-size:17px; color:rgba(255,255,255,0.5); line-height:1.6; letter-spacing:0.04em;">All CSS custom properties with exact hex values. Backgrounds, accents, surfaces, borders.</p>
+      </div>
+
+      <div class="vw-card" style="--card-accent:#01cdfe; padding:24px 24px 28px;">
+        <i class="fa-solid fa-layer-group" style="color:var(--blue); font-size:20px; margin-bottom:16px; display:block;"></i>
+        <h4 style="font-family:'Audiowide'; font-size:12px; letter-spacing:0.1em; color:white; margin-bottom:8px;">SHADOW SYSTEMS</h4>
+        <p style="font-family:'VT323'; font-size:17px; color:rgba(255,255,255,0.5); line-height:1.6; letter-spacing:0.04em;">Named shadow levels used consistently across every component and state.</p>
+      </div>
+
+      <div class="vw-card" style="--card-accent:#05ffa1; padding:24px 24px 28px;">
+        <i class="fa-solid fa-grid-2" style="color:var(--teal); font-size:20px; margin-bottom:16px; display:block;"></i>
+        <h4 style="font-family:'Audiowide'; font-size:12px; letter-spacing:0.1em; color:white; margin-bottom:8px;">LAYOUT PATTERNS</h4>
+        <p style="font-family:'VT323'; font-size:17px; color:rgba(255,255,255,0.5); line-height:1.6; letter-spacing:0.04em;">Hero layouts, feature grids, pricing cards, section flows — the full page anatomy.</p>
+      </div>
+
+      <div class="vw-card" style="--card-accent:#fffb96; padding:24px 24px 28px;">
+        <i class="fa-solid fa-rectangle-history" style="color:var(--yellow); font-size:20px; margin-bottom:16px; display:block;"></i>
+        <h4 style="font-family:'Audiowide'; font-size:12px; letter-spacing:0.1em; color:white; margin-bottom:8px;">COMPONENTS</h4>
+        <p style="font-family:'VT323'; font-size:17px; color:rgba(255,255,255,0.5); line-height:1.6; letter-spacing:0.04em;">Cards, buttons, pills, badges, nav, marquee, footer — copy-paste ready UI blocks.</p>
+      </div>
+
+      <div class="vw-card" style="--card-accent:#b967ff; padding:24px 24px 28px;">
+        <i class="fa-solid fa-sparkles" style="color:var(--purple); font-size:20px; margin-bottom:16px; display:block;"></i>
+        <h4 style="font-family:'Audiowide'; font-size:12px; letter-spacing:0.1em; color:white; margin-bottom:8px;">ANIMATIONS</h4>
+        <p style="font-family:'VT323'; font-size:17px; color:rgba(255,255,255,0.5); line-height:1.6; letter-spacing:0.04em;">Keyframes, transitions, scroll effects, and hover states tuned to each style's energy.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="neon-line"></div>
+
+<!-- STYLE CATEGORIES -->
+<section id="styles" style="padding:96px 0;">
+  <div class="container">
+    <div style="text-align:center; margin-bottom:56px;">
+      <p style="font-family:'VT323'; font-size:14px; color:var(--pink); letter-spacing:0.3em; text-transform:uppercase; margin-bottom:12px;" class="neon-pink">// THE CATALOG</p>
+      <h2 style="font-family:'Audiowide'; font-size:clamp(22px,3.5vw,38px); line-height:1.15;">
+        <span class="vw-headline">50+ Styles</span> Across 8 Families
+      </h2>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px,1fr)); gap:20px;">
+
+      <!-- Minimal & Clean -->
+      <div class="vw-card" style="--card-accent:#01cdfe; padding:24px 24px 28px;">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:20px;">
+          <i class="fa-solid fa-minimize" style="color:var(--blue);"></i>
+          <span style="font-family:'Audiowide'; font-size:11px; letter-spacing:0.12em; color:var(--blue);" class="neon-blue">MINIMAL & CLEAN</span>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <span class="style-pill" style="color:var(--blue); border-color:rgba(1,205,254,0.3);">Bento</span>
+          <span class="style-pill" style="color:var(--blue); border-color:rgba(1,205,254,0.3);">Soft Modern</span>
+          <span class="style-pill" style="color:var(--blue); border-color:rgba(1,205,254,0.3);">Scandinavian</span>
+          <span class="style-pill" style="color:var(--blue); border-color:rgba(1,205,254,0.3);">Corporate</span>
+          <span class="style-pill" style="color:var(--blue); border-color:rgba(1,205,254,0.3);">Swiss</span>
+        </div>
+      </div>
+
+      <!-- Dark & Atmospheric -->
+      <div class="vw-card" style="--card-accent:#b967ff; padding:24px 24px 28px;">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:20px;">
+          <i class="fa-solid fa-moon" style="color:var(--purple);"></i>
+          <span style="font-family:'Audiowide'; font-size:11px; letter-spacing:0.12em; color:var(--purple);" class="neon-purple">DARK & ATMOSPHERIC</span>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <span class="style-pill" style="color:var(--purple); border-color:rgba(185,103,255,0.3);">Dark Cosmic</span>
+          <span class="style-pill" style="color:var(--purple); border-color:rgba(185,103,255,0.3);">Dark Cinema</span>
+          <span class="style-pill" style="color:var(--purple); border-color:rgba(185,103,255,0.3);">Dark SaaS</span>
+          <span class="style-pill" style="color:var(--purple); border-color:rgba(185,103,255,0.3);">Dark Neon</span>
+          <span class="style-pill" style="color:var(--purple); border-color:rgba(185,103,255,0.3);">Vaporwave</span>
+        </div>
+      </div>
+
+      <!-- Brutalist & Bold -->
+      <div class="vw-card" style="--card-accent:#ff71ce; padding:24px 24px 28px;">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:20px;">
+          <i class="fa-solid fa-square" style="color:var(--pink);"></i>
+          <span style="font-family:'Audiowide'; font-size:11px; letter-spacing:0.12em; color:var(--pink);" class="neon-pink">BRUTALIST & BOLD</span>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <span class="style-pill" style="color:var(--pink); border-color:rgba(255,113,206,0.3);">Neobrutalist</span>
+          <span class="style-pill" style="color:var(--pink); border-color:rgba(255,113,206,0.3);">Pure Brutalist</span>
+          <span class="style-pill" style="color:var(--pink); border-color:rgba(255,113,206,0.3);">Acid Brutalist</span>
+          <span class="style-pill" style="color:var(--pink); border-color:rgba(255,113,206,0.3);">Monolith</span>
+          <span class="style-pill" style="color:var(--pink); border-color:rgba(255,113,206,0.3);">Utility Terminal</span>
+        </div>
+      </div>
+
+      <!-- Retro & Nostalgic -->
+      <div class="vw-card" style="--card-accent:#fffb96; padding:24px 24px 28px;">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:20px;">
+          <i class="fa-solid fa-clock-rotate-left" style="color:var(--yellow);"></i>
+          <span style="font-family:'Audiowide'; font-size:11px; letter-spacing:0.12em; color:var(--yellow);">RETRO & NOSTALGIC</span>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <span class="style-pill" style="color:var(--yellow); border-color:rgba(255,251,150,0.3);">Retro Terminal</span>
+          <span class="style-pill" style="color:var(--yellow); border-color:rgba(255,251,150,0.3);">Pixel</span>
+          <span class="style-pill" style="color:var(--yellow); border-color:rgba(255,251,150,0.3);">Y2K</span>
+          <span class="style-pill" style="color:var(--yellow); border-color:rgba(255,251,150,0.3);">Groovy</span>
+          <span class="style-pill" style="color:var(--yellow); border-color:rgba(255,251,150,0.3);">Memphis</span>
+        </div>
+      </div>
+
+      <!-- Elegant & Luxury -->
+      <div class="vw-card" style="--card-accent:#05ffa1; padding:24px 24px 28px;">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:20px;">
+          <i class="fa-solid fa-crown" style="color:var(--teal);"></i>
+          <span style="font-family:'Audiowide'; font-size:11px; letter-spacing:0.12em; color:var(--teal);" class="neon-teal">ELEGANT & LUXURY</span>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <span class="style-pill" style="color:var(--teal); border-color:rgba(5,255,161,0.3);">Luxury</span>
+          <span class="style-pill" style="color:var(--teal); border-color:rgba(5,255,161,0.3);">Art Deco</span>
+          <span class="style-pill" style="color:var(--teal); border-color:rgba(5,255,161,0.3);">Gothic</span>
+          <span class="style-pill" style="color:var(--teal); border-color:rgba(5,255,161,0.3);">Japanese</span>
+          <span class="style-pill" style="color:var(--teal); border-color:rgba(5,255,161,0.3);">Cottagecore</span>
+        </div>
+      </div>
+
+      <!-- Technical -->
+      <div class="vw-card" style="--card-accent:#b967ff; padding:24px 24px 28px;">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:20px;">
+          <i class="fa-solid fa-microchip" style="color:var(--purple);"></i>
+          <span style="font-family:'Audiowide'; font-size:11px; letter-spacing:0.12em; color:var(--purple);" class="neon-purple">TECHNICAL & STRUCTURED</span>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <span class="style-pill" style="color:var(--purple); border-color:rgba(185,103,255,0.3);">Blueprint</span>
+          <span class="style-pill" style="color:var(--purple); border-color:rgba(185,103,255,0.3);">Dashboard</span>
+          <span class="style-pill" style="color:var(--purple); border-color:rgba(185,103,255,0.3);">Sci-Fi HUD</span>
+          <span class="style-pill" style="color:var(--purple); border-color:rgba(185,103,255,0.3);">Cyberpunk</span>
+          <span class="style-pill" style="color:var(--purple); border-color:rgba(185,103,255,0.3);">Dot Grid</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="neon-line"></div>
+
+<!-- OUTPUT FORMAT -->
+<section style="padding:96px 0;">
+  <div class="container">
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center;">
+
+      <div>
+        <p style="font-family:'VT323'; font-size:14px; color:var(--teal); letter-spacing:0.3em; text-transform:uppercase; margin-bottom:16px;" class="neon-teal">// OUTPUT FORMAT</p>
+        <h2 style="font-family:'Audiowide'; font-size:clamp(22px,3vw,36px); line-height:1.2; margin-bottom:20px;">
+          One file. <span class="vw-headline">Opens in browser.</span> Ships immediately.
+        </h2>
+        <p style="font-family:'VT323'; font-size:19px; color:rgba(255,255,255,0.55); line-height:1.7; letter-spacing:0.05em; margin-bottom:32px;">
+          Claude generates a single self-contained HTML file every time. Everything is inline — no external dependencies to manage.
+        </p>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <i class="fa-solid fa-check" style="color:var(--teal); font-size:13px;"></i>
+            <span style="font-family:'VT323'; font-size:18px; color:rgba(255,255,255,0.7); letter-spacing:0.05em;">Inline CSS — no external stylesheet</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:12px;">
+            <i class="fa-solid fa-check" style="color:var(--teal); font-size:13px;"></i>
+            <span style="font-family:'VT323'; font-size:18px; color:rgba(255,255,255,0.7); letter-spacing:0.05em;">Tailwind CSS via CDN</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:12px;">
+            <i class="fa-solid fa-check" style="color:var(--teal); font-size:13px;"></i>
+            <span style="font-family:'VT323'; font-size:18px; color:rgba(255,255,255,0.7); letter-spacing:0.05em;">Google Fonts + Font Awesome via CDN</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:12px;">
+            <i class="fa-solid fa-check" style="color:var(--teal); font-size:13px;"></i>
+            <span style="font-family:'VT323'; font-size:18px; color:rgba(255,255,255,0.7); letter-spacing:0.05em;">Vanilla JS for interactions</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:12px;">
+            <i class="fa-solid fa-check" style="color:var(--teal); font-size:13px;"></i>
+            <span style="font-family:'VT323'; font-size:18px; color:rgba(255,255,255,0.7); letter-spacing:0.05em;">No build step — just open in browser</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Code block -->
+      <div style="background:rgba(0,0,0,0.5); border:1px solid rgba(185,103,255,0.3); border-radius:6px; overflow:hidden;" class="glow-box-purple">
+        <div style="background:rgba(185,103,255,0.1); border-bottom:1px solid rgba(185,103,255,0.2); padding:10px 16px; display:flex; align-items:center; gap:8px;">
+          <div style="width:10px; height:10px; border-radius:50%; background:rgba(255,113,206,0.5);"></div>
+          <div style="width:10px; height:10px; border-radius:50%; background:rgba(255,251,150,0.5);"></div>
+          <div style="width:10px; height:10px; border-radius:50%; background:rgba(5,255,161,0.5);"></div>
+          <span style="font-family:'VT323'; font-size:14px; color:rgba(255,255,255,0.4); letter-spacing:0.1em; margin-left:8px;">example-prompt.txt</span>
+        </div>
+        <div style="padding:24px; font-family:'VT323'; font-size:16px; line-height:2.0; letter-spacing:0.04em;">
+          <p style="color:rgba(255,255,255,0.35);">// Tell Claude:</p>
+          <br>
+          <p style="color:var(--teal);">Read CLAUDE.md and build a landing page</p>
+          <p style="color:var(--teal);">using <span style="color:var(--pink);">neobrutalist style</span>.</p>
+          <br>
+          <p style="color:rgba(255,255,255,0.5);">Product: Pinpoint</p>
+          <p style="color:rgba(255,255,255,0.5);">A time-tracking app for freelancers.</p>
+          <br>
+          <p style="color:rgba(255,255,255,0.5);">Features:</p>
+          <p style="color:rgba(255,255,255,0.5);">- Automatic time tracking</p>
+          <p style="color:rgba(255,255,255,0.5);">- One-click invoice generation</p>
+          <p style="color:rgba(255,255,255,0.5);">- Stripe integration</p>
+          <br>
+          <p style="color:rgba(255,255,255,0.35);">// Claude outputs a complete HTML file.</p>
+          <p style="color:rgba(255,255,255,0.35);">// Open in browser. Ship it.<span style="color:var(--purple); animation: blink-cursor 1s step-end infinite;">█</span></p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+@keyframes blink-cursor { 0%,100%{opacity:1} 50%{opacity:0} }
+@media (max-width: 700px) {
+  section > .container > div[style*="grid-template-columns:1fr 1fr"] {
+    grid-template-columns: 1fr !important;
+  }
+}
+</style>
+
+<div class="neon-line"></div>
+
+<!-- CTA -->
+<section id="cta" style="padding:120px 0 140px;">
+  <div class="container" style="text-align:center; position:relative;">
+
+    <!-- Background glow -->
+    <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:600px; height:300px; background:radial-gradient(ellipse, rgba(185,103,255,0.2) 0%, transparent 70%); filter:blur(40px); pointer-events:none;"></div>
+
+    <div style="position:relative; z-index:1;">
+      <p style="font-family:'VT323'; font-size:14px; color:var(--purple); letter-spacing:0.3em; text-transform:uppercase; margin-bottom:20px;" class="neon-purple">// READY TO BUILD</p>
+
+      <h2 style="font-family:'Audiowide'; font-size:clamp(28px,6vw,64px); line-height:1.05; margin-bottom:20px;">
+        <span class="vw-headline">One file.</span><br>
+        <span style="color:white;">Infinite styles.</span>
+      </h2>
+
+      <p style="font-family:'VT323'; font-size:20px; color:rgba(255,255,255,0.5); max-width:480px; margin:0 auto 48px; line-height:1.7; letter-spacing:0.06em;">
+        Drop <span style="color:var(--pink);">CLAUDE.md</span> into any project and give Claude a complete visual language for building production-ready UIs.
+      </p>
+
+      <a href="https://github.com" target="_blank">
+        <button class="vw-btn vw-btn-filled" style="font-size:15px; padding:18px 56px;">
+          <i class="fa-brands fa-github" style="margin-right:12px;"></i>Get CLAUDE.md — It's Free
+        </button>
+      </a>
+
+      <p style="font-family:'VT323'; font-size:16px; color:rgba(255,255,255,0.3); margin-top:20px; letter-spacing:0.1em;">MIT licensed · No account required · Works with Claude Projects</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="border-top:1px solid rgba(185,103,255,0.2); background:rgba(0,0,0,0.4); padding:32px 0; position:relative; z-index:1;">
+  <div class="container" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;">
+    <div style="display:flex; align-items:center; gap:10px;">
+      <div class="pulse-dot"></div>
+      <span style="font-family:'Audiowide'; font-size:13px; letter-spacing:0.1em; color:rgba(255,255,255,0.5);">
+        CLAUDE<span style="color:var(--pink);">.md</span>
+      </span>
+    </div>
+    <div style="display:flex; align-items:center; gap:24px;">
+      <span style="font-family:'VT323'; font-size:15px; color:rgba(255,255,255,0.3); letter-spacing:0.1em;">50+ STYLES · MIT LICENSE</span>
+      <a href="#" style="color:rgba(255,255,255,0.3); font-size:16px; transition:color 0.2s;" onmouseover="this.style.color='#b967ff'" onmouseout="this.style.color='rgba(255,255,255,0.3)'">
+        <i class="fa-brands fa-github"></i>
+      </a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

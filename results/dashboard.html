@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Design Styles — Dashboard</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { font-family: 'Inter', sans-serif; }
+  body { background: #f8fafc; -webkit-font-smoothing: antialiased; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #f1f5f9; }
+  ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+
+  /* Sidebar */
+  .sidebar { background: #0f172a; width: 240px; min-height: 100vh; flex-shrink: 0; }
+  .sidebar-link { display: flex; align-items: center; gap: 10px; padding: 10px 16px; margin: 2px 8px; border-radius: 8px; font-size: 14px; font-weight: 500; color: #94a3b8; cursor: pointer; transition: all 0.15s; }
+  .sidebar-link:hover { background: #1e293b; color: #e2e8f0; }
+  .sidebar-link.active { background: #3b82f6; color: #fff; }
+  .sidebar-section { font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: #475569; padding: 16px 24px 6px; font-weight: 600; }
+
+  /* Cards */
+  .metric-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; }
+  .style-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; transition: all 0.2s; cursor: pointer; }
+  .style-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.08); transform: translateY(-2px); border-color: #bfdbfe; }
+
+  /* Badge */
+  .badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: 100px; font-size: 11px; font-weight: 600; }
+  .badge-blue   { background: #eff6ff; color: #2563eb; }
+  .badge-green  { background: #f0fdf4; color: #16a34a; }
+  .badge-purple { background: #faf5ff; color: #7c3aed; }
+  .badge-amber  { background: #fffbeb; color: #d97706; }
+  .badge-rose   { background: #fff1f2; color: #e11d48; }
+  .badge-slate  { background: #f8fafc; color: #475569; }
+
+  /* Delta */
+  .delta-up   { background: #f0fdf4; color: #16a34a; padding: 2px 8px; border-radius: 100px; font-size: 11px; font-weight: 600; }
+  .delta-down { background: #fef2f2; color: #ef4444; padding: 2px 8px; border-radius: 100px; font-size: 11px; font-weight: 600; }
+
+  /* Table */
+  table { width: 100%; border-collapse: collapse; }
+  thead { background: #f8fafc; }
+  th { text-align: left; font-size: 11px; font-weight: 600; text-transform: uppercase; color: #64748b; letter-spacing: 0.05em; padding: 10px 16px; border-bottom: 2px solid #e2e8f0; }
+  td { padding: 13px 16px; border-bottom: 1px solid #f1f5f9; font-size: 13px; color: #1e293b; }
+  tr:hover td { background: #f8fafc; }
+  tr:last-child td { border-bottom: none; }
+
+  /* Mini bar chart */
+  .bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .bar-label { font-size: 12px; color: #64748b; width: 80px; flex-shrink: 0; }
+  .bar-track { flex: 1; background: #f1f5f9; border-radius: 4px; height: 8px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 4px; background: #3b82f6; }
+  .bar-val { font-size: 12px; font-weight: 600; color: #1e293b; width: 32px; text-align: right; flex-shrink: 0; }
+
+  /* CTA Button */
+  .cta-btn { background: #3b82f6; color: #fff; border: none; border-radius: 8px; padding: 12px 24px; font-weight: 600; font-size: 14px; cursor: pointer; box-shadow: 0 1px 3px rgba(59,130,246,0.4); transition: all 0.15s; display: inline-flex; align-items: center; gap-8px; gap: 8px; }
+  .cta-btn:hover { background: #2563eb; box-shadow: 0 4px 14px rgba(59,130,246,0.45); }
+
+  /* Donut chart via conic-gradient */
+  .donut { width: 80px; height: 80px; border-radius: 50%; background: conic-gradient(#3b82f6 0% 32%, #8b5cf6 32% 54%, #22c55e 54% 72%, #f59e0b 72% 85%, #e2e8f0 85% 100%); position: relative; }
+  .donut::after { content: ''; position: absolute; inset: 18px; background: #fff; border-radius: 50%; }
+
+  /* Active dot */
+  .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; position: relative; display: inline-block; }
+  .pulse-dot::before { content: ''; position: absolute; inset: -3px; border-radius: 50%; background: rgba(34,197,94,0.3); animation: ping 1.5s ease-in-out infinite; }
+  @keyframes ping { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.6); opacity: 0.3; } }
+</style>
+</head>
+<body>
+<div style="display:flex; min-height:100vh;">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <!-- Logo -->
+    <div style="padding: 20px 16px 8px; display:flex; align-items:center; gap:10px;">
+      <div style="width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);display:flex;align-items:center;justify-content:center;">
+        <i class="fa-solid fa-palette" style="color:#fff;font-size:14px;"></i>
+      </div>
+      <div>
+        <div style="color:#f1f5f9;font-weight:700;font-size:14px;line-height:1.2;">DesignStyles</div>
+        <div style="color:#475569;font-size:10px;font-weight:500;">CLAUDE.md Library</div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">Overview</div>
+    <div class="sidebar-link active"><i class="fa-solid fa-gauge-high fa-fw"></i> Dashboard</div>
+    <div class="sidebar-link"><i class="fa-solid fa-grid-2 fa-fw"></i> All Styles</div>
+    <div class="sidebar-link"><i class="fa-solid fa-star fa-fw"></i> Favorites</div>
+
+    <div class="sidebar-section">Categories</div>
+    <div class="sidebar-link"><i class="fa-solid fa-circle-half-stroke fa-fw"></i> Minimal & Clean</div>
+    <div class="sidebar-link"><i class="fa-solid fa-moon fa-fw"></i> Dark & Atmospheric</div>
+    <div class="sidebar-link"><i class="fa-solid fa-bolt fa-fw"></i> Brutalist & Bold</div>
+    <div class="sidebar-link"><i class="fa-solid fa-clock-rotate-left fa-fw"></i> Retro & Nostalgic</div>
+    <div class="sidebar-link"><i class="fa-solid fa-paintbrush fa-fw"></i> Artistic</div>
+    <div class="sidebar-link"><i class="fa-solid fa-crown fa-fw"></i> Elegant & Luxury</div>
+    <div class="sidebar-link"><i class="fa-solid fa-microchip fa-fw"></i> Technical</div>
+    <div class="sidebar-link"><i class="fa-solid fa-wand-magic-sparkles fa-fw"></i> Specialty</div>
+
+    <div class="sidebar-section">Resources</div>
+    <div class="sidebar-link"><i class="fa-solid fa-file-code fa-fw"></i> CLAUDE.md</div>
+    <div class="sidebar-link"><i class="fa-brands fa-github fa-fw"></i> GitHub</div>
+
+    <!-- Status -->
+    <div style="margin: 16px 12px 20px; background:#1e293b; border-radius:10px; padding:14px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+        <span class="pulse-dot"></span>
+        <span style="color:#94a3b8;font-size:11px;font-weight:600;">LIBRARY STATUS</span>
+      </div>
+      <div style="color:#f1f5f9;font-size:13px;font-weight:600;">54 styles ready</div>
+      <div style="color:#64748b;font-size:11px;margin-top:2px;">Last updated today</div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main style="flex:1; overflow-y:auto; padding:28px 32px;">
+
+    <!-- Page header -->
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:28px;">
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+          <span style="color:#64748b;font-size:13px;">Dashboard</span>
+          <span style="color:#cbd5e1;">/</span>
+          <span style="color:#1e293b;font-size:13px;font-weight:500;">Overview</span>
+        </div>
+        <h1 style="font-size:24px;font-weight:700;color:#0f172a;line-height:1.2;margin-bottom:4px;">Claude Design Styles</h1>
+        <p style="color:#64748b;font-size:14px;">54 production-ready visual styles for landing pages & UIs — drop into any project instantly.</p>
+      </div>
+      <button class="cta-btn">
+        <i class="fa-solid fa-download"></i>
+        Get CLAUDE.md
+      </button>
+    </div>
+
+    <!-- Metric cards -->
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px;">
+
+      <div class="metric-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;">
+          <span style="font-size:13px;color:#64748b;font-weight:500;">Total Styles</span>
+          <div style="width:36px;height:36px;border-radius:10px;background:#eff6ff;display:flex;align-items:center;justify-content:center;">
+            <i class="fa-solid fa-palette" style="color:#3b82f6;font-size:15px;"></i>
+          </div>
+        </div>
+        <div style="font-size:32px;font-weight:700;color:#0f172a;font-variant-numeric:tabular-nums;line-height:1;">54</div>
+        <div style="display:flex;align-items:center;gap:6px;margin-top:8px;">
+          <span class="delta-up">↑ +6</span>
+          <span style="font-size:12px;color:#64748b;">since last release</span>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;">
+          <span style="font-size:13px;color:#64748b;font-weight:500;">Style Categories</span>
+          <div style="width:36px;height:36px;border-radius:10px;background:#faf5ff;display:flex;align-items:center;justify-content:center;">
+            <i class="fa-solid fa-layer-group" style="color:#8b5cf6;font-size:15px;"></i>
+          </div>
+        </div>
+        <div style="font-size:32px;font-weight:700;color:#0f172a;font-variant-numeric:tabular-nums;line-height:1;">9</div>
+        <div style="display:flex;align-items:center;gap:6px;margin-top:8px;">
+          <span class="badge badge-purple">Complete coverage</span>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;">
+          <span style="font-size:13px;color:#64748b;font-weight:500;">Output Format</span>
+          <div style="width:36px;height:36px;border-radius:10px;background:#f0fdf4;display:flex;align-items:center;justify-content:center;">
+            <i class="fa-solid fa-file-code" style="color:#16a34a;font-size:15px;"></i>
+          </div>
+        </div>
+        <div style="font-size:20px;font-weight:700;color:#0f172a;line-height:1;margin-top:4px;">Single HTML</div>
+        <div style="display:flex;align-items:center;gap:6px;margin-top:8px;">
+          <span class="badge badge-green">No build step</span>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;">
+          <span style="font-size:13px;color:#64748b;font-weight:500;">Spec Depth</span>
+          <div style="width:36px;height:36px;border-radius:10px;background:#fffbeb;display:flex;align-items:center;justify-content:center;">
+            <i class="fa-solid fa-list-check" style="color:#d97706;font-size:15px;"></i>
+          </div>
+        </div>
+        <div style="font-size:32px;font-weight:700;color:#0f172a;font-variant-numeric:tabular-nums;line-height:1;">9</div>
+        <div style="display:flex;align-items:center;gap:6px;margin-top:8px;">
+          <span style="font-size:12px;color:#64748b;">layers per style spec</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Middle row: chart + donut + feature table -->
+    <div style="display:grid;grid-template-columns:1fr 220px;gap:16px;margin-bottom:24px;">
+
+      <!-- Bar chart: styles by category -->
+      <div class="metric-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+          <div>
+            <div style="font-size:15px;font-weight:600;color:#0f172a;">Styles by Category</div>
+            <div style="font-size:12px;color:#64748b;margin-top:2px;">Distribution across all 9 groups</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <span style="font-size:11px;background:#eff6ff;color:#3b82f6;padding:3px 10px;border-radius:6px;font-weight:600;border:1px solid #bfdbfe;">All time</span>
+          </div>
+        </div>
+        <div>
+          <div class="bar-row">
+            <span class="bar-label">Minimal</span>
+            <div class="bar-track"><div class="bar-fill" style="width:100%;background:#3b82f6;"></div></div>
+            <span class="bar-val">5</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">Dark</span>
+            <div class="bar-track"><div class="bar-fill" style="width:100%;background:#8b5cf6;"></div></div>
+            <span class="bar-val">7</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">Brutalist</span>
+            <div class="bar-track"><div class="bar-fill" style="width:71%;background:#f59e0b;"></div></div>
+            <span class="bar-val">5</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">Retro</span>
+            <div class="bar-track"><div class="bar-fill" style="width:86%;background:#ec4899;"></div></div>
+            <span class="bar-val">6</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">Artistic</span>
+            <div class="bar-track"><div class="bar-fill" style="width:86%;background:#10b981;"></div></div>
+            <span class="bar-val">6</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">Elegant</span>
+            <div class="bar-track"><div class="bar-fill" style="width:71%;background:#f97316;"></div></div>
+            <span class="bar-val">5</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">Technical</span>
+            <div class="bar-track"><div class="bar-fill" style="width:86%;background:#06b6d4;"></div></div>
+            <span class="bar-val">6</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">Specialty</span>
+            <div class="bar-track"><div class="bar-fill" style="width:100%;background:#6366f1;"></div></div>
+            <span class="bar-val">8</span>
+          </div>
+          <div class="bar-row" style="margin-bottom:0;">
+            <span class="bar-label">Energy</span>
+            <div class="bar-track"><div class="bar-fill" style="width:57%;background:#e11d48;"></div></div>
+            <span class="bar-val">6</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Donut + legend -->
+      <div class="metric-card" style="display:flex;flex-direction:column;">
+        <div style="font-size:15px;font-weight:600;color:#0f172a;margin-bottom:4px;">Style Tone Split</div>
+        <div style="font-size:12px;color:#64748b;margin-bottom:20px;">By visual personality</div>
+        <div style="display:flex;justify-content:center;margin-bottom:20px;">
+          <div class="donut"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;flex:1;">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div style="display:flex;align-items:center;gap:6px;"><span style="width:10px;height:10px;border-radius:2px;background:#3b82f6;display:inline-block;"></span><span style="font-size:12px;color:#475569;">Dark</span></div>
+            <span style="font-size:12px;font-weight:600;color:#0f172a;">32%</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div style="display:flex;align-items:center;gap:6px;"><span style="width:10px;height:10px;border-radius:2px;background:#8b5cf6;display:inline-block;"></span><span style="font-size:12px;color:#475569;">Bold</span></div>
+            <span style="font-size:12px;font-weight:600;color:#0f172a;">22%</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div style="display:flex;align-items:center;gap:6px;"><span style="width:10px;height:10px;border-radius:2px;background:#22c55e;display:inline-block;"></span><span style="font-size:12px;color:#475569;">Minimal</span></div>
+            <span style="font-size:12px;font-weight:600;color:#0f172a;">18%</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div style="display:flex;align-items:center;gap:6px;"><span style="width:10px;height:10px;border-radius:2px;background:#f59e0b;display:inline-block;"></span><span style="font-size:12px;color:#475569;">Retro</span></div>
+            <span style="font-size:12px;font-weight:600;color:#0f172a;">13%</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div style="display:flex;align-items:center;gap:6px;"><span style="width:10px;height:10px;border-radius:2px;background:#e2e8f0;display:inline-block;"></span><span style="font-size:12px;color:#475569;">Other</span></div>
+            <span style="font-size:12px;font-weight:600;color:#0f172a;">15%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Style directory table -->
+    <div class="metric-card" style="margin-bottom:24px;padding:0;overflow:hidden;">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:18px 20px 14px;border-bottom:1px solid #f1f5f9;">
+        <div>
+          <div style="font-size:15px;font-weight:600;color:#0f172a;">Style Directory</div>
+          <div style="font-size:12px;color:#64748b;margin-top:2px;">All available styles — ready to use</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <div style="display:flex;align-items:center;gap:8px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:7px 12px;">
+            <i class="fa-solid fa-magnifying-glass" style="color:#94a3b8;font-size:12px;"></i>
+            <span style="font-size:13px;color:#94a3b8;">Search styles...</span>
+          </div>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Style Name</th>
+            <th>Category</th>
+            <th>Key Aesthetic</th>
+            <th>Fonts</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span style="font-weight:600;">🍎 Bento</span></td>
+            <td><span class="badge badge-slate">Minimal</span></td>
+            <td style="color:#64748b;font-size:12px;">Apple/macOS grid, clean & minimal</td>
+            <td style="font-family:monospace;font-size:11px;color:#7c3aed;">Plus Jakarta Sans</td>
+            <td><span class="badge badge-green">● Ready</span></td>
+          </tr>
+          <tr>
+            <td><span style="font-weight:600;">🌌 Dark Cosmic</span></td>
+            <td><span class="badge badge-blue">Dark</span></td>
+            <td style="color:#64748b;font-size:12px;">Glowing indigo/cyan, glassmorphism</td>
+            <td style="font-family:monospace;font-size:11px;color:#7c3aed;">System UI</td>
+            <td><span class="badge badge-green">● Ready</span></td>
+          </tr>
+          <tr>
+            <td><span style="font-weight:600;">⚡ Neobrutalist</span></td>
+            <td><span class="badge badge-amber">Brutalist</span></td>
+            <td style="color:#64748b;font-size:12px;">Hard black shadows + vivid neon accents</td>
+            <td style="font-family:monospace;font-size:11px;color:#7c3aed;">Space Grotesk + Mono</td>
+            <td><span class="badge badge-green">● Ready</span></td>
+          </tr>
+          <tr>
+            <td><span style="font-weight:600;">👑 Luxury</span></td>
+            <td><span class="badge badge-purple">Elegant</span></td>
+            <td style="color:#64748b;font-size:12px;">Cream, serif display, gold accents</td>
+            <td style="font-family:monospace;font-size:11px;color:#7c3aed;">Cormorant Garamond</td>
+            <td><span class="badge badge-green">● Ready</span></td>
+          </tr>
+          <tr>
+            <td><span style="font-weight:600;">📺 Retro Terminal</span></td>
+            <td><span class="badge badge-rose">Retro</span></td>
+            <td style="color:#64748b;font-size:12px;">Green-on-black CRT, phosphor glow</td>
+            <td style="font-family:monospace;font-size:11px;color:#7c3aed;">Share Tech Mono</td>
+            <td><span class="badge badge-green">● Ready</span></td>
+          </tr>
+          <tr>
+            <td><span style="font-weight:600;">💎 Glassmorphism</span></td>
+            <td><span class="badge badge-blue">Specialty</span></td>
+            <td style="color:#64748b;font-size:12px;">Frosted glass, gradient mesh, soft blur</td>
+            <td style="font-family:monospace;font-size:11px;color:#7c3aed;">Outfit / DM Sans</td>
+            <td><span class="badge badge-green">● Ready</span></td>
+          </tr>
+          <tr>
+            <td><span style="font-weight:600;">🌸 Aurora</span></td>
+            <td><span class="badge badge-purple">Specialty</span></td>
+            <td style="color:#64748b;font-size:12px;">Flowing multi-color gradient, silk light</td>
+            <td style="font-family:monospace;font-size:11px;color:#7c3aed;">Manrope</td>
+            <td><span class="badge badge-green">● Ready</span></td>
+          </tr>
+          <tr>
+            <td><span style="font-weight:600;">🤖 Sci-Fi HUD</span></td>
+            <td><span class="badge badge-slate">Technical</span></td>
+            <td style="color:#64748b;font-size:12px;">Corner brackets, data readouts, radar UI</td>
+            <td style="font-family:monospace;font-size:11px;color:#7c3aed;">Orbitron + Share Tech</td>
+            <td><span class="badge badge-green">● Ready</span></td>
+          </tr>
+          <tr>
+            <td><span style="font-weight:600;color:#64748b;">+ 46 more styles</span></td>
+            <td></td>
+            <td style="color:#94a3b8;font-size:12px;">All categories covered</td>
+            <td></td>
+            <td><span class="badge badge-green">● All Ready</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Spec layers + workflow cards -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px;">
+
+      <!-- What each spec includes -->
+      <div class="metric-card">
+        <div style="font-size:15px;font-weight:600;color:#0f172a;margin-bottom:4px;">Per-Style Spec Layers</div>
+        <div style="font-size:12px;color:#64748b;margin-bottom:16px;">Everything Claude needs to produce production-ready HTML</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;align-items:center;gap-10px;gap:10px;">
+            <div style="width:32px;height:32px;border-radius:8px;background:#eff6ff;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <i class="fa-solid fa-font" style="color:#3b82f6;font-size:13px;"></i>
+            </div>
+            <div><div style="font-size:13px;font-weight:600;color:#1e293b;">Typography</div><div style="font-size:11px;color:#94a3b8;">Fonts, weights, sizes, letter-spacing</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:32px;height:32px;border-radius:8px;background:#faf5ff;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <i class="fa-solid fa-droplet" style="color:#8b5cf6;font-size:13px;"></i>
+            </div>
+            <div><div style="font-size:13px;font-weight:600;color:#1e293b;">Color Palette</div><div style="font-size:11px;color:#94a3b8;">All CSS custom properties with exact values</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:32px;height:32px;border-radius:8px;background:#f0fdf4;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <i class="fa-solid fa-clone" style="color:#16a34a;font-size:13px;"></i>
+            </div>
+            <div><div style="font-size:13px;font-weight:600;color:#1e293b;">Card & Button Variants</div><div style="font-size:11px;color:#94a3b8;">All states: default, hover, active, pressed</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:32px;height:32px;border-radius:8px;background:#fffbeb;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <i class="fa-solid fa-table-columns" style="color:#d97706;font-size:13px;"></i>
+            </div>
+            <div><div style="font-size:13px;font-weight:600;color:#1e293b;">Layout Patterns</div><div style="font-size:11px;color:#94a3b8;">Grid structures, hero layouts, section flows</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:32px;height:32px;border-radius:8px;background:#fff1f2;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <i class="fa-solid fa-wand-sparkles" style="color:#e11d48;font-size:13px;"></i>
+            </div>
+            <div><div style="font-size:13px;font-weight:600;color:#1e293b;">Animations & Effects</div><div style="font-size:11px;color:#94a3b8;">Keyframes, transitions, scroll effects</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- How to use -->
+      <div class="metric-card">
+        <div style="font-size:15px;font-weight:600;color:#0f172a;margin-bottom:4px;">How to Use</div>
+        <div style="font-size:12px;color:#64748b;margin-bottom:16px;">Three workflows — pick what fits your project</div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div style="border:1px solid #e2e8f0;border-left:3px solid #3b82f6;border-radius:6px;padding:12px 14px;">
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
+              <span style="background:#3b82f6;color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;">01</span>
+              <span style="font-size:13px;font-weight:600;color:#1e293b;">Style from scratch</span>
+            </div>
+            <p style="font-size:12px;color:#64748b;margin:0;line-height:1.5;">Describe product + features inline. Claude builds the full page.</p>
+          </div>
+          <div style="border:1px solid #e2e8f0;border-left:3px solid #8b5cf6;border-radius:6px;padding:12px 14px;">
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
+              <span style="background:#8b5cf6;color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;">02</span>
+              <span style="font-size:13px;font-weight:600;color:#1e293b;">From README.md</span>
+            </div>
+            <p style="font-size:12px;color:#64748b;margin:0;line-height:1.5;">Point at your existing README — Claude extracts copy automatically.</p>
+          </div>
+          <div style="border:1px solid #e2e8f0;border-left:3px solid #22c55e;border-radius:6px;padding:12px 14px;">
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
+              <span style="background:#22c55e;color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;">03</span>
+              <span style="font-size:13px;font-weight:600;color:#1e293b;">Restyle existing page</span>
+            </div>
+            <p style="font-size:12px;color:#64748b;margin:0;line-height:1.5;">Pass an HTML file — Claude rebuilds in a new style, preserving all content.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Banner -->
+    <div style="background:linear-gradient(135deg,#1e3a5f 0%,#1d4ed8 100%);border-radius:14px;padding:28px 32px;display:flex;align-items:center;justify-content:space-between;">
+      <div>
+        <div style="font-size:18px;font-weight:700;color:#fff;margin-bottom:6px;">Ready to ship stunning UIs instantly?</div>
+        <div style="font-size:14px;color:#93c5fd;max-width:480px;">Copy <code style="background:rgba(255,255,255,0.15);padding:2px 8px;border-radius:4px;font-family:monospace;">CLAUDE.md</code> into your project root and ask Claude to build with any of the 54 styles — production HTML in a single output.</div>
+      </div>
+      <div style="display:flex;gap:10px;flex-shrink:0;margin-left:24px;">
+        <button style="background:#fff;color:#1e3a5f;border:none;border-radius:8px;padding:12px 22px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,0.2);">
+          <i class="fa-solid fa-download" style="margin-right:6px;"></i>Get CLAUDE.md
+        </button>
+        <button style="background:rgba(255,255,255,0.12);color:#fff;border:1px solid rgba(255,255,255,0.25);border-radius:8px;padding:12px 22px;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap;">
+          <i class="fa-brands fa-github" style="margin-right:6px;"></i>View on GitHub
+        </button>
+      </div>
+    </div>
+
+    <div style="margin-top:20px;padding-top:20px;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;">
+      <span style="font-size:12px;color:#94a3b8;">Claude Design Styles · CLAUDE.md Library · 54 styles · Single HTML output · No build step</span>
+      <span style="font-size:12px;color:#94a3b8;">Powered by Claude Sonnet</span>
+    </div>
+
+  </main>
+</div>
+</body>
+</html>

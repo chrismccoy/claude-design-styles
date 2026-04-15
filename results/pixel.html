@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLAUDE.md — Design Style Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; image-rendering: pixelated; }
+
+  :root {
+    --bg:      #1a1c2c;
+    --bg2:     #16213e;
+    --panel:   #0f3460;
+    --white:   #fcfcfc;
+    --red:     #f83800;
+    --yellow:  #fbbc00;
+    --green:   #38b764;
+    --blue:    #0070ec;
+    --cyan:    #41ffe0;
+    --pink:    #ff77a8;
+    --black:   #0f0f0f;
+    --gray:    #566c86;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    line-height: 2;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* Pixel grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 8px 8px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Scanline overlay */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(0,0,0,0.15) 3px,
+      rgba(0,0,0,0.15) 4px
+    );
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  * { position: relative; z-index: 1; }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ─── PIXEL BORDER ─── */
+  .pixel-panel {
+    border: 4px solid var(--white);
+    outline: 4px solid var(--black);
+    outline-offset: -8px;
+    background: var(--bg2);
+  }
+
+  .pixel-border {
+    border: 4px solid var(--white);
+    box-shadow: 4px 4px 0 var(--black);
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    border-bottom: 4px solid var(--white);
+    background: var(--bg);
+    padding: 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  nav .inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .nav-logo .logo-box {
+    background: var(--yellow);
+    color: var(--black);
+    border: 3px solid var(--black);
+    box-shadow: 3px 3px 0 var(--black);
+    padding: 6px 10px;
+    font-size: 9px;
+    letter-spacing: 0;
+  }
+
+  .nav-logo span {
+    font-size: 8px;
+    color: var(--white);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--gray);
+    text-decoration: none;
+    font-size: 8px;
+    transition: color 0.1s;
+  }
+
+  .nav-links a:hover { color: var(--cyan); }
+
+  .nav-cta {
+    background: var(--green);
+    color: var(--black);
+    border: 3px solid var(--black);
+    box-shadow: 3px 3px 0 var(--black);
+    padding: 8px 14px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.1s, box-shadow 0.1s;
+  }
+
+  .nav-cta:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--black);
+  }
+
+  .nav-cta:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--black);
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    padding: 64px 0 48px;
+    text-align: center;
+    border-bottom: 4px solid var(--white);
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--red);
+    color: var(--white);
+    border: 3px solid var(--black);
+    box-shadow: 3px 3px 0 var(--black);
+    padding: 6px 14px;
+    font-size: 8px;
+    margin-bottom: 32px;
+    animation: blink-badge 2s step-end infinite;
+  }
+
+  @keyframes blink-badge {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+
+  .hero h1 {
+    font-size: clamp(18px, 4vw, 32px);
+    line-height: 1.5;
+    color: var(--yellow);
+    text-shadow: 4px 4px 0 var(--black);
+    margin-bottom: 24px;
+    letter-spacing: 0.02em;
+  }
+
+  .hero h1 span {
+    color: var(--cyan);
+    display: block;
+  }
+
+  .hero-sub {
+    font-size: 9px;
+    color: var(--gray);
+    max-width: 560px;
+    margin: 0 auto 40px;
+    line-height: 2.2;
+  }
+
+  .hero-sub em {
+    color: var(--white);
+    font-style: normal;
+  }
+
+  /* stat chips */
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .stat-chip {
+    background: var(--bg2);
+    border: 3px solid var(--white);
+    box-shadow: 3px 3px 0 var(--black);
+    padding: 10px 16px;
+    text-align: center;
+  }
+
+  .stat-chip .num {
+    font-size: 18px;
+    color: var(--yellow);
+    display: block;
+    text-shadow: 2px 2px 0 var(--black);
+  }
+
+  .stat-chip .lbl {
+    font-size: 7px;
+    color: var(--gray);
+    margin-top: 4px;
+    display: block;
+  }
+
+  /* ─── TICKER / MARQUEE ─── */
+  .ticker {
+    background: var(--yellow);
+    color: var(--black);
+    border-top: 4px solid var(--black);
+    border-bottom: 4px solid var(--black);
+    padding: 10px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ticker-track {
+    display: inline-block;
+    animation: marquee 28s linear infinite;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+  }
+
+  .ticker-track span { margin-right: 40px; }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ─── SECTION COMMON ─── */
+  section {
+    padding: 56px 0;
+    border-bottom: 4px solid var(--white);
+  }
+
+  .section-label {
+    display: inline-block;
+    background: var(--black);
+    color: var(--cyan);
+    border: 2px solid var(--cyan);
+    padding: 4px 10px;
+    font-size: 7px;
+    letter-spacing: 0.2em;
+    margin-bottom: 24px;
+  }
+
+  .section-title {
+    font-size: clamp(14px, 2.5vw, 22px);
+    color: var(--white);
+    text-shadow: 3px 3px 0 var(--black);
+    margin-bottom: 8px;
+    line-height: 1.6;
+  }
+
+  .section-sub {
+    font-size: 8px;
+    color: var(--gray);
+    margin-bottom: 40px;
+    line-height: 2;
+  }
+
+  /* ─── FEATURE GRID ─── */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 4px;
+    background: var(--black);
+    border: 4px solid var(--black);
+  }
+
+  .feat-card {
+    background: var(--bg2);
+    border: none;
+    padding: 24px 20px;
+    transition: transform 0.1s, background 0.1s;
+    cursor: default;
+  }
+
+  .feat-card:hover {
+    background: var(--panel);
+    transform: translate(-2px, -2px);
+  }
+
+  .feat-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--bg);
+    border: 3px solid var(--white);
+    box-shadow: 2px 2px 0 var(--black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    margin-bottom: 14px;
+    flex-shrink: 0;
+  }
+
+  .feat-card h3 {
+    font-size: 9px;
+    color: var(--yellow);
+    margin-bottom: 8px;
+    line-height: 1.6;
+    text-shadow: 1px 1px 0 var(--black);
+  }
+
+  .feat-card p {
+    font-size: 7px;
+    color: var(--gray);
+    line-height: 2;
+  }
+
+  /* ─── STYLES SHOWCASE ─── */
+  .styles-section { padding: 56px 0; border-bottom: 4px solid var(--white); }
+
+  .style-categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 4px;
+    background: var(--black);
+    border: 4px solid var(--black);
+  }
+
+  .style-cat {
+    background: var(--bg2);
+    padding: 20px 18px;
+    transition: background 0.1s;
+  }
+
+  .style-cat:hover { background: var(--panel); }
+
+  .cat-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--white);
+  }
+
+  .cat-header .cat-icon {
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .cat-header h3 {
+    font-size: 8px;
+    color: var(--cyan);
+    line-height: 1.4;
+  }
+
+  .cat-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .cat-list li {
+    font-size: 7px;
+    color: var(--gray);
+    line-height: 1.6;
+    padding-left: 10px;
+    position: relative;
+  }
+
+  .cat-list li::before {
+    content: '>';
+    position: absolute;
+    left: 0;
+    color: var(--yellow);
+  }
+
+  /* ─── HOW IT WORKS ─── */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 4px;
+    background: var(--black);
+    border: 4px solid var(--black);
+  }
+
+  .step-card {
+    background: var(--bg2);
+    padding: 28px 22px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .step-num {
+    font-size: 48px;
+    color: var(--yellow);
+    opacity: 0.12;
+    position: absolute;
+    top: -8px;
+    right: 12px;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+    text-shadow: 3px 3px 0 var(--black);
+  }
+
+  .step-badge {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--black);
+    border: 2px solid var(--black);
+    box-shadow: 2px 2px 0 var(--black);
+    width: 28px;
+    height: 28px;
+    text-align: center;
+    line-height: 24px;
+    font-size: 10px;
+    margin-bottom: 14px;
+  }
+
+  .step-card h3 {
+    font-size: 9px;
+    color: var(--white);
+    margin-bottom: 10px;
+    line-height: 1.6;
+  }
+
+  .step-card p {
+    font-size: 7px;
+    color: var(--gray);
+    line-height: 2;
+  }
+
+  .step-card code {
+    background: var(--black);
+    color: var(--green);
+    border: 1px solid var(--green);
+    padding: 2px 6px;
+    font-size: 7px;
+    font-family: 'Press Start 2P', monospace;
+  }
+
+  /* ─── CTA ─── */
+  .cta-section {
+    padding: 64px 0;
+    text-align: center;
+    background: var(--bg2);
+    border-bottom: 4px solid var(--white);
+  }
+
+  .cta-section h2 {
+    font-size: clamp(14px, 3vw, 24px);
+    color: var(--yellow);
+    text-shadow: 4px 4px 0 var(--black);
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+
+  .cta-section p {
+    font-size: 8px;
+    color: var(--gray);
+    margin-bottom: 36px;
+    line-height: 2.2;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .cta-btns {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .btn-primary {
+    background: var(--green);
+    color: var(--black);
+    border: 4px solid var(--black);
+    box-shadow: 6px 6px 0 var(--black);
+    padding: 16px 28px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.1s, box-shadow 0.1s;
+  }
+
+  .btn-primary:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 9px 9px 0 var(--black);
+  }
+
+  .btn-primary:active {
+    transform: translate(3px, 3px);
+    box-shadow: 3px 3px 0 var(--black);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    border: 4px solid var(--white);
+    box-shadow: 6px 6px 0 var(--black);
+    padding: 16px 28px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.1s, box-shadow 0.1s;
+  }
+
+  .btn-secondary:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 9px 9px 0 var(--black);
+    background: var(--white);
+    color: var(--black);
+  }
+
+  /* ─── HEALTH BAR ─── */
+  .health-bar-wrap {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 32px;
+  }
+
+  .health-label {
+    font-size: 7px;
+    color: var(--cyan);
+    letter-spacing: 0.1em;
+  }
+
+  .health-track {
+    width: 220px;
+    height: 18px;
+    background: var(--bg);
+    border: 3px solid var(--white);
+    box-shadow: 2px 2px 0 var(--black);
+    padding: 2px;
+  }
+
+  .health-fill {
+    height: 100%;
+    background: var(--green);
+    width: 0;
+    transition: width 1.5s ease-out;
+  }
+
+  /* ─── DIALOG BOX ─── */
+  .dialog-box {
+    background: var(--bg2);
+    border: 4px solid var(--white);
+    outline: 4px solid var(--black);
+    outline-offset: -8px;
+    padding: 20px 24px 24px;
+    max-width: 520px;
+    margin: 0 auto 40px;
+    text-align: left;
+  }
+
+  .dialog-box p {
+    font-size: 8px;
+    color: var(--white);
+    line-height: 2.2;
+  }
+
+  .dialog-box .cursor {
+    display: inline-block;
+    width: 8px;
+    height: 14px;
+    background: var(--white);
+    vertical-align: middle;
+    margin-left: 4px;
+    animation: blink 1s step-end infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0; }
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--black);
+    border-top: 4px solid var(--white);
+    padding: 32px 0;
+  }
+
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .footer-logo {
+    font-size: 8px;
+    color: var(--yellow);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+  }
+
+  .footer-links a {
+    color: var(--gray);
+    text-decoration: none;
+    font-size: 7px;
+    transition: color 0.1s;
+  }
+
+  .footer-links a:hover { color: var(--white); }
+
+  .footer-copy {
+    font-size: 7px;
+    color: var(--gray);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .hero h1 { font-size: 16px; }
+    .health-track { width: 160px; }
+  }
+
+  ::selection { background: var(--yellow); color: var(--black); }
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <div class="container inner">
+    <div class="nav-logo">
+      <div class="logo-box">MD</div>
+      <span>CLAUDE.md</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#features">FEATURES</a></li>
+      <li><a href="#styles">STYLES</a></li>
+      <li><a href="#howto">HOW-TO</a></li>
+    </ul>
+    <a href="https://github.com" class="nav-cta">GET IT FREE</a>
+  </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">★ NEW RELEASE v1.0 ★</div>
+
+    <h1>
+      DROP ONE FILE.
+      <span>UNLOCK 50+ STYLES.</span>
+    </h1>
+
+    <p class="hero-sub">
+      A single <em>CLAUDE.md</em> gives Claude a complete visual language
+      for building landing pages, UIs &amp; frontends —
+      <em>production-ready HTML in one shot.</em>
+    </p>
+
+    <div class="health-bar-wrap" id="hbar">
+      <span class="health-label">STYLE POWER</span>
+      <div class="health-track">
+        <div class="health-fill" id="hfill"></div>
+      </div>
+    </div>
+
+    <div class="dialog-box">
+      <p>
+        &gt; READ CLAUDE.md<br>
+        &gt; BUILD landing page using <em style="color:var(--cyan)">pixel style</em><br>
+        &gt; SPECIFY product + features + CTA<br>
+        &gt; RECEIVE single self-contained HTML_<span class="cursor"></span>
+      </p>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-chip">
+        <span class="num">50+</span>
+        <span class="lbl">NAMED STYLES</span>
+      </div>
+      <div class="stat-chip">
+        <span class="num">1</span>
+        <span class="lbl">FILE TO ADD</span>
+      </div>
+      <div class="stat-chip">
+        <span class="num">0</span>
+        <span class="lbl">BUILD STEPS</span>
+      </div>
+      <div class="stat-chip">
+        <span class="num">∞</span>
+        <span class="lbl">COMBOS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TICKER ─── -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>BENTO</span><span>NEOBRUTALIST</span><span>DARK COSMIC</span>
+    <span>VAPORWAVE</span><span>GLASSMORPHISM</span><span>PIXEL</span>
+    <span>LUXURY</span><span>MANGA</span><span>SWISS</span>
+    <span>CYBERPUNK</span><span>COTTAGECORE</span><span>SCI-FI HUD</span>
+    <span>RETRO TERMINAL</span><span>AURORA</span><span>MEMPHIS</span>
+    <!-- duplicate for seamless loop -->
+    <span>BENTO</span><span>NEOBRUTALIST</span><span>DARK COSMIC</span>
+    <span>VAPORWAVE</span><span>GLASSMORPHISM</span><span>PIXEL</span>
+    <span>LUXURY</span><span>MANGA</span><span>SWISS</span>
+    <span>CYBERPUNK</span><span>COTTAGECORE</span><span>SCI-FI HUD</span>
+    <span>RETRO TERMINAL</span><span>AURORA</span><span>MEMPHIS</span>
+  </div>
+</div>
+
+<!-- ─── FEATURES ─── -->
+<section id="features">
+  <div class="container">
+    <div class="section-label">// POWER-UPS</div>
+    <h2 class="section-title">WHAT YOU GET</h2>
+    <p class="section-sub">Every style spec ships with everything Claude needs to build it right.</p>
+
+    <div class="features-grid">
+      <div class="feat-card">
+        <div class="feat-icon">🔤</div>
+        <h3>TYPOGRAPHY SYSTEM</h3>
+        <p>Font families, weights, sizes, letter-spacing — all pre-specified per style.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🎨</div>
+        <h3>COLOR PALETTES</h3>
+        <p>CSS custom properties with exact values. No guessing, no inconsistency.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🪞</div>
+        <h3>SHADOW SYSTEM</h3>
+        <p>Named shadow levels used consistently across every component and card.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🃏</div>
+        <h3>CARD VARIANTS</h3>
+        <p>Background, border, and hover states — ready to use, no decisions needed.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🔘</div>
+        <h3>BUTTON STATES</h3>
+        <p>Primary, secondary, ghost, active, and pressed states fully defined.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">📐</div>
+        <h3>LAYOUT PATTERNS</h3>
+        <p>Grid structures, hero layouts, and section flows for every style.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">✨</div>
+        <h3>ANIMATIONS</h3>
+        <p>Transitions, keyframes, and scroll effects — style-matched and ready.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">⚙️</div>
+        <h3>IMPL. NOTES</h3>
+        <p>CDN links, font imports, and special CSS tricks — no research needed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── STYLES SHOWCASE ─── -->
+<section class="styles-section" id="styles">
+  <div class="container">
+    <div class="section-label">// STYLE SELECT</div>
+    <h2 class="section-title">PICK YOUR WORLD</h2>
+    <p class="section-sub">50+ distinct styles across 8 categories. Name it and Claude builds it.</p>
+
+    <div class="style-categories">
+      <div class="style-cat">
+        <div class="cat-header">
+          <span class="cat-icon">🌿</span>
+          <h3>MINIMAL<br>&amp; CLEAN</h3>
+        </div>
+        <ul class="cat-list">
+          <li>Bento</li>
+          <li>Soft Modern</li>
+          <li>Scandinavian</li>
+          <li>Corporate</li>
+          <li>Swiss</li>
+        </ul>
+      </div>
+
+      <div class="style-cat">
+        <div class="cat-header">
+          <span class="cat-icon">🌌</span>
+          <h3>DARK &amp;<br>ATMOSPHERIC</h3>
+        </div>
+        <ul class="cat-list">
+          <li>Dark Cosmic</li>
+          <li>Dark SaaS</li>
+          <li>Dark Cinema</li>
+          <li>Dark Mono</li>
+          <li>Vaporwave</li>
+        </ul>
+      </div>
+
+      <div class="style-cat">
+        <div class="cat-header">
+          <span class="cat-icon">⬛</span>
+          <h3>BRUTALIST<br>&amp; BOLD</h3>
+        </div>
+        <ul class="cat-list">
+          <li>Pure Brutalist</li>
+          <li>Neobrutalist</li>
+          <li>Acid Brutalist</li>
+          <li>Utility Terminal</li>
+          <li>Monolith</li>
+        </ul>
+      </div>
+
+      <div class="style-cat">
+        <div class="cat-header">
+          <span class="cat-icon">📺</span>
+          <h3>RETRO &amp;<br>NOSTALGIC</h3>
+        </div>
+        <ul class="cat-list">
+          <li>Retro Terminal</li>
+          <li>Pixel</li>
+          <li>Y2K</li>
+          <li>Groovy</li>
+          <li>Memphis</li>
+        </ul>
+      </div>
+
+      <div class="style-cat">
+        <div class="cat-header">
+          <span class="cat-icon">🎨</span>
+          <h3>ARTISTIC &amp;<br>EXPRESSIVE</h3>
+        </div>
+        <ul class="cat-list">
+          <li>Pop Art</li>
+          <li>Kawaii</li>
+          <li>Manga</li>
+          <li>Psychedelic</li>
+          <li>Zine + Aurora</li>
+        </ul>
+      </div>
+
+      <div class="style-cat">
+        <div class="cat-header">
+          <span class="cat-icon">👑</span>
+          <h3>ELEGANT<br>&amp; LUXURY</h3>
+        </div>
+        <ul class="cat-list">
+          <li>Luxury</li>
+          <li>Art Deco</li>
+          <li>Cottagecore</li>
+          <li>Gothic</li>
+          <li>Japanese</li>
+        </ul>
+      </div>
+
+      <div class="style-cat">
+        <div class="cat-header">
+          <span class="cat-icon">🔷</span>
+          <h3>TECHNICAL<br>&amp; STRUCTURED</h3>
+        </div>
+        <ul class="cat-list">
+          <li>Blueprint</li>
+          <li>Dashboard</li>
+          <li>Sci-Fi HUD</li>
+          <li>Cyberpunk</li>
+          <li>Dot Grid</li>
+        </ul>
+      </div>
+
+      <div class="style-cat">
+        <div class="cat-header">
+          <span class="cat-icon">🏆</span>
+          <h3>ENERGY<br>&amp; MOTION</h3>
+        </div>
+        <ul class="cat-list">
+          <li>Athletic</li>
+          <li>Grunge</li>
+          <li>Isometric</li>
+          <li>Maximalist</li>
+          <li>Glassmorphism</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── HOW TO USE ─── -->
+<section id="howto">
+  <div class="container">
+    <div class="section-label">// TUTORIAL</div>
+    <h2 class="section-title">HOW TO PLAY</h2>
+    <p class="section-sub">3 steps. No config. No build tools. Just drop and prompt.</p>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-badge">1</div>
+        <h3>DROP THE FILE</h3>
+        <p>
+          Copy <code>CLAUDE.md</code> into your project root or add it to a Claude Project. One file. Done.
+        </p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-badge">2</div>
+        <h3>WRITE YOUR PROMPT</h3>
+        <p>
+          Tell Claude to read <code>CLAUDE.md</code>, pick a style by name, and describe your product.
+        </p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-badge">3</div>
+        <h3>OPEN IN BROWSER</h3>
+        <p>
+          Claude outputs a single self-contained HTML file. Inline CSS, CDN Tailwind, Google Fonts. Zero build step.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA ─── -->
+<section class="cta-section">
+  <div class="container">
+    <div class="section-label" style="margin-bottom:24px;">// FINAL BOSS</div>
+    <h2>READY TO BUILD?</h2>
+    <p>
+      Copy CLAUDE.md. Pick a style.<br>
+      Watch Claude ship production-ready HTML<br>
+      in a single output.
+    </p>
+    <div class="cta-btns">
+      <a href="https://github.com" class="btn-primary">
+        ★ GET CLAUDE.md FREE
+      </a>
+      <a href="#styles" class="btn-secondary">
+        VIEW ALL STYLES
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-logo">CLAUDE.md © 2026</div>
+    <ul class="footer-links">
+      <li><a href="#">GITHUB</a></li>
+      <li><a href="#">DOCS</a></li>
+      <li><a href="#">STYLES</a></li>
+    </ul>
+    <div class="footer-copy">PRESS START TO BUILD</div>
+  </div>
+</footer>
+
+<script>
+  // Animate health bar on load
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('hfill').style.width = '92%';
+    }, 400);
+  });
+
+  // Reveal-on-scroll for cards
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.feat-card, .style-cat, .step-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(12px)';
+    el.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>

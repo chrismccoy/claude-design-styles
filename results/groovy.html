@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Design Styles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Righteous&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --orange: #e8621a;
+    --mustard: #d4a017;
+    --avocado: #6b7c35;
+    --brown: #8b4513;
+    --rust: #b7410e;
+    --cream: #fdf6e3;
+    --dark: #2d1b00;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Righteous', sans-serif;
+  }
+
+  /* ── Nav ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--cream);
+    border-bottom: 3px solid var(--dark);
+    padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+
+  .nav-logo {
+    font-family: 'Righteous', sans-serif;
+    font-size: 1.4rem;
+    color: var(--dark);
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .nav-logo span {
+    display: inline-block;
+    background: var(--orange);
+    color: white;
+    border: 2px solid var(--dark);
+    border-radius: 10px;
+    padding: 2px 10px;
+    font-size: 0.85rem;
+    box-shadow: 3px 3px 0 var(--dark);
+  }
+
+  nav a {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--dark);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  nav a:hover { color: var(--orange); }
+
+  .nav-links { display: flex; gap: 28px; align-items: center; }
+
+  .nav-cta {
+    font-family: 'Righteous', sans-serif;
+    background: var(--orange);
+    color: white !important;
+    border: 2px solid var(--dark);
+    border-radius: 100px;
+    padding: 8px 22px;
+    box-shadow: 4px 4px 0 var(--dark);
+    transition: transform 0.15s, box-shadow 0.15s !important;
+  }
+
+  .nav-cta:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--dark) !important;
+    color: white !important;
+  }
+
+  /* ── Groovy Button ── */
+  .groovy-btn {
+    display: inline-block;
+    font-family: 'Righteous', sans-serif;
+    font-size: 1.1rem;
+    padding: 16px 40px;
+    border: 3px solid var(--dark);
+    border-radius: 100px;
+    box-shadow: 5px 5px 0 var(--dark);
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  .groovy-btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 var(--dark);
+  }
+
+  .groovy-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 3px 3px 0 var(--dark);
+  }
+
+  .groovy-btn-orange { background: var(--orange); color: white; }
+  .groovy-btn-mustard { background: var(--mustard); color: var(--dark); }
+
+  /* ── Groovy Card ── */
+  .groovy-card {
+    background: white;
+    border: 3px solid var(--dark);
+    border-radius: 40px 20px 40px 20px;
+    box-shadow: 6px 6px 0 var(--dark);
+    padding: 32px 28px;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  .groovy-card:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 9px 9px 0 var(--dark);
+  }
+
+  /* ── Retro Badge / Sticker ── */
+  .sticker {
+    display: inline-block;
+    font-family: 'Righteous', sans-serif;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border: 3px solid var(--dark);
+    border-radius: 50%;
+    width: 80px; height: 80px;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    line-height: 1.2;
+    transform: rotate(-8deg);
+    box-shadow: 3px 3px 0 var(--dark);
+  }
+
+  /* ── Pill Tags ── */
+  .groovy-pill {
+    display: inline-block;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.78rem;
+    padding: 5px 14px;
+    border: 2px solid var(--dark);
+    border-radius: 100px;
+    box-shadow: 2px 2px 0 var(--dark);
+  }
+
+  /* ── Icon Box ── */
+  .icon-box {
+    width: 52px; height: 52px;
+    border-radius: 16px;
+    border: 2px solid var(--dark);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    box-shadow: 3px 3px 0 var(--dark);
+    flex-shrink: 0;
+  }
+
+  /* ── Marquee ── */
+  .marquee-track {
+    display: flex;
+    gap: 48px;
+    animation: marquee 28s linear infinite;
+    white-space: nowrap;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ── Wavy divider ── */
+  .wavy-divider svg { display: block; }
+
+  /* ── Decorative circles ── */
+  .deco-circle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0.18;
+  }
+
+  /* ── Section backgrounds ── */
+  .bg-peach   { background: #fff3e0; }
+  .bg-yellow  { background: #fffde7; }
+  .bg-green   { background: #f1f8e9; }
+  .bg-mushroom{ background: #fdf6e3; }
+
+  /* ── Style grid pills ── */
+  .style-chip {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 6px 14px;
+    border: 2px solid var(--dark);
+    border-radius: 100px;
+    cursor: default;
+    transition: transform 0.12s, box-shadow 0.12s;
+  }
+
+  .style-chip:hover {
+    transform: translate(-1px, -2px);
+    box-shadow: 3px 3px 0 var(--dark);
+  }
+
+  /* ── Scroll reveal ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── CTA section ── */
+  .cta-section {
+    background: var(--dark);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section .deco-circle { opacity: 0.08; background: var(--mustard); }
+
+  /* ── Footer ── */
+  footer {
+    background: var(--dark);
+    color: var(--cream);
+    border-top: 3px solid var(--rust);
+  }
+
+  footer a { color: #d4a07a; text-decoration: none; }
+  footer a:hover { color: var(--mustard); }
+
+  /* responsive */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ░░░ NAV ░░░ -->
+<nav>
+  <div class="nav-logo">
+    <i class="fa-solid fa-palette" style="color:var(--orange)"></i>
+    Claude Design Styles
+    <span>CLAUDE.md</span>
+  </div>
+  <div class="nav-links">
+    <a href="#styles">Styles</a>
+    <a href="#features">Features</a>
+    <a href="#how">How It Works</a>
+    <a href="#cta" class="nav-cta">Get Started</a>
+  </div>
+</nav>
+
+
+<!-- ░░░ HERO ░░░ -->
+<section style="background:var(--cream); padding: 88px 24px 0; position:relative; overflow:hidden;">
+
+  <!-- Decorative circles -->
+  <div class="deco-circle" style="width:380px;height:380px;background:var(--orange);top:-120px;right:-80px;"></div>
+  <div class="deco-circle" style="width:260px;height:260px;background:var(--mustard);bottom:40px;left:-60px;"></div>
+  <div class="deco-circle" style="width:120px;height:120px;background:var(--avocado);top:60px;left:30%;"></div>
+
+  <div style="max-width:1100px;margin:0 auto;position:relative;z-index:1;">
+
+    <!-- eyebrow -->
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:28px;" class="reveal">
+      <div class="groovy-pill" style="background:var(--mustard);">✦ Drop-in Design System</div>
+      <div class="groovy-pill" style="background:#e8f5e9;">50+ Styles</div>
+    </div>
+
+    <!-- headline -->
+    <h1 class="reveal" style="font-size:clamp(48px,8vw,96px);line-height:1.0;margin-bottom:24px;max-width:820px;position:relative;">
+      One file.<br>
+      <span style="color:var(--orange);">Fifty vibes.</span><br>
+      Zero fuss.
+      <!-- sticker -->
+      <div class="sticker" style="background:var(--mustard);position:absolute;top:8px;right:0;display:flex;">
+        <span>For<br>Claude!</span>
+      </div>
+    </h1>
+
+    <!-- sub -->
+    <p class="reveal" style="font-size:1.2rem;line-height:1.7;max-width:580px;margin-bottom:40px;color:#5a3e1b;font-weight:400;">
+      Drop <code style="background:rgba(232,98,26,0.12);border:1px solid rgba(232,98,26,0.3);border-radius:6px;padding:2px 8px;font-size:0.95em;">CLAUDE.md</code> into any project and
+      Claude instantly knows how to build beautiful, production-ready UIs
+      in any style you name.
+    </p>
+
+    <!-- CTAs -->
+    <div class="reveal" style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:64px;align-items:center;">
+      <a href="#cta" class="groovy-btn groovy-btn-orange">
+        <i class="fa-solid fa-wand-magic-sparkles" style="margin-right:8px;"></i>
+        Copy CLAUDE.md
+      </a>
+      <a href="#styles" class="groovy-btn groovy-btn-mustard">
+        Browse Styles ↓
+      </a>
+    </div>
+
+    <!-- stat row -->
+    <div class="reveal" style="display:flex;flex-wrap:wrap;gap:20px;padding-bottom:72px;">
+      <div class="groovy-card" style="padding:20px 28px;border-radius:24px;display:flex;flex-direction:column;gap:4px;min-width:130px;">
+        <span style="font-family:'Righteous';font-size:2.2rem;color:var(--orange);">50+</span>
+        <span style="font-size:0.82rem;font-weight:500;color:#7a5c35;">Named Styles</span>
+      </div>
+      <div class="groovy-card" style="padding:20px 28px;border-radius:24px;display:flex;flex-direction:column;gap:4px;min-width:130px;">
+        <span style="font-family:'Righteous';font-size:2.2rem;color:var(--avocado);">1</span>
+        <span style="font-size:0.82rem;font-weight:500;color:#7a5c35;">File to Drop In</span>
+      </div>
+      <div class="groovy-card" style="padding:20px 28px;border-radius:24px;display:flex;flex-direction:column;gap:4px;min-width:130px;">
+        <span style="font-family:'Righteous';font-size:2.2rem;color:var(--mustard);">0</span>
+        <span style="font-size:0.82rem;font-weight:500;color:#7a5c35;">Build Steps</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ░░░ MARQUEE ░░░ -->
+<div style="background:var(--orange);border-top:3px solid var(--dark);border-bottom:3px solid var(--dark);padding:14px 0;overflow:hidden;">
+  <div class="marquee-track">
+    <!-- duplicated for seamless loop -->
+    <template id="marquee-items">
+      <span style="font-family:'Righteous';font-size:1rem;color:white;letter-spacing:0.05em;">🍎 Bento</span>
+      <span style="color:rgba(255,255,255,0.5);">•</span>
+      <span style="font-family:'Righteous';font-size:1rem;color:white;">🌌 Dark Cosmic</span>
+      <span style="color:rgba(255,255,255,0.5);">•</span>
+      <span style="font-family:'Righteous';font-size:1rem;color:white;">⚡ Neobrutalist</span>
+      <span style="color:rgba(255,255,255,0.5);">•</span>
+      <span style="font-family:'Righteous';font-size:1rem;color:white;">💾 Dark Mono</span>
+      <span style="color:rgba(255,255,255,0.5);">•</span>
+      <span style="font-family:'Righteous';font-size:1rem;color:white;">🎪 Pop Art</span>
+      <span style="color:rgba(255,255,255,0.5);">•</span>
+      <span style="font-family:'Righteous';font-size:1rem;color:white;">🌊 Groovy</span>
+      <span style="color:rgba(255,255,255,0.5);">•</span>
+      <span style="font-family:'Righteous';font-size:1rem;color:white;">🎵 Skeuomorphic</span>
+      <span style="color:rgba(255,255,255,0.5);">•</span>
+      <span style="font-family:'Righteous';font-size:1rem;color:white;">🌸 Aurora</span>
+      <span style="color:rgba(255,255,255,0.5);">•</span>
+      <span style="font-family:'Righteous';font-size:1rem;color:white;">👑 Luxury</span>
+      <span style="color:rgba(255,255,255,0.5);">•</span>
+      <span style="font-family:'Righteous';font-size:1rem;color:white;">🤖 Sci-Fi HUD</span>
+      <span style="color:rgba(255,255,255,0.5);">•</span>
+      <span style="font-family:'Righteous';font-size:1rem;color:white;">🕹️ Pixel</span>
+      <span style="color:rgba(255,255,255,0.5);">•</span>
+      <span style="font-family:'Righteous';font-size:1rem;color:white;">🗞️ Zine</span>
+      <span style="color:rgba(255,255,255,0.5);">•</span>
+    </template>
+    <script>
+      const t = document.getElementById('marquee-items');
+      const track = t.parentElement;
+      const items = t.content.cloneNode(true);
+      const items2 = t.content.cloneNode(true);
+      const wrap1 = document.createElement('div');
+      wrap1.style.cssText = 'display:flex;gap:40px;align-items:center;';
+      const wrap2 = wrap1.cloneNode();
+      wrap1.appendChild(items);
+      wrap2.appendChild(items2);
+      track.appendChild(wrap1);
+      track.appendChild(wrap2);
+    </script>
+  </div>
+</div>
+
+
+<!-- ░░░ FEATURES ░░░ -->
+<section id="features" class="bg-peach" style="padding:88px 24px;">
+  <div style="max-width:1100px;margin:0 auto;">
+
+    <!-- section header -->
+    <div class="reveal" style="margin-bottom:56px;">
+      <div class="groovy-pill" style="background:var(--mustard);margin-bottom:16px;">✦ What's Inside</div>
+      <h2 style="font-size:clamp(36px,5vw,60px);line-height:1.05;margin-bottom:16px;">
+        Everything Claude needs<br>to <span style="color:var(--orange);">nail the design.</span>
+      </h2>
+      <p style="max-width:520px;font-size:1.05rem;line-height:1.7;color:#5a3e1b;">
+        Every style spec is a complete design system — not just a vibe, but every token Claude needs to build production HTML in a single output.
+      </p>
+    </div>
+
+    <!-- feature cards grid -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;">
+
+      <div class="groovy-card reveal" style="border-radius:40px 20px 40px 20px;">
+        <div class="icon-box" style="background:#fff3e0;margin-bottom:20px;">
+          <i class="fa-solid fa-font" style="color:var(--orange);"></i>
+        </div>
+        <h3 style="font-size:1.3rem;margin-bottom:10px;">Typography</h3>
+        <p style="font-size:0.92rem;line-height:1.7;color:#6b5030;">
+          Font families, weights, sizes, letter-spacing, and CDN import links — Claude picks the exact right type for each style.
+        </p>
+      </div>
+
+      <div class="groovy-card reveal" style="border-radius:20px 40px 20px 40px;">
+        <div class="icon-box" style="background:#e8f5e9;margin-bottom:20px;">
+          <i class="fa-solid fa-palette" style="color:var(--avocado);"></i>
+        </div>
+        <h3 style="font-size:1.3rem;margin-bottom:10px;">Color Palette</h3>
+        <p style="font-size:0.92rem;line-height:1.7;color:#6b5030;">
+          All CSS custom properties with exact hex values. No guessing — every style has a locked, cohesive color system.
+        </p>
+      </div>
+
+      <div class="groovy-card reveal" style="border-radius:40px 20px 40px 20px;">
+        <div class="icon-box" style="background:#fff8e1;margin-bottom:20px;">
+          <i class="fa-solid fa-layer-group" style="color:var(--mustard);"></i>
+        </div>
+        <h3 style="font-size:1.3rem;margin-bottom:10px;">Shadow System</h3>
+        <p style="font-size:0.92rem;line-height:1.7;color:#6b5030;">
+          Named shadow levels — from subtle soft glows to hard brutalist offsets — used consistently across every component.
+        </p>
+      </div>
+
+      <div class="groovy-card reveal" style="border-radius:20px 40px 20px 40px;">
+        <div class="icon-box" style="background:#fce4ec;margin-bottom:20px;">
+          <i class="fa-solid fa-table-cells-large" style="color:var(--rust);"></i>
+        </div>
+        <h3 style="font-size:1.3rem;margin-bottom:10px;">Layout Patterns</h3>
+        <p style="font-size:0.92rem;line-height:1.7;color:#6b5030;">
+          Bento grids, editorial columns, hero layouts, dashboard sidebars — the right layout structure for each style's personality.
+        </p>
+      </div>
+
+      <div class="groovy-card reveal" style="border-radius:40px 20px 40px 20px;">
+        <div class="icon-box" style="background:#ede7f6;margin-bottom:20px;">
+          <i class="fa-solid fa-puzzle-piece" style="color:#7c4dff;"></i>
+        </div>
+        <h3 style="font-size:1.3rem;margin-bottom:10px;">Components</h3>
+        <p style="font-size:0.92rem;line-height:1.7;color:#6b5030;">
+          Cards, buttons, pills, badges, nav, marquees, footers — fully specced for every style so nothing feels off.
+        </p>
+      </div>
+
+      <div class="groovy-card reveal" style="border-radius:20px 40px 20px 40px;">
+        <div class="icon-box" style="background:#e3f2fd;margin-bottom:20px;">
+          <i class="fa-solid fa-bolt" style="color:#1976d2;"></i>
+        </div>
+        <h3 style="font-size:1.3rem;margin-bottom:10px;">Animations</h3>
+        <p style="font-size:0.92rem;line-height:1.7;color:#6b5030;">
+          Keyframes, transitions, stagger delays, hover states, and scroll effects — each style has motion that fits its mood.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ░░░ WAVY DIVIDER ░░░ -->
+<div class="wavy-divider" style="background:#fffde7;margin-top:-2px;">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none" style="width:100%;height:60px;">
+    <path d="M0,30 C240,60 480,0 720,30 C960,60 1200,0 1440,30 L1440,0 L0,0 Z" fill="#fff3e0"/>
+  </svg>
+</div>
+
+
+<!-- ░░░ HOW IT WORKS ░░░ -->
+<section id="how" class="bg-yellow" style="padding:88px 24px 80px;">
+  <div style="max-width:1100px;margin:0 auto;">
+
+    <div class="reveal" style="margin-bottom:56px;">
+      <div class="groovy-pill" style="background:var(--orange);color:white;margin-bottom:16px;">✦ How It Works</div>
+      <h2 style="font-size:clamp(36px,5vw,60px);line-height:1.05;">
+        Three ways to use it.
+      </h2>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;">
+
+      <div class="groovy-card reveal" style="position:relative;overflow:hidden;background:#fff3e0;border-radius:32px 16px 32px 16px;">
+        <div style="font-family:'Righteous';font-size:5rem;color:var(--orange);opacity:0.12;position:absolute;top:-10px;left:10px;line-height:1;">01</div>
+        <div style="position:relative;">
+          <div class="icon-box" style="background:white;margin-bottom:18px;">
+            <i class="fa-solid fa-file-code" style="color:var(--orange);"></i>
+          </div>
+          <h3 style="font-size:1.25rem;margin-bottom:10px;">Style from scratch</h3>
+          <p style="font-size:0.9rem;line-height:1.7;color:#6b5030;">
+            Describe your product inline. Tell Claude the style name, product name, features, and CTA. Done.
+          </p>
+        </div>
+      </div>
+
+      <div class="groovy-card reveal" style="position:relative;overflow:hidden;background:#e8f5e9;border-radius:16px 32px 16px 32px;">
+        <div style="font-family:'Righteous';font-size:5rem;color:var(--avocado);opacity:0.12;position:absolute;top:-10px;left:10px;line-height:1;">02</div>
+        <div style="position:relative;">
+          <div class="icon-box" style="background:white;margin-bottom:18px;">
+            <i class="fa-solid fa-book-open" style="color:var(--avocado);"></i>
+          </div>
+          <h3 style="font-size:1.25rem;margin-bottom:10px;">From your README</h3>
+          <p style="font-size:0.9rem;line-height:1.7;color:#6b5030;">
+            Point Claude at your existing README.md. It extracts your product name, features, and copy automatically.
+          </p>
+        </div>
+      </div>
+
+      <div class="groovy-card reveal" style="position:relative;overflow:hidden;background:#fffde7;border-radius:32px 16px 32px 16px;">
+        <div style="font-family:'Righteous';font-size:5rem;color:var(--mustard);opacity:0.15;position:absolute;top:-10px;left:10px;line-height:1;">03</div>
+        <div style="position:relative;">
+          <div class="icon-box" style="background:white;margin-bottom:18px;">
+            <i class="fa-solid fa-brush" style="color:var(--mustard);"></i>
+          </div>
+          <h3 style="font-size:1.25rem;margin-bottom:10px;">Restyle existing pages</h3>
+          <p style="font-size:0.9rem;line-height:1.7;color:#6b5030;">
+            Pass in an existing HTML file. Claude preserves all your content and rebuilds it in the new style — great for A/B testing.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ░░░ WAVY DIVIDER 2 ░░░ -->
+<div class="wavy-divider" style="background:#f1f8e9;margin-top:-2px;">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none" style="width:100%;height:60px;">
+    <path d="M0,20 C360,60 1080,0 1440,40 L1440,0 L0,0 Z" fill="#fffde7"/>
+  </svg>
+</div>
+
+
+<!-- ░░░ STYLES CATALOG ░░░ -->
+<section id="styles" class="bg-green" style="padding:88px 24px 80px;">
+  <div style="max-width:1100px;margin:0 auto;">
+
+    <div class="reveal" style="margin-bottom:48px;">
+      <div class="groovy-pill" style="background:var(--avocado);color:white;margin-bottom:16px;">✦ The Catalog</div>
+      <h2 style="font-size:clamp(36px,5vw,60px);line-height:1.05;margin-bottom:16px;">
+        50+ styles.<br><span style="color:var(--orange);">All named. All ready.</span>
+      </h2>
+      <p style="max-width:520px;font-size:1.05rem;line-height:1.7;color:#4a5c2a;">
+        Every entry is a complete spec — not a mood board. Just say the name.
+      </p>
+    </div>
+
+    <!-- Category groups -->
+    <div style="display:flex;flex-direction:column;gap:32px;" class="reveal">
+
+      <!-- Minimal & Clean -->
+      <div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+          <span style="font-family:'Righteous';font-size:0.85rem;color:var(--dark);letter-spacing:0.06em;">MINIMAL & CLEAN</span>
+          <div style="flex:1;height:2px;background:var(--dark);opacity:0.15;border-radius:2px;"></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <div class="style-chip" style="background:#fff3e0;">🍎 Bento</div>
+          <div class="style-chip" style="background:#e8f5e9;">🌿 Soft Modern</div>
+          <div class="style-chip" style="background:#e3f2fd;">❄️ Scandinavian</div>
+          <div class="style-chip" style="background:#ede7f6;">🏢 Corporate</div>
+          <div class="style-chip" style="background:#fce4ec;">📐 Swiss</div>
+        </div>
+      </div>
+
+      <!-- Dark & Atmospheric -->
+      <div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+          <span style="font-family:'Righteous';font-size:0.85rem;color:var(--dark);letter-spacing:0.06em;">DARK & ATMOSPHERIC</span>
+          <div style="flex:1;height:2px;background:var(--dark);opacity:0.15;border-radius:2px;"></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <div class="style-chip" style="background:#e8eaf6;">🌌 Dark Cosmic</div>
+          <div class="style-chip" style="background:#fff8e1;">🎬 Dark Action</div>
+          <div class="style-chip" style="background:#e3f2fd;">🚀 Dark SaaS</div>
+          <div class="style-chip" style="background:#fce4ec;">🎭 Dark Cinema</div>
+          <div class="style-chip" style="background:#e0f7fa;">💾 Dark Mono</div>
+          <div class="style-chip" style="background:#f3e5f5;">🌠 Dark Neon</div>
+          <div class="style-chip" style="background:#ede7f6;">🌌 Vaporwave</div>
+        </div>
+      </div>
+
+      <!-- Brutalist & Bold -->
+      <div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+          <span style="font-family:'Righteous';font-size:0.85rem;color:var(--dark);letter-spacing:0.06em;">BRUTALIST & BOLD</span>
+          <div style="flex:1;height:2px;background:var(--dark);opacity:0.15;border-radius:2px;"></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <div class="style-chip" style="background:#f5f5f5;">⬛ Pure Brutalist</div>
+          <div class="style-chip" style="background:#f9fbe7;">⚡ Neobrutalist</div>
+          <div class="style-chip" style="background:#fff9c4;">☢️ Acid Brutalist</div>
+          <div class="style-chip" style="background:#fafafa;">🔧 Utility Terminal</div>
+          <div class="style-chip" style="background:#eceff1;">🏗️ Monolith</div>
+        </div>
+      </div>
+
+      <!-- Retro & Nostalgic -->
+      <div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+          <span style="font-family:'Righteous';font-size:0.85rem;color:var(--dark);letter-spacing:0.06em;">RETRO & NOSTALGIC</span>
+          <div style="flex:1;height:2px;background:var(--dark);opacity:0.15;border-radius:2px;"></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <div class="style-chip" style="background:#e8f5e9;">📺 Retro Terminal</div>
+          <div class="style-chip" style="background:#e8eaf6;">🕹️ Pixel</div>
+          <div class="style-chip" style="background:#e3f2fd;">🖥️ Y2K</div>
+          <div class="style-chip" style="background:#fff3e0;">🌊 Groovy</div>
+          <div class="style-chip" style="background:#fce4ec;">🎨 Memphis</div>
+          <div class="style-chip" style="background:#e0f7fa;">🌴 Tropical</div>
+        </div>
+      </div>
+
+      <!-- Artistic & Expressive -->
+      <div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+          <span style="font-family:'Righteous';font-size:0.85rem;color:var(--dark);letter-spacing:0.06em;">ARTISTIC & EXPRESSIVE</span>
+          <div style="flex:1;height:2px;background:var(--dark);opacity:0.15;border-radius:2px;"></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <div class="style-chip" style="background:#e0f7fa;">🎪 Pop Art</div>
+          <div class="style-chip" style="background:#fce4ec;">🍭 Kawaii</div>
+          <div class="style-chip" style="background:#fafafa;">💥 Manga</div>
+          <div class="style-chip" style="background:#f3e5f5;">🌈 Psychedelic</div>
+          <div class="style-chip" style="background:#fff9c4;">🗞️ Zine</div>
+          <div class="style-chip" style="background:#e8eaf6;">🔆 Aurora</div>
+        </div>
+      </div>
+
+      <!-- Elegant & Luxury -->
+      <div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+          <span style="font-family:'Righteous';font-size:0.85rem;color:var(--dark);letter-spacing:0.06em;">ELEGANT & LUXURY</span>
+          <div style="flex:1;height:2px;background:var(--dark);opacity:0.15;border-radius:2px;"></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <div class="style-chip" style="background:#fdf8e1;">👑 Luxury</div>
+          <div class="style-chip" style="background:#fff8e1;">🌸 Art Deco</div>
+          <div class="style-chip" style="background:#f9fbe7;">🌺 Cottagecore</div>
+          <div class="style-chip" style="background:#e8f5e9;">🌙 Gothic</div>
+          <div class="style-chip" style="background:#fafafa;">✒️ Japanese</div>
+        </div>
+      </div>
+
+      <!-- Technical & Specialty -->
+      <div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+          <span style="font-family:'Righteous';font-size:0.85rem;color:var(--dark);letter-spacing:0.06em;">TECHNICAL & SPECIALTY</span>
+          <div style="flex:1;height:2px;background:var(--dark);opacity:0.15;border-radius:2px;"></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <div class="style-chip" style="background:#e3f2fd;">🔷 Blueprint</div>
+          <div class="style-chip" style="background:#fce4ec;">🔴 Dot Grid</div>
+          <div class="style-chip" style="background:#fce4ec;">🟣 Pink Neo</div>
+          <div class="style-chip" style="background:#e8eaf6;">📊 Dashboard</div>
+          <div class="style-chip" style="background:#e0f7fa;">🤖 Sci-Fi HUD</div>
+          <div class="style-chip" style="background:#fff9c4;">⚠️ Cyberpunk</div>
+          <div class="style-chip" style="background:#f3e5f5;">💎 Glassmorphism</div>
+          <div class="style-chip" style="background:#eceff1;">🏛️ Neumorphism</div>
+          <div class="style-chip" style="background:#fff3e0;">📦 Clay</div>
+          <div class="style-chip" style="background:#fafafa;">🖨️ Newspaper</div>
+          <div class="style-chip" style="background:#fdf8e1;">🎵 Skeuomorphic</div>
+          <div class="style-chip" style="background:#f1f8e9;">🌸 Organic</div>
+          <div class="style-chip" style="background:#fff8e1;">✍️ Handwritten</div>
+          <div class="style-chip" style="background:#fff3e0;">🏆 Athletic</div>
+          <div class="style-chip" style="background:#efebe9;">🌍 Grunge</div>
+          <div class="style-chip" style="background:#e8eaf6;">🔮 Isometric</div>
+          <div class="style-chip" style="background:#f3e5f5;">🎭 Maximalist</div>
+          <div class="style-chip" style="background:#e8eaf6;">🔣 Enterprise Editorial</div>
+          <div class="style-chip" style="background:#e3f2fd;">📖 Longform</div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ░░░ OUTPUT BOX ░░░ -->
+<div style="background:var(--cream);padding:72px 24px;">
+  <div style="max-width:860px;margin:0 auto;" class="reveal">
+    <div class="groovy-card" style="border-radius:32px;background:#fffde7;position:relative;overflow:hidden;">
+
+      <!-- top bar -->
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:20px;">
+        <div style="width:12px;height:12px;border-radius:50%;background:#ff5f57;border:2px solid var(--dark);"></div>
+        <div style="width:12px;height:12px;border-radius:50%;background:#febc2e;border:2px solid var(--dark);"></div>
+        <div style="width:12px;height:12px;border-radius:50%;background:#28c840;border:2px solid var(--dark);"></div>
+        <span style="font-family:monospace;font-size:0.8rem;color:var(--dark);opacity:0.5;margin-left:8px;">claude — prompt</span>
+      </div>
+
+      <pre style="font-family:monospace;font-size:0.88rem;line-height:1.75;color:var(--dark);white-space:pre-wrap;margin:0;"><span style="color:var(--avocado);font-weight:700;"># Example prompt</span>
+
+Read CLAUDE.md and build a landing page using <span style="color:var(--orange);font-weight:700;">neobrutalist style</span>.
+
+Product: Pinpoint
+A time-tracking app for freelancers.
+
+Features:
+- Automatic time tracking across Mac apps
+- Project and client tagging
+- One-click invoice generation
+- Stripe integration for payments
+- Weekly summary reports
+
+CTA: <span style="color:var(--rust);">"Start Free Trial"</span></pre>
+
+      <div style="margin-top:20px;padding-top:16px;border-top:2px dashed rgba(45,27,0,0.2);">
+        <span style="font-size:0.82rem;color:#7a5c35;font-weight:500;">
+          <i class="fa-solid fa-arrow-right" style="color:var(--orange);margin-right:6px;"></i>
+          Claude outputs a single self-contained HTML file. Open in browser. Done.
+        </span>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ░░░ CTA ░░░ -->
+<section id="cta" class="cta-section" style="padding:88px 24px;">
+
+  <div class="deco-circle" style="width:500px;height:500px;top:-200px;right:-100px;opacity:0.07;"></div>
+  <div class="deco-circle" style="width:300px;height:300px;bottom:-100px;left:-60px;opacity:0.06;background:var(--orange);"></div>
+
+  <div style="max-width:760px;margin:0 auto;text-align:center;position:relative;z-index:1;" class="reveal">
+
+    <div class="groovy-pill" style="background:var(--mustard);color:var(--dark);margin-bottom:28px;display:inline-block;">
+      ✦ Ready to build?
+    </div>
+
+    <h2 style="font-size:clamp(40px,7vw,80px);line-height:1.0;color:var(--cream);margin-bottom:20px;">
+      Drop it in.<br>
+      <span style="color:var(--mustard);">Name a style.</span><br>
+      Ship it.
+    </h2>
+
+    <p style="font-size:1.1rem;line-height:1.7;color:rgba(253,246,227,0.65);margin-bottom:44px;max-width:480px;margin-left:auto;margin-right:auto;">
+      One <code style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:6px;padding:2px 8px;font-size:0.95em;">CLAUDE.md</code> file. No build step. No config. Just beautiful, styled HTML every time.
+    </p>
+
+    <div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center;">
+      <a href="https://github.com" class="groovy-btn" style="background:var(--mustard);color:var(--dark);border-color:var(--cream);">
+        <i class="fa-brands fa-github" style="margin-right:8px;"></i>
+        Copy CLAUDE.md from GitHub
+      </a>
+      <a href="#styles" class="groovy-btn" style="background:transparent;color:var(--cream);border-color:rgba(253,246,227,0.4);box-shadow:5px 5px 0 rgba(253,246,227,0.2);">
+        Browse all 50+ styles ↓
+      </a>
+    </div>
+
+    <!-- small trust row -->
+    <div style="display:flex;flex-wrap:wrap;gap:20px;justify-content:center;margin-top:48px;">
+      <div style="display:flex;align-items:center;gap:8px;color:rgba(253,246,227,0.55);font-size:0.85rem;">
+        <i class="fa-solid fa-check-circle" style="color:var(--avocado);"></i> Free to use
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;color:rgba(253,246,227,0.55);font-size:0.85rem;">
+        <i class="fa-solid fa-check-circle" style="color:var(--avocado);"></i> No build step
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;color:rgba(253,246,227,0.55);font-size:0.85rem;">
+        <i class="fa-solid fa-check-circle" style="color:var(--avocado);"></i> Single HTML output
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;color:rgba(253,246,227,0.55);font-size:0.85rem;">
+        <i class="fa-solid fa-check-circle" style="color:var(--avocado);"></i> Works with Claude Projects
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ░░░ FOOTER ░░░ -->
+<footer style="padding:48px 24px 24px;">
+  <div style="max-width:1100px;margin:0 auto;">
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px;padding-bottom:36px;border-bottom:1px solid rgba(253,246,227,0.12);margin-bottom:24px;">
+
+      <div>
+        <div style="font-family:'Righteous';font-size:1.2rem;color:var(--cream);margin-bottom:10px;">Claude Design Styles</div>
+        <p style="font-size:0.87rem;line-height:1.6;color:rgba(253,246,227,0.4);max-width:220px;">
+          A CLAUDE.md design system library for building beautiful frontends instantly.
+        </p>
+      </div>
+
+      <div>
+        <div style="font-family:'Righteous';font-size:0.8rem;letter-spacing:0.1em;color:rgba(253,246,227,0.35);margin-bottom:14px;text-transform:uppercase;">Resources</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <a href="#" style="font-size:0.88rem;">View on GitHub</a>
+          <a href="#" style="font-size:0.88rem;">Documentation</a>
+          <a href="#" style="font-size:0.88rem;">Style Catalog</a>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-family:'Righteous';font-size:0.8rem;letter-spacing:0.1em;color:rgba(253,246,227,0.35);margin-bottom:14px;text-transform:uppercase;">Popular Styles</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <a href="#" style="font-size:0.88rem;">Bento</a>
+          <a href="#" style="font-size:0.88rem;">Dark Cosmic</a>
+          <a href="#" style="font-size:0.88rem;">Neobrutalist</a>
+          <a href="#" style="font-size:0.88rem;">Groovy</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+      <span style="font-size:0.8rem;color:rgba(253,246,227,0.3);">Made for Claude. Open source.</span>
+      <span style="font-size:0.8rem;color:rgba(253,246,227,0.3);">Built with 🌊 Groovy Style</span>
+    </div>
+
+  </div>
+</footer>
+
+
+<!-- ░░░ JS: Scroll reveal ░░░ -->
+<script>
+  const observer = new IntersectionObserver(
+    entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+    { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+  );
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

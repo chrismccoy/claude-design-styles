@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLAUDE.md — Design Styles</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Boogaloo&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #ff0040;
+    --orange: #ff6600;
+    --yellow: #ffcc00;
+    --green: #00dd44;
+    --cyan: #00ddff;
+    --blue: #4400ff;
+    --violet: #cc00ff;
+    --pink: #ff0088;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Open Sans', sans-serif;
+    color: white;
+    overflow-x: hidden;
+    background: linear-gradient(
+      0deg,
+      #ff0040, #ff6600, #ffcc00,
+      #00dd44, #00ddff, #4400ff,
+      #cc00ff, #ff0088, #ff0040
+    );
+    background-size: 100% 900%;
+    animation: psyche 10s linear infinite;
+    cursor: none;
+  }
+
+  @keyframes psyche {
+    0%   { background-position: 0% 0%; }
+    100% { background-position: 0% 100%; }
+  }
+
+  ::selection { background: rgba(255,255,255,0.3); color: white; }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 20px; height: 20px;
+    background: white;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99999;
+    mix-blend-mode: difference;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease;
+  }
+
+  /* Morphing blobs */
+  .blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .blob-1 {
+    width: 700px; height: 500px;
+    background: rgba(255,255,255,0.2);
+    top: -150px; left: -150px;
+    animation: drift1 9s ease-in-out infinite alternate;
+  }
+  .blob-2 {
+    width: 600px; height: 600px;
+    background: rgba(0,0,0,0.2);
+    bottom: -100px; right: -100px;
+    animation: drift2 11s ease-in-out infinite alternate;
+  }
+  .blob-3 {
+    width: 400px; height: 400px;
+    background: rgba(255,255,255,0.15);
+    top: 40%; left: 35%;
+    animation: drift1 7s ease-in-out infinite alternate 2s;
+  }
+
+  @keyframes drift1 {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(60px, 40px) scale(1.15); }
+  }
+  @keyframes drift2 {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(-50px, -60px) scale(1.1); }
+  }
+
+  /* Morphing blob shapes */
+  @keyframes morph {
+    0%,100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+    25%     { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+    50%     { border-radius: 50% 60% 30% 60% / 30% 40% 70% 60%; }
+    75%     { border-radius: 60% 40% 60% 30% / 60% 70% 30% 40%; }
+  }
+
+  /* Wavy text */
+  @keyframes wave-text {
+    0%   { transform: skewX(0deg) skewY(0deg); }
+    20%  { transform: skewX(3deg) skewY(-1.5deg); }
+    50%  { transform: skewX(-2.5deg) skewY(2deg); }
+    75%  { transform: skewX(2deg) skewY(-2deg); }
+    100% { transform: skewX(0deg) skewY(0deg); }
+  }
+  .wavy-text {
+    animation: wave-text 5s ease-in-out infinite;
+    display: inline-block;
+  }
+
+  /* Rainbow gradient text */
+  @keyframes aurora-shift {
+    to { background-position: 200% center; }
+  }
+  .rainbow-text {
+    background: linear-gradient(
+      90deg,
+      #fff 0%, #ffcc00 15%, #00dd44 30%,
+      #00ddff 45%, #cc00ff 60%, #ff0088 75%, #fff 90%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: aurora-shift 3s linear infinite;
+  }
+
+  /* Morphing card */
+  .psyche-card {
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 2px solid rgba(255,255,255,0.25);
+    animation: morph 10s ease-in-out infinite;
+    transition: background 0.3s ease, transform 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .psyche-card:nth-child(2)  { animation-delay: -2s; }
+  .psyche-card:nth-child(3)  { animation-delay: -4s; }
+  .psyche-card:nth-child(4)  { animation-delay: -6s; }
+  .psyche-card:nth-child(5)  { animation-delay: -1s; }
+  .psyche-card:nth-child(6)  { animation-delay: -3s; }
+  .psyche-card:nth-child(7)  { animation-delay: -5s; }
+  .psyche-card:nth-child(8)  { animation-delay: -7s; }
+
+  .psyche-card:hover {
+    background: rgba(255,255,255,0.22);
+    transform: scale(1.04) rotate(-1deg);
+  }
+
+  /* Gradient button */
+  .psyche-btn {
+    background: linear-gradient(135deg, #ff0088, #4400ff, #00ddff, #ff0040);
+    background-size: 300% auto;
+    animation: aurora-shift 3s linear infinite;
+    color: white;
+    border: none;
+    border-radius: 100px;
+    font-weight: 700;
+    font-family: 'Boogaloo', cursive;
+    letter-spacing: 0.05em;
+    font-size: 1.25rem;
+    padding: 18px 52px;
+    cursor: none;
+    box-shadow: 0 0 40px rgba(255,0,136,0.5), 0 0 80px rgba(68,0,255,0.3);
+    transition: box-shadow 0.3s ease, transform 0.2s ease;
+    display: inline-block;
+  }
+  .psyche-btn:hover {
+    box-shadow: 0 0 60px rgba(255,0,136,0.8), 0 0 120px rgba(68,0,255,0.5);
+    transform: scale(1.06);
+  }
+
+  /* Nav */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(0,0,0,0.15);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-family: 'Boogaloo', cursive;
+    font-size: 1.4rem;
+    letter-spacing: 0.05em;
+    color: white;
+    text-decoration: none;
+    animation: wave-text 6s ease-in-out infinite;
+    display: inline-block;
+  }
+
+  .nav-badge {
+    font-size: 0.7rem;
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 100px;
+    padding: 4px 12px;
+    letter-spacing: 0.08em;
+    backdrop-filter: blur(10px);
+  }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-inner { max-width: 900px; }
+
+  .hero-pill {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 100px;
+    padding: 8px 20px;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    backdrop-filter: blur(10px);
+  }
+
+  .hero-headline {
+    font-family: 'Boogaloo', cursive;
+    font-size: clamp(3.5rem, 10vw, 8rem);
+    line-height: 1;
+    margin-bottom: 24px;
+  }
+
+  .hero-sub {
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    line-height: 1.7;
+    color: rgba(255,255,255,0.88);
+    max-width: 640px;
+    margin: 0 auto 48px;
+    font-weight: 400;
+  }
+
+  /* Stats row */
+  .stats-row {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 52px;
+  }
+
+  .stat-chip {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 100px;
+    padding: 10px 20px;
+    backdrop-filter: blur(10px);
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .stat-chip strong {
+    font-family: 'Boogaloo', cursive;
+    font-size: 1.1rem;
+    letter-spacing: 0.02em;
+  }
+
+  /* Sections */
+  .section {
+    position: relative;
+    z-index: 1;
+    padding: 100px 24px;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .section-headline {
+    font-family: 'Boogaloo', cursive;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    line-height: 1.05;
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    color: rgba(255,255,255,0.8);
+    font-size: 1.05rem;
+    max-width: 560px;
+    line-height: 1.7;
+  }
+
+  /* Feature grid */
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 56px;
+  }
+
+  .feature-card {
+    padding: 28px;
+  }
+
+  .feature-icon {
+    width: 52px; height: 52px;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 18px;
+    animation: morph 8s ease-in-out infinite;
+  }
+
+  .feature-card h3 {
+    font-family: 'Boogaloo', cursive;
+    font-size: 1.25rem;
+    margin-bottom: 8px;
+    letter-spacing: 0.03em;
+  }
+
+  .feature-card p {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.78);
+    line-height: 1.65;
+  }
+
+  /* Style categories section */
+  .style-categories {
+    background: rgba(0,0,0,0.15);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255,255,255,0.1);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 48px;
+  }
+
+  .category-card {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 16px;
+    padding: 20px;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .category-card:hover {
+    background: rgba(255,255,255,0.2);
+    transform: scale(1.03) rotate(0.5deg);
+  }
+
+  .category-card .cat-emoji {
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+    display: block;
+    animation: morph 12s ease-in-out infinite;
+  }
+
+  .category-card h4 {
+    font-family: 'Boogaloo', cursive;
+    font-size: 1rem;
+    margin-bottom: 4px;
+    letter-spacing: 0.03em;
+  }
+
+  .category-card p {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.5;
+  }
+
+  /* CTA section */
+  .cta-section {
+    text-align: center;
+    padding: 120px 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-blob {
+    position: absolute;
+    width: 600px; height: 400px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+    filter: blur(60px);
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    animation: morph 9s ease-in-out infinite;
+  }
+
+  .cta-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+
+  .cta-headline {
+    font-family: 'Boogaloo', cursive;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    line-height: 1.05;
+    margin-bottom: 20px;
+  }
+
+  .cta-sub {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 44px;
+    line-height: 1.7;
+  }
+
+  .cta-note {
+    margin-top: 20px;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.05em;
+  }
+
+  /* Marquee */
+  .marquee-wrap {
+    overflow: hidden;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    background: rgba(0,0,0,0.12);
+    backdrop-filter: blur(10px);
+    padding: 14px 0;
+    position: relative;
+    z-index: 1;
+  }
+  .marquee-track {
+    display: flex;
+    gap: 0;
+    white-space: nowrap;
+    animation: marquee 30s linear infinite;
+  }
+  .marquee-track span {
+    font-family: 'Boogaloo', cursive;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    padding: 0 28px;
+    color: rgba(255,255,255,0.9);
+  }
+  .marquee-track span::after {
+    content: ' ✦ ';
+    color: rgba(255,255,255,0.4);
+    margin-left: 28px;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* Footer */
+  footer {
+    background: rgba(0,0,0,0.25);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(255,255,255,0.12);
+    padding: 32px 24px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+  footer p {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.08em;
+  }
+
+  /* Floating sparkles */
+  .sparkle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 50;
+    font-size: 1.2rem;
+    animation: float-sparkle 4s ease-in-out infinite;
+    color: white;
+    opacity: 0.6;
+  }
+  @keyframes float-sparkle {
+    0%,100% { transform: translateY(0) rotate(0deg); opacity: 0.6; }
+    50%      { transform: translateY(-20px) rotate(180deg); opacity: 1; }
+  }
+  .sp1 { top: 15%; left: 8%;  animation-delay: 0s;   font-size: 1.5rem; }
+  .sp2 { top: 25%; right: 10%; animation-delay: 1s;  font-size: 1rem; }
+  .sp3 { top: 60%; left: 5%;  animation-delay: 2s;   font-size: 0.9rem; }
+  .sp4 { top: 70%; right: 7%; animation-delay: 0.5s; font-size: 1.3rem; }
+  .sp5 { top: 40%; left: 3%;  animation-delay: 1.5s; font-size: 0.8rem; }
+  .sp6 { top: 80%; right: 4%; animation-delay: 3s;   font-size: 1.1rem; }
+
+  @media (max-width: 640px) {
+    .feature-grid { grid-template-columns: 1fr; }
+    .category-grid { grid-template-columns: repeat(2, 1fr); }
+    .stats-row { gap: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+
+<!-- Fixed blobs -->
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+
+<!-- Floating sparkles -->
+<span class="sparkle sp1">✦</span>
+<span class="sparkle sp2">★</span>
+<span class="sparkle sp3">✿</span>
+<span class="sparkle sp4">✦</span>
+<span class="sparkle sp5">◈</span>
+<span class="sparkle sp6">★</span>
+
+<!-- Nav -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">CLAUDE.md</a>
+    <div style="display:flex; align-items:center; gap:12px;">
+      <span class="nav-badge">50+ Styles</span>
+      <a href="https://github.com" class="psyche-btn" style="padding:10px 24px; font-size:0.9rem;">
+        Get It Free
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-inner">
+    <span class="hero-pill">✦ Drop it in. Style anything.</span>
+
+    <h1 class="hero-headline">
+      <span class="wavy-text">One file.</span><br>
+      <span class="rainbow-text">Infinite styles.</span>
+    </h1>
+
+    <p class="hero-sub">
+      Drop <code style="background:rgba(255,255,255,0.2); padding:2px 8px; border-radius:6px; font-size:0.95em;">CLAUDE.md</code> into any project and give Claude a complete visual language —
+      fonts, colors, shadows, animations, and components — for over 50 distinct styles.
+      Landing pages, UIs, frontends. Ready in a single prompt.
+    </p>
+
+    <a href="#styles" class="psyche-btn">Explore All Styles</a>
+
+    <div class="stats-row">
+      <div class="stat-chip"><strong>50+</strong> named styles</div>
+      <div class="stat-chip"><strong>1</strong> file to drop in</div>
+      <div class="stat-chip"><strong>0</strong> build steps</div>
+      <div class="stat-chip"><strong>∞</strong> possibilities</div>
+    </div>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>BENTO</span><span>DARK COSMIC</span><span>NEOBRUTALIST</span>
+    <span>GLASSMORPHISM</span><span>VAPORWAVE</span><span>LUXURY</span>
+    <span>PIXEL</span><span>CYBERPUNK</span><span>MANGA</span>
+    <span>COTTAGECORE</span><span>RETRO TERMINAL</span><span>MEMPHIS</span>
+    <span>SWISS</span><span>ART DECO</span><span>AURORA</span>
+    <span>BENTO</span><span>DARK COSMIC</span><span>NEOBRUTALIST</span>
+    <span>GLASSMORPHISM</span><span>VAPORWAVE</span><span>LUXURY</span>
+    <span>PIXEL</span><span>CYBERPUNK</span><span>MANGA</span>
+    <span>COTTAGECORE</span><span>RETRO TERMINAL</span><span>MEMPHIS</span>
+    <span>SWISS</span><span>ART DECO</span><span>AURORA</span>
+  </div>
+</div>
+
+<!-- How it works -->
+<section class="section">
+  <div class="container">
+    <div style="max-width:600px; margin-bottom: 64px;">
+      <span class="section-label">// How It Works</span>
+      <h2 class="section-headline wavy-text">Three steps to<br><span class="rainbow-text">visual magic</span></h2>
+      <p class="section-sub">
+        Claude reads the spec and handles everything — typography, layout, components, animations. You just name the style.
+      </p>
+    </div>
+
+    <div class="feature-grid">
+      <div class="psyche-card feature-card">
+        <div class="feature-icon">
+          <i class="fa-solid fa-file-code"></i>
+        </div>
+        <h3>Drop CLAUDE.md</h3>
+        <p>Copy the file into your project root, or reference it via a Claude Project. One file is all you need.</p>
+      </div>
+
+      <div class="psyche-card feature-card">
+        <div class="feature-icon">
+          <i class="fa-solid fa-terminal"></i>
+        </div>
+        <h3>Name Your Style</h3>
+        <p>Prompt Claude with your product details and a style name — <em>"build this in dark cosmic style"</em> — and let it cook.</p>
+      </div>
+
+      <div class="psyche-card feature-card">
+        <div class="feature-icon">
+          <i class="fa-solid fa-bolt"></i>
+        </div>
+        <h3>Get Production HTML</h3>
+        <p>A single self-contained file. Inline CSS, Tailwind CDN, Google Fonts. Open in browser and it works instantly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- What's in each spec -->
+<section class="section style-categories" id="styles">
+  <div class="container">
+    <div style="max-width:600px; margin-bottom: 0;">
+      <span class="section-label">// Every Spec Includes</span>
+      <h2 class="section-headline"><span class="rainbow-text">Everything</span><br>baked in</h2>
+      <p class="section-sub">
+        Each of the 50+ style definitions covers the full visual system — nothing left to guess.
+      </p>
+    </div>
+
+    <div class="feature-grid" style="margin-top: 48px;">
+      <div class="psyche-card feature-card">
+        <div class="feature-icon">🔤</div>
+        <h3>Typography</h3>
+        <p>Font families, weights, sizes, letter-spacing, and line-height — all defined.</p>
+      </div>
+      <div class="psyche-card feature-card">
+        <div class="feature-icon">🎨</div>
+        <h3>Color Palette</h3>
+        <p>All CSS custom properties with exact hex values and usage rules.</p>
+      </div>
+      <div class="psyche-card feature-card">
+        <div class="feature-icon">🪞</div>
+        <h3>Shadow System</h3>
+        <p>Named shadow levels used consistently across all components.</p>
+      </div>
+      <div class="psyche-card feature-card">
+        <div class="feature-icon">🃏</div>
+        <h3>Card Variants</h3>
+        <p>Background, border, hover states, and animation patterns.</p>
+      </div>
+      <div class="psyche-card feature-card">
+        <div class="feature-icon">🔘</div>
+        <h3>Button System</h3>
+        <p>Primary, secondary, ghost, active, and pressed state variants.</p>
+      </div>
+      <div class="psyche-card feature-card">
+        <div class="feature-icon">✨</div>
+        <h3>Animations</h3>
+        <p>Keyframes, scroll effects, transitions — all spec'd and ready.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Style categories -->
+<section class="section">
+  <div class="container">
+    <div style="max-width:600px;">
+      <span class="section-label">// Style Library</span>
+      <h2 class="section-headline wavy-text">Pick your<br><span class="rainbow-text">aesthetic</span></h2>
+      <p class="section-sub">Nine mood categories. Fifty-plus distinct styles. One prompt away.</p>
+    </div>
+
+    <div class="category-grid">
+      <div class="category-card">
+        <span class="cat-emoji">🍎</span>
+        <h4>Minimal & Clean</h4>
+        <p>Bento, Soft Modern, Scandinavian, Corporate, Swiss</p>
+      </div>
+      <div class="category-card">
+        <span class="cat-emoji">🌌</span>
+        <h4>Dark & Atmospheric</h4>
+        <p>Dark Cosmic, Dark SaaS, Dark Cinema, Dark Neon, Vaporwave</p>
+      </div>
+      <div class="category-card">
+        <span class="cat-emoji">⬛</span>
+        <h4>Brutalist & Bold</h4>
+        <p>Pure Brutalist, Neobrutalist, Acid Brutalist, Utility Terminal</p>
+      </div>
+      <div class="category-card">
+        <span class="cat-emoji">📺</span>
+        <h4>Retro & Nostalgic</h4>
+        <p>Retro Terminal, Pixel, Y2K, Groovy, Memphis, Tropical</p>
+      </div>
+      <div class="category-card">
+        <span class="cat-emoji">🎪</span>
+        <h4>Artistic & Expressive</h4>
+        <p>Pop Art, Kawaii, Manga, Psychedelic, Zine, Aurora</p>
+      </div>
+      <div class="category-card">
+        <span class="cat-emoji">👑</span>
+        <h4>Elegant & Luxury</h4>
+        <p>Luxury, Art Deco, Cottagecore, Gothic, Japanese</p>
+      </div>
+      <div class="category-card">
+        <span class="cat-emoji">🔷</span>
+        <h4>Technical & Structured</h4>
+        <p>Blueprint, Dot Grid, Dashboard, Sci-Fi HUD, Cyberpunk</p>
+      </div>
+      <div class="category-card">
+        <span class="cat-emoji">💎</span>
+        <h4>Specialty & Immersive</h4>
+        <p>Glassmorphism, Neumorphism, Clay, Newspaper, Skeuomorphic</p>
+      </div>
+      <div class="category-card">
+        <span class="cat-emoji">🏆</span>
+        <h4>Energy & Motion</h4>
+        <p>Athletic, Grunge, Isometric, Maximalist, Enterprise Editorial</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-blob"></div>
+  <div class="cta-inner">
+    <span class="section-label" style="margin-bottom:20px; display:block;">✦ Free & Open Source</span>
+    <h2 class="cta-headline wavy-text">
+      Stop styling from scratch.<br>
+      <span class="rainbow-text">Start shipping.</span>
+    </h2>
+    <p class="cta-sub">
+      Copy one file. Name a style. Get a production-ready landing page. No build step, no config, no decisions.
+    </p>
+    <a href="https://github.com" class="psyche-btn">Copy CLAUDE.md on GitHub</a>
+    <p class="cta-note">MIT License · Works with Claude Sonnet · No API key required</p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>CLAUDE.md Design Styles — 50+ styles, one file, zero friction.</p>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', (e) => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
+
+  // Slightly vary sparkle animations
+  document.querySelectorAll('.sparkle').forEach((el, i) => {
+    el.style.animationDuration = (3.5 + i * 0.6) + 's';
+  });
+
+  // Stagger category card morph animations
+  document.querySelectorAll('.category-card').forEach((el, i) => {
+    const emoji = el.querySelector('.cat-emoji');
+    if (emoji) emoji.style.animationDelay = -(i * 1.3) + 's';
+  });
+</script>
+</body>
+</html>

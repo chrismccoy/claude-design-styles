@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Design Styles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Josefin+Sans:wght@100;200;300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --bg: #0d0d0d;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-dark: #8b6914;
+    --cream: #f5f0e8;
+    --white: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: var(--gold); color: var(--bg); }
+
+  /* ── Typography ── */
+  .font-serif { font-family: 'Cormorant Garamond', serif; }
+  .font-sans  { font-family: 'Josefin Sans', sans-serif; }
+
+  h1, h2, h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .label {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 300;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ── Gold utilities ── */
+  .text-gold       { color: var(--gold); }
+  .text-gold-light { color: var(--gold-light); }
+  .border-gold     { border-color: var(--gold); }
+
+  /* ── Ornamental divider ── */
+  .ornament {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 0 auto;
+  }
+  .ornament-line {
+    flex: 1;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.5;
+  }
+  .ornament-diamond {
+    width: 10px; height: 10px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+  .ornament-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  /* ── Sunburst (decorative) ── */
+  .sunburst {
+    width: 120px; height: 120px;
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg, transparent 8deg,
+      rgba(201,168,76,0.25) 8deg, rgba(201,168,76,0.25) 9deg,
+      transparent 9deg
+    );
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .sunburst-sm {
+    width: 64px; height: 64px;
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg, transparent 7deg,
+      rgba(201,168,76,0.3) 7deg, rgba(201,168,76,0.3) 8deg,
+      transparent 8deg
+    );
+    border-radius: 50%;
+  }
+
+  /* ── Deco card ── */
+  .deco-card {
+    border: 1px solid rgba(201,168,76,0.25);
+    background: rgba(201,168,76,0.03);
+    position: relative;
+    padding: 32px 28px;
+    transition: background 0.3s ease, border-color 0.3s ease;
+  }
+  .deco-card::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: -1px;
+    width: 20px; height: 20px;
+    border-top: 2px solid var(--gold);
+    border-left: 2px solid var(--gold);
+  }
+  .deco-card::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; right: -1px;
+    width: 20px; height: 20px;
+    border-bottom: 2px solid var(--gold);
+    border-right: 2px solid var(--gold);
+  }
+  .deco-card:hover {
+    background: rgba(201,168,76,0.07);
+    border-color: rgba(201,168,76,0.5);
+  }
+
+  /* ── Buttons ── */
+  .deco-btn {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 300;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    font-size: 11px;
+    padding: 16px 56px;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease;
+    display: inline-block;
+    text-decoration: none;
+  }
+  .deco-btn:hover {
+    background: var(--gold);
+    color: var(--bg);
+  }
+  .deco-btn-filled {
+    background: var(--gold);
+    color: var(--bg);
+    border: 1px solid var(--gold);
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    font-size: 11px;
+    padding: 18px 64px;
+    cursor: pointer;
+    transition: opacity 0.25s ease;
+    display: inline-block;
+    text-decoration: none;
+  }
+  .deco-btn-filled:hover { opacity: 0.88; }
+
+  /* ── Fan border ── */
+  .fan-top {
+    width: 100%;
+    height: 4px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--gold) 0, var(--gold) 8px,
+      transparent 8px, transparent 16px
+    );
+    opacity: 0.6;
+  }
+
+  /* ── Nav ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    background: rgba(13,13,13,0.95);
+    backdrop-filter: blur(12px);
+  }
+
+  .nav-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 32px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 10px;
+    font-weight: 300;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.55);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── Section spacing ── */
+  .section { padding: 100px 32px; }
+  .container { max-width: 1080px; margin: 0 auto; }
+  .container-narrow { max-width: 720px; margin: 0 auto; }
+
+  /* ── Hero ── */
+  .hero {
+    padding: 120px 32px 100px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(201,168,76,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 50%, rgba(201,168,76,0.04) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+  .hero-eyebrow-line {
+    width: 48px; height: 1px;
+    background: var(--gold);
+    opacity: 0.5;
+  }
+
+  .hero-title {
+    font-size: clamp(42px, 7vw, 88px);
+    font-weight: 300;
+    letter-spacing: 0.18em;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+  .hero-title-italic {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(36px, 5.5vw, 64px);
+    letter-spacing: 0.1em;
+    color: var(--gold-light);
+    display: block;
+    margin-top: 6px;
+  }
+
+  .hero-sub {
+    font-size: 12px;
+    font-weight: 200;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.5);
+    margin: 40px auto 56px;
+    max-width: 520px;
+    line-height: 2;
+  }
+
+  /* ── Styles count bar ── */
+  .count-strip {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin: 0 auto 80px;
+    max-width: 680px;
+    border: 1px solid rgba(201,168,76,0.25);
+  }
+  .count-item {
+    flex: 1;
+    padding: 18px 12px;
+    text-align: center;
+    border-right: 1px solid rgba(201,168,76,0.2);
+    position: relative;
+  }
+  .count-item:last-child { border-right: none; }
+  .count-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--gold);
+    display: block;
+  }
+  .count-label {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.4);
+    margin-top: 4px;
+    display: block;
+  }
+
+  /* ── Feature grid ── */
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.12);
+  }
+  @media (max-width: 860px) {
+    .feature-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 540px) {
+    .feature-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+
+  .feature-cell {
+    background: var(--bg);
+    padding: 36px 30px 32px;
+    position: relative;
+    transition: background 0.3s;
+  }
+  .feature-cell::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: 24px;
+    width: 40px; height: 2px;
+    background: var(--gold);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .feature-cell:hover { background: rgba(201,168,76,0.04); }
+  .feature-cell:hover::before { opacity: 1; }
+
+  .feature-icon {
+    width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold);
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+  .feature-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cream);
+    margin-bottom: 12px;
+  }
+  .feature-desc {
+    font-size: 11px;
+    font-weight: 200;
+    letter-spacing: 0.08em;
+    line-height: 2;
+    color: rgba(245,240,232,0.45);
+  }
+  .feature-count {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    color: rgba(201,168,76,0.4);
+    text-transform: uppercase;
+    margin-top: 16px;
+    display: block;
+  }
+
+  /* ── Style categories ── */
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 56px;
+  }
+  @media (max-width: 900px) {
+    .categories-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 480px) {
+    .categories-grid { grid-template-columns: 1fr; }
+  }
+
+  .category-card {
+    border: 1px solid rgba(201,168,76,0.18);
+    padding: 24px 20px;
+    position: relative;
+    background: rgba(201,168,76,0.02);
+    transition: all 0.3s ease;
+  }
+  .category-card::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: -1px;
+    width: 12px; height: 12px;
+    border-top: 1px solid var(--gold);
+    border-left: 1px solid var(--gold);
+  }
+  .category-card:hover {
+    background: rgba(201,168,76,0.06);
+    border-color: rgba(201,168,76,0.4);
+  }
+  .cat-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 12px;
+  }
+  .cat-styles {
+    font-size: 10px;
+    font-weight: 200;
+    letter-spacing: 0.1em;
+    line-height: 2.2;
+    color: rgba(245,240,232,0.38);
+  }
+
+  /* ── How it works ── */
+  .steps-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.1);
+    margin-top: 64px;
+  }
+  @media (max-width: 640px) {
+    .steps-row { grid-template-columns: 1fr; }
+  }
+  .step-cell {
+    background: var(--bg);
+    padding: 44px 32px;
+    text-align: center;
+  }
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 300;
+    color: rgba(201,168,76,0.18);
+    line-height: 1;
+    margin-bottom: 20px;
+    display: block;
+  }
+  .step-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cream);
+    margin-bottom: 12px;
+  }
+  .step-desc {
+    font-size: 10px;
+    font-weight: 200;
+    letter-spacing: 0.1em;
+    line-height: 2.2;
+    color: rgba(245,240,232,0.4);
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    padding: 100px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 50%, rgba(201,168,76,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-frame {
+    max-width: 680px;
+    margin: 0 auto;
+    border: 1px solid rgba(201,168,76,0.25);
+    padding: 72px 56px;
+    position: relative;
+  }
+  .cta-frame::before {
+    content: '';
+    position: absolute; top: -1px; left: -1px;
+    width: 28px; height: 28px;
+    border-top: 2px solid var(--gold);
+    border-left: 2px solid var(--gold);
+  }
+  .cta-frame::after {
+    content: '';
+    position: absolute; bottom: -1px; right: -1px;
+    width: 28px; height: 28px;
+    border-bottom: 2px solid var(--gold);
+    border-right: 2px solid var(--gold);
+  }
+  /* Extra corners */
+  .cta-corner-tr {
+    position: absolute; top: -1px; right: -1px;
+    width: 28px; height: 28px;
+    border-top: 2px solid var(--gold);
+    border-right: 2px solid var(--gold);
+  }
+  .cta-corner-bl {
+    position: absolute; bottom: -1px; left: -1px;
+    width: 28px; height: 28px;
+    border-bottom: 2px solid var(--gold);
+    border-left: 2px solid var(--gold);
+  }
+
+  /* ── Footer ── */
+  footer {
+    border-top: 1px solid rgba(201,168,76,0.15);
+    padding: 40px 32px;
+    text-align: center;
+  }
+  .footer-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Claude Design Styles</a>
+    <ul class="nav-links">
+      <li><a href="#styles">Catalogue</a></li>
+      <li><a href="#howto">Usage</a></li>
+      <li><a href="#cta">Get Started</a></li>
+    </ul>
+    <a href="#cta" class="deco-btn" style="padding: 10px 28px; font-size: 10px;">Explore</a>
+  </div>
+</nav>
+
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container" style="position: relative; z-index: 1;">
+
+    <div class="hero-eyebrow" style="justify-content: center;">
+      <div class="hero-eyebrow-line"></div>
+      <span class="label">A Visual Language for Claude</span>
+      <div class="hero-eyebrow-line"></div>
+    </div>
+
+    <h1 class="hero-title">
+      Fifty-Four Distinct
+      <span class="hero-title-italic">Design Styles</span>
+    </h1>
+
+    <p class="hero-sub">
+      Drop a single file into any project. Instantly grant Claude a complete visual language —
+      typography, palette, shadow systems, components, and animation — all production-ready.
+    </p>
+
+    <!-- Masthead ornament -->
+    <div class="ornament" style="max-width: 480px; margin: 0 auto 64px;">
+      <div class="ornament-line"></div>
+      <div class="ornament-diamond"></div>
+      <div class="ornament-dot"></div>
+      <div class="ornament-diamond"></div>
+      <div class="ornament-line"></div>
+    </div>
+
+    <!-- Counts -->
+    <div class="count-strip">
+      <div class="count-item">
+        <span class="count-num">54</span>
+        <span class="count-label">Named Styles</span>
+      </div>
+      <div class="count-item">
+        <span class="count-num">1</span>
+        <span class="count-label">File to Drop</span>
+      </div>
+      <div class="count-item">
+        <span class="count-num">∞</span>
+        <span class="count-label">Combinations</span>
+      </div>
+      <div class="count-item">
+        <span class="count-num">0</span>
+        <span class="count-label">Build Steps</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- What it does — feature grid -->
+<section class="section" id="styles" style="padding-top: 0;">
+  <div class="container">
+
+    <div style="text-align: center; margin-bottom: 56px;">
+      <div class="ornament" style="max-width: 360px; margin: 0 auto 28px;">
+        <div class="ornament-line"></div>
+        <span class="label">The Catalogue</span>
+        <div class="ornament-line"></div>
+      </div>
+      <h2 style="font-size: clamp(28px, 4vw, 46px); letter-spacing: 0.15em;">What Each Style Delivers</h2>
+    </div>
+
+    <div class="feature-grid">
+
+      <div class="feature-cell">
+        <div class="feature-icon"><i class="fa-solid fa-font"></i></div>
+        <div class="feature-title">Typography</div>
+        <p class="feature-desc">Font families, weights, sizes, letter-spacing, and baseline rhythm — sourced via Google Fonts CDN.</p>
+        <span class="feature-count">Per-style spec</span>
+      </div>
+
+      <div class="feature-cell">
+        <div class="feature-icon"><i class="fa-solid fa-palette"></i></div>
+        <div class="feature-title">Colour Palette</div>
+        <p class="feature-desc">All CSS custom properties with exact values — backgrounds, surfaces, accents, borders, and shadows.</p>
+        <span class="feature-count">Per-style spec</span>
+      </div>
+
+      <div class="feature-cell">
+        <div class="feature-icon"><i class="fa-solid fa-layer-group"></i></div>
+        <div class="feature-title">Shadow System</div>
+        <p class="feature-desc">Named shadow levels used consistently across every component, from xs to xl.</p>
+        <span class="feature-count">Per-style spec</span>
+      </div>
+
+      <div class="feature-cell">
+        <div class="feature-icon"><i class="fa-solid fa-rectangle-list"></i></div>
+        <div class="feature-title">Cards & Components</div>
+        <p class="feature-desc">Card variants, pill badges, stat cards, nav, marquee strips, pricing cards, and footer — all defined.</p>
+        <span class="feature-count">Per-style spec</span>
+      </div>
+
+      <div class="feature-cell">
+        <div class="feature-icon"><i class="fa-solid fa-computer-mouse"></i></div>
+        <div class="feature-title">Button Variants</div>
+        <p class="feature-desc">Primary, secondary, ghost, and active states — with hover transforms and press mechanics.</p>
+        <span class="feature-count">Per-style spec</span>
+      </div>
+
+      <div class="feature-cell">
+        <div class="feature-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+        <div class="feature-title">Animations</div>
+        <p class="feature-desc">Keyframes, stagger delays, scroll reveals, floating labels, and glitch effects where the style demands.</p>
+        <span class="feature-count">Per-style spec</span>
+      </div>
+
+    </div>
+
+    <!-- Output format note -->
+    <div style="margin-top: 1px; border: 1px solid rgba(201,168,76,0.12); border-top: none; padding: 24px 30px; background: rgba(201,168,76,0.02); display: flex; align-items: center; gap: 20px; flex-wrap: wrap;">
+      <div class="ornament-diamond" style="flex-shrink:0;"></div>
+      <p style="font-size: 11px; font-weight: 200; letter-spacing: 0.12em; line-height: 2; color: rgba(245,240,232,0.45);">
+        Output is always a <span class="text-gold">single self-contained HTML file</span> — inline CSS, Tailwind via CDN, Google Fonts, Font Awesome 6, and vanilla JS. No build step. Open in a browser and it works.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- Style Categories -->
+<section class="section" style="padding-top: 0;">
+  <div class="container">
+
+    <div style="text-align: center; margin-bottom: 8px;">
+      <div class="ornament" style="max-width: 360px; margin: 0 auto 28px;">
+        <div class="ornament-line"></div>
+        <span class="label">Style Families</span>
+        <div class="ornament-line"></div>
+      </div>
+      <h2 style="font-size: clamp(26px, 3.5vw, 40px); letter-spacing: 0.15em;">Nine Aesthetic Registers</h2>
+    </div>
+
+    <div class="categories-grid">
+
+      <div class="category-card">
+        <div class="cat-title">Minimal &amp; Clean</div>
+        <div class="cat-styles">
+          Bento · Soft Modern<br>
+          Scandinavian · Corporate<br>
+          Swiss
+        </div>
+      </div>
+
+      <div class="category-card">
+        <div class="cat-title">Dark &amp; Atmospheric</div>
+        <div class="cat-styles">
+          Dark Cosmic · Dark Action<br>
+          Dark SaaS · Dark Cinema<br>
+          Dark Mono · Dark Neon<br>
+          Vaporwave
+        </div>
+      </div>
+
+      <div class="category-card">
+        <div class="cat-title">Brutalist &amp; Bold</div>
+        <div class="cat-styles">
+          Pure Brutalist · Neobrutalist<br>
+          Acid Brutalist · Utility Terminal<br>
+          Monolith
+        </div>
+      </div>
+
+      <div class="category-card">
+        <div class="cat-title">Retro &amp; Nostalgic</div>
+        <div class="cat-styles">
+          Retro Terminal · Pixel<br>
+          Y2K · Groovy<br>
+          Memphis · Tropical
+        </div>
+      </div>
+
+      <div class="category-card">
+        <div class="cat-title">Artistic &amp; Expressive</div>
+        <div class="cat-styles">
+          Pop Art · Kawaii<br>
+          Manga · Psychedelic<br>
+          Zine · Aurora
+        </div>
+      </div>
+
+      <div class="category-card">
+        <div class="cat-title">Elegant &amp; Luxury</div>
+        <div class="cat-styles">
+          Luxury · Art Deco<br>
+          Cottagecore · Gothic<br>
+          Japanese
+        </div>
+      </div>
+
+      <div class="category-card">
+        <div class="cat-title">Technical &amp; Structured</div>
+        <div class="cat-styles">
+          Blueprint · Dot Grid<br>
+          Pink Neo · Dashboard<br>
+          Sci-Fi HUD · Cyberpunk
+        </div>
+      </div>
+
+      <div class="category-card">
+        <div class="cat-title">Specialty &amp; Immersive</div>
+        <div class="cat-styles">
+          Glassmorphism · Neumorphism<br>
+          Clay · Newspaper<br>
+          Longform · Skeuomorphic<br>
+          Organic · Handwritten
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- How to use -->
+<section class="section" id="howto" style="border-top: 1px solid rgba(201,168,76,0.1);">
+  <div class="container">
+
+    <div style="text-align: center;">
+      <div class="ornament" style="max-width: 320px; margin: 0 auto 28px;">
+        <div class="ornament-line"></div>
+        <span class="label">How It Works</span>
+        <div class="ornament-line"></div>
+      </div>
+      <h2 style="font-size: clamp(26px, 3.5vw, 42px); letter-spacing: 0.15em;">Three Paths to Production</h2>
+      <p style="font-size: 11px; font-weight: 200; letter-spacing: 0.15em; line-height: 2.2; color: rgba(245,240,232,0.4); max-width: 500px; margin: 24px auto 0;">
+        Place <span class="text-gold">CLAUDE.md</span> in your project root. Then address Claude with any of these invocations.
+      </p>
+    </div>
+
+    <div class="steps-row">
+
+      <div class="step-cell">
+        <span class="step-num">I</span>
+        <div class="step-title">Style from Scratch</div>
+        <p class="step-desc">
+          Describe your product — name, features, CTA — and name a style. Claude builds the full page in one output.
+        </p>
+      </div>
+
+      <div class="step-cell" style="border-left: 1px solid rgba(201,168,76,0.1); border-right: 1px solid rgba(201,168,76,0.1);">
+        <span class="step-num">II</span>
+        <div class="step-title">From a README</div>
+        <p class="step-desc">
+          Point Claude at your existing README.md. It extracts product name, features, and copy automatically.
+        </p>
+      </div>
+
+      <div class="step-cell">
+        <span class="step-num">III</span>
+        <div class="step-title">Restyle a Page</div>
+        <p class="step-desc">
+          Pass an existing HTML file. Claude preserves all content and structure while applying the new visual language.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Code example -->
+    <div style="margin-top: 40px; border: 1px solid rgba(201,168,76,0.15); background: rgba(0,0,0,0.35); padding: 32px 36px; position: relative;">
+      <div style="position: absolute; top: -1px; left: -1px; width: 16px; height: 16px; border-top: 1px solid var(--gold); border-left: 1px solid var(--gold);"></div>
+      <span class="label" style="display: block; margin-bottom: 20px; opacity: 0.6;">Example Invocation</span>
+      <pre style="font-family: 'Courier New', monospace; font-size: 12px; line-height: 2; color: rgba(245,240,232,0.55); white-space: pre-wrap; overflow-x: auto;"><span style="color: var(--gold);">Read CLAUDE.md and build a landing page using</span> <span style="color: var(--gold-light);">art deco style</span><span style="color: var(--gold);">.</span>
+
+Product: Vaulted
+A portfolio platform for independent architects. Showcase
+projects, accept briefs, and manage client enquiries.
+
+Features:
+- Project gallery with full-bleed imagery
+- Client brief intake form
+- Password-protected case studies
+- Enquiry management dashboard
+- Custom subdomain
+
+CTA: <span style="color: var(--gold-light);">"Request Early Access"</span></pre>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <div class="container-narrow" style="position: relative; z-index: 1;">
+
+    <div class="cta-frame">
+      <div class="cta-corner-tr"></div>
+      <div class="cta-corner-bl"></div>
+
+      <!-- Sunburst decorations -->
+      <div class="sunburst" style="position: absolute; top: -60px; left: -60px; opacity: 0.35; pointer-events: none;"></div>
+      <div class="sunburst" style="position: absolute; bottom: -60px; right: -60px; opacity: 0.25; pointer-events: none;"></div>
+
+      <div style="position: relative; z-index: 1;">
+
+        <div class="ornament" style="margin-bottom: 36px;">
+          <div class="ornament-line"></div>
+          <div class="ornament-diamond"></div>
+          <div class="ornament-dot"></div>
+          <div class="ornament-diamond"></div>
+          <div class="ornament-line"></div>
+        </div>
+
+        <h2 style="font-size: clamp(30px, 5vw, 52px); letter-spacing: 0.18em; margin-bottom: 10px;">
+          Begin Building
+        </h2>
+        <p class="hero-title-italic" style="font-size: clamp(22px, 3vw, 34px); display: block; margin-bottom: 36px;">
+          in any style imaginable
+        </p>
+
+        <p style="font-size: 11px; font-weight: 200; letter-spacing: 0.18em; line-height: 2.2; color: rgba(245,240,232,0.4); max-width: 400px; margin: 0 auto 48px;">
+          Copy CLAUDE.md into your project root. Fifty-four complete visual systems, awaiting your command.
+        </p>
+
+        <div class="ornament" style="max-width: 280px; margin: 0 auto 48px;">
+          <div class="ornament-line"></div>
+          <div class="ornament-diamond"></div>
+          <div class="ornament-line"></div>
+        </div>
+
+        <a href="https://github.com" class="deco-btn-filled">Copy CLAUDE.md</a>
+
+        <div style="margin-top: 32px;">
+          <span style="font-size: 10px; font-weight: 200; letter-spacing: 0.25em; color: rgba(245,240,232,0.25); text-transform: uppercase;">
+            Open source &nbsp;·&nbsp; No build step &nbsp;·&nbsp; Works immediately
+          </span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <span class="nav-logo" style="font-size: 13px;">Claude Design Styles</span>
+
+    <div class="ornament" style="flex: 1; max-width: 320px; margin: 0 24px;">
+      <div class="ornament-line"></div>
+      <div class="ornament-diamond"></div>
+      <div class="ornament-line"></div>
+    </div>
+
+    <span style="font-size: 10px; font-weight: 200; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(245,240,232,0.25);">
+      54 Styles &nbsp;·&nbsp; One File
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

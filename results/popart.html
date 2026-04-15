@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLAUDE.md — Design Styles for Claude</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,700;1,700&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --pop-cyan:   #5CE1E6;
+      --pop-yellow: #FFDE59;
+      --pop-pink:   #FF90E8;
+      --pop-black:  #000000;
+      --shadow-hard: 10px 10px 0 0 #000;
+      --shadow-hard-sm: 5px 5px 0 0 #000;
+      --shadow-hard-xs: 3px 3px 0 0 #000;
+    }
+
+    body {
+      background: var(--pop-cyan);
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .font-mono-display { font-family: 'IBM Plex Mono', monospace; }
+
+    /* Main floating container */
+    .container-main {
+      max-width: 1280px;
+      margin: 32px auto;
+      background: #fff;
+      border: 4px solid #000;
+      box-shadow: 12px 12px 0 0 #000;
+      min-height: 100vh;
+    }
+
+    /* Hard shadow backing pattern */
+    .hard-shadow { box-shadow: var(--shadow-hard); }
+    .hard-shadow-sm { box-shadow: var(--shadow-hard-sm); }
+    .hard-shadow-xs { box-shadow: var(--shadow-hard-xs); }
+
+    /* Card with backing shadow */
+    .pop-card-wrap { position: relative; }
+    .pop-card-back {
+      position: absolute; inset: 0;
+      background: #000;
+      transform: translate(8px, 8px);
+      transition: transform 0.15s ease;
+    }
+    .pop-card-wrap:hover .pop-card-back { transform: translate(12px, 12px); }
+    .pop-card-front {
+      position: relative;
+      background: #fff;
+      border: 4px solid #000;
+      transition: transform 0.15s ease;
+    }
+    .pop-card-wrap:hover .pop-card-front { transform: translate(-2px, -2px); }
+
+    /* Buttons */
+    .btn-primary {
+      background: var(--pop-pink);
+      border: 4px solid #000;
+      font-weight: 900;
+      font-family: 'IBM Plex Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      display: inline-block;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      box-shadow: var(--shadow-hard-sm);
+      color: #000;
+    }
+    .btn-primary:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-hard); }
+    .btn-primary:active { transform: translate(2px, 2px); box-shadow: none; }
+
+    .btn-secondary {
+      background: #fff;
+      border: 4px solid #000;
+      font-weight: 900;
+      font-family: 'IBM Plex Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      display: inline-block;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      box-shadow: var(--shadow-hard-sm);
+      color: #000;
+    }
+    .btn-secondary:hover { transform: translate(-2px, -2px); background: var(--pop-yellow); box-shadow: var(--shadow-hard); }
+    .btn-secondary:active { transform: translate(2px, 2px); box-shadow: none; }
+
+    /* Nav */
+    .nav-link {
+      font-weight: 700;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 6px 10px;
+      border: 2px solid transparent;
+      transition: all 0.1s ease;
+    }
+    .nav-link:hover {
+      background: var(--pop-yellow);
+      border-color: #000;
+    }
+
+    /* Marquee */
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      gap: 0;
+      animation: marquee 28s linear infinite;
+      width: max-content;
+    }
+
+    /* Sticker / angled badge */
+    .sticker {
+      border: 4px solid #000;
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      box-shadow: var(--shadow-hard-xs);
+    }
+
+    /* Inline tag */
+    .tag {
+      background: #f3f4f6;
+      border: 2px solid #000;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Section badge */
+    .section-badge {
+      display: inline-block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 12px;
+      border: 3px solid #000;
+      padding: 4px 14px;
+      box-shadow: var(--shadow-hard-xs);
+    }
+
+    /* Feature card */
+    .feat-card {
+      border: 2px solid #000;
+      background: #fff;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .feat-card:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-hard-sm); }
+
+    /* Logo backing */
+    .logo-wrap { position: relative; display: inline-block; }
+    .logo-back { position: absolute; inset: 0; background: #000; transform: translate(4px, 4px); }
+    .logo-front {
+      position: relative;
+      border: 3px solid #000;
+      background: var(--pop-yellow);
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 700;
+    }
+
+    /* Style category pill */
+    .cat-pill {
+      border: 2px solid #000;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: 'IBM Plex Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 5px 12px;
+      transition: all 0.1s ease;
+      cursor: default;
+    }
+    .cat-pill:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 #000; }
+
+    /* Count badge */
+    .count-badge {
+      background: #000;
+      color: #fff;
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 700;
+      font-size: 11px;
+      padding: 2px 7px;
+      display: inline-block;
+    }
+
+    /* Separator line */
+    .thick-rule { border: 0; border-top: 4px solid #000; }
+    .thin-rule { border: 0; border-top: 2px solid #000; }
+
+    /* Code snippet */
+    .code-snippet {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      background: #000;
+      color: var(--pop-cyan);
+      border: 3px solid #000;
+      padding: 4px 10px;
+      display: inline-block;
+    }
+
+    /* Step number circle */
+    .step-num {
+      width: 40px; height: 40px;
+      border: 3px solid #000;
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 700;
+      font-size: 16px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Checklist */
+    .check-item::before {
+      content: '✦';
+      margin-right: 8px;
+      color: #000;
+      font-size: 10px;
+    }
+
+    /* Footer */
+    .footer-col { border-right: 2px solid #000; }
+    .footer-col:last-child { border-right: 0; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--pop-cyan); }
+    ::-webkit-scrollbar-thumb { background: #000; border: 1px solid var(--pop-cyan); }
+
+    ::selection { background: #000; color: var(--pop-yellow); }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════ NAV ═══ -->
+<div class="container-main">
+
+  <nav style="border-bottom: 4px solid #000; background: #fff; position: sticky; top: 0; z-index: 50;">
+    <div style="padding: 0 32px; height: 64px; display: flex; align-items: center; justify-content: space-between;">
+      
+      <!-- Logo -->
+      <div class="logo-wrap">
+        <div class="logo-back"></div>
+        <div class="logo-front" style="padding: 6px 14px; font-size: 15px;">
+          CLAUDE.MD
+        </div>
+      </div>
+
+      <!-- Nav links -->
+      <div style="display: flex; gap: 4px; align-items: center;">
+        <a href="#styles" class="nav-link" style="text-decoration: none; color: #000;">Styles</a>
+        <a href="#how" class="nav-link" style="text-decoration: none; color: #000;">How It Works</a>
+        <a href="#examples" class="nav-link" style="text-decoration: none; color: #000;">Examples</a>
+        <a href="#cta" class="btn-primary" style="padding: 8px 20px; font-size: 13px; margin-left: 12px; text-decoration: none;">
+          Get It Free ✦
+        </a>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════ MARQUEE ═══ -->
+  <div style="background: #000; color: #fff; overflow: hidden; border-bottom: 4px solid #000; padding: 10px 0;">
+    <div class="marquee-track" style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;">
+      <!-- Double for seamless loop -->
+      <span style="padding: 0 32px;">✦ BENTO STYLE</span>
+      <span style="padding: 0 32px; color: var(--pop-cyan);">✦ DARK COSMIC</span>
+      <span style="padding: 0 32px; color: var(--pop-pink);">✦ NEOBRUTALIST</span>
+      <span style="padding: 0 32px; color: var(--pop-yellow);">✦ CLAY STYLE</span>
+      <span style="padding: 0 32px; color: var(--pop-cyan);">✦ VAPORWAVE</span>
+      <span style="padding: 0 32px; color: var(--pop-pink);">✦ GLASSMORPHISM</span>
+      <span style="padding: 0 32px; color: var(--pop-yellow);">✦ ACID BRUTALIST</span>
+      <span style="padding: 0 32px;">✦ DARK CINEMA</span>
+      <span style="padding: 0 32px; color: var(--pop-cyan);">✦ LUXURY STYLE</span>
+      <span style="padding: 0 32px; color: var(--pop-pink);">✦ MEMPHIS</span>
+      <span style="padding: 0 32px; color: var(--pop-yellow);">✦ RETRO TERMINAL</span>
+      <span style="padding: 0 32px;">✦ ART DECO</span>
+      <span style="padding: 0 32px; color: var(--pop-cyan);">✦ BENTO STYLE</span>
+      <span style="padding: 0 32px; color: var(--pop-pink);">✦ DARK COSMIC</span>
+      <span style="padding: 0 32px; color: var(--pop-yellow);">✦ NEOBRUTALIST</span>
+      <span style="padding: 0 32px;">✦ CLAY STYLE</span>
+      <span style="padding: 0 32px; color: var(--pop-cyan);">✦ VAPORWAVE</span>
+      <span style="padding: 0 32px; color: var(--pop-pink);">✦ GLASSMORPHISM</span>
+      <span style="padding: 0 32px; color: var(--pop-yellow);">✦ ACID BRUTALIST</span>
+      <span style="padding: 0 32px;">✦ DARK CINEMA</span>
+      <span style="padding: 0 32px; color: var(--pop-cyan);">✦ LUXURY STYLE</span>
+      <span style="padding: 0 32px; color: var(--pop-pink);">✦ MEMPHIS</span>
+      <span style="padding: 0 32px; color: var(--pop-yellow);">✦ RETRO TERMINAL</span>
+      <span style="padding: 0 32px;">✦ ART DECO</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════ HERO ═══ -->
+  <section style="padding: 80px 48px 72px; border-bottom: 4px solid #000; position: relative; overflow: hidden;">
+
+    <!-- Angled stickers floating in hero -->
+    <div class="sticker" style="position: absolute; top: 36px; right: 200px; background: var(--pop-yellow); padding: 6px 14px; font-size: 12px; transform: rotate(5deg);">
+      50+ styles ✦
+    </div>
+    <div class="sticker" style="position: absolute; top: 80px; right: 100px; background: var(--pop-cyan); padding: 6px 14px; font-size: 12px; transform: rotate(-3deg);">
+      1 file only
+    </div>
+    <div class="sticker" style="position: absolute; bottom: 60px; right: 160px; background: var(--pop-pink); padding: 6px 14px; font-size: 12px; transform: rotate(2deg); display: none;" id="hero-sticker3">
+      free forever
+    </div>
+
+    <!-- Oversize decorative background letters -->
+    <div style="position: absolute; right: -20px; top: -20px; font-family: 'IBM Plex Mono', monospace; font-size: 320px; font-weight: 700; color: #000; opacity: 0.04; line-height: 1; pointer-events: none; user-select: none;">
+      UI
+    </div>
+
+    <div style="max-width: 760px;">
+      <!-- Pre-label -->
+      <div style="margin-bottom: 24px;">
+        <span class="section-badge" style="background: var(--pop-pink);">
+          Drop-in design system for Claude
+        </span>
+      </div>
+
+      <!-- Headline -->
+      <h1 style="font-family: 'IBM Plex Mono', monospace; font-size: clamp(42px, 6vw, 80px); font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; text-transform: uppercase; color: #000; margin-bottom: 28px;">
+        One file.<br/>
+        <span style="background: var(--pop-yellow); padding: 0 8px;">50+ design</span><br/>
+        styles. Infinite<br/>
+        frontends.
+      </h1>
+
+      <!-- Subheadline -->
+      <p style="font-size: 18px; font-weight: 500; color: #333; max-width: 560px; line-height: 1.6; margin-bottom: 40px;">
+        Drop <span class="code-snippet">CLAUDE.md</span> into any project. Name a style. Claude builds
+        a production-ready landing page — fonts, colors, shadows, animations, and all.
+      </p>
+
+      <!-- CTAs -->
+      <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: center; margin-bottom: 48px;">
+        <a href="#cta" class="btn-primary" style="padding: 16px 36px; font-size: 16px; text-decoration: none;">
+          Copy CLAUDE.md Free →
+        </a>
+        <a href="#styles" class="btn-secondary" style="padding: 16px 36px; font-size: 16px; text-decoration: none;">
+          Browse All Styles
+        </a>
+      </div>
+
+      <!-- Trust tags -->
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <div class="tag"><span style="width: 7px; height: 7px; background: #000; display: inline-block;"></span> Single HTML file output</div>
+        <div class="tag"><span style="width: 7px; height: 7px; background: var(--pop-pink); display: inline-block; border: 1px solid #000;"></span> No build step</div>
+        <div class="tag"><span style="width: 7px; height: 7px; background: var(--pop-cyan); display: inline-block; border: 1px solid #000;"></span> Works with Claude Projects</div>
+        <div class="tag"><span style="width: 7px; height: 7px; background: var(--pop-yellow); display: inline-block; border: 1px solid #000;"></span> Completely free</div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════ STAT STRIP ═══ -->
+  <section style="border-bottom: 4px solid #000; display: grid; grid-template-columns: repeat(4, 1fr);">
+    
+    <div style="padding: 32px 28px; border-right: 4px solid #000; text-align: center;">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: clamp(40px, 5vw, 60px); font-weight: 700; line-height: 1; color: #000;">50+</div>
+      <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #555; margin-top: 6px;">Design Styles</div>
+    </div>
+
+    <div style="padding: 32px 28px; border-right: 4px solid #000; text-align: center; background: var(--pop-yellow);">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: clamp(40px, 5vw, 60px); font-weight: 700; line-height: 1; color: #000;">1</div>
+      <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #000; margin-top: 6px;">File to Drop In</div>
+    </div>
+
+    <div style="padding: 32px 28px; border-right: 4px solid #000; text-align: center; background: var(--pop-pink);">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: clamp(40px, 5vw, 60px); font-weight: 700; line-height: 1; color: #000;">0</div>
+      <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #000; margin-top: 6px;">Build Steps</div>
+    </div>
+
+    <div style="padding: 32px 28px; text-align: center; background: var(--pop-cyan);">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: clamp(40px, 5vw, 60px); font-weight: 700; line-height: 1; color: #000;">∞</div>
+      <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #000; margin-top: 6px;">Pages You Can Build</div>
+    </div>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════ HOW IT WORKS ═══ -->
+  <section id="how" style="padding: 80px 48px; border-bottom: 4px solid #000; background: #fff;">
+
+    <div style="margin-bottom: 48px;">
+      <span class="section-badge" style="background: var(--pop-cyan);">How It Works</span>
+      <h2 style="font-family: 'IBM Plex Mono', monospace; font-size: clamp(30px, 4vw, 48px); font-weight: 700; text-transform: uppercase; margin-top: 16px; line-height: 1.1;">
+        Three commands.<br/>One page.
+      </h2>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 4px solid #000;">
+
+      <!-- Step 1 -->
+      <div style="padding: 36px 28px; border-right: 4px solid #000; position: relative;">
+        <div style="position: absolute; top: 20px; right: 20px; font-family: 'IBM Plex Mono', monospace; font-size: 80px; font-weight: 700; opacity: 0.07; line-height: 1;">01</div>
+        <div class="step-num" style="background: var(--pop-yellow); margin-bottom: 20px;">1</div>
+        <h3 style="font-family: 'IBM Plex Mono', monospace; font-size: 20px; font-weight: 700; text-transform: uppercase; margin-bottom: 12px;">Drop the File</h3>
+        <p style="font-size: 15px; color: #444; line-height: 1.6; margin-bottom: 16px;">
+          Copy <code style="background: #f3f4f6; border: 1px solid #ddd; padding: 1px 5px; font-size: 13px;">CLAUDE.md</code> into your project root or add it to a Claude Project. That's your entire design system.
+        </p>
+        <div class="tag">Step 1 of 3</div>
+      </div>
+
+      <!-- Step 2 -->
+      <div style="padding: 36px 28px; border-right: 4px solid #000; position: relative; background: #fafafa;">
+        <div style="position: absolute; top: 20px; right: 20px; font-family: 'IBM Plex Mono', monospace; font-size: 80px; font-weight: 700; opacity: 0.07; line-height: 1;">02</div>
+        <div class="step-num" style="background: var(--pop-pink); margin-bottom: 20px;">2</div>
+        <h3 style="font-family: 'IBM Plex Mono', monospace; font-size: 20px; font-weight: 700; text-transform: uppercase; margin-bottom: 12px;">Name a Style</h3>
+        <p style="font-size: 15px; color: #444; line-height: 1.6; margin-bottom: 16px;">
+          Tell Claude what to build and which style to use. Point it at your README or describe your product inline — Claude handles the copy and layout.
+        </p>
+        <div class="tag">Step 2 of 3</div>
+      </div>
+
+      <!-- Step 3 -->
+      <div style="padding: 36px 28px; position: relative;">
+        <div style="position: absolute; top: 20px; right: 20px; font-family: 'IBM Plex Mono', monospace; font-size: 80px; font-weight: 700; opacity: 0.07; line-height: 1;">03</div>
+        <div class="step-num" style="background: var(--pop-cyan); margin-bottom: 20px;">3</div>
+        <h3 style="font-family: 'IBM Plex Mono', monospace; font-size: 20px; font-weight: 700; text-transform: uppercase; margin-bottom: 12px;">Open & Ship</h3>
+        <p style="font-size: 15px; color: #444; line-height: 1.6; margin-bottom: 16px;">
+          Claude outputs a single self-contained HTML file. Open in browser. It works. Tailwind, Google Fonts, Font Awesome — all bundled via CDN.
+        </p>
+        <div class="tag">Step 3 of 3</div>
+      </div>
+
+    </div>
+
+    <!-- Prompt example -->
+    <div style="margin-top: 32px; border: 4px solid #000; background: #000; padding: 28px 32px; box-shadow: var(--shadow-hard);">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #888; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px;">Example Prompt</div>
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: var(--pop-cyan); line-height: 1.8;">
+        <span style="color: #555;">Read CLAUDE.md and README.md.</span><br/>
+        Build a landing page using <span style="color: var(--pop-yellow);">dark cosmic style</span><br/>
+        based on the features in README.md.<br/>
+        <span style="color: #555;">Keep copy tight — headline, features, single CTA.</span>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════ WHAT'S INCLUDED ═══ -->
+  <section style="padding: 80px 48px; border-bottom: 4px solid #000; background: var(--pop-yellow);">
+
+    <div style="margin-bottom: 48px;">
+      <span class="section-badge" style="background: #fff;">What Each Style Includes</span>
+      <h2 style="font-family: 'IBM Plex Mono', monospace; font-size: clamp(30px, 4vw, 48px); font-weight: 700; text-transform: uppercase; margin-top: 16px; line-height: 1.1;">
+        Complete specs.<br/>Zero guessing.
+      </h2>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;">
+
+      <div class="feat-card" style="padding: 24px;">
+        <div style="font-size: 24px; margin-bottom: 12px;">🔤</div>
+        <h3 style="font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px;">Typography</h3>
+        <p style="font-size: 13px; color: #555; line-height: 1.6;">Font families, weights, sizes, letter-spacing. Named and imported.</p>
+      </div>
+
+      <div class="feat-card" style="padding: 24px; background: var(--pop-pink);">
+        <div style="font-size: 24px; margin-bottom: 12px;">🎨</div>
+        <h3 style="font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px;">Color Palette</h3>
+        <p style="font-size: 13px; color: #000; line-height: 1.6;">All CSS custom properties with exact hex values. Background, surface, text, accent.</p>
+      </div>
+
+      <div class="feat-card" style="padding: 24px;">
+        <div style="font-size: 24px; margin-bottom: 12px;">🪞</div>
+        <h3 style="font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px;">Shadow System</h3>
+        <p style="font-size: 13px; color: #555; line-height: 1.6;">Named shadow levels used consistently across every component in the style.</p>
+      </div>
+
+      <div class="feat-card" style="padding: 24px; background: var(--pop-cyan);">
+        <div style="font-size: 24px; margin-bottom: 12px;">🃏</div>
+        <h3 style="font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px;">Card Variants</h3>
+        <p style="font-size: 13px; color: #000; line-height: 1.6;">Background, border, hover states. Different cards for different content types.</p>
+      </div>
+
+      <div class="feat-card" style="padding: 24px; background: var(--pop-cyan);">
+        <div style="font-size: 24px; margin-bottom: 12px;">🔘</div>
+        <h3 style="font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px;">Button Variants</h3>
+        <p style="font-size: 13px; color: #000; line-height: 1.6;">Primary, secondary, ghost, active and pressed states. All covered.</p>
+      </div>
+
+      <div class="feat-card" style="padding: 24px;">
+        <div style="font-size: 24px; margin-bottom: 12px;">📐</div>
+        <h3 style="font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px;">Layout Patterns</h3>
+        <p style="font-size: 13px; color: #555; line-height: 1.6;">Grid structures, hero layouts, section flow. The skeleton is already designed.</p>
+      </div>
+
+      <div class="feat-card" style="padding: 24px; background: var(--pop-pink);">
+        <div style="font-size: 24px; margin-bottom: 12px;">🧩</div>
+        <h3 style="font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px;">Components</h3>
+        <p style="font-size: 13px; color: #000; line-height: 1.6;">Pills, badges, stat cards, nav, marquee, footer. Ready-made patterns.</p>
+      </div>
+
+      <div class="feat-card" style="padding: 24px;">
+        <div style="font-size: 24px; margin-bottom: 12px;">✨</div>
+        <h3 style="font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px;">Animations</h3>
+        <p style="font-size: 13px; color: #555; line-height: 1.6;">Transitions, keyframes, scroll effects. Defined per style where applicable.</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════ STYLE GRID ═══ -->
+  <section id="styles" style="padding: 80px 48px; border-bottom: 4px solid #000;">
+
+    <div style="margin-bottom: 48px;">
+      <span class="section-badge" style="background: var(--pop-pink);">All 50+ Styles</span>
+      <h2 style="font-family: 'IBM Plex Mono', monospace; font-size: clamp(30px, 4vw, 48px); font-weight: 700; text-transform: uppercase; margin-top: 16px; line-height: 1.1;">
+        Every visual language.<br/>One library.
+      </h2>
+    </div>
+
+    <!-- Category: Minimal & Clean -->
+    <div style="margin-bottom: 40px;">
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+        <h3 style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: #555;">Minimal &amp; Clean</h3>
+        <div style="flex: 1; height: 2px; background: #000; opacity: 0.15;"></div>
+        <span class="count-badge">5</span>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <span class="cat-pill" style="background: #f3f4f6;">🍎 Bento Style</span>
+        <span class="cat-pill" style="background: #f3f4f6;">🌿 Soft Modern</span>
+        <span class="cat-pill" style="background: #f3f4f6;">❄️ Scandinavian</span>
+        <span class="cat-pill" style="background: #f3f4f6;">🏢 Corporate</span>
+        <span class="cat-pill" style="background: #f3f4f6;">📐 Swiss Style</span>
+      </div>
+    </div>
+
+    <!-- Category: Dark & Atmospheric -->
+    <div style="margin-bottom: 40px;">
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+        <h3 style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: #555;">Dark &amp; Atmospheric</h3>
+        <div style="flex: 1; height: 2px; background: #000; opacity: 0.15;"></div>
+        <span class="count-badge">7</span>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <span class="cat-pill" style="background: #1a1a2e; color: #fff;">🌌 Dark Cosmic</span>
+        <span class="cat-pill" style="background: #1a1a1a; color: var(--pop-yellow);">🎬 Dark Action</span>
+        <span class="cat-pill" style="background: #020617; color: #38bdf8;">🚀 Dark SaaS</span>
+        <span class="cat-pill" style="background: #0a0a0a; color: #dc2626;">🎭 Dark Cinema</span>
+        <span class="cat-pill" style="background: #18181b; color: #22d3ee;">💾 Dark Mono</span>
+        <span class="cat-pill" style="background: #050505; color: #ff0090;">🌠 Dark Neon</span>
+        <span class="cat-pill" style="background: #0d0015; color: #ff71ce;">🌌 Vaporwave</span>
+      </div>
+    </div>
+
+    <!-- Category: Brutalist & Bold -->
+    <div style="margin-bottom: 40px;">
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+        <h3 style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: #555;">Brutalist &amp; Bold</h3>
+        <div style="flex: 1; height: 2px; background: #000; opacity: 0.15;"></div>
+        <span class="count-badge">5</span>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <span class="cat-pill" style="border: 2px solid #000; background: #fff;">⬛ Pure Brutalist</span>
+        <span class="cat-pill" style="background: #f3f4f6; border-color: #a855f7; color: #000;">⚡ Neobrutalist</span>
+        <span class="cat-pill" style="background: #0A0A0A; color: #FFFF00; border-color: #FFFF00;">☢️ Acid Brutalist</span>
+        <span class="cat-pill" style="background: #fff; border: 2px solid #000;">🔧 Utility Terminal</span>
+        <span class="cat-pill" style="background: #fff; border: 2px solid #000;">🏗️ Monolith</span>
+      </div>
+    </div>
+
+    <!-- Category: Retro & Nostalgic -->
+    <div style="margin-bottom: 40px;">
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+        <h3 style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: #555;">Retro &amp; Nostalgic</h3>
+        <div style="flex: 1; height: 2px; background: #000; opacity: 0.15;"></div>
+        <span class="count-badge">6</span>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <span class="cat-pill" style="background: #0a0e0a; color: #00ff41; border-color: #00ff41;">📺 Retro Terminal</span>
+        <span class="cat-pill" style="background: #1a1c2c; color: #38b764; border-color: #38b764;">🕹️ Pixel Style</span>
+        <span class="cat-pill" style="background: #c0c0c0; border: 2px solid #808080; border-top-color: #fff; border-left-color: #fff;">🖥️ Y2K Style</span>
+        <span class="cat-pill" style="background: #fdf6e3; border-color: #e8621a; color: #e8621a;">🌊 Groovy Style</span>
+        <span class="cat-pill" style="background: #fef9f0; border-color: #ff6b9d; color: #ff6b9d;">🎨 Memphis</span>
+        <span class="cat-pill" style="background: #fffef9; border-color: #ff6b5b; color: #ff6b5b;">🌴 Tropical</span>
+      </div>
+    </div>
+
+    <!-- Category: Artistic -->
+    <div style="margin-bottom: 40px;">
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+        <h3 style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: #555;">Artistic &amp; Expressive</h3>
+        <div style="flex: 1; height: 2px; background: #000; opacity: 0.15;"></div>
+        <span class="count-badge">6</span>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <span class="cat-pill" style="background: var(--pop-cyan); border-color: #000;">🎪 Pop Art</span>
+        <span class="cat-pill" style="background: #fff5f9; border-color: #ffb3c6; color: #3d2c5e;">🍭 Kawaii</span>
+        <span class="cat-pill" style="background: #fff; border: 4px solid #000; color: #e8001a;">💥 Manga</span>
+        <span class="cat-pill" style="background: linear-gradient(135deg, #ff0040, #4400ff); color: #fff; border-color: transparent;">🌈 Psychedelic</span>
+        <span class="cat-pill" style="background: #f0ebe0; border-color: #cc1100; color: #cc1100;">🗞️ Zine</span>
+        <span class="cat-pill" style="background: #0d1117; color: #00f5a0; border-color: #7b2ff7;">🔆 Aurora</span>
+      </div>
+    </div>
+
+    <!-- Category: Elegant -->
+    <div style="margin-bottom: 40px;">
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+        <h3 style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: #555;">Elegant &amp; Luxury</h3>
+        <div style="flex: 1; height: 2px; background: #000; opacity: 0.15;"></div>
+        <span class="count-badge">5</span>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <span class="cat-pill" style="background: #f8f4ef; border-color: #b8942a; color: #b8942a; font-family: Georgia, serif; font-style: italic; font-family: 'IBM Plex Mono', monospace;">👑 Luxury</span>
+        <span class="cat-pill" style="background: #0d0d0d; color: #c9a84c; border-color: #c9a84c;">🌸 Art Deco</span>
+        <span class="cat-pill" style="background: #fdf8f2; border-color: #8aaa7a; color: #3d2b1f;">🌺 Cottagecore</span>
+        <span class="cat-pill" style="background: #0a0c0a; color: #b8962e; border-color: #b8962e;">🌙 Gothic</span>
+        <span class="cat-pill" style="background: #f7f4ef; border-color: #d9603b; color: #d9603b;">✒️ Japanese</span>
+      </div>
+    </div>
+
+    <!-- More categories (condensed) -->
+    <div style="border: 3px solid #000; padding: 24px; background: #f9f9f9; box-shadow: var(--shadow-hard-sm);">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #555; margin-bottom: 16px;">+ More Categories</div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <span class="cat-pill" style="background: #003366; color: #F0F8FF; border-color: #F0F8FF;">🔷 Blueprint</span>
+        <span class="cat-pill" style="background: #e5e7eb;">🔴 Dot Grid</span>
+        <span class="cat-pill" style="background: #FF90E8;">🟣 Pink Neo</span>
+        <span class="cat-pill" style="background: #0f172a; color: #3b82f6; border-color: #3b82f6;">📊 Dashboard</span>
+        <span class="cat-pill" style="background: #000a12; color: #00e5ff; border-color: #00e5ff;">🤖 Sci-Fi HUD</span>
+        <span class="cat-pill" style="background: #0a0a0f; color: #f5e642; border-color: #f5e642;">⚠️ Cyberpunk</span>
+        <span class="cat-pill" style="background: #f5f0e8; border-color: #1a1a1a;">🖨️ Newspaper</span>
+        <span class="cat-pill" style="background: #e0e5ec; border-color: #a3b1c6; color: #4a5568;">🏛️ Neumorphism</span>
+        <span class="cat-pill" style="background: #f0eeff; border-color: #7c3aed; color: #7c3aed;">📦 Clay</span>
+        <span class="cat-pill" style="background: #0f0f1a; color: rgba(255,255,255,0.8); border-color: rgba(255,255,255,0.2);">💎 Glassmorphism</span>
+        <span class="cat-pill" style="background: #faf7f2; border-color: #c4623a; color: #c4623a;">🌸 Organic</span>
+        <span class="cat-pill" style="background: #fdfaf4; border-color: #2c2c2c; color: #2c2c2c;">✍️ Handwritten</span>
+        <span class="cat-pill" style="background: #e8621a; color: #fff; border-color: #2d1b00;">🏆 Athletic</span>
+        <span class="cat-pill" style="background: #d4c9b0; border-color: #1a1208; color: #1a1208;">🌍 Grunge</span>
+        <span class="cat-pill" style="background: #f0f4ff; border-color: #4a6fe8; color: #2a4db5;">🔮 Isometric</span>
+        <span class="cat-pill" style="background: #ffeaa7; border-color: #2d3436;">🎭 Maximalist</span>
+        <span class="cat-pill" style="background: #fdf8f2; border-color: #8b6914; color: #8b6914;">🎵 Skeuomorphic</span>
+        <span class="cat-pill" style="background: #fff; border: 2px solid #e4e7eb; color: #1e3a5f;">🔣 Enterprise Editorial</span>
+        <span class="cat-pill" style="background: #f5f0e8; border-color: #1a1a1a; font-style: italic; font-family: 'IBM Plex Mono', monospace;">📖 Longform</span>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════ EXAMPLES ═══ -->
+  <section id="examples" style="padding: 80px 48px; border-bottom: 4px solid #000; background: var(--pop-pink);">
+
+    <div style="margin-bottom: 48px;">
+      <span class="section-badge" style="background: #fff;">Example Prompts</span>
+      <h2 style="font-family: 'IBM Plex Mono', monospace; font-size: clamp(30px, 4vw, 48px); font-weight: 700; text-transform: uppercase; margin-top: 16px; line-height: 1.1;">
+        Three ways to use it.
+      </h2>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px;">
+
+      <!-- Prompt 1 -->
+      <div class="pop-card-wrap">
+        <div class="pop-card-back"></div>
+        <div class="pop-card-front" style="padding: 28px;">
+          <div style="background: var(--pop-yellow); border: 2px solid #000; padding: 3px 10px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; display: inline-block; margin-bottom: 16px;">Method 01</div>
+          <h3 style="font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 16px; text-transform: uppercase; margin-bottom: 12px;">Style from scratch</h3>
+          <p style="font-size: 14px; color: #444; line-height: 1.6; margin-bottom: 16px;">Describe your product inline. Claude extracts features and builds the full page.</p>
+          <div style="background: #000; padding: 16px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--pop-cyan); line-height: 1.8;">
+            <span style="color: #555;"># Read CLAUDE.md and build a</span><br/>
+            <span style="color: #555;"># landing page using</span><br/>
+            <span style="color: var(--pop-yellow);">bento style</span><br/>
+            <span style="color: #888;">Product: Pinpoint...</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prompt 2 -->
+      <div class="pop-card-wrap">
+        <div class="pop-card-back"></div>
+        <div class="pop-card-front" style="padding: 28px;">
+          <div style="background: var(--pop-cyan); border: 2px solid #000; padding: 3px 10px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; display: inline-block; margin-bottom: 16px;">Method 02</div>
+          <h3 style="font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 16px; text-transform: uppercase; margin-bottom: 12px;">From README.md</h3>
+          <p style="font-size: 14px; color: #444; line-height: 1.6; margin-bottom: 16px;">Point Claude at your existing README. It pulls product name, features, and descriptions automatically.</p>
+          <div style="background: #000; padding: 16px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--pop-cyan); line-height: 1.8;">
+            <span style="color: #555;"># Read CLAUDE.md and README.md</span><br/>
+            Build using<br/>
+            <span style="color: var(--pop-yellow);">neobrutalist style</span><br/>
+            <span style="color: #888;">based on README.md</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prompt 3 -->
+      <div class="pop-card-wrap">
+        <div class="pop-card-back"></div>
+        <div class="pop-card-front" style="padding: 28px;">
+          <div style="background: var(--pop-pink); border: 2px solid #000; padding: 3px 10px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; display: inline-block; margin-bottom: 16px;">Method 03</div>
+          <h3 style="font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 16px; text-transform: uppercase; margin-bottom: 12px;">Restyle Existing Page</h3>
+          <p style="font-size: 14px; color: #444; line-height: 1.6; margin-bottom: 16px;">Pass in your current HTML. Claude rebuilds it in a new visual style, keeping all copy and structure.</p>
+          <div style="background: #000; padding: 16px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--pop-cyan); line-height: 1.8;">
+            <span style="color: #555;"># Read CLAUDE.md and index.html</span><br/>
+            Rebuild using<br/>
+            <span style="color: var(--pop-yellow);">dark cinema style</span><br/>
+            <span style="color: #888;">Keep all sections &amp; copy</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════ OUTPUT FORMAT ═══ -->
+  <section style="padding: 80px 48px; border-bottom: 4px solid #000;">
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;">
+
+      <div>
+        <span class="section-badge" style="background: var(--pop-yellow);">Output Format</span>
+        <h2 style="font-family: 'IBM Plex Mono', monospace; font-size: clamp(28px, 3.5vw, 44px); font-weight: 700; text-transform: uppercase; margin-top: 16px; margin-bottom: 24px; line-height: 1.1;">
+          One HTML file.<br/>Open. Ship.
+        </h2>
+        <p style="font-size: 16px; color: #444; line-height: 1.7; margin-bottom: 28px;">
+          Claude generates a single self-contained HTML file with all CSS inline. No external stylesheets, no build step, no dependencies to install.
+        </p>
+
+        <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 32px;">
+          <div class="check-item" style="font-size: 14px; font-weight: 600; display: flex; align-items: center;">
+            <span style="margin-right: 10px; font-size: 10px;">✦</span> Tailwind CSS via CDN
+          </div>
+          <div class="check-item" style="font-size: 14px; font-weight: 600; display: flex; align-items: center;">
+            <span style="margin-right: 10px; font-size: 10px;">✦</span> Google Fonts via CDN
+          </div>
+          <div class="check-item" style="font-size: 14px; font-weight: 600; display: flex; align-items: center;">
+            <span style="margin-right: 10px; font-size: 10px;">✦</span> Font Awesome 6 via CDN
+          </div>
+          <div class="check-item" style="font-size: 14px; font-weight: 600; display: flex; align-items: center;">
+            <span style="margin-right: 10px; font-size: 10px;">✦</span> Vanilla JS for interactions
+          </div>
+          <div class="check-item" style="font-size: 14px; font-weight: 600; display: flex; align-items: center;">
+            <span style="margin-right: 10px; font-size: 10px;">✦</span> Fully responsive
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Mock HTML file preview -->
+      <div style="border: 4px solid #000; box-shadow: var(--shadow-hard); overflow: hidden;">
+        <!-- Fake browser bar -->
+        <div style="background: #f3f4f6; border-bottom: 3px solid #000; padding: 10px 14px; display: flex; align-items: center; gap: 8px;">
+          <div style="width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; border: 1px solid #000;"></div>
+          <div style="width: 12px; height: 12px; border-radius: 50%; background: #ffbd2e; border: 1px solid #000;"></div>
+          <div style="width: 12px; height: 12px; border-radius: 50%; background: #28ca41; border: 1px solid #000;"></div>
+          <div style="flex: 1; background: #fff; border: 1px solid #000; padding: 3px 10px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #555; margin-left: 8px;">
+            index.html
+          </div>
+        </div>
+        <!-- Fake code -->
+        <div style="background: #0d0d0d; padding: 24px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; line-height: 1.9;">
+          <div style="color: #555;">&lt;!DOCTYPE html&gt;</div>
+          <div style="color: #555;">&lt;html lang="en"&gt;</div>
+          <div style="color: #555;">&lt;head&gt;</div>
+          <div style="color: var(--pop-cyan); padding-left: 16px;">&lt;link href="<span style="color: var(--pop-yellow);">Google Fonts</span>" /&gt;</div>
+          <div style="color: var(--pop-cyan); padding-left: 16px;">&lt;link href="<span style="color: var(--pop-yellow);">Tailwind CDN</span>" /&gt;</div>
+          <div style="color: var(--pop-cyan); padding-left: 16px;">&lt;link href="<span style="color: var(--pop-yellow);">Font Awesome</span>" /&gt;</div>
+          <div style="color: var(--pop-pink); padding-left: 16px;">&lt;style&gt; <span style="color: #555;">/* all styles inline */</span> &lt;/style&gt;</div>
+          <div style="color: #555;">&lt;/head&gt;</div>
+          <div style="color: #555;">&lt;body&gt;</div>
+          <div style="color: #38b764; padding-left: 16px;">&lt;!-- Complete landing page --&gt;</div>
+          <div style="color: #38b764; padding-left: 16px;">&lt;!-- Nav, Hero, Features --&gt;</div>
+          <div style="color: #38b764; padding-left: 16px;">&lt;!-- Pricing, CTA, Footer --&gt;</div>
+          <div style="color: #555;">&lt;/body&gt;</div>
+          <div style="color: #555;">&lt;/html&gt;</div>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════ CTA ═══ -->
+  <section id="cta" style="padding: 80px 48px; background: #000; position: relative; overflow: hidden;">
+
+    <!-- Decorative corner letters -->
+    <div style="position: absolute; top: -30px; left: -20px; font-family: 'IBM Plex Mono', monospace; font-size: 260px; font-weight: 700; color: #fff; opacity: 0.03; line-height: 1; pointer-events: none;">GO</div>
+
+    <div style="text-align: center; position: relative; z-index: 1;">
+
+      <!-- Stickers floating around CTA -->
+      <div style="display: flex; justify-content: center; gap: 12px; margin-bottom: 32px; flex-wrap: wrap;">
+        <div class="sticker" style="background: var(--pop-yellow); color: #000; padding: 6px 16px; font-size: 13px; transform: rotate(-2deg);">Free forever ✦</div>
+        <div class="sticker" style="background: var(--pop-pink); color: #000; padding: 6px 16px; font-size: 13px; transform: rotate(1.5deg);">Single file ✦</div>
+        <div class="sticker" style="background: var(--pop-cyan); color: #000; padding: 6px 16px; font-size: 13px; transform: rotate(-1deg);">50+ styles ✦</div>
+      </div>
+
+      <h2 style="font-family: 'IBM Plex Mono', monospace; font-size: clamp(36px, 6vw, 80px); font-weight: 700; color: #fff; text-transform: uppercase; line-height: 1.05; margin-bottom: 24px;">
+        Build your first<br/>
+        <span style="color: var(--pop-yellow);">page in minutes.</span>
+      </h2>
+
+      <p style="font-size: 18px; color: #888; max-width: 480px; margin: 0 auto 40px; line-height: 1.6;">
+        Drop <span style="color: var(--pop-cyan); font-family: 'IBM Plex Mono', monospace;">CLAUDE.md</span> into your project. Name a style. Watch Claude build.
+      </p>
+
+      <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
+        <a href="#" class="btn-primary" style="padding: 18px 44px; font-size: 17px; text-decoration: none; background: var(--pop-yellow);">
+          Copy CLAUDE.md → GitHub
+        </a>
+        <a href="#styles" class="btn-secondary" style="padding: 18px 44px; font-size: 17px; text-decoration: none; background: transparent; color: #fff; border-color: #fff;">
+          Browse All Styles
+        </a>
+      </div>
+
+      <!-- Small reassurances -->
+      <div style="margin-top: 32px; display: flex; justify-content: center; gap: 24px; flex-wrap: wrap;">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #555; text-transform: uppercase; letter-spacing: 0.08em;">✦ No signup</span>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #555; text-transform: uppercase; letter-spacing: 0.08em;">✦ MIT License</span>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #555; text-transform: uppercase; letter-spacing: 0.08em;">✦ Works with Claude Projects</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ FOOTER ═══ -->
+  <footer style="background: #fff; border-top: 4px solid #000;">
+    
+    <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; border-bottom: 2px solid #000;">
+
+      <!-- Brand column -->
+      <div class="footer-col" style="padding: 40px 32px;">
+        <div style="margin-bottom: 16px;">
+          <div class="logo-wrap">
+            <div class="logo-back"></div>
+            <div class="logo-front" style="padding: 6px 14px; font-size: 15px;">CLAUDE.MD</div>
+          </div>
+        </div>
+        <p style="font-size: 14px; color: #555; line-height: 1.7; max-width: 280px;">
+          A drop-in design system library for Claude. 50+ visual styles. One file. Zero setup.
+        </p>
+      </div>
+
+      <!-- Links -->
+      <div class="footer-col" style="padding: 40px 32px;">
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 16px; color: #555;">Styles</div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <a href="#styles" style="text-decoration: none; color: #000; font-size: 14px; font-weight: 600; hover: underline;">Minimal &amp; Clean</a>
+          <a href="#styles" style="text-decoration: none; color: #000; font-size: 14px; font-weight: 600;">Dark &amp; Atmospheric</a>
+          <a href="#styles" style="text-decoration: none; color: #000; font-size: 14px; font-weight: 600;">Brutalist &amp; Bold</a>
+          <a href="#styles" style="text-decoration: none; color: #000; font-size: 14px; font-weight: 600;">Retro &amp; Nostalgic</a>
+          <a href="#styles" style="text-decoration: none; color: #000; font-size: 14px; font-weight: 600;">All 50+ Styles →</a>
+        </div>
+      </div>
+
+      <!-- Links 2 -->
+      <div style="padding: 40px 32px;">
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 16px; color: #555;">Use It</div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <a href="#how" style="text-decoration: none; color: #000; font-size: 14px; font-weight: 600;">How It Works</a>
+          <a href="#examples" style="text-decoration: none; color: #000; font-size: 14px; font-weight: 600;">Examples</a>
+          <a href="#cta" style="text-decoration: none; color: #000; font-size: 14px; font-weight: 600;">Get CLAUDE.md</a>
+          <a href="https://github.com" style="text-decoration: none; color: #000; font-size: 14px; font-weight: 600;">GitHub →</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div style="padding: 16px 32px; display: flex; justify-content: space-between; align-items: center; background: #f9f9f9; border-top: 2px solid #000;">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #888; text-transform: uppercase; letter-spacing: 0.08em;">© 2025 CLAUDE.MD — MIT License</span>
+      <div style="display: flex; gap: 16px;">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #888; text-transform: uppercase; letter-spacing: 0.06em;">Made for Claude</span>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; background: var(--pop-yellow); padding: 2px 8px; border: 1px solid #000;">Free</span>
+      </div>
+    </div>
+
+  </footer>
+
+</div><!-- end .container-main -->
+
+<script>
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+
+</body>
+</html>

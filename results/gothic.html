@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Design Styles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --bg: #0a0c0a;
+    --surface: #111811;
+    --dark-green: #1a2e1a;
+    --forest: #2d4a2d;
+    --gold: #b8962e;
+    --gold-light: #d4b86a;
+    --blood: #8b1a1a;
+    --bone: #e8e4d8;
+    --muted: #6b7a6b;
+    --font-display: 'Cinzel', serif;
+    --font-body: 'Crimson Text', serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--bg);
+    background-image: radial-gradient(ellipse at 50% 0%, rgba(45,74,45,0.4) 0%, transparent 70%);
+    color: var(--bone);
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: var(--blood); color: var(--bone); }
+
+  /* Ornamental divider */
+  .ornament {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 auto;
+  }
+  .ornament-line {
+    flex: 1;
+    height: 1px;
+  }
+  .ornament-left .ornament-line {
+    background: linear-gradient(to right, transparent, var(--gold));
+  }
+  .ornament-right .ornament-line {
+    background: linear-gradient(to left, transparent, var(--gold));
+  }
+  .ornament-sym {
+    color: var(--gold);
+    font-family: var(--font-display);
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  /* Nav */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(184,150,46,0.25);
+    background: rgba(10,12,10,0.92);
+    backdrop-filter: blur(12px);
+  }
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 15px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--bone);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: var(--font-body);
+    font-size: 15px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--bone); }
+  .nav-cta {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid rgba(184,150,46,0.5);
+    font-family: var(--font-display);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    padding: 10px 24px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.3s, border-color 0.3s;
+  }
+  .nav-cta:hover {
+    background: rgba(184,150,46,0.1);
+    border-color: var(--gold);
+  }
+
+  /* Hero */
+  .hero {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 100px 32px 80px;
+    text-align: center;
+    position: relative;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 11px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 36px;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(40px, 7vw, 80px);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.1;
+    color: var(--bone);
+    margin-bottom: 12px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    font-family: var(--font-display);
+    color: var(--gold);
+    font-weight: 400;
+  }
+  .hero-sub {
+    font-family: var(--font-body);
+    font-size: 20px;
+    color: var(--muted);
+    max-width: 560px;
+    margin: 0 auto 48px;
+    font-style: italic;
+    line-height: 1.6;
+  }
+  .hero-ornament {
+    max-width: 400px;
+    margin: 0 auto 48px;
+  }
+  .hero-cta {
+    display: inline-block;
+    background: var(--blood);
+    color: var(--bone);
+    border: 1px solid var(--blood);
+    font-family: var(--font-display);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    padding: 18px 52px;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .hero-cta:hover {
+    background: transparent;
+    color: var(--bone);
+    border-color: var(--bone);
+  }
+  .hero-ghost {
+    font-family: var(--font-display);
+    font-size: clamp(80px, 18vw, 200px);
+    color: rgba(184,150,46,0.04);
+    position: absolute;
+    top: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+    letter-spacing: 0.05em;
+    line-height: 1;
+  }
+
+  /* Wax drip top border on section */
+  .section-drip {
+    border-top: 3px solid var(--blood);
+    position: relative;
+  }
+  .section-drip::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: 15%;
+    width: 10px;
+    height: 22px;
+    background: var(--blood);
+    border-radius: 0 0 50% 50%;
+  }
+  .section-drip::after {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: 60%;
+    width: 7px;
+    height: 16px;
+    background: var(--blood);
+    border-radius: 0 0 50% 50%;
+  }
+
+  /* Section wrapper */
+  .section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 32px;
+  }
+
+  .section-label {
+    font-family: var(--font-display);
+    font-size: 11px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bone);
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .section-body {
+    font-family: var(--font-body);
+    font-size: 18px;
+    font-style: italic;
+    color: var(--muted);
+    text-align: center;
+    max-width: 520px;
+    margin: 0 auto 56px;
+  }
+
+  /* Gothic panels */
+  .gothic-panel {
+    background: var(--surface);
+    border: 1px solid rgba(184,150,46,0.2);
+    position: relative;
+    padding: 32px 28px;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .gothic-panel:hover {
+    border-color: rgba(184,150,46,0.5);
+    background: #141f14;
+  }
+  .gothic-panel::before {
+    content: '✦';
+    position: absolute;
+    top: 10px;
+    left: 14px;
+    color: rgba(184,150,46,0.3);
+    font-size: 12px;
+    transition: color 0.3s;
+  }
+  .gothic-panel:hover::before {
+    color: var(--gold);
+  }
+  .gothic-panel::after {
+    content: '✦';
+    position: absolute;
+    bottom: 10px;
+    right: 14px;
+    color: rgba(184,150,46,0.3);
+    font-size: 10px;
+    transition: color 0.3s;
+  }
+  .gothic-panel:hover::after {
+    color: rgba(184,150,46,0.6);
+  }
+
+  .panel-icon {
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(184,150,46,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    color: var(--gold);
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .panel-title {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--bone);
+    margin-bottom: 10px;
+  }
+  .panel-body {
+    font-family: var(--font-body);
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* Features grid */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(184,150,46,0.12);
+    border: 1px solid rgba(184,150,46,0.12);
+  }
+  .features-grid .gothic-panel {
+    border: none;
+  }
+
+  /* Style count strip */
+  .count-strip {
+    background: var(--dark-green);
+    border-top: 1px solid rgba(184,150,46,0.15);
+    border-bottom: 1px solid rgba(184,150,46,0.15);
+    padding: 48px 32px;
+    text-align: center;
+  }
+  .count-strip-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    divide: 1px solid;
+  }
+  .count-item {
+    padding: 0 32px;
+    border-right: 1px solid rgba(184,150,46,0.2);
+  }
+  .count-item:last-child { border-right: none; }
+  .count-num {
+    font-family: var(--font-display);
+    font-size: clamp(48px, 6vw, 72px);
+    font-weight: 400;
+    color: var(--gold);
+    line-height: 1;
+    display: block;
+  }
+  .count-label {
+    font-family: var(--font-display);
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+    margin-top: 8px;
+  }
+
+  /* How-to steps */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 56px;
+  }
+  .step {
+    text-align: center;
+    padding: 0 16px;
+  }
+  .step-num {
+    font-family: var(--font-display);
+    font-size: 48px;
+    color: rgba(184,150,46,0.2);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .step-title {
+    font-family: var(--font-display);
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--bone);
+    margin-bottom: 12px;
+  }
+  .step-body {
+    font-family: var(--font-body);
+    font-size: 16px;
+    color: var(--muted);
+    font-style: italic;
+  }
+  .step-connector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 24px;
+    color: rgba(184,150,46,0.3);
+    font-size: 20px;
+  }
+
+  /* CTA section */
+  .cta-section {
+    background: var(--surface);
+    border-top: 1px solid rgba(184,150,46,0.15);
+    border-bottom: 1px solid rgba(184,150,46,0.15);
+    padding: 100px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(139,26,26,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .cta-title {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bone);
+    margin-bottom: 20px;
+    line-height: 1.2;
+  }
+  .cta-sub {
+    font-family: var(--font-body);
+    font-size: 18px;
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 48px;
+    line-height: 1.6;
+  }
+  .cta-btn {
+    display: inline-block;
+    background: var(--blood);
+    color: var(--bone);
+    border: 1px solid var(--blood);
+    font-family: var(--font-display);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    padding: 20px 60px;
+    text-decoration: none;
+    transition: all 0.3s;
+    margin-bottom: 20px;
+  }
+  .cta-btn:hover {
+    background: transparent;
+    border-color: var(--bone);
+    color: var(--bone);
+  }
+  .cta-note {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(107,122,107,0.6);
+    margin-top: 20px;
+  }
+
+  /* Footer */
+  footer {
+    background: #060806;
+    border-top: 1px solid rgba(184,150,46,0.15);
+    padding: 60px 32px 32px;
+  }
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 64px;
+    margin-bottom: 48px;
+  }
+  .footer-brand {
+    font-family: var(--font-display);
+    font-size: 16px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--bone);
+    margin-bottom: 14px;
+  }
+  .footer-brand span { color: var(--gold); }
+  .footer-desc {
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-style: italic;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+  .footer-heading {
+    font-family: var(--font-display);
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .footer-links a {
+    font-family: var(--font-body);
+    font-size: 16px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--bone); }
+  .footer-bottom {
+    border-top: 1px solid rgba(184,150,46,0.1);
+    padding-top: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-copy {
+    font-family: var(--font-display);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(107,122,107,0.5);
+  }
+  .footer-copy span { color: var(--gold); opacity: 0.6; }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .features-grid { grid-template-columns: 1fr; }
+    .count-strip-inner { grid-template-columns: 1fr; gap: 32px; }
+    .count-item { border-right: none; border-bottom: 1px solid rgba(184,150,46,0.2); padding: 0 0 32px; }
+    .count-item:last-child { border-bottom: none; }
+    .steps-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; gap: 36px; }
+    .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+    .hero { padding: 64px 24px 60px; }
+    .section { padding: 60px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Claude <span>Design Styles</span></a>
+    <ul class="nav-links">
+      <li><a href="#styles">Styles</a></li>
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="#cta">Get Started</a></li>
+    </ul>
+    <a href="#cta" class="nav-cta">Copy CLAUDE.md</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header>
+  <div class="hero">
+    <div class="hero-ghost" aria-hidden="true">MCMXXV</div>
+
+    <span class="hero-eyebrow">A Visual Language for Claude</span>
+
+    <h1>
+      Fifty Styles.<br>
+      <em>One File.</em>
+    </h1>
+
+    <div class="hero-ornament">
+      <div class="ornament ornament-left">
+        <div class="ornament-line"></div>
+        <span class="ornament-sym">✦</span>
+        <div class="ornament-sym" style="font-size:10px; color: var(--muted);">◆</div>
+        <span class="ornament-sym">✦</span>
+        <div class="ornament-line" style="background: linear-gradient(to right, var(--gold), transparent);"></div>
+      </div>
+    </div>
+
+    <p class="hero-sub">
+      Drop <code style="font-family: monospace; font-size: 15px; color: var(--gold); font-style: normal; background: rgba(184,150,46,0.1); padding: 2px 8px;">CLAUDE.md</code> into any project.
+      Invoke a style by name. Receive production-ready HTML.
+    </p>
+
+    <a href="#cta" class="hero-cta">Summon the Grimoire</a>
+  </div>
+</header>
+
+<!-- Stats strip -->
+<div class="count-strip section-drip">
+  <div class="count-strip-inner">
+    <div class="count-item">
+      <span class="count-num">50+</span>
+      <span class="count-label">Named Design Styles</span>
+    </div>
+    <div class="count-item">
+      <span class="count-num">1</span>
+      <span class="count-label">File to Rule Them All</span>
+    </div>
+    <div class="count-item">
+      <span class="count-num">0</span>
+      <span class="count-label">Build Steps Required</span>
+    </div>
+  </div>
+</div>
+
+<!-- Features -->
+<section id="styles">
+  <div class="section">
+    <span class="section-label">The Catalogue</span>
+    <h2 class="section-title">What Dwells Within</h2>
+    <p class="section-body">
+      Every style is a complete visual system — typography, palette, shadows,
+      components, and animations defined in full.
+    </p>
+
+    <div class="features-grid">
+
+      <div class="gothic-panel">
+        <div class="panel-icon"><i class="fa-solid fa-font"></i></div>
+        <div class="panel-title">Typography</div>
+        <p class="panel-body">
+          Font families, weights, sizes, and letter-spacing — specified for every
+          heading, label, and body variant.
+        </p>
+      </div>
+
+      <div class="gothic-panel">
+        <div class="panel-icon"><i class="fa-solid fa-palette"></i></div>
+        <div class="panel-title">Color Palettes</div>
+        <p class="panel-body">
+          Every CSS custom property with exact hex values. Backgrounds, surfaces,
+          borders, accents, and muted tones.
+        </p>
+      </div>
+
+      <div class="gothic-panel">
+        <div class="panel-icon"><i class="fa-solid fa-layer-group"></i></div>
+        <div class="panel-title">Shadow Systems</div>
+        <p class="panel-body">
+          Named shadow levels from subtle to dramatic — offset, blur, and color
+          tuned per style's personality.
+        </p>
+      </div>
+
+      <div class="gothic-panel">
+        <div class="panel-icon"><i class="fa-solid fa-square"></i></div>
+        <div class="panel-title">Card Variants</div>
+        <p class="panel-body">
+          Background, border, and hover states — from frosted glass to clay
+          morphism to hard brutalist offset shadows.
+        </p>
+      </div>
+
+      <div class="gothic-panel">
+        <div class="panel-icon"><i class="fa-solid fa-hand-pointer"></i></div>
+        <div class="panel-title">Button Variants</div>
+        <p class="panel-body">
+          Primary, secondary, ghost, and active/pressed states. Every interactive
+          state defined with physics and intention.
+        </p>
+      </div>
+
+      <div class="gothic-panel">
+        <div class="panel-icon"><i class="fa-solid fa-grid-2"></i></div>
+        <div class="panel-title">Layout Patterns</div>
+        <p class="panel-body">
+          Grid structures, hero layouts, bento grids, section flows — the bones
+          beneath every beautiful facade.
+        </p>
+      </div>
+
+      <div class="gothic-panel">
+        <div class="panel-icon"><i class="fa-solid fa-puzzle-piece"></i></div>
+        <div class="panel-title">Components</div>
+        <p class="panel-body">
+          Pills, badges, stat cards, nav patterns, marquee strips, pricing cards,
+          and footers — ready to conjure.
+        </p>
+      </div>
+
+      <div class="gothic-panel">
+        <div class="panel-icon"><i class="fa-solid fa-wand-sparkles"></i></div>
+        <div class="panel-title">Animations</div>
+        <p class="panel-body">
+          Keyframes, transitions, scroll reveals, and interaction states — motion
+          baked into the spec itself.
+        </p>
+      </div>
+
+      <div class="gothic-panel">
+        <div class="panel-icon"><i class="fa-solid fa-code"></i></div>
+        <div class="panel-title">Self-Contained Output</div>
+        <p class="panel-body">
+          Single HTML file. Tailwind via CDN. Google Fonts. Font Awesome.
+          Open in browser — it works.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Ornamental divider -->
+<div style="max-width: 1100px; margin: 0 auto; padding: 0 32px;">
+  <div class="ornament">
+    <div class="ornament-line" style="background: linear-gradient(to right, transparent, rgba(184,150,46,0.4));"></div>
+    <span class="ornament-sym">✦</span>
+    <span class="ornament-sym" style="font-size: 10px; color: var(--muted);">◆</span>
+    <span class="ornament-sym">✦</span>
+    <div class="ornament-line" style="background: linear-gradient(to left, transparent, rgba(184,150,46,0.4));"></div>
+  </div>
+</div>
+
+<!-- How It Works -->
+<section id="how">
+  <div class="section">
+    <span class="section-label">The Ritual</span>
+    <h2 class="section-title">Three Steps to Invocation</h2>
+    <p class="section-body">
+      No build tools. No configuration. No incantations beyond the obvious.
+    </p>
+
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-num">I</div>
+        <div class="step-title">Place the File</div>
+        <p class="step-body">
+          Copy <code style="font-family: monospace; font-size: 15px; color: var(--gold); font-style: normal;">CLAUDE.md</code>
+          into your project root, or reference this repository via Claude Projects.
+        </p>
+      </div>
+
+      <div class="step">
+        <div class="step-connector" aria-hidden="true">
+          <span style="font-size: 14px; letter-spacing: 0.2em; color: rgba(184,150,46,0.3); font-family: var(--font-display);">— ✦ —</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">II</div>
+        <div class="step-title">Name Your Style</div>
+        <p class="step-body">
+          Ask Claude to build something and invoke a style by name —
+          <em>gothic style</em>, <em>bento style</em>, <em>dark cosmic style</em>.
+        </p>
+      </div>
+    </div>
+
+    <div class="steps-grid" style="margin-top: 0;">
+      <div class="step" style="grid-column: 2; padding-top: 32px;">
+        <div class="step-num">III</div>
+        <div class="step-title">Receive HTML</div>
+        <p class="step-body">
+          Claude delivers a single self-contained file — fonts, styles, components,
+          and interactions in one output.
+        </p>
+      </div>
+    </div>
+
+    <!-- Example snippet -->
+    <div style="margin-top: 56px; max-width: 680px; margin-left: auto; margin-right: auto;">
+      <div style="background: #060806; border: 1px solid rgba(184,150,46,0.2); border-left: 3px solid var(--gold); padding: 24px 28px; font-family: monospace; font-size: 14px; line-height: 2; color: rgba(232,228,216,0.7);">
+        <span style="color: rgba(107,122,107,0.8);"># Example prompt</span><br>
+        Read CLAUDE.md and build a landing page<br>
+        using <span style="color: var(--gold);">gothic style</span>.<br><br>
+        Product: <span style="color: var(--bone);">Nightwatch</span><br>
+        An uptime monitor for the sleepless.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-section">
+    <div class="cta-inner">
+
+      <div class="ornament" style="max-width: 300px; margin: 0 auto 40px;">
+        <div class="ornament-line" style="background: linear-gradient(to right, transparent, rgba(184,150,46,0.4));"></div>
+        <span class="ornament-sym">✦</span>
+        <div class="ornament-line" style="background: linear-gradient(to left, transparent, rgba(184,150,46,0.4));"></div>
+      </div>
+
+      <h2 class="cta-title">
+        Begin the Work
+      </h2>
+      <p class="cta-sub">
+        Copy the grimoire. Name a style. Watch Claude conjure.
+        Fifty visual languages, awaiting your command.
+      </p>
+      <a href="https://github.com" class="cta-btn">
+        Copy CLAUDE.md
+      </a>
+      <span class="cta-note">Free to use &nbsp;✦&nbsp; Open source &nbsp;✦&nbsp; No build step</span>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">Claude <span>Design Styles</span></div>
+        <p class="footer-desc">
+          A complete visual language library for Claude — drop one file into
+          any project and build production-ready frontends in over fifty
+          distinct styles.
+        </p>
+      </div>
+      <div>
+        <div class="footer-heading">Styles</div>
+        <ul class="footer-links">
+          <li><a href="#">Minimal & Clean</a></li>
+          <li><a href="#">Dark & Atmospheric</a></li>
+          <li><a href="#">Brutalist & Bold</a></li>
+          <li><a href="#">Retro & Nostalgic</a></li>
+          <li><a href="#">Elegant & Luxury</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Links</div>
+        <ul class="footer-links">
+          <li><a href="#">GitHub Repository</a></li>
+          <li><a href="#">CLAUDE.md</a></li>
+          <li><a href="#">Claude Projects</a></li>
+          <li><a href="#">Documentation</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span class="footer-copy">
+        © MMXXVI &nbsp;<span>✦</span>&nbsp; Claude Design Styles
+      </span>
+      <span class="footer-copy" style="color: rgba(107,122,107,0.35);">
+        Built with Claude &nbsp;✦&nbsp; Powered by darkness
+      </span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

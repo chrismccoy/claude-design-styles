@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLAUDE.md — Design System Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --pink:   #ff0090;
+    --cyan:   #00f5ff;
+    --green:  #39ff14;
+    --purple: #bf00ff;
+    --orange: #ff6600;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #050505;
+    font-family: 'Rajdhani', sans-serif;
+    color: #ffffff;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: var(--pink); color: #050505; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #0a0a0a; }
+  ::-webkit-scrollbar-thumb { background: var(--pink); border-radius: 3px; }
+
+  /* Background blobs */
+  .bg-blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .blob-1 { width: 700px; height: 500px; background: radial-gradient(ellipse at 20% 50%, rgba(255,0,144,0.13) 0%, transparent 60%); top: -100px; left: -200px; }
+  .blob-2 { width: 600px; height: 600px; background: radial-gradient(ellipse at 80% 50%, rgba(0,245,255,0.09) 0%, transparent 60%); top: 20%; right: -200px; }
+  .blob-3 { width: 500px; height: 400px; background: radial-gradient(ellipse at 50% 80%, rgba(191,0,255,0.08) 0%, transparent 60%); bottom: 0; left: 30%; }
+
+  /* Scan line */
+  .scan-line {
+    position: fixed; left: 0; right: 0; height: 2px;
+    background: linear-gradient(transparent, rgba(0,245,255,0.3), transparent);
+    animation: scan 6s linear infinite;
+    pointer-events: none; z-index: 9999;
+  }
+  @keyframes scan {
+    0% { transform: translateY(-10px); }
+    100% { transform: translateY(100vh); }
+  }
+
+  /* Glow utilities */
+  .glow-pink   { box-shadow: 0 0 5px var(--pink), 0 0 20px var(--pink), 0 0 40px var(--pink); }
+  .glow-cyan   { box-shadow: 0 0 5px var(--cyan), 0 0 20px var(--cyan), 0 0 40px var(--cyan); }
+  .glow-green  { box-shadow: 0 0 5px var(--green), 0 0 20px var(--green), 0 0 40px var(--green); }
+  .glow-purple { box-shadow: 0 0 5px var(--purple), 0 0 20px var(--purple), 0 0 40px var(--purple); }
+  .glow-orange { box-shadow: 0 0 5px var(--orange), 0 0 20px var(--orange), 0 0 40px var(--orange); }
+
+  .text-glow-pink   { text-shadow: 0 0 7px var(--pink), 0 0 20px var(--pink); }
+  .text-glow-cyan   { text-shadow: 0 0 7px var(--cyan), 0 0 20px var(--cyan); }
+  .text-glow-green  { text-shadow: 0 0 7px var(--green), 0 0 20px var(--green); }
+  .text-glow-purple { text-shadow: 0 0 7px var(--purple), 0 0 20px var(--purple); }
+
+  /* Nav */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(5,5,5,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .nav-inner {
+    max-width: 1200px; margin: 0 auto;
+    padding: 0 24px;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700; font-size: 15px;
+    letter-spacing: 0.1em;
+    color: var(--cyan);
+    text-shadow: 0 0 7px var(--cyan), 0 0 20px var(--cyan);
+  }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    font-size: 12px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.12em; color: rgba(255,255,255,0.5);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: #fff; }
+  .nav-cta {
+    background: transparent;
+    border: 1px solid var(--pink);
+    color: var(--pink);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 9px 22px; cursor: pointer;
+    border-radius: 4px;
+    box-shadow: 0 0 10px rgba(255,0,144,0.3);
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .nav-cta:hover {
+    background: rgba(255,0,144,0.12);
+    box-shadow: 0 0 24px rgba(255,0,144,0.6);
+  }
+
+  /* Neon divider */
+  .neon-line {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--pink), var(--cyan), var(--purple), transparent);
+    opacity: 0.5;
+  }
+
+  /* Hero */
+  .hero {
+    position: relative; z-index: 1;
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 24px 80px;
+  }
+  .hero-inner {
+    max-width: 1200px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid rgba(0,245,255,0.3);
+    background: rgba(0,245,255,0.04);
+    padding: 6px 14px; border-radius: 4px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--cyan); margin-bottom: 28px;
+  }
+  .badge-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 8px var(--cyan);
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+  @keyframes pulse-dot {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: 0.5; transform: scale(1.5); }
+  }
+  .hero-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 900; line-height: 1.05;
+    letter-spacing: -0.02em; margin-bottom: 24px;
+  }
+  .hero-title .line-pink { color: var(--pink); text-shadow: 0 0 7px var(--pink), 0 0 24px var(--pink); }
+  .hero-title .line-cyan { color: var(--cyan); text-shadow: 0 0 7px var(--cyan), 0 0 24px var(--cyan); }
+  .hero-sub {
+    font-size: 17px; font-weight: 500; line-height: 1.7;
+    color: rgba(255,255,255,0.55); margin-bottom: 36px;
+    max-width: 480px;
+  }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-filled {
+    background: var(--pink); color: #050505;
+    border: none; border-radius: 4px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 14px 32px; cursor: pointer;
+    box-shadow: 0 0 20px rgba(255,0,144,0.5), 0 0 40px rgba(255,0,144,0.2);
+    transition: all 0.2s; text-decoration: none; display: inline-block;
+  }
+  .btn-filled:hover {
+    box-shadow: 0 0 32px rgba(255,0,144,0.8), 0 0 60px rgba(255,0,144,0.3);
+    transform: translateY(-2px);
+  }
+  .btn-ghost {
+    background: transparent; color: rgba(255,255,255,0.7);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 4px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 14px 32px; cursor: pointer; transition: all 0.2s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.4); color: #fff; }
+
+  /* Hero visual — style grid */
+  .hero-visual {
+    position: relative;
+  }
+  .style-grid {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;
+  }
+  .style-chip {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 6px; padding: 10px 12px;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.05em;
+    color: rgba(255,255,255,0.4);
+    transition: all 0.3s; cursor: default;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .style-chip.pink  { border-top: 1px solid rgba(255,0,144,0.5);  color: rgba(255,0,144,0.7); }
+  .style-chip.cyan  { border-top: 1px solid rgba(0,245,255,0.5);  color: rgba(0,245,255,0.7); }
+  .style-chip.green { border-top: 1px solid rgba(57,255,20,0.5);  color: rgba(57,255,20,0.7); }
+  .style-chip.purple{ border-top: 1px solid rgba(191,0,255,0.5);  color: rgba(191,0,255,0.7); }
+  .style-chip.orange{ border-top: 1px solid rgba(255,102,0,0.5);  color: rgba(255,102,0,0.7); }
+  .style-chip:hover { background: rgba(255,255,255,0.06); transform: translateY(-2px); }
+
+  .hero-stat-row {
+    display: flex; gap: 24px; margin-top: 28px;
+  }
+  .hero-stat {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 8px; padding: 14px 20px; flex: 1;
+  }
+  .hero-stat .val {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 22px; font-weight: 700;
+  }
+  .hero-stat .lbl {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(255,255,255,0.35); margin-top: 2px;
+  }
+
+  /* Section */
+  section { position: relative; z-index: 1; padding: 100px 24px; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 700; line-height: 1.1; margin-bottom: 16px;
+  }
+  .section-sub {
+    font-size: 16px; font-weight: 500; color: rgba(255,255,255,0.45);
+    max-width: 520px; line-height: 1.7; margin-bottom: 60px;
+  }
+
+  /* Feature cards */
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .feat-card {
+    background: rgba(255,255,255,0.025);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px; padding: 28px;
+    transition: all 0.3s;
+  }
+  .feat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+  .feat-card.c-pink   { border-top: 2px solid var(--pink);   box-shadow: 0 0 20px rgba(255,0,144,0.08); }
+  .feat-card.c-cyan   { border-top: 2px solid var(--cyan);   box-shadow: 0 0 20px rgba(0,245,255,0.08); }
+  .feat-card.c-green  { border-top: 2px solid var(--green);  box-shadow: 0 0 20px rgba(57,255,20,0.08); }
+  .feat-card.c-purple { border-top: 2px solid var(--purple); box-shadow: 0 0 20px rgba(191,0,255,0.08); }
+  .feat-card.c-orange { border-top: 2px solid var(--orange); box-shadow: 0 0 20px rgba(255,102,0,0.08); }
+  .feat-card.c-cyan2  { border-top: 2px solid var(--cyan);   box-shadow: 0 0 20px rgba(0,245,255,0.08); }
+  .feat-card:hover.c-pink   { box-shadow: 0 20px 60px rgba(255,0,144,0.15), 0 0 20px rgba(255,0,144,0.08); }
+  .feat-card:hover.c-cyan   { box-shadow: 0 20px 60px rgba(0,245,255,0.15), 0 0 20px rgba(0,245,255,0.08); }
+  .feat-card:hover.c-green  { box-shadow: 0 20px 60px rgba(57,255,20,0.12), 0 0 20px rgba(57,255,20,0.08); }
+  .feat-card:hover.c-purple { box-shadow: 0 20px 60px rgba(191,0,255,0.15), 0 0 20px rgba(191,0,255,0.08); }
+  .feat-card:hover.c-orange { box-shadow: 0 20px 60px rgba(255,102,0,0.15), 0 0 20px rgba(255,102,0,0.08); }
+  .feat-card:hover.c-cyan2  { box-shadow: 0 20px 60px rgba(0,245,255,0.15), 0 0 20px rgba(0,245,255,0.08); }
+
+  .feat-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; margin-bottom: 18px;
+  }
+  .feat-icon.pink   { background: rgba(255,0,144,0.12); color: var(--pink); }
+  .feat-icon.cyan   { background: rgba(0,245,255,0.12); color: var(--cyan); }
+  .feat-icon.green  { background: rgba(57,255,20,0.12); color: var(--green); }
+  .feat-icon.purple { background: rgba(191,0,255,0.12); color: var(--purple); }
+  .feat-icon.orange { background: rgba(255,102,0,0.12); color: var(--orange); }
+
+  .feat-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px; font-weight: 600; letter-spacing: 0.05em;
+    margin-bottom: 10px;
+  }
+  .feat-body {
+    font-size: 14px; font-weight: 500; line-height: 1.65;
+    color: rgba(255,255,255,0.45);
+  }
+
+  /* How it works */
+  .how-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+  }
+  .how-step {
+    padding: 36px 32px;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 0;
+    position: relative;
+  }
+  .how-step:first-child { border-radius: 12px 0 0 12px; }
+  .how-step:last-child  { border-radius: 0 12px 12px 0; }
+  .step-num {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 48px; font-weight: 900; line-height: 1;
+    margin-bottom: 20px; opacity: 0.15;
+  }
+  .step-num.pink   { color: var(--pink); }
+  .step-num.cyan   { color: var(--cyan); }
+  .step-num.green  { color: var(--green); }
+  .step-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px; font-weight: 600; letter-spacing: 0.06em;
+    margin-bottom: 10px;
+  }
+  .step-body { font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.45); line-height: 1.65; }
+  .step-code {
+    margin-top: 16px;
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-left: 2px solid var(--cyan);
+    border-radius: 6px;
+    padding: 12px 14px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px; line-height: 1.7;
+    color: rgba(0,245,255,0.8);
+  }
+  .step-code .dim { color: rgba(255,255,255,0.25); }
+
+  /* Styles showcase */
+  .styles-section { background: rgba(255,255,255,0.01); }
+  .category-group { margin-bottom: 40px; }
+  .cat-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(255,255,255,0.3); margin-bottom: 14px;
+    padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .style-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .style-tag {
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.03);
+    border-radius: 4px; padding: 6px 14px;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.04em;
+    color: rgba(255,255,255,0.5); cursor: default; transition: all 0.2s;
+  }
+  .style-tag:hover { background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.85); }
+  .style-tag.t-pink   { border-color: rgba(255,0,144,0.3);   color: rgba(255,0,144,0.7); }
+  .style-tag.t-cyan   { border-color: rgba(0,245,255,0.3);   color: rgba(0,245,255,0.7); }
+  .style-tag.t-green  { border-color: rgba(57,255,20,0.3);   color: rgba(57,255,20,0.7); }
+  .style-tag.t-purple { border-color: rgba(191,0,255,0.3);   color: rgba(191,0,255,0.7); }
+  .style-tag.t-orange { border-color: rgba(255,102,0,0.3);   color: rgba(255,102,0,0.7); }
+  .style-tag:hover.t-pink   { box-shadow: 0 0 12px rgba(255,0,144,0.2); }
+  .style-tag:hover.t-cyan   { box-shadow: 0 0 12px rgba(0,245,255,0.2); }
+  .style-tag:hover.t-green  { box-shadow: 0 0 12px rgba(57,255,20,0.2); }
+  .style-tag:hover.t-purple { box-shadow: 0 0 12px rgba(191,0,255,0.2); }
+  .style-tag:hover.t-orange { box-shadow: 0 0 12px rgba(255,102,0,0.2); }
+
+  /* CTA */
+  .cta-section {
+    text-align: center; padding: 120px 24px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .cta-inner { max-width: 680px; margin: 0 auto; }
+  .cta-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(30px, 5vw, 52px); font-weight: 900;
+    line-height: 1.1; margin-bottom: 20px;
+  }
+  .cta-sub {
+    font-size: 16px; font-weight: 500; color: rgba(255,255,255,0.45);
+    line-height: 1.7; margin-bottom: 40px;
+  }
+  .cta-btn {
+    display: inline-block;
+    background: var(--pink); color: #050505;
+    border: none; border-radius: 4px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 18px 52px; cursor: pointer; text-decoration: none;
+    box-shadow: 0 0 30px rgba(255,0,144,0.6), 0 0 60px rgba(255,0,144,0.2);
+    transition: all 0.2s;
+  }
+  .cta-btn:hover {
+    box-shadow: 0 0 50px rgba(255,0,144,0.9), 0 0 100px rgba(255,0,144,0.3);
+    transform: translateY(-3px);
+  }
+  .cta-note {
+    margin-top: 16px; font-size: 12px; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(255,255,255,0.2);
+  }
+
+  /* Footer */
+  footer {
+    position: relative; z-index: 1;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding: 32px 24px;
+  }
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .footer-logo {
+    font-family: 'Orbitron', sans-serif; font-size: 13px; font-weight: 700;
+    color: var(--cyan); text-shadow: 0 0 7px var(--cyan);
+  }
+  .footer-copy {
+    font-size: 12px; font-weight: 600; letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.2); text-transform: uppercase;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .feature-grid { grid-template-columns: 1fr 1fr; }
+    .how-grid { grid-template-columns: 1fr; }
+    .how-step { border-radius: 0; }
+    .how-step:first-child { border-radius: 12px 12px 0 0; }
+    .how-step:last-child  { border-radius: 0 0 12px 12px; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 600px) {
+    .feature-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Scan line -->
+<div class="scan-line"></div>
+
+<!-- Background blobs -->
+<div class="bg-blob blob-1"></div>
+<div class="bg-blob blob-2"></div>
+<div class="bg-blob blob-3"></div>
+
+<!-- Nav -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">CLAUDE.md</div>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#how">Usage</a>
+      <a href="#styles">Styles</a>
+    </div>
+    <a href="https://github.com" class="nav-cta">Get Started</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <div class="badge-dot"></div>
+        Design System Library · 50+ Styles
+      </div>
+      <h1 class="hero-title">
+        <span class="line-pink">DROP IN.</span><br>
+        <span class="line-cyan">SHIP FAST.</span><br>
+        <span style="color:rgba(255,255,255,0.85);">BUILD ANY STYLE.</span>
+      </h1>
+      <p class="hero-sub">
+        One <code style="color:var(--cyan);font-family:monospace;background:rgba(0,245,255,0.06);padding:2px 7px;border-radius:3px;">CLAUDE.md</code> file gives Claude a complete visual language — fonts, colors, shadows, layouts, animations — for over 50 distinct styles. Drop it in any project. Done.
+      </p>
+      <div class="hero-actions">
+        <a href="https://github.com" class="btn-filled">Copy CLAUDE.md</a>
+        <a href="#styles" class="btn-ghost">Browse Styles</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="style-grid">
+        <div class="style-chip pink">🍎 Bento</div>
+        <div class="style-chip cyan">🌌 Dark Cosmic</div>
+        <div class="style-chip green">⚡ Neobrutalist</div>
+        <div class="style-chip purple">💎 Glassmorphism</div>
+        <div class="style-chip orange">⚠️ Cyberpunk</div>
+        <div class="style-chip pink">🎬 Dark Cinema</div>
+        <div class="style-chip cyan">🌸 Art Deco</div>
+        <div class="style-chip green">📺 Retro Terminal</div>
+        <div class="style-chip purple">🏆 Athletic</div>
+        <div class="style-chip orange">🖥️ Y2K</div>
+        <div class="style-chip pink">🌠 Vaporwave</div>
+        <div class="style-chip cyan">🏛️ Neumorphism</div>
+        <div class="style-chip" style="color:rgba(255,255,255,0.25);">🎵 Skeuomorphic</div>
+        <div class="style-chip" style="color:rgba(255,255,255,0.25);">🗞️ Zine</div>
+        <div class="style-chip" style="color:rgba(255,255,255,0.25);">+ 40 more</div>
+      </div>
+      <div class="hero-stat-row">
+        <div class="hero-stat">
+          <div class="val text-glow-pink" style="color:var(--pink);">50+</div>
+          <div class="lbl">Named Styles</div>
+        </div>
+        <div class="hero-stat">
+          <div class="val text-glow-cyan" style="color:var(--cyan);">1</div>
+          <div class="lbl">File to Drop In</div>
+        </div>
+        <div class="hero-stat">
+          <div class="val text-glow-green" style="color:var(--green);">∞</div>
+          <div class="lbl">Pages to Build</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="neon-line"></div>
+
+<!-- Features -->
+<section id="features">
+  <div class="section-inner">
+    <div class="section-label text-glow-pink" style="color:var(--pink);">// What It Does</div>
+    <h2 class="section-title">Everything Claude needs<br>to build production-ready UI.</h2>
+    <p class="section-sub">Every style spec defines a complete design system — not just colors, but the full visual language required to produce polished output in a single pass.</p>
+
+    <div class="feature-grid">
+      <div class="feat-card c-pink">
+        <div class="feat-icon pink"><i class="fa-solid fa-font"></i></div>
+        <div class="feat-title">Typography</div>
+        <div class="feat-body">Font families, weights, sizes, letter-spacing, and line-height — specified exactly per style.</div>
+      </div>
+      <div class="feat-card c-cyan">
+        <div class="feat-icon cyan"><i class="fa-solid fa-palette"></i></div>
+        <div class="feat-title">Color Palettes</div>
+        <div class="feat-body">All CSS custom properties with exact values. Every accent, muted tone, surface, and border defined.</div>
+      </div>
+      <div class="feat-card c-green">
+        <div class="feat-icon green"><i class="fa-solid fa-layer-group"></i></div>
+        <div class="feat-title">Shadow Systems</div>
+        <div class="feat-body">Named shadow levels — soft, hard, glow, offset — matched precisely to each style's personality.</div>
+      </div>
+      <div class="feat-card c-purple">
+        <div class="feat-icon purple"><i class="fa-solid fa-table-cells"></i></div>
+        <div class="feat-title">Layout Patterns</div>
+        <div class="feat-body">Grid structures, hero layouts, bento grids, and section flows — all prescribed per style.</div>
+      </div>
+      <div class="feat-card c-orange">
+        <div class="feat-icon orange"><i class="fa-solid fa-puzzle-piece"></i></div>
+        <div class="feat-title">Components</div>
+        <div class="feat-body">Buttons, cards, pills, badges, nav, marquees, pricing blocks, and footers — styled and hover-ready.</div>
+      </div>
+      <div class="feat-card c-cyan2">
+        <div class="feat-icon cyan"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+        <div class="feat-title">Animations</div>
+        <div class="feat-body">Scroll reveals, fade-ups, glitch effects, blobs, and keyframe transitions where the style demands them.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="neon-line"></div>
+
+<!-- How It Works -->
+<section id="how">
+  <div class="section-inner">
+    <div class="section-label text-glow-cyan" style="color:var(--cyan);">// How To Use</div>
+    <h2 class="section-title">Three ways to prompt Claude.</h2>
+    <p class="section-sub">Drop the file in your project, then describe what you want to build. Claude handles the rest.</p>
+
+    <div class="how-grid">
+      <div class="how-step" style="background:rgba(255,0,144,0.03);">
+        <div class="step-num pink">01</div>
+        <div class="step-title" style="color:var(--pink);">From Scratch</div>
+        <div class="step-body">Name your product, list features, specify a style. Claude writes the full landing page in one output.</div>
+        <div class="step-code">
+          <span class="dim">Read CLAUDE.md and build</span><br>
+          <span class="dim">a landing page using</span><br>
+          <span style="color:var(--pink);">neobrutalist style</span><span class="dim">.</span>
+        </div>
+      </div>
+      <div class="how-step" style="background:rgba(0,245,255,0.03);">
+        <div class="step-num cyan">02</div>
+        <div class="step-title" style="color:var(--cyan);">From README</div>
+        <div class="step-body">Point at your existing README. Claude extracts product name, features, and copy automatically.</div>
+        <div class="step-code">
+          <span class="dim">Read CLAUDE.md and</span><br>
+          <span style="color:var(--cyan);">README.md</span><span class="dim">. Build using</span><br>
+          <span class="dim">bento style.</span>
+        </div>
+      </div>
+      <div class="how-step" style="background:rgba(57,255,20,0.03);">
+        <div class="step-num green">03</div>
+        <div class="step-title" style="color:var(--green);">Restyle Existing</div>
+        <div class="step-body">Pass in an existing HTML file. Claude rebuilds it in a new style, preserving all content and structure.</div>
+        <div class="step-code">
+          <span class="dim">Read CLAUDE.md and</span><br>
+          <span style="color:var(--green);">landingpage.html</span><span class="dim">.</span><br>
+          <span class="dim">Rebuild in dark cinema style.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="neon-line"></div>
+
+<!-- Styles Showcase -->
+<section id="styles" class="styles-section">
+  <div class="section-inner">
+    <div class="section-label text-glow-purple" style="color:var(--purple);">// Available Styles</div>
+    <h2 class="section-title">55 named styles and counting.</h2>
+    <p class="section-sub">Minimal to maximalist. Dark to pastel. Brutalist to luxurious. Every style is fully specced — not just vibes.</p>
+
+    <div class="category-group">
+      <div class="cat-label">Minimal & Clean</div>
+      <div class="style-tags">
+        <span class="style-tag t-cyan">🍎 Bento</span>
+        <span class="style-tag t-cyan">🌿 Soft Modern</span>
+        <span class="style-tag t-cyan">❄️ Scandinavian</span>
+        <span class="style-tag t-cyan">🏢 Corporate</span>
+        <span class="style-tag t-cyan">📐 Swiss</span>
+      </div>
+    </div>
+    <div class="category-group">
+      <div class="cat-label">Dark & Atmospheric</div>
+      <div class="style-tags">
+        <span class="style-tag t-pink">🌌 Dark Cosmic</span>
+        <span class="style-tag t-pink">🎬 Dark Action</span>
+        <span class="style-tag t-pink">🚀 Dark SaaS</span>
+        <span class="style-tag t-pink">🎭 Dark Cinema</span>
+        <span class="style-tag t-pink">💾 Dark Mono</span>
+        <span class="style-tag t-pink">🌠 Dark Neon</span>
+        <span class="style-tag t-pink">🌌 Vaporwave</span>
+      </div>
+    </div>
+    <div class="category-group">
+      <div class="cat-label">Brutalist & Bold</div>
+      <div class="style-tags">
+        <span class="style-tag t-orange">⬛ Pure Brutalist</span>
+        <span class="style-tag t-orange">⚡ Neobrutalist</span>
+        <span class="style-tag t-orange">☢️ Acid Brutalist</span>
+        <span class="style-tag t-orange">🔧 Utility Terminal</span>
+        <span class="style-tag t-orange">🏗️ Monolith</span>
+      </div>
+    </div>
+    <div class="category-group">
+      <div class="cat-label">Retro & Nostalgic</div>
+      <div class="style-tags">
+        <span class="style-tag t-green">📺 Retro Terminal</span>
+        <span class="style-tag t-green">🕹️ Pixel</span>
+        <span class="style-tag t-green">🖥️ Y2K</span>
+        <span class="style-tag t-green">🌊 Groovy</span>
+        <span class="style-tag t-green">🎨 Memphis</span>
+        <span class="style-tag t-green">🌴 Tropical</span>
+      </div>
+    </div>
+    <div class="category-group">
+      <div class="cat-label">Artistic & Expressive</div>
+      <div class="style-tags">
+        <span class="style-tag t-purple">🎪 Pop Art</span>
+        <span class="style-tag t-purple">🍭 Kawaii</span>
+        <span class="style-tag t-purple">💥 Manga</span>
+        <span class="style-tag t-purple">🌈 Psychedelic</span>
+        <span class="style-tag t-purple">🗞️ Zine</span>
+        <span class="style-tag t-purple">🔆 Aurora</span>
+      </div>
+    </div>
+    <div class="category-group">
+      <div class="cat-label">Elegant & Luxury</div>
+      <div class="style-tags">
+        <span class="style-tag t-orange">👑 Luxury</span>
+        <span class="style-tag t-orange">🌸 Art Deco</span>
+        <span class="style-tag t-orange">🌺 Cottagecore</span>
+        <span class="style-tag t-orange">🌙 Gothic</span>
+        <span class="style-tag t-orange">✒️ Japanese</span>
+      </div>
+    </div>
+    <div class="category-group">
+      <div class="cat-label">Technical & Structured</div>
+      <div class="style-tags">
+        <span class="style-tag t-cyan">🔷 Blueprint</span>
+        <span class="style-tag t-cyan">🔴 Dot Grid</span>
+        <span class="style-tag t-cyan">🟣 Pink Neo</span>
+        <span class="style-tag t-cyan">📊 Dashboard</span>
+        <span class="style-tag t-cyan">🤖 Sci-Fi HUD</span>
+        <span class="style-tag t-cyan">⚠️ Cyberpunk</span>
+      </div>
+    </div>
+    <div class="category-group">
+      <div class="cat-label">Specialty & Immersive</div>
+      <div class="style-tags">
+        <span class="style-tag t-pink">💎 Glassmorphism</span>
+        <span class="style-tag t-pink">🏛️ Neumorphism</span>
+        <span class="style-tag t-pink">📦 Clay</span>
+        <span class="style-tag t-pink">🖨️ Newspaper</span>
+        <span class="style-tag t-pink">📖 Longform</span>
+        <span class="style-tag t-pink">🎵 Skeuomorphic</span>
+        <span class="style-tag t-pink">🌸 Organic</span>
+        <span class="style-tag t-pink">✍️ Handwritten</span>
+      </div>
+    </div>
+    <div class="category-group">
+      <div class="cat-label">Energy & Motion</div>
+      <div class="style-tags">
+        <span class="style-tag t-green">🏆 Athletic</span>
+        <span class="style-tag t-green">🌍 Grunge</span>
+        <span class="style-tag t-green">🔮 Isometric</span>
+        <span class="style-tag t-green">🎭 Maximalist</span>
+        <span class="style-tag t-green">🔣 Enterprise Editorial</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="neon-line"></div>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <div class="section-label text-glow-pink" style="color:var(--pink);text-align:center;margin-bottom:20px;">// Get Started</div>
+    <h2 class="cta-title">
+      One file.<br>
+      <span style="color:var(--cyan);text-shadow:0 0 7px var(--cyan),0 0 24px var(--cyan);">Infinite styles.</span>
+    </h2>
+    <p class="cta-sub">
+      Copy <code style="color:var(--cyan);font-family:monospace;background:rgba(0,245,255,0.06);padding:2px 7px;border-radius:3px;">CLAUDE.md</code> into your project root. Describe what you want to build. Walk away with production-ready HTML — no build step, no dependencies, no config.
+    </p>
+    <a href="https://github.com" class="cta-btn">Copy CLAUDE.md — It's Free</a>
+    <div class="cta-note">No signup. No build step. Open in browser and ship.</div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">CLAUDE.md</div>
+    <div class="footer-copy">Design System Library · 55 Styles · Open Source</div>
+  </div>
+</footer>
+
+</body>
+</html>

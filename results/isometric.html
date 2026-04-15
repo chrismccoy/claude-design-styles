@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Design Styles</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: #f0f4ff;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Isometric grid bg ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.35;
+    background-image:
+      linear-gradient(60deg,  #c7d2fe 1px, transparent 1px),
+      linear-gradient(120deg, #c7d2fe 1px, transparent 1px),
+      linear-gradient(to right, #c7d2fe 1px, transparent 1px);
+    background-size: 40px 40px;
+    z-index: 0;
+  }
+
+  /* ── Isometric shadow cards ── */
+  .iso-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: -6px 6px 0 #2a4db5, -4px 4px 0 #4a6fe8;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+    z-index: 1;
+  }
+  .iso-card:hover {
+    transform: translate(3px, -3px);
+    box-shadow: -9px 9px 0 #2a4db5, -6px 6px 0 #4a6fe8;
+  }
+
+  /* ── Isometric CTA button ── */
+  .iso-btn {
+    background: #4a6fe8;
+    color: white;
+    border-radius: 8px;
+    box-shadow: -4px 4px 0 #2a4db5;
+    font-weight: 600;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .iso-btn:hover {
+    transform: translate(2px, -2px);
+    box-shadow: -6px 6px 0 #2a4db5;
+  }
+  .iso-btn:active {
+    transform: translate(-2px, 2px);
+    box-shadow: -2px 2px 0 #2a4db5;
+  }
+
+  /* ── Ghost outline button ── */
+  .iso-btn-ghost {
+    background: white;
+    color: #2a4db5;
+    border: 2px solid #4a6fe8;
+    border-radius: 8px;
+    box-shadow: -3px 3px 0 #4a6fe8;
+    font-weight: 600;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .iso-btn-ghost:hover {
+    transform: translate(1px, -1px);
+    box-shadow: -5px 5px 0 #4a6fe8;
+  }
+
+  /* ── Big isometric cube decoration ── */
+  .iso-cube-wrap {
+    position: relative;
+    display: inline-block;
+    width: 72px;
+    height: 72px;
+  }
+  .cube-top {
+    position: absolute;
+    width: 42px; height: 42px;
+    background: #7c9dff;
+    top: 4px; left: 15px;
+    transform: rotate(210deg) skewX(-30deg) scaleY(0.864);
+  }
+  .cube-left {
+    position: absolute;
+    width: 42px; height: 28px;
+    background: #4a6fe8;
+    bottom: 6px; left: 4px;
+    transform: rotate(90deg) skewX(-30deg) scaleY(0.864) translateY(-50%);
+  }
+  .cube-right {
+    position: absolute;
+    width: 42px; height: 28px;
+    background: #2a4db5;
+    bottom: 6px; right: 4px;
+    transform: skewX(-30deg) scaleY(0.864);
+  }
+
+  /* ── Style category pill ── */
+  .style-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 600;
+    background: #e8eeff;
+    color: #2a4db5;
+    border: 1px solid #c7d2fe;
+  }
+
+  /* ── Feature icon box ── */
+  .feat-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    box-shadow: -3px 3px 0 rgba(0,0,0,0.2);
+  }
+
+  /* ── Decorative iso block in hero ── */
+  .hero-iso-block {
+    position: absolute;
+    border-radius: 6px;
+    opacity: 0.85;
+  }
+
+  /* ── Nav ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(240, 244, 255, 0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid #c7d2fe;
+  }
+
+  /* ── Section label ── */
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #4a6fe8;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 20px; height: 2px;
+    background: #4a6fe8;
+    border-radius: 2px;
+  }
+
+  /* ── Category card accent colors ── */
+  .cat-minimal   { --top:#bfdbfe; --left:#60a5fa; --right:#2563eb; }
+  .cat-dark      { --top:#ddd6fe; --left:#8b5cf6; --right:#5b21b6; }
+  .cat-brutalist { --top:#fde68a; --left:#f59e0b; --right:#b45309; }
+  .cat-retro     { --top:#bbf7d0; --left:#22c55e; --right:#15803d; }
+  .cat-artistic  { --top:#fecdd3; --left:#f43f5e; --right:#9f1239; }
+  .cat-luxury    { --top:#fef3c7; --left:#d97706; --right:#92400e; }
+  .cat-technical { --top:#cffafe; --left:#06b6d4; --right:#0e7490; }
+  .cat-specialty { --top:#e9d5ff; --left:#a855f7; --right:#6d28d9; }
+  .cat-motion    { --top:#d1fae5; --left:#10b981; --right:#065f46; }
+
+  .cat-icon-box {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    background: var(--top);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+    box-shadow: -3px 3px 0 var(--right);
+  }
+
+  /* ── Count badge ── */
+  .count-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    background: #4a6fe8;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    box-shadow: -2px 2px 0 #2a4db5;
+  }
+
+  /* ── Big number stat ── */
+  .stat-num {
+    font-size: 48px;
+    font-weight: 700;
+    color: #2a4db5;
+    line-height: 1;
+    text-shadow: -3px 3px 0 rgba(42, 77, 181, 0.2);
+  }
+
+  /* ── Horizontal rule with iso accent ── */
+  hr.iso-rule {
+    border: none;
+    height: 2px;
+    background: linear-gradient(to right, #c7d2fe, #4a6fe8, #c7d2fe);
+    opacity: 0.5;
+    margin: 0;
+  }
+
+  /* ── Footer ── */
+  footer {
+    background: #1e2d6b;
+    color: #c7d2fe;
+  }
+
+  /* ── Floating iso decorations ── */
+  @keyframes float-iso {
+    0%, 100% { transform: translateY(0px) rotate(-6deg); }
+    50%       { transform: translateY(-12px) rotate(-6deg); }
+  }
+  @keyframes float-iso2 {
+    0%, 100% { transform: translateY(0px) rotate(4deg); }
+    50%       { transform: translateY(-8px) rotate(4deg); }
+  }
+  .float-1 { animation: float-iso  5s ease-in-out infinite; }
+  .float-2 { animation: float-iso2 6s ease-in-out infinite 1s; }
+  .float-3 { animation: float-iso  7s ease-in-out infinite 2s; }
+
+  /* ── Responsive ── */
+  @media (max-width: 640px) {
+    .hero-iso-block { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════
+     NAV
+════════════════════════════════════ -->
+<nav>
+  <div class="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
+    <!-- Logo -->
+    <div class="flex items-center gap-3">
+      <div style="width:28px;height:28px;position:relative;flex-shrink:0;">
+        <div style="position:absolute;width:16px;height:16px;background:#7c9dff;top:1px;left:6px;transform:rotate(210deg) skewX(-30deg) scaleY(0.864);"></div>
+        <div style="position:absolute;width:16px;height:10px;background:#4a6fe8;bottom:2px;left:1px;transform:rotate(90deg) skewX(-30deg) scaleY(0.864) translateY(-50%);"></div>
+        <div style="position:absolute;width:16px;height:10px;background:#2a4db5;bottom:2px;right:1px;transform:skewX(-30deg) scaleY(0.864);"></div>
+      </div>
+      <span style="font-weight:700;color:#1e2d6b;font-size:15px;letter-spacing:-0.02em;">Claude Design Styles</span>
+    </div>
+    <!-- Nav links -->
+    <div class="hidden md:flex items-center gap-6">
+      <a href="#styles"   style="font-size:13px;font-weight:500;color:#4a6fe8;">Styles</a>
+      <a href="#features" style="font-size:13px;font-weight:500;color:#4a6fe8;">Features</a>
+      <a href="#cta"      style="font-size:13px;font-weight:500;color:#4a6fe8;">Get Started</a>
+    </div>
+    <!-- CTA -->
+    <a href="#cta" class="iso-btn" style="padding:8px 18px;font-size:13px;">
+      <i class="fa-solid fa-download" style="font-size:11px;"></i>
+      Get CLAUDE.md
+    </a>
+  </div>
+</nav>
+
+
+<!-- ════════════════════════════════════
+     HERO
+════════════════════════════════════ -->
+<section style="position:relative;padding:96px 24px 80px;overflow:hidden;z-index:1;">
+
+  <!-- Floating iso blocks -->
+  <div class="float-1" style="position:absolute;top:60px;right:12%;width:64px;height:64px;background:#7c9dff;border-radius:10px;opacity:0.4;transform:rotate(-6deg);box-shadow:-5px 5px 0 #2a4db5;"></div>
+  <div class="float-2" style="position:absolute;top:140px;right:8%;width:40px;height:40px;background:#a78bfa;border-radius:8px;opacity:0.35;transform:rotate(4deg);box-shadow:-4px 4px 0 #6d28d9;"></div>
+  <div class="float-3" style="position:absolute;bottom:60px;left:6%;width:52px;height:52px;background:#60a5fa;border-radius:10px;opacity:0.3;transform:rotate(-10deg);box-shadow:-4px 4px 0 #2563eb;"></div>
+  <div class="float-1" style="position:absolute;bottom:100px;left:12%;width:28px;height:28px;background:#4a6fe8;border-radius:6px;opacity:0.25;transform:rotate(8deg);box-shadow:-3px 3px 0 #2a4db5;"></div>
+
+  <div class="max-w-6xl mx-auto" style="position:relative;z-index:1;">
+    <div style="max-width:680px;margin:0 auto;text-align:center;">
+
+      <!-- Badge -->
+      <div style="display:inline-flex;align-items:center;gap:8px;background:white;border:1.5px solid #c7d2fe;border-radius:100px;padding:6px 16px;margin-bottom:28px;box-shadow:-3px 3px 0 #4a6fe8;">
+        <span style="width:8px;height:8px;border-radius:50%;background:#4a6fe8;display:inline-block;"></span>
+        <span style="font-size:12px;font-weight:600;color:#2a4db5;letter-spacing:0.08em;text-transform:uppercase;">50+ Design Styles · One File</span>
+      </div>
+
+      <!-- Headline -->
+      <h1 style="font-size:clamp(40px,6vw,68px);font-weight:700;color:#1e2d6b;line-height:1.05;letter-spacing:-0.03em;margin-bottom:20px;">
+        Give Claude a<br>
+        <span style="color:#4a6fe8;text-shadow:-4px 4px 0 rgba(74,111,232,0.2);">visual language.</span>
+      </h1>
+
+      <!-- Subheadline -->
+      <p style="font-size:18px;color:#4a5580;line-height:1.7;margin-bottom:36px;font-weight:400;">
+        Drop <code style="background:#e8eeff;color:#2a4db5;padding:2px 8px;border-radius:6px;font-size:16px;font-weight:600;">CLAUDE.md</code> into any project and instantly unlock
+        50+ production-ready design styles — from bento grids to dark cosmic,
+        neobrutalism to cottagecore.
+      </p>
+
+      <!-- CTAs -->
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <a href="#cta" class="iso-btn" style="padding:14px 28px;font-size:15px;">
+          <i class="fa-brands fa-github"></i>
+          Get CLAUDE.md Free
+        </a>
+        <a href="#styles" class="iso-btn-ghost" style="padding:14px 28px;font-size:15px;">
+          Browse Styles
+          <i class="fa-solid fa-arrow-down" style="font-size:12px;"></i>
+        </a>
+      </div>
+
+      <!-- Stats row -->
+      <div style="display:flex;justify-content:center;gap:40px;margin-top:52px;flex-wrap:wrap;">
+        <div style="text-align:center;">
+          <div class="stat-num">50+</div>
+          <div style="font-size:13px;color:#6b7a9e;font-weight:500;margin-top:4px;">Design Styles</div>
+        </div>
+        <div style="width:1px;background:#c7d2fe;height:60px;align-self:center;"></div>
+        <div style="text-align:center;">
+          <div class="stat-num">1</div>
+          <div style="font-size:13px;color:#6b7a9e;font-weight:500;margin-top:4px;">File to Drop In</div>
+        </div>
+        <div style="width:1px;background:#c7d2fe;height:60px;align-self:center;"></div>
+        <div style="text-align:center;">
+          <div class="stat-num">0</div>
+          <div style="font-size:13px;color:#6b7a9e;font-weight:500;margin-top:4px;">Build Steps</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="iso-rule">
+
+
+<!-- ════════════════════════════════════
+     HOW IT WORKS
+════════════════════════════════════ -->
+<section id="features" style="padding:80px 24px;position:relative;z-index:1;">
+  <div class="max-w-6xl mx-auto">
+
+    <div style="text-align:center;margin-bottom:56px;">
+      <div class="section-label" style="justify-content:center;margin-bottom:12px;">How It Works</div>
+      <h2 style="font-size:clamp(28px,4vw,40px);font-weight:700;color:#1e2d6b;letter-spacing:-0.02em;">
+        Three steps to a production-ready UI.
+      </h2>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;">
+
+      <!-- Step 1 -->
+      <div class="iso-card" style="padding:32px;">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+          <div style="width:40px;height:40px;background:#e8eeff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#4a6fe8;box-shadow:-3px 3px 0 #4a6fe8;flex-shrink:0;">1</div>
+          <div style="height:1px;flex:1;background:linear-gradient(to right,#c7d2fe,transparent);"></div>
+        </div>
+        <h3 style="font-size:18px;font-weight:700;color:#1e2d6b;margin-bottom:8px;">Drop in CLAUDE.md</h3>
+        <p style="font-size:14px;color:#4a5580;line-height:1.7;">Copy the file into your project root or reference it via Claude Projects. One file — the entire design system catalogue.</p>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="iso-card" style="padding:32px;">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+          <div style="width:40px;height:40px;background:#ddd6fe;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#5b21b6;box-shadow:-3px 3px 0 #5b21b6;flex-shrink:0;">2</div>
+          <div style="height:1px;flex:1;background:linear-gradient(to right,#ddd6fe,transparent);"></div>
+        </div>
+        <h3 style="font-size:18px;font-weight:700;color:#1e2d6b;margin-bottom:8px;">Name Your Style</h3>
+        <p style="font-size:14px;color:#4a5580;line-height:1.7;">Tell Claude which style to use — <em>bento, neobrutalist, dark cosmic, vaporwave</em> — and describe your product. That's the whole prompt.</p>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="iso-card" style="padding:32px;">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+          <div style="width:40px;height:40px;background:#bbf7d0;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#15803d;box-shadow:-3px 3px 0 #15803d;flex-shrink:0;">3</div>
+          <div style="height:1px;flex:1;background:linear-gradient(to right,#bbf7d0,transparent);"></div>
+        </div>
+        <h3 style="font-size:18px;font-weight:700;color:#1e2d6b;margin-bottom:8px;">Open &amp; Ship</h3>
+        <p style="font-size:14px;color:#4a5580;line-height:1.7;">Claude outputs a single self-contained HTML file — inline CSS, Tailwind CDN, Google Fonts. Open in a browser. It just works.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="iso-rule">
+
+
+<!-- ════════════════════════════════════
+     STYLE CATEGORIES GRID
+════════════════════════════════════ -->
+<section id="styles" style="padding:80px 24px;position:relative;z-index:1;">
+  <div class="max-w-6xl mx-auto">
+
+    <div style="text-align:center;margin-bottom:56px;">
+      <div class="section-label" style="justify-content:center;margin-bottom:12px;">Style Catalogue</div>
+      <h2 style="font-size:clamp(28px,4vw,40px);font-weight:700;color:#1e2d6b;letter-spacing:-0.02em;margin-bottom:12px;">
+        Every style, fully specced.
+      </h2>
+      <p style="font-size:16px;color:#4a5580;max-width:520px;margin:0 auto;line-height:1.7;">
+        9 categories. 50+ named styles. Each one defines fonts, colors, shadows, cards, buttons, layout patterns, and animations.
+      </p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;">
+
+      <!-- Minimal & Clean -->
+      <div class="iso-card cat-minimal" style="padding:24px;">
+        <div style="display:flex;align-items:flex-start;gap:14px;">
+          <div class="cat-icon-box">🍎</div>
+          <div style="flex:1;min-width:0;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+              <h3 style="font-size:15px;font-weight:700;color:#1e2d6b;">Minimal &amp; Clean</h3>
+              <span class="count-badge">5</span>
+            </div>
+            <p style="font-size:13px;color:#4a5580;line-height:1.6;margin-bottom:12px;">Bento, Soft Modern, Scandinavian, Corporate, Swiss</p>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              <span class="style-pill">bento</span>
+              <span class="style-pill">swiss</span>
+              <span class="style-pill">scandinavian</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dark & Atmospheric -->
+      <div class="iso-card cat-dark" style="padding:24px;">
+        <div style="display:flex;align-items:flex-start;gap:14px;">
+          <div class="cat-icon-box">🌌</div>
+          <div style="flex:1;min-width:0;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+              <h3 style="font-size:15px;font-weight:700;color:#1e2d6b;">Dark &amp; Atmospheric</h3>
+              <span class="count-badge">7</span>
+            </div>
+            <p style="font-size:13px;color:#4a5580;line-height:1.6;margin-bottom:12px;">Dark Cosmic, Dark Action, Dark SaaS, Dark Cinema, Dark Mono, Dark Neon, Vaporwave</p>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              <span class="style-pill">dark cosmic</span>
+              <span class="style-pill">vaporwave</span>
+              <span class="style-pill">dark neon</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Brutalist & Bold -->
+      <div class="iso-card cat-brutalist" style="padding:24px;">
+        <div style="display:flex;align-items:flex-start;gap:14px;">
+          <div class="cat-icon-box">⬛</div>
+          <div style="flex:1;min-width:0;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+              <h3 style="font-size:15px;font-weight:700;color:#1e2d6b;">Brutalist &amp; Bold</h3>
+              <span class="count-badge">5</span>
+            </div>
+            <p style="font-size:13px;color:#4a5580;line-height:1.6;margin-bottom:12px;">Pure Brutalist, Neobrutalist, Acid Brutalist, Utility Terminal, Monolith</p>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              <span class="style-pill">neobrutalist</span>
+              <span class="style-pill">acid brutalist</span>
+              <span class="style-pill">monolith</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Retro & Nostalgic -->
+      <div class="iso-card cat-retro" style="padding:24px;">
+        <div style="display:flex;align-items:flex-start;gap:14px;">
+          <div class="cat-icon-box">📺</div>
+          <div style="flex:1;min-width:0;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+              <h3 style="font-size:15px;font-weight:700;color:#1e2d6b;">Retro &amp; Nostalgic</h3>
+              <span class="count-badge">6</span>
+            </div>
+            <p style="font-size:13px;color:#4a5580;line-height:1.6;margin-bottom:12px;">Retro Terminal, Pixel, Y2K, Groovy, Memphis, Tropical</p>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              <span class="style-pill">retro terminal</span>
+              <span class="style-pill">pixel</span>
+              <span class="style-pill">y2k</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Artistic & Expressive -->
+      <div class="iso-card cat-artistic" style="padding:24px;">
+        <div style="display:flex;align-items:flex-start;gap:14px;">
+          <div class="cat-icon-box">🎪</div>
+          <div style="flex:1;min-width:0;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+              <h3 style="font-size:15px;font-weight:700;color:#1e2d6b;">Artistic &amp; Expressive</h3>
+              <span class="count-badge">6</span>
+            </div>
+            <p style="font-size:13px;color:#4a5580;line-height:1.6;margin-bottom:12px;">Pop Art, Kawaii, Manga, Psychedelic, Zine, Aurora</p>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              <span class="style-pill">pop art</span>
+              <span class="style-pill">kawaii</span>
+              <span class="style-pill">aurora</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Elegant & Luxury -->
+      <div class="iso-card cat-luxury" style="padding:24px;">
+        <div style="display:flex;align-items:flex-start;gap:14px;">
+          <div class="cat-icon-box">👑</div>
+          <div style="flex:1;min-width:0;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+              <h3 style="font-size:15px;font-weight:700;color:#1e2d6b;">Elegant &amp; Luxury</h3>
+              <span class="count-badge">5</span>
+            </div>
+            <p style="font-size:13px;color:#4a5580;line-height:1.6;margin-bottom:12px;">Luxury, Art Deco, Cottagecore, Gothic, Japanese</p>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              <span class="style-pill">luxury</span>
+              <span class="style-pill">art deco</span>
+              <span class="style-pill">japanese</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Technical & Structured -->
+      <div class="iso-card cat-technical" style="padding:24px;">
+        <div style="display:flex;align-items:flex-start;gap:14px;">
+          <div class="cat-icon-box">🔷</div>
+          <div style="flex:1;min-width:0;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+              <h3 style="font-size:15px;font-weight:700;color:#1e2d6b;">Technical &amp; Structured</h3>
+              <span class="count-badge">6</span>
+            </div>
+            <p style="font-size:13px;color:#4a5580;line-height:1.6;margin-bottom:12px;">Blueprint, Dot Grid, Pink Neo, Dashboard, Sci-Fi HUD, Cyberpunk</p>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              <span class="style-pill">blueprint</span>
+              <span class="style-pill">sci-fi hud</span>
+              <span class="style-pill">cyberpunk</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Specialty & Immersive -->
+      <div class="iso-card cat-specialty" style="padding:24px;">
+        <div style="display:flex;align-items:flex-start;gap:14px;">
+          <div class="cat-icon-box">💎</div>
+          <div style="flex:1;min-width:0;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+              <h3 style="font-size:15px;font-weight:700;color:#1e2d6b;">Specialty &amp; Immersive</h3>
+              <span class="count-badge">8</span>
+            </div>
+            <p style="font-size:13px;color:#4a5580;line-height:1.6;margin-bottom:12px;">Glassmorphism, Neumorphism, Clay, Newspaper, Longform, Skeuomorphic, Organic, Handwritten</p>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              <span class="style-pill">glassmorphism</span>
+              <span class="style-pill">clay</span>
+              <span class="style-pill">neumorphism</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Energy & Motion -->
+      <div class="iso-card cat-motion" style="padding:24px;">
+        <div style="display:flex;align-items:flex-start;gap:14px;">
+          <div class="cat-icon-box">🏆</div>
+          <div style="flex:1;min-width:0;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+              <h3 style="font-size:15px;font-weight:700;color:#1e2d6b;">Energy &amp; Motion</h3>
+              <span class="count-badge">5</span>
+            </div>
+            <p style="font-size:13px;color:#4a5580;line-height:1.6;margin-bottom:12px;">Athletic, Grunge, Isometric, Maximalist, Enterprise Editorial</p>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              <span class="style-pill">athletic</span>
+              <span class="style-pill">isometric</span>
+              <span class="style-pill">maximalist</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="iso-rule">
+
+
+<!-- ════════════════════════════════════
+     WHAT EACH STYLE INCLUDES
+════════════════════════════════════ -->
+<section style="padding:80px 24px;position:relative;z-index:1;">
+  <div class="max-w-6xl mx-auto">
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;" class="md-grid">
+      <div>
+        <div class="section-label" style="margin-bottom:12px;">Complete Specs</div>
+        <h2 style="font-size:clamp(26px,3.5vw,36px);font-weight:700;color:#1e2d6b;letter-spacing:-0.02em;margin-bottom:16px;line-height:1.2;">
+          Every style is fully specced — not just a vibe.
+        </h2>
+        <p style="font-size:15px;color:#4a5580;line-height:1.75;margin-bottom:28px;">
+          Each entry in <code style="background:#e8eeff;color:#2a4db5;padding:2px 6px;border-radius:4px;font-size:13px;">CLAUDE.md</code> is a complete design system spec — precise enough for Claude to produce consistent, production-quality output every time.
+        </p>
+        <a href="#cta" class="iso-btn" style="padding:12px 24px;font-size:14px;">
+          See an Example
+          <i class="fa-solid fa-arrow-right" style="font-size:11px;"></i>
+        </a>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+
+        <div class="iso-card" style="padding:18px;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <div style="width:32px;height:32px;background:#e8eeff;border-radius:8px;display:flex;align-items:center;justify-content:center;box-shadow:-2px 2px 0 #4a6fe8;flex-shrink:0;">
+              <i class="fa-solid fa-font" style="color:#4a6fe8;font-size:13px;"></i>
+            </div>
+            <span style="font-size:13px;font-weight:700;color:#1e2d6b;">Typography</span>
+          </div>
+          <p style="font-size:12px;color:#4a5580;line-height:1.5;">Fonts, weights, sizes, letter-spacing</p>
+        </div>
+
+        <div class="iso-card" style="padding:18px;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <div style="width:32px;height:32px;background:#fde68a;border-radius:8px;display:flex;align-items:center;justify-content:center;box-shadow:-2px 2px 0 #b45309;flex-shrink:0;">
+              <i class="fa-solid fa-palette" style="color:#b45309;font-size:13px;"></i>
+            </div>
+            <span style="font-size:13px;font-weight:700;color:#1e2d6b;">Color Palette</span>
+          </div>
+          <p style="font-size:12px;color:#4a5580;line-height:1.5;">CSS custom properties with exact values</p>
+        </div>
+
+        <div class="iso-card" style="padding:18px;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <div style="width:32px;height:32px;background:#ddd6fe;border-radius:8px;display:flex;align-items:center;justify-content:center;box-shadow:-2px 2px 0 #5b21b6;flex-shrink:0;">
+              <i class="fa-solid fa-layer-group" style="color:#5b21b6;font-size:13px;"></i>
+            </div>
+            <span style="font-size:13px;font-weight:700;color:#1e2d6b;">Shadow System</span>
+          </div>
+          <p style="font-size:12px;color:#4a5580;line-height:1.5;">Named shadow levels across components</p>
+        </div>
+
+        <div class="iso-card" style="padding:18px;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <div style="width:32px;height:32px;background:#bbf7d0;border-radius:8px;display:flex;align-items:center;justify-content:center;box-shadow:-2px 2px 0 #15803d;flex-shrink:0;">
+              <i class="fa-solid fa-table-cells" style="color:#15803d;font-size:13px;"></i>
+            </div>
+            <span style="font-size:13px;font-weight:700;color:#1e2d6b;">Layout Patterns</span>
+          </div>
+          <p style="font-size:12px;color:#4a5580;line-height:1.5;">Grid structures, hero layouts, section flows</p>
+        </div>
+
+        <div class="iso-card" style="padding:18px;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <div style="width:32px;height:32px;background:#fecdd3;border-radius:8px;display:flex;align-items:center;justify-content:center;box-shadow:-2px 2px 0 #9f1239;flex-shrink:0;">
+              <i class="fa-regular fa-square" style="color:#9f1239;font-size:13px;"></i>
+            </div>
+            <span style="font-size:13px;font-weight:700;color:#1e2d6b;">Components</span>
+          </div>
+          <p style="font-size:12px;color:#4a5580;line-height:1.5;">Cards, buttons, pills, nav, footer</p>
+        </div>
+
+        <div class="iso-card" style="padding:18px;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <div style="width:32px;height:32px;background:#cffafe;border-radius:8px;display:flex;align-items:center;justify-content:center;box-shadow:-2px 2px 0 #0e7490;flex-shrink:0;">
+              <i class="fa-solid fa-bolt" style="color:#0e7490;font-size:13px;"></i>
+            </div>
+            <span style="font-size:13px;font-weight:700;color:#1e2d6b;">Animations</span>
+          </div>
+          <p style="font-size:12px;color:#4a5580;line-height:1.5;">Transitions, keyframes, scroll effects</p>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  @media (max-width: 640px) {
+    .md-grid { grid-template-columns: 1fr !important; }
+  }
+</style>
+
+<hr class="iso-rule">
+
+
+<!-- ════════════════════════════════════
+     CTA
+════════════════════════════════════ -->
+<section id="cta" style="padding:80px 24px 96px;position:relative;z-index:1;">
+  <div class="max-w-6xl mx-auto">
+
+    <!-- Big CTA card -->
+    <div style="background:linear-gradient(135deg,#1e2d6b 0%,#2a4db5 60%,#4a6fe8 100%);border-radius:20px;padding:64px 48px;text-align:center;position:relative;overflow:hidden;box-shadow:-8px 8px 0 #0f1a3d,-6px 6px 0 #1a2e6b;">
+
+      <!-- Decorative floating blocks -->
+      <div style="position:absolute;top:20px;left:20px;width:48px;height:48px;background:rgba(255,255,255,0.08);border-radius:8px;transform:rotate(-10deg);"></div>
+      <div style="position:absolute;top:40px;left:50px;width:24px;height:24px;background:rgba(255,255,255,0.06);border-radius:4px;transform:rotate(5deg);"></div>
+      <div style="position:absolute;bottom:20px;right:20px;width:56px;height:56px;background:rgba(255,255,255,0.06);border-radius:10px;transform:rotate(8deg);"></div>
+      <div style="position:absolute;bottom:50px;right:60px;width:28px;height:28px;background:rgba(255,255,255,0.08);border-radius:6px;transform:rotate(-4deg);"></div>
+
+      <!-- Iso grid overlay -->
+      <div style="position:absolute;inset:0;pointer-events:none;opacity:0.08;background-image:linear-gradient(60deg,white 1px,transparent 1px),linear-gradient(120deg,white 1px,transparent 1px);background-size:40px 40px;"></div>
+
+      <div style="position:relative;z-index:1;">
+        <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);border-radius:100px;padding:6px 16px;margin-bottom:24px;">
+          <span style="width:7px;height:7px;border-radius:50%;background:#7c9dff;display:inline-block;"></span>
+          <span style="font-size:12px;font-weight:600;color:rgba(255,255,255,0.9);letter-spacing:0.1em;text-transform:uppercase;">Free &amp; Open Source</span>
+        </div>
+
+        <h2 style="font-size:clamp(32px,5vw,52px);font-weight:700;color:white;letter-spacing:-0.03em;line-height:1.1;margin-bottom:16px;">
+          Start building in style.<br>
+          <span style="color:#a5b4fc;">Today.</span>
+        </h2>
+
+        <p style="font-size:17px;color:rgba(255,255,255,0.75);line-height:1.7;max-width:460px;margin:0 auto 36px;">
+          One <code style="background:rgba(255,255,255,0.12);color:#c7d2fe;padding:2px 8px;border-radius:6px;font-size:15px;">CLAUDE.md</code> file. 50+ styles. No build step. Open the HTML in a browser and ship.
+        </p>
+
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+          <a href="https://github.com" class="iso-btn" style="padding:14px 32px;font-size:15px;background:white;color:#2a4db5;box-shadow:-4px 4px 0 rgba(0,0,0,0.3);">
+            <i class="fa-brands fa-github"></i>
+            View on GitHub
+          </a>
+          <a href="#styles" style="display:inline-flex;align-items:center;gap:8px;padding:14px 32px;font-size:15px;font-weight:600;color:white;border:2px solid rgba(255,255,255,0.3);border-radius:8px;box-shadow:-4px 4px 0 rgba(0,0,0,0.2);transition:background 0.15s;">
+            Browse All 50+ Styles
+            <i class="fa-solid fa-grid-2" style="font-size:12px;"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════
+     FOOTER
+════════════════════════════════════ -->
+<footer style="padding:48px 24px 32px;">
+  <div class="max-w-6xl mx-auto">
+    <div style="display:grid;grid-template-columns:1fr auto;gap:32px;align-items:start;margin-bottom:32px;flex-wrap:wrap;">
+
+      <!-- Brand -->
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <div style="width:24px;height:24px;position:relative;flex-shrink:0;">
+            <div style="position:absolute;width:14px;height:14px;background:#7c9dff;top:1px;left:5px;transform:rotate(210deg) skewX(-30deg) scaleY(0.864);"></div>
+            <div style="position:absolute;width:14px;height:9px;background:#4a6fe8;bottom:2px;left:1px;transform:rotate(90deg) skewX(-30deg) scaleY(0.864) translateY(-50%);"></div>
+            <div style="position:absolute;width:14px;height:9px;background:#2a4db5;bottom:2px;right:1px;transform:skewX(-30deg) scaleY(0.864);"></div>
+          </div>
+          <span style="font-weight:700;color:white;font-size:14px;">Claude Design Styles</span>
+        </div>
+        <p style="font-size:13px;color:#6b7a9e;line-height:1.6;max-width:320px;">
+          A CLAUDE.md design system library — 50+ named styles for building production-ready UIs in a single prompt.
+        </p>
+      </div>
+
+      <!-- Links -->
+      <div style="display:flex;gap:32px;flex-wrap:wrap;">
+        <div>
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:#4a6fe8;margin-bottom:10px;">Resources</div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <a href="#" style="font-size:13px;color:#6b7a9e;text-decoration:none;transition:color 0.15s;">GitHub</a>
+            <a href="#" style="font-size:13px;color:#6b7a9e;text-decoration:none;transition:color 0.15s;">Documentation</a>
+            <a href="#styles" style="font-size:13px;color:#6b7a9e;text-decoration:none;transition:color 0.15s;">Style List</a>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:#4a6fe8;margin-bottom:10px;">Examples</div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <a href="#" style="font-size:13px;color:#6b7a9e;text-decoration:none;">From Scratch</a>
+            <a href="#" style="font-size:13px;color:#6b7a9e;text-decoration:none;">From README</a>
+            <a href="#" style="font-size:13px;color:#6b7a9e;text-decoration:none;">Restyle Existing</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="border-top:1px solid #2a3a6b;padding-top:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <span style="font-size:12px;color:#4a5580;">© 2026 Claude Design Styles · MIT License</span>
+      <span style="font-size:12px;color:#4a5580;">Built with <span style="color:#7c9dff;">♦</span> using isometric style</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Design Styles — 50+ Visual Languages for Claude</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,500;0,600;1,300;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --bg:        #faf7f2;
+    --surface:   #f2ede4;
+    --deep:      #e8dfd0;
+    --text:      #2c2416;
+    --muted:     #8a7560;
+    --terra:     #c4623a;
+    --terra-dk:  #b05530;
+    --sage:      #6b8f6e;
+    --sand:      #d4b896;
+    --bark:      #7a5c44;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Subtle paper grain */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(250, 247, 242, 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--deep);
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .nav-logo {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--text);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-logo .logo-dot {
+    width: 28px;
+    height: 28px;
+    background: var(--terra);
+    border-radius: 40% 60% 60% 40% / 40% 40% 60% 60%;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 12px;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.875rem;
+    font-weight: 300;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-cta {
+    background: var(--terra);
+    color: white !important;
+    padding: 9px 20px;
+    border-radius: 100px;
+    font-weight: 500 !important;
+    font-size: 0.875rem !important;
+    box-shadow: 0 4px 14px rgba(196, 98, 58, 0.28);
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s !important;
+  }
+
+  .nav-cta:hover {
+    background: var(--terra-dk) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(196, 98, 58, 0.38) !important;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    padding: 100px 0 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Decorative blob background */
+  .hero-blob-1 {
+    position: absolute;
+    width: 500px;
+    height: 350px;
+    background: radial-gradient(ellipse, rgba(196,98,58,0.10) 0%, transparent 70%);
+    top: -60px;
+    left: -100px;
+    border-radius: 60% 40% 50% 30% / 40% 60% 40% 50%;
+    pointer-events: none;
+  }
+
+  .hero-blob-2 {
+    position: absolute;
+    width: 400px;
+    height: 300px;
+    background: radial-gradient(ellipse, rgba(107,143,110,0.10) 0%, transparent 70%);
+    bottom: 0;
+    right: -80px;
+    border-radius: 40% 60% 30% 70% / 60% 30% 70% 40%;
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--deep);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--muted);
+    margin-bottom: 32px;
+  }
+
+  .hero-badge .badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--terra);
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(2.6rem, 6vw, 4.4rem);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    max-width: 820px;
+    margin: 0 auto 24px;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--terra);
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 560px;
+    margin: 0 auto 40px;
+  }
+
+  .hero-cta-group {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 56px;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--terra);
+    color: white;
+    border: none;
+    border-radius: 100px;
+    padding: 14px 32px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 4px 16px rgba(196, 98, 58, 0.32);
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  }
+
+  .btn-primary:hover {
+    background: var(--terra-dk);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(196, 98, 58, 0.42);
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--bark);
+    border: 1.5px solid var(--sand);
+    border-radius: 100px;
+    padding: 13px 28px;
+    font-size: 0.95rem;
+    font-weight: 400;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--terra);
+    color: var(--terra);
+  }
+
+  /* Hero style tags */
+  .style-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .style-tag {
+    background: var(--surface);
+    border: 1px solid var(--deep);
+    border-radius: 100px;
+    padding: 5px 14px;
+    font-size: 0.78rem;
+    font-weight: 400;
+    color: var(--muted);
+    white-space: nowrap;
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+  }
+
+  .style-tag:hover {
+    border-color: var(--terra);
+    color: var(--terra);
+    background: rgba(196,98,58,0.05);
+  }
+
+  /* ─── WAVE DIVIDER ─── */
+  .wave-divider {
+    line-height: 0;
+    overflow: hidden;
+  }
+
+  .wave-divider svg {
+    display: block;
+    width: 100%;
+  }
+
+  /* ─── HOW IT WORKS ─── */
+  .how-section {
+    background: var(--surface);
+    padding: 80px 0;
+  }
+
+  .section-label {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--terra);
+    margin-bottom: 12px;
+  }
+
+  .section-heading {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    line-height: 1.2;
+    color: var(--text);
+    margin-bottom: 48px;
+  }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  @media (max-width: 700px) {
+    .steps-grid { grid-template-columns: 1fr; }
+  }
+
+  .step-card {
+    background: var(--bg);
+    border: 1px solid var(--deep);
+    border-radius: 20px 8px 20px 8px;
+    padding: 28px;
+    box-shadow: 3px 5px 18px rgba(44, 36, 22, 0.06);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+
+  .step-card:hover {
+    transform: rotate(-0.4deg) translateY(-4px);
+    box-shadow: 5px 10px 28px rgba(44, 36, 22, 0.1);
+  }
+
+  .step-num {
+    font-family: 'Fraunces', serif;
+    font-size: 2.4rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--terra);
+    opacity: 0.5;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .step-card h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 1.05rem;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .step-card p {
+    font-size: 0.875rem;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .step-card code {
+    display: block;
+    margin-top: 12px;
+    background: var(--deep);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-family: monospace;
+    font-size: 0.78rem;
+    color: var(--bark);
+    line-height: 1.6;
+    white-space: pre-wrap;
+  }
+
+  /* ─── FEATURES ─── */
+  .features-section {
+    padding: 90px 0;
+    background: var(--bg);
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  @media (max-width: 900px) {
+    .features-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 560px) {
+    .features-grid { grid-template-columns: 1fr; }
+  }
+
+  .feature-card {
+    background: var(--surface);
+    border: 1px solid rgba(44, 36, 22, 0.08);
+    border-radius: 16px 6px 16px 6px;
+    padding: 28px 24px;
+    box-shadow: 3px 5px 16px rgba(44, 36, 22, 0.05);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+
+  .feature-card:hover {
+    transform: rotate(0.3deg) translateY(-3px);
+    box-shadow: 5px 10px 24px rgba(44, 36, 22, 0.09);
+  }
+
+  .icon-blob {
+    width: 48px;
+    height: 48px;
+    background: var(--deep);
+    border-radius: 40% 60% 60% 40% / 40% 40% 60% 60%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--terra);
+    font-size: 18px;
+    margin-bottom: 16px;
+    transition: background 0.2s;
+  }
+
+  .feature-card:hover .icon-blob {
+    background: rgba(196, 98, 58, 0.12);
+  }
+
+  .feature-card h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 1rem;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .feature-card p {
+    font-size: 0.845rem;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* ─── STYLES SHOWCASE ─── */
+  .styles-section {
+    background: var(--surface);
+    padding: 90px 0;
+  }
+
+  .styles-section .section-heading {
+    margin-bottom: 16px;
+  }
+
+  .styles-section .section-sub {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: var(--muted);
+    margin-bottom: 48px;
+    max-width: 480px;
+  }
+
+  .styles-categories {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  @media (max-width: 680px) {
+    .styles-categories { grid-template-columns: 1fr; }
+  }
+
+  .style-category {
+    background: var(--bg);
+    border: 1px solid var(--deep);
+    border-radius: 14px 6px 14px 6px;
+    padding: 22px 20px;
+    box-shadow: 2px 4px 12px rgba(44, 36, 22, 0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .style-category:hover {
+    transform: translateY(-2px);
+    box-shadow: 4px 8px 20px rgba(44, 36, 22, 0.08);
+  }
+
+  .category-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .category-icon {
+    font-size: 1.1rem;
+  }
+
+  .category-name {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--text);
+  }
+
+  .style-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .style-pill {
+    background: var(--surface);
+    border: 1px solid var(--deep);
+    border-radius: 100px;
+    padding: 3px 10px;
+    font-size: 0.72rem;
+    color: var(--muted);
+    transition: all 0.18s;
+    cursor: default;
+  }
+
+  .style-pill:hover {
+    border-color: var(--terra);
+    color: var(--terra);
+    background: rgba(196, 98, 58, 0.05);
+  }
+
+  /* ─── OUTPUT SECTION ─── */
+  .output-section {
+    padding: 90px 0;
+    background: var(--bg);
+  }
+
+  .output-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  @media (max-width: 700px) {
+    .output-inner { grid-template-columns: 1fr; }
+  }
+
+  .output-text h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+    line-height: 1.2;
+    color: var(--text);
+    margin-bottom: 16px;
+  }
+
+  .output-text p {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 12px;
+  }
+
+  .output-checklist {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .output-checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.875rem;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .check-icon {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: rgba(196, 98, 58, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--terra);
+    font-size: 9px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* File mockup */
+  .file-mockup {
+    background: var(--surface);
+    border: 1px solid var(--deep);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 6px 10px 32px rgba(44, 36, 22, 0.10);
+  }
+
+  .file-header {
+    background: var(--deep);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .file-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  .file-body {
+    padding: 20px;
+    font-family: monospace;
+    font-size: 0.78rem;
+    line-height: 1.8;
+    color: var(--bark);
+  }
+
+  .file-line-comment { color: var(--sand); }
+  .file-line-key     { color: var(--terra); }
+  .file-line-val     { color: var(--sage); }
+
+  /* ─── CTA ─── */
+  .cta-section {
+    background: var(--text);
+    padding: 90px 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-blob-1 {
+    position: absolute;
+    width: 500px;
+    height: 400px;
+    background: radial-gradient(ellipse, rgba(196,98,58,0.18) 0%, transparent 70%);
+    top: -100px;
+    left: -80px;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .cta-blob-2 {
+    position: absolute;
+    width: 400px;
+    height: 350px;
+    background: radial-gradient(ellipse, rgba(107,143,110,0.12) 0%, transparent 70%);
+    bottom: -80px;
+    right: -60px;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .cta-section h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.1;
+    color: var(--bg);
+    max-width: 620px;
+    margin: 0 auto 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-section h2 em {
+    font-style: italic;
+    color: var(--terra);
+  }
+
+  .cta-section p {
+    font-size: 1rem;
+    font-weight: 300;
+    color: rgba(250, 247, 242, 0.55);
+    max-width: 420px;
+    margin: 0 auto 36px;
+    line-height: 1.65;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-section .btn-primary {
+    position: relative;
+    z-index: 1;
+    background: var(--terra);
+    font-size: 1rem;
+    padding: 16px 40px;
+  }
+
+  .cta-usage-note {
+    position: relative;
+    z-index: 1;
+    margin-top: 20px;
+    font-size: 0.78rem;
+    font-weight: 300;
+    color: rgba(250, 247, 242, 0.35);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #1a1208;
+    padding: 40px 0;
+    text-align: center;
+  }
+
+  footer p {
+    font-size: 0.8rem;
+    font-weight: 300;
+    color: rgba(250, 247, 242, 0.35);
+  }
+
+  footer a {
+    color: rgba(250, 247, 242, 0.55);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  footer a:hover {
+    color: var(--terra);
+  }
+
+  /* ─── ORGANIC DIVIDER ─── */
+  .organic-divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--deep), transparent);
+    margin: 0;
+  }
+
+  /* ─── MARQUEE ─── */
+  .marquee-strip {
+    background: var(--terra);
+    overflow: hidden;
+    padding: 10px 0;
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 0;
+    width: max-content;
+    animation: marquee 36s linear infinite;
+  }
+
+  .marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 24px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: rgba(255,255,255,0.9);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .marquee-sep {
+    color: rgba(255,255,255,0.45);
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ─── RESPONSIVE NAV ─── */
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    h1 { font-size: 2.2rem; }
+    .hero { padding: 64px 0 60px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="logo-dot"><i class="fa-solid fa-leaf"></i></div>
+      Claude Design Styles
+    </a>
+    <ul class="nav-links">
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#styles">Styles</a></li>
+      <li><a href="#output">Output</a></li>
+      <li><a href="https://github.com" class="nav-cta">Get CLAUDE.md</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-blob-1"></div>
+  <div class="hero-blob-2"></div>
+  <div class="container">
+    <div class="hero-badge">
+      <div class="badge-dot"></div>
+      Drop-in design system for Claude
+    </div>
+
+    <h1>Give Claude a complete<br><em>visual language</em> — instantly.</h1>
+
+    <p class="hero-sub">
+      One CLAUDE.md file. 50+ named design styles. Drop it in any project
+      and build production-ready landing pages in a single prompt.
+    </p>
+
+    <div class="hero-cta-group">
+      <a href="https://github.com" class="btn-primary">
+        <i class="fa-brands fa-github"></i>
+        Get CLAUDE.md Free
+      </a>
+      <a href="#styles" class="btn-outline">
+        Browse Styles
+        <i class="fa-solid fa-arrow-down" style="font-size:11px;"></i>
+      </a>
+    </div>
+
+    <div class="style-tags">
+      <span class="style-tag">🍎 Bento</span>
+      <span class="style-tag">⚡ Neobrutalist</span>
+      <span class="style-tag">🌌 Dark Cosmic</span>
+      <span class="style-tag">👑 Luxury</span>
+      <span class="style-tag">🎬 Dark Cinema</span>
+      <span class="style-tag">📺 Retro Terminal</span>
+      <span class="style-tag">🌸 Art Deco</span>
+      <span class="style-tag">🤖 Sci-Fi HUD</span>
+      <span class="style-tag">🌊 Groovy</span>
+      <span class="style-tag">+ 44 more</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track" aria-hidden="true">
+    <!-- Set 1 -->
+    <span class="marquee-item">Bento Style <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Neobrutalist <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Dark Cosmic <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Glassmorphism <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Vaporwave <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Swiss Style <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Cyberpunk <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Cottagecore <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Dark Cinema <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Memphis <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Neumorphism <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Pixel Style <span class="marquee-sep">✦</span></span>
+    <!-- Set 2 (duplicate for seamless loop) -->
+    <span class="marquee-item">Bento Style <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Neobrutalist <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Dark Cosmic <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Glassmorphism <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Vaporwave <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Swiss Style <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Cyberpunk <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Cottagecore <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Dark Cinema <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Memphis <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Neumorphism <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">Pixel Style <span class="marquee-sep">✦</span></span>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <div class="container">
+    <span class="section-label">How it works</span>
+    <h2 class="section-heading">Three steps to any style.</h2>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <h3>Drop CLAUDE.md in your project</h3>
+        <p>Copy the file to your project root or link it via Claude Projects. Claude reads it once and knows every style.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <h3>Name a style, describe your product</h3>
+        <p>Write a short prompt with your product name, features, and CTA. Specify any style by name.</p>
+        <code>Build a landing page using
+bento style.
+
+Product: Pinpoint
+A time-tracking app for
+freelancers...</code>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <h3>Get a production-ready HTML file</h3>
+        <p>Claude outputs a single self-contained HTML file. Open in a browser — no build step required.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORGANIC WAVE -->
+<div class="wave-divider">
+  <svg viewBox="0 0 1440 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 24 C240 48 480 0 720 24 C960 48 1200 0 1440 24 L1440 48 L0 48 Z"
+          fill="#faf7f2"/>
+  </svg>
+</div>
+
+<!-- FEATURES -->
+<section class="features-section" id="features">
+  <div class="container">
+    <span class="section-label">What you get</span>
+    <h2 class="section-heading" style="margin-bottom: 32px;">
+      Every style spec, fully detailed.
+    </h2>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="icon-blob"><i class="fa-solid fa-font"></i></div>
+        <h3>Typography system</h3>
+        <p>Font families, weights, sizes, letter-spacing, and clamp-based responsive scaling — all specified per style.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon-blob"><i class="fa-solid fa-palette"></i></div>
+        <h3>Color palette</h3>
+        <p>Complete CSS custom properties with exact hex values. No guessing — every shade named and defined.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon-blob"><i class="fa-solid fa-layer-group"></i></div>
+        <h3>Shadow & depth system</h3>
+        <p>Named shadow levels for each style — from hard brutalist offsets to soft neumorphic extrusions.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon-blob"><i class="fa-solid fa-square"></i></div>
+        <h3>Card & button variants</h3>
+        <p>Background, border, hover, and active states. Every interactive component specified with exact CSS.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon-blob"><i class="fa-solid fa-grid-2"></i></div>
+        <h3>Layout patterns</h3>
+        <p>Grid structures, hero layouts, bento arrangements, and section flows — all style-specific and ready to use.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon-blob"><i class="fa-solid fa-sparkles"></i></div>
+        <h3>Animations & interactions</h3>
+        <p>Keyframes, stagger sequences, scroll reveals, glitch effects, and hover mechanics per style.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STYLES SHOWCASE -->
+<section class="styles-section" id="styles">
+  <div class="container">
+    <span class="section-label">53 styles available</span>
+    <h2 class="section-heading">A style for every mood.</h2>
+    <p class="section-sub">From restrained Scandinavian minimalism to full-on psychedelic chaos — all named, all specified.</p>
+
+    <div class="styles-categories">
+      <div class="style-category">
+        <div class="category-header">
+          <span class="category-icon">🌿</span>
+          <span class="category-name">Minimal & Clean</span>
+        </div>
+        <div class="style-pills">
+          <span class="style-pill">Bento</span>
+          <span class="style-pill">Soft Modern</span>
+          <span class="style-pill">Scandinavian</span>
+          <span class="style-pill">Corporate</span>
+          <span class="style-pill">Swiss</span>
+        </div>
+      </div>
+
+      <div class="style-category">
+        <div class="category-header">
+          <span class="category-icon">🌌</span>
+          <span class="category-name">Dark & Atmospheric</span>
+        </div>
+        <div class="style-pills">
+          <span class="style-pill">Dark Cosmic</span>
+          <span class="style-pill">Dark Action</span>
+          <span class="style-pill">Dark SaaS</span>
+          <span class="style-pill">Dark Cinema</span>
+          <span class="style-pill">Dark Mono</span>
+          <span class="style-pill">Dark Neon</span>
+          <span class="style-pill">Vaporwave</span>
+        </div>
+      </div>
+
+      <div class="style-category">
+        <div class="category-header">
+          <span class="category-icon">⚡</span>
+          <span class="category-name">Brutalist & Bold</span>
+        </div>
+        <div class="style-pills">
+          <span class="style-pill">Pure Brutalist</span>
+          <span class="style-pill">Neobrutalist</span>
+          <span class="style-pill">Acid Brutalist</span>
+          <span class="style-pill">Utility Terminal</span>
+          <span class="style-pill">Monolith</span>
+        </div>
+      </div>
+
+      <div class="style-category">
+        <div class="category-header">
+          <span class="category-icon">📺</span>
+          <span class="category-name">Retro & Nostalgic</span>
+        </div>
+        <div class="style-pills">
+          <span class="style-pill">Retro Terminal</span>
+          <span class="style-pill">Pixel</span>
+          <span class="style-pill">Y2K</span>
+          <span class="style-pill">Groovy</span>
+          <span class="style-pill">Memphis</span>
+          <span class="style-pill">Tropical</span>
+        </div>
+      </div>
+
+      <div class="style-category">
+        <div class="category-header">
+          <span class="category-icon">👑</span>
+          <span class="category-name">Elegant & Luxury</span>
+        </div>
+        <div class="style-pills">
+          <span class="style-pill">Luxury</span>
+          <span class="style-pill">Art Deco</span>
+          <span class="style-pill">Cottagecore</span>
+          <span class="style-pill">Gothic</span>
+          <span class="style-pill">Japanese</span>
+        </div>
+      </div>
+
+      <div class="style-category">
+        <div class="category-header">
+          <span class="category-icon">🔮</span>
+          <span class="category-name">Specialty & Immersive</span>
+        </div>
+        <div class="style-pills">
+          <span class="style-pill">Glassmorphism</span>
+          <span class="style-pill">Neumorphism</span>
+          <span class="style-pill">Clay</span>
+          <span class="style-pill">Newspaper</span>
+          <span class="style-pill">Skeuomorphic</span>
+          <span class="style-pill">Organic</span>
+          <span class="style-pill">Handwritten</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE BACK -->
+<div class="wave-divider" style="background: var(--surface);">
+  <svg viewBox="0 0 1440 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 24 C360 0 1080 48 1440 24 L1440 48 L0 48 Z"
+          fill="#faf7f2"/>
+  </svg>
+</div>
+
+<!-- OUTPUT SECTION -->
+<section class="output-section" id="output">
+  <div class="container">
+    <div class="output-inner">
+      <div class="output-text">
+        <span class="section-label">Output format</span>
+        <h2>One file. Open it.</h2>
+        <p>No build pipeline. No npm install. No configuration. Claude generates a self-contained HTML file that works immediately in any browser.</p>
+
+        <ul class="output-checklist">
+          <li>
+            <div class="check-icon"><i class="fa-solid fa-check"></i></div>
+            Inline CSS — no external stylesheet needed
+          </li>
+          <li>
+            <div class="check-icon"><i class="fa-solid fa-check"></i></div>
+            Tailwind CSS via CDN for utility classes
+          </li>
+          <li>
+            <div class="check-icon"><i class="fa-solid fa-check"></i></div>
+            Google Fonts loaded per-style via CDN
+          </li>
+          <li>
+            <div class="check-icon"><i class="fa-solid fa-check"></i></div>
+            Font Awesome 6 for icons
+          </li>
+          <li>
+            <div class="check-icon"><i class="fa-solid fa-check"></i></div>
+            Vanilla JS for any interactions
+          </li>
+        </ul>
+      </div>
+
+      <div class="file-mockup">
+        <div class="file-header">
+          <div class="file-dot" style="background:#e8826a;"></div>
+          <div class="file-dot" style="background:#d4b896;"></div>
+          <div class="file-dot" style="background:#8aaa7a;"></div>
+          <span style="font-size:0.72rem; color: var(--bark); margin-left: 8px; font-family: monospace;">landing.html</span>
+        </div>
+        <div class="file-body">
+          <span class="file-line-comment">&lt;!-- Bento Style --&gt;</span><br>
+          <span class="file-line-key">&lt;!DOCTYPE html&gt;</span><br>
+          <span class="file-line-val">&lt;html lang="en"&gt;</span><br>
+          <span class="file-line-key">&lt;head&gt;</span><br>
+          &nbsp;&nbsp;<span class="file-line-comment">&lt;!-- Google Fonts --&gt;</span><br>
+          &nbsp;&nbsp;<span class="file-line-val">&lt;link href="fonts.goo...</span><br>
+          &nbsp;&nbsp;<span class="file-line-comment">&lt;!-- Tailwind CDN --&gt;</span><br>
+          &nbsp;&nbsp;<span class="file-line-val">&lt;script src="cdn.tai...</span><br>
+          &nbsp;&nbsp;<span class="file-line-comment">&lt;!-- Inline styles --&gt;</span><br>
+          &nbsp;&nbsp;<span class="file-line-key">&lt;style&gt;</span><br>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span class="file-line-val">:root { --bg: #f5f5f7;</span><br>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span class="file-line-val">--accent: #0071e3; }</span><br>
+          &nbsp;&nbsp;<span class="file-line-key">&lt;/style&gt;</span><br>
+          <span class="file-line-key">&lt;/head&gt;</span><br>
+          <span class="file-line-val">&lt;body&gt; ... &lt;/body&gt;</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-blob-1"></div>
+  <div class="cta-blob-2"></div>
+
+  <div class="container">
+    <h2>Start building with a<br><em>richer visual language.</em></h2>
+    <p>One file, any style, any project. Drop it in and go.</p>
+
+    <a href="https://github.com" class="btn-primary">
+      <i class="fa-brands fa-github"></i>
+      Get CLAUDE.md on GitHub
+    </a>
+
+    <p class="cta-usage-note">Free & open source — MIT license</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <p>
+      Claude Design Styles &nbsp;·&nbsp;
+      <a href="https://github.com">GitHub</a>
+      &nbsp;·&nbsp;
+      MIT License
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>

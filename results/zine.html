@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLAUDE.md — Design Styles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=VT323&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+  * { box-sizing: border-box; }
+
+  :root {
+    --paper: #f0ebe0;
+    --ink: #1a1008;
+    --red: #cc1100;
+    --blue: #003388;
+    --yellow: #ffd700;
+    --gray: #888880;
+    --cream: #f9f4e8;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Courier Prime', 'Courier New', monospace;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Paper grain texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.4'/%3E%3C/svg%3E");
+    opacity: 0.18;
+    pointer-events: none;
+    z-index: 9999;
+    mix-blend-mode: multiply;
+  }
+
+  /* Scanline texture on body */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      0deg, transparent, transparent 2px,
+      rgba(0,0,0,0.012) 2px, rgba(0,0,0,0.012) 4px
+    );
+    pointer-events: none;
+    z-index: 9998;
+  }
+
+  ::selection {
+    background: var(--yellow);
+    color: var(--ink);
+  }
+
+  /* ---- TYPOGRAPHY ---- */
+  .font-zine { font-family: 'Special Elite', 'Courier New', monospace; }
+  .font-vt { font-family: 'VT323', monospace; }
+  .font-mono { font-family: 'Courier Prime', monospace; }
+
+  h1, h2, h3 { font-family: 'Special Elite', monospace; }
+
+  /* ---- STAMP ---- */
+  .stamp {
+    display: inline-block;
+    border: 3px solid var(--red);
+    color: var(--red);
+    font-family: 'Courier Prime', monospace;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    padding: 3px 10px;
+    font-size: 0.7rem;
+    opacity: 0.88;
+    filter: contrast(1.3);
+  }
+  .stamp-filled {
+    background: var(--red);
+    color: #f0ebe0;
+    border-color: var(--red);
+  }
+  .stamp-blue {
+    border-color: var(--blue);
+    color: var(--blue);
+  }
+  .stamp-blue-filled {
+    background: var(--blue);
+    color: #f0ebe0;
+    border-color: var(--blue);
+  }
+  .stamp-ink {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+  .stamp-ink-filled {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  /* ---- HIGHLIGHT ---- */
+  .highlight {
+    background: linear-gradient(transparent 38%, #ffd700 38%, #ffd700 88%, transparent 88%);
+    padding: 0 3px;
+  }
+
+  /* ---- ZINE CARDS ---- */
+  .zine-card {
+    background: white;
+    border: 2px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+    padding: 20px;
+    position: relative;
+  }
+  .zine-card-1 { transform: rotate(-0.8deg); }
+  .zine-card-2 { transform: rotate(0.6deg); }
+  .zine-card-3 { transform: rotate(-0.4deg); }
+  .zine-card-4 { transform: rotate(1deg); }
+  .zine-card-5 { transform: rotate(-0.6deg); }
+  .zine-card-6 { transform: rotate(0.3deg); }
+  .zine-card-7 { transform: rotate(-1.2deg); }
+  .zine-card-8 { transform: rotate(0.7deg); }
+  .zine-card-9 { transform: rotate(-0.5deg); }
+
+  .zine-card:hover {
+    transform: rotate(0deg) translateY(-2px);
+    box-shadow: 5px 5px 0 var(--ink);
+    z-index: 10;
+    transition: all 0.15s ease;
+  }
+
+  /* ---- TAPE ---- */
+  .tape {
+    position: absolute;
+    background: rgba(255, 220, 120, 0.65);
+    border-top: 1px solid rgba(200, 170, 80, 0.35);
+    border-bottom: 1px solid rgba(200, 170, 80, 0.35);
+    height: 22px;
+    width: 56px;
+    top: -11px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    z-index: 2;
+  }
+  .tape-red {
+    background: rgba(204, 17, 0, 0.2);
+    border-color: rgba(180, 10, 0, 0.25);
+    transform: translateX(-50%) rotate(3deg);
+  }
+  .tape-blue {
+    background: rgba(0, 51, 136, 0.15);
+    border-color: rgba(0, 40, 110, 0.25);
+    transform: translateX(-50%) rotate(-4deg);
+  }
+
+  /* ---- BUTTON ---- */
+  .zine-btn {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'Courier Prime', monospace;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 1rem;
+    padding: 14px 36px;
+    border: 2px solid var(--ink);
+    cursor: pointer;
+    display: inline-block;
+    text-decoration: none;
+    clip-path: polygon(3px 0, 100% 0, calc(100% - 3px) 100%, 0 100%);
+    transition: background 0.15s ease;
+  }
+  .zine-btn:hover {
+    background: var(--red);
+    border-color: var(--red);
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    background: var(--paper);
+    border-bottom: 3px solid var(--ink);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  /* ---- MARQUEE ---- */
+  .marquee-track {
+    display: flex;
+    gap: 0;
+    white-space: nowrap;
+    animation: marquee 30s linear infinite;
+  }
+  .marquee-track span {
+    display: inline-block;
+    padding: 0 20px;
+  }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ---- DIVIDERS ---- */
+  .rule-thick { border: none; border-top: 3px solid var(--ink); }
+  .rule-dashed { border: none; border-top: 2px dashed var(--gray); }
+  .rule-double { border: none; border-top: 3px double var(--ink); }
+
+  /* ---- SECTION BG ---- */
+  .section-dark {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .section-red {
+    background: var(--red);
+    color: #f0ebe0;
+  }
+  .section-cream {
+    background: var(--cream);
+  }
+
+  /* ---- CUTOUT HEADER ---- */
+  .cutout-letter {
+    font-family: 'Special Elite', monospace;
+    font-size: clamp(4rem, 12vw, 10rem);
+    line-height: 0.9;
+    color: var(--ink);
+    display: inline-block;
+  }
+
+  /* ---- TORN EDGE (bottom of sections) ---- */
+  .torn-bottom {
+    position: relative;
+  }
+  .torn-bottom::after {
+    content: '';
+    position: absolute;
+    bottom: -12px;
+    left: 0;
+    right: 0;
+    height: 12px;
+    background: var(--paper);
+    clip-path: polygon(
+      0% 0%, 2% 100%, 4% 20%, 6% 80%, 8% 10%, 10% 70%,
+      12% 30%, 14% 90%, 16% 15%, 18% 75%, 20% 40%, 22% 95%,
+      24% 20%, 26% 85%, 28% 10%, 30% 65%, 32% 35%, 34% 90%,
+      36% 20%, 38% 80%, 40% 10%, 42% 70%, 44% 30%, 46% 95%,
+      48% 15%, 50% 75%, 52% 40%, 54% 90%, 56% 20%, 58% 80%,
+      60% 10%, 62% 70%, 64% 35%, 66% 90%, 68% 20%, 70% 80%,
+      72% 15%, 74% 70%, 76% 30%, 78% 85%, 80% 10%, 82% 65%,
+      84% 40%, 86% 95%, 88% 20%, 90% 80%, 92% 15%, 94% 70%,
+      96% 30%, 98% 85%, 100% 0%
+    );
+  }
+
+  /* ---- STYLE CATEGORY PILLS ---- */
+  .cat-pill {
+    display: inline-block;
+    border: 2px solid var(--ink);
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 2px 8px;
+    margin: 2px;
+  }
+
+  /* ---- PHOTOCOPIED BORDER ---- */
+  .xerox-border {
+    border: 2px solid var(--ink);
+    box-shadow: 2px 2px 0 var(--gray), 4px 4px 0 rgba(0,0,0,0.08);
+  }
+
+  /* ---- ANNOTATION ---- */
+  .annotation {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.72rem;
+    color: var(--blue);
+    font-style: italic;
+  }
+  .annotation::before {
+    content: '↗ ';
+  }
+
+  /* ---- COUNTER ---- */
+  .big-num {
+    font-family: 'VT323', monospace;
+    font-size: clamp(3rem, 8vw, 7rem);
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  /* ---- STYLE GRID CARDS ---- */
+  .style-chip {
+    background: white;
+    border: 2px solid var(--ink);
+    padding: 10px 12px;
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    position: relative;
+    transition: all 0.12s ease;
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+  .style-chip:hover {
+    background: var(--yellow);
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+
+  /* rotate classes for style chips */
+  .r-neg2 { transform: rotate(-1.5deg); }
+  .r-pos2 { transform: rotate(1deg); }
+  .r-neg1 { transform: rotate(-0.7deg); }
+  .r-pos1 { transform: rotate(0.5deg); }
+
+  /* ---- STEP BLOCK ---- */
+  .step-block {
+    border: 2px solid var(--ink);
+    background: white;
+    padding: 20px;
+    position: relative;
+  }
+  .step-num {
+    font-family: 'VT323', monospace;
+    font-size: 4rem;
+    line-height: 1;
+    color: rgba(26, 16, 8, 0.08);
+    position: absolute;
+    top: 6px;
+    right: 10px;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: var(--ink);
+    color: var(--paper);
+    border-top: 3px solid var(--ink);
+  }
+
+  /* ---- MISC ---- */
+  .rotate-neg3 { transform: rotate(-3deg); display: inline-block; }
+  .rotate-pos4 { transform: rotate(4deg); display: inline-block; }
+  .rotate-neg6 { transform: rotate(-6deg); display: inline-block; }
+  .rotate-pos8 { transform: rotate(8deg); display: inline-block; }
+
+  @media (max-width: 640px) {
+    .zine-card-1, .zine-card-2, .zine-card-3,
+    .zine-card-4, .zine-card-5, .zine-card-6,
+    .zine-card-7, .zine-card-8, .zine-card-9 {
+      transform: none;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- ============================================================
+     NAV
+     ============================================================ -->
+<nav>
+  <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="stamp stamp-ink-filled rotate-neg3" style="font-size:0.6rem; padding: 2px 8px;">
+        TOOL
+      </div>
+      <span class="font-zine text-lg tracking-tight uppercase">CLAUDE.md</span>
+    </div>
+
+    <div class="hidden md:flex items-center gap-6">
+      <a href="#styles" class="font-mono text-xs uppercase tracking-widest hover:text-red-700 transition-colors" style="color:var(--ink);">Styles</a>
+      <a href="#how" class="font-mono text-xs uppercase tracking-widest hover:text-red-700 transition-colors" style="color:var(--ink);">How It Works</a>
+      <a href="https://github.com" class="stamp stamp-ink-filled font-mono text-xs" style="padding: 4px 14px;">Get It Free →</a>
+    </div>
+
+    <!-- mobile -->
+    <a href="https://github.com" class="md:hidden stamp stamp-ink-filled font-mono text-xs" style="padding: 4px 12px;">Get It →</a>
+  </div>
+</nav>
+
+<!-- ============================================================
+     MARQUEE STRIP
+     ============================================================ -->
+<div style="background: var(--red); border-bottom: 2px solid var(--ink); overflow: hidden; padding: 6px 0;">
+  <div class="marquee-track" style="color: #f0ebe0;">
+    <!-- Two copies for seamless loop -->
+    <span class="font-mono font-bold text-xs uppercase tracking-widest">
+      50+ DESIGN STYLES &nbsp;///&nbsp; DROP IN CLAUDE.MD &nbsp;///&nbsp; SINGLE HTML OUTPUT &nbsp;///&nbsp;
+      BENTO · DARK COSMIC · NEOBRUTALIST · VAPORWAVE · GLASSMORPHISM &nbsp;///&nbsp;
+      NO BUILD STEP &nbsp;///&nbsp; OPEN IN BROWSER &nbsp;///&nbsp; PRODUCTION READY &nbsp;///&nbsp;
+      50+ DESIGN STYLES &nbsp;///&nbsp; DROP IN CLAUDE.MD &nbsp;///&nbsp; SINGLE HTML OUTPUT &nbsp;///&nbsp;
+      BENTO · DARK COSMIC · NEOBRUTALIST · VAPORWAVE · GLASSMORPHISM &nbsp;///&nbsp;
+      NO BUILD STEP &nbsp;///&nbsp; OPEN IN BROWSER &nbsp;///&nbsp; PRODUCTION READY &nbsp;///&nbsp;
+    </span>
+  </div>
+</div>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section style="padding: 60px 0 50px; background: var(--paper); border-bottom: 3px solid var(--ink); position: relative; overflow: hidden;">
+
+  <!-- BG scrawl decoration -->
+  <div style="
+    position: absolute;
+    top: -30px;
+    right: -20px;
+    font-family: 'VT323', monospace;
+    font-size: 22vw;
+    color: rgba(26,16,8,0.04);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+  ">STYLES</div>
+
+  <div class="max-w-6xl mx-auto px-6 relative" style="z-index: 1;">
+    <div class="flex flex-col md:flex-row items-start gap-8">
+
+      <!-- LEFT: Main copy -->
+      <div class="flex-1">
+
+        <!-- eyebrow stamp -->
+        <div class="flex items-center gap-3 mb-4 flex-wrap">
+          <span class="stamp stamp-red-filled stamp-filled rotate-neg3" style="font-size:0.65rem;">NEW</span>
+          <span class="stamp stamp-blue" style="font-size:0.65rem;">Open Source</span>
+          <span class="annotation">drop it &amp; go</span>
+        </div>
+
+        <!-- Main headline — cut-and-paste style -->
+        <div class="mb-4">
+          <div class="cutout-letter">Give Claude</div><br>
+          <div class="cutout-letter" style="color: var(--red);">
+            <span class="highlight">A Design Brain.</span>
+          </div>
+        </div>
+
+        <p class="font-mono leading-relaxed mb-6" style="max-width: 520px; font-size: 1rem; color: var(--ink);">
+          One <code style="background: var(--yellow); padding: 1px 5px; border: 1px solid rgba(0,0,0,0.2);">CLAUDE.md</code> file.
+          50+ named design styles. Drop it in any project and
+          ask Claude to build landing pages, UIs, and frontends
+          that look <em>actually good</em> — in a single output.
+        </p>
+
+        <div class="flex flex-wrap gap-3 items-center mb-4">
+          <a href="https://github.com" class="zine-btn" style="font-size:0.9rem; padding: 12px 32px;">
+            → Copy CLAUDE.md
+          </a>
+          <span class="font-mono text-xs" style="color: var(--gray);">it's free. no catch.</span>
+        </div>
+
+        <!-- mini trust chips -->
+        <div class="flex flex-wrap gap-2 mt-4">
+          <span class="cat-pill">No build step</span>
+          <span class="cat-pill">Inline CSS</span>
+          <span class="cat-pill">Single HTML file</span>
+          <span class="cat-pill">CDN ready</span>
+        </div>
+      </div>
+
+      <!-- RIGHT: Code snippet "card" -->
+      <div class="w-full md:w-80 lg:w-96 flex-shrink-0 relative mt-6 md:mt-0">
+        <div class="tape"></div>
+        <div class="zine-card zine-card-2 xerox-border" style="background: #1a1008; color: #f0ebe0; padding: 0; overflow: hidden;">
+          <!-- title bar -->
+          <div style="background: #2a2010; border-bottom: 1px solid rgba(255,255,255,0.1); padding: 8px 14px; display: flex; align-items: center; gap: 6px;">
+            <span style="width:10px;height:10px;border-radius:50%;background:#cc1100;display:inline-block;"></span>
+            <span style="width:10px;height:10px;border-radius:50%;background:#ffd700;display:inline-block;"></span>
+            <span style="width:10px;height:10px;border-radius:50%;background:#888;display:inline-block;"></span>
+            <span class="font-mono text-xs ml-2" style="color: rgba(240,235,224,0.4);">prompt.txt</span>
+          </div>
+          <div style="padding: 18px 16px; font-family: 'Courier Prime', monospace; font-size: 0.8rem; line-height: 1.8;">
+            <span style="color:#888880;">// step 1: drop CLAUDE.md in project</span><br>
+            <span style="color:#888880;">// step 2: ask Claude to build</span><br><br>
+            <span style="color:#ffd700;">Read CLAUDE.md and build a</span><br>
+            <span style="color:#ffd700;">landing page using</span>
+            <span style="color:#cc1100; font-weight:700;">neobrutalist</span>
+            <span style="color:#ffd700;">style.</span><br><br>
+            <span style="color:#f0ebe0;">Product: Pinpoint</span><br>
+            <span style="color:#888880;">A time-tracking app for</span><br>
+            <span style="color:#888880;">freelancers...</span><br><br>
+            <span style="color:#ffd700;">CTA: "Start Free Trial"</span><br>
+            <span style="color: #cc1100; animation: none;">█</span>
+          </div>
+        </div>
+        <!-- annotation -->
+        <p class="annotation mt-2 ml-2" style="transform: rotate(1.5deg);">just this. that's the whole workflow.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STATS STRIP
+     ============================================================ -->
+<section style="background: var(--cream); border-bottom: 3px solid var(--ink); padding: 28px 0;">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-0" style="border: 2px solid var(--ink);">
+
+      <div style="padding: 20px 24px; border-right: 2px solid var(--ink); text-align: center;">
+        <div class="big-num">50+</div>
+        <div class="font-mono text-xs uppercase tracking-widest" style="color: var(--gray);">Named styles</div>
+      </div>
+
+      <div style="padding: 20px 24px; border-right: 2px solid var(--ink); text-align: center;" class="hidden md:block">
+        <div class="big-num">1</div>
+        <div class="font-mono text-xs uppercase tracking-widest" style="color: var(--gray);">File to drop in</div>
+      </div>
+
+      <div style="padding: 20px 24px; border-right: 2px solid var(--ink); text-align: center;">
+        <div class="big-num">0</div>
+        <div class="font-mono text-xs uppercase tracking-widest" style="color: var(--gray);">Build steps</div>
+      </div>
+
+      <div style="padding: 20px 24px; text-align: center;">
+        <div class="big-num" style="color: var(--red);">∞</div>
+        <div class="font-mono text-xs uppercase tracking-widest" style="color: var(--gray);">Combos possible</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FEATURES GRID
+     ============================================================ -->
+<section id="styles" style="padding: 60px 0; background: var(--paper); border-bottom: 3px solid var(--ink);">
+  <div class="max-w-6xl mx-auto px-6">
+
+    <!-- Section header -->
+    <div class="flex items-center gap-4 mb-10">
+      <div class="stamp stamp-ink-filled" style="font-size: 0.6rem;">Features</div>
+      <hr class="rule-thick" style="flex: 1;">
+      <span class="font-mono text-xs" style="color: var(--gray);">pg. 02</span>
+    </div>
+
+    <div class="mb-4">
+      <h2 class="font-zine" style="font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.05; max-width: 600px;">
+        Everything Claude needs to build it right.
+      </h2>
+    </div>
+    <p class="font-mono mb-12" style="max-width: 540px; color: var(--gray); font-size: 0.9rem; line-height: 1.7;">
+      Every style spec includes the full visual system — nothing left to guess.
+    </p>
+
+    <!-- Feature cards grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-8">
+
+      <!-- Card 1 -->
+      <div class="zine-card zine-card-1 relative">
+        <div class="tape"></div>
+        <div class="stamp stamp-blue mb-3" style="font-size:0.6rem;">Typography</div>
+        <h3 class="font-zine text-lg mb-2 uppercase">Fonts &amp; Type Scale</h3>
+        <p class="font-mono text-sm leading-relaxed" style="color: var(--gray);">
+          Google Fonts imports, exact weights, letter-spacing, clamp() responsive sizes. Claude loads the right fonts automatically.
+        </p>
+        <div class="mt-3 flex flex-wrap gap-1">
+          <span class="cat-pill" style="font-size:0.6rem;">font-family</span>
+          <span class="cat-pill" style="font-size:0.6rem;">weights</span>
+          <span class="cat-pill" style="font-size:0.6rem;">clamp()</span>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="zine-card zine-card-2 relative">
+        <div class="tape tape-red"></div>
+        <div class="stamp stamp-filled mb-3" style="font-size:0.6rem;">Color</div>
+        <h3 class="font-zine text-lg mb-2 uppercase">Color Palette</h3>
+        <p class="font-mono text-sm leading-relaxed" style="color: var(--gray);">
+          Full CSS custom property sets with exact hex values, named roles, and shadow color families. No guessing.
+        </p>
+        <div class="mt-3">
+          <div class="flex gap-1">
+            <div style="width:20px;height:20px;background:#0071e3;border:1px solid var(--ink);"></div>
+            <div style="width:20px;height:20px;background:#dc2626;border:1px solid var(--ink);"></div>
+            <div style="width:20px;height:20px;background:#f59e0b;border:1px solid var(--ink);"></div>
+            <div style="width:20px;height:20px;background:#22d3ee;border:1px solid var(--ink);"></div>
+            <div style="width:20px;height:20px;background:#a855f7;border:1px solid var(--ink);"></div>
+            <div style="width:20px;height:20px;background:#39ff14;border:1px solid var(--ink);"></div>
+            <span class="font-mono ml-1" style="font-size:0.65rem;color:var(--gray);align-self:center;">+ more</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="zine-card zine-card-3 relative">
+        <div class="tape tape-blue"></div>
+        <div class="stamp stamp-blue mb-3" style="font-size:0.6rem;">Components</div>
+        <h3 class="font-zine text-lg mb-2 uppercase">Cards &amp; Buttons</h3>
+        <p class="font-mono text-sm leading-relaxed" style="color: var(--gray);">
+          Named variants for every component — hover states, active/pressed, ghost, outline. Copy-paste ready.
+        </p>
+        <div class="mt-3 flex gap-2">
+          <button class="font-mono text-xs uppercase" style="background:var(--ink);color:var(--paper);border:none;padding:4px 10px;cursor:default;">.btn-primary</button>
+          <button class="font-mono text-xs uppercase" style="background:transparent;color:var(--ink);border:1.5px solid var(--ink);padding:4px 10px;cursor:default;">.btn-ghost</button>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="zine-card zine-card-4 relative">
+        <div class="tape"></div>
+        <div class="stamp stamp-ink mb-3" style="font-size:0.6rem;">Layout</div>
+        <h3 class="font-zine text-lg mb-2 uppercase">Layout Patterns</h3>
+        <p class="font-mono text-sm leading-relaxed" style="color: var(--gray);">
+          Hero layouts, bento grids, sidebar configs, alternating sections, marquees, and footer structures for each style.
+        </p>
+        <div class="mt-3" style="border: 1.5px solid var(--ink); padding: 6px;">
+          <div style="display:grid;grid-template-columns:2fr 1fr;gap:3px;">
+            <div style="background:rgba(26,16,8,0.1);height:24px;"></div>
+            <div style="background:rgba(26,16,8,0.06);height:24px;"></div>
+            <div style="background:rgba(26,16,8,0.06);height:12px;"></div>
+            <div style="background:rgba(26,16,8,0.06);height:12px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="zine-card zine-card-5 relative">
+        <div class="tape tape-red"></div>
+        <div class="stamp stamp-filled mb-3" style="font-size:0.6rem;">Shadows</div>
+        <h3 class="font-zine text-lg mb-2 uppercase">Shadow Systems</h3>
+        <p class="font-mono text-sm leading-relaxed" style="color: var(--gray);">
+          Named shadow levels per style — from hard offset brutalist shadows to soft glow neon effects and neumorphic extrusions.
+        </p>
+        <div class="mt-3 flex flex-col gap-2">
+          <div style="background:white;border:1px solid #ddd;height:14px;box-shadow:4px 4px 0 var(--ink);"></div>
+          <div style="background:white;border:1px solid #ddd;height:14px;box-shadow:0 4px 20px rgba(99,102,241,0.4);"></div>
+          <div style="background:#e0e5ec;height:14px;border-radius:4px;box-shadow:3px 3px 6px #a3b1c6,-3px -3px 6px #fff;"></div>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="zine-card zine-card-6 relative">
+        <div class="tape tape-blue"></div>
+        <div class="stamp stamp-blue mb-3" style="font-size:0.6rem;">Animations</div>
+        <h3 class="font-zine text-lg mb-2 uppercase">Keyframes &amp; Motion</h3>
+        <p class="font-mono text-sm leading-relaxed" style="color: var(--gray);">
+          Scroll reveals, stagger delays, floating labels, aurora drift, glitch effects, marquees, word cycling — all defined and ready.
+        </p>
+        <div class="mt-3 font-mono text-xs" style="color: var(--blue);">
+          fadeUp · morph · drift · glitch · blink · marquee · aurora-shift
+        </div>
+      </div>
+
+      <!-- Card 7 — wide, spans 2 cols on md+ -->
+      <div class="zine-card zine-card-7 relative md:col-span-2" style="background: var(--ink); color: var(--paper); border-color: var(--ink);">
+        <div class="tape" style="background: rgba(255,215,0,0.4); border-color: rgba(255,200,0,0.3);"></div>
+        <div class="stamp" style="border-color:var(--yellow);color:var(--yellow);font-size:0.6rem;" class="mb-3">Workflow</div>
+        <div class="mb-3 mt-2">
+          <span class="stamp" style="border-color:var(--yellow);color:var(--yellow);font-size:0.6rem; display:inline-block; margin-bottom: 12px;">Workflow</span>
+        </div>
+        <h3 class="font-zine text-xl mb-3 uppercase" style="color: var(--paper);">Three Ways to Use It</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-2">
+          <div>
+            <div class="font-mono text-xs uppercase tracking-widest mb-1" style="color: var(--yellow);">01 — From scratch</div>
+            <p class="font-mono text-xs leading-relaxed" style="color: rgba(240,235,224,0.7);">Describe your product + style name. Claude handles copy, layout, and components.</p>
+          </div>
+          <div>
+            <div class="font-mono text-xs uppercase tracking-widest mb-1" style="color: var(--yellow);">02 — From README</div>
+            <p class="font-mono text-xs leading-relaxed" style="color: rgba(240,235,224,0.7);">Point at README.md. Claude extracts product name, features, and descriptions automatically.</p>
+          </div>
+          <div>
+            <div class="font-mono text-xs uppercase tracking-widest mb-1" style="color: var(--yellow);">03 — Restyle</div>
+            <p class="font-mono text-xs leading-relaxed" style="color: rgba(240,235,224,0.7);">Pass existing HTML. Claude rebuilds it in any new style, keeping all your content intact.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 8 -->
+      <div class="zine-card zine-card-8 relative" style="background: var(--cream);">
+        <div class="tape"></div>
+        <div class="stamp stamp-ink mb-3" style="font-size:0.6rem;">Output</div>
+        <h3 class="font-zine text-lg mb-2 uppercase">Self-Contained HTML</h3>
+        <p class="font-mono text-sm leading-relaxed" style="color: var(--gray);">
+          Inline CSS. Tailwind CDN. Google Fonts. Font Awesome 6. Vanilla JS. Open in browser — it just works.
+        </p>
+        <div class="mt-3 flex flex-wrap gap-1">
+          <span class="cat-pill" style="font-size:0.6rem; background: var(--yellow);">Tailwind CDN</span>
+          <span class="cat-pill" style="font-size:0.6rem;">Font Awesome 6</span>
+          <span class="cat-pill" style="font-size:0.6rem;">Google Fonts</span>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     50+ STYLES GRID
+     ============================================================ -->
+<section id="how" style="background: var(--cream); border-bottom: 3px solid var(--ink); padding: 60px 0;">
+  <div class="max-w-6xl mx-auto px-6">
+
+    <div class="flex items-center gap-4 mb-10">
+      <div class="stamp stamp-filled" style="font-size: 0.6rem;">Catalog</div>
+      <hr class="rule-thick" style="flex: 1;">
+      <span class="font-mono text-xs" style="color: var(--gray);">pg. 03</span>
+    </div>
+
+    <h2 class="font-zine mb-3" style="font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.1;">
+      50+ styles. All named.<br>
+      <span class="highlight">All documented.</span>
+    </h2>
+    <p class="font-mono text-sm mb-10" style="color: var(--gray); max-width: 500px; line-height: 1.7;">
+      Specify any by name in your prompt. Claude knows exactly how to build it.
+    </p>
+
+    <!-- Categories with chips -->
+    <div class="space-y-8">
+
+      <!-- Minimal & Clean -->
+      <div>
+        <div class="font-mono text-xs uppercase tracking-widest mb-3 flex items-center gap-3" style="color: var(--red);">
+          <span>Minimal &amp; Clean</span>
+          <span style="flex:1;border-top: 1px dashed var(--gray);"></span>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <div class="style-chip r-neg1">🍎 Bento</div>
+          <div class="style-chip r-pos1">🌿 Soft Modern</div>
+          <div class="style-chip r-neg2">❄️ Scandinavian</div>
+          <div class="style-chip r-pos2">🏢 Corporate</div>
+          <div class="style-chip r-neg1">📐 Swiss</div>
+        </div>
+      </div>
+
+      <!-- Dark & Atmospheric -->
+      <div>
+        <div class="font-mono text-xs uppercase tracking-widest mb-3 flex items-center gap-3" style="color: var(--blue);">
+          <span>Dark &amp; Atmospheric</span>
+          <span style="flex:1;border-top: 1px dashed var(--gray);"></span>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <div class="style-chip r-pos1">🌌 Dark Cosmic</div>
+          <div class="style-chip r-neg1">🎬 Dark Action</div>
+          <div class="style-chip r-pos2">🚀 Dark SaaS</div>
+          <div class="style-chip r-neg2">🎭 Dark Cinema</div>
+          <div class="style-chip r-pos1">💾 Dark Mono</div>
+          <div class="style-chip r-neg1">🌠 Dark Neon</div>
+          <div class="style-chip r-pos2">🌌 Vaporwave</div>
+        </div>
+      </div>
+
+      <!-- Brutalist & Bold -->
+      <div>
+        <div class="font-mono text-xs uppercase tracking-widest mb-3 flex items-center gap-3" style="color: var(--ink);">
+          <span>Brutalist &amp; Bold</span>
+          <span style="flex:1;border-top: 1px dashed var(--gray);"></span>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <div class="style-chip r-neg2">⬛ Pure Brutalist</div>
+          <div class="style-chip r-pos1">⚡ Neobrutalist</div>
+          <div class="style-chip r-neg1">☢️ Acid Brutalist</div>
+          <div class="style-chip r-pos2">🔧 Utility Terminal</div>
+          <div class="style-chip r-neg1">🏗️ Monolith</div>
+        </div>
+      </div>
+
+      <!-- Retro & Nostalgic -->
+      <div>
+        <div class="font-mono text-xs uppercase tracking-widest mb-3 flex items-center gap-3" style="color: var(--red);">
+          <span>Retro &amp; Nostalgic</span>
+          <span style="flex:1;border-top: 1px dashed var(--gray);"></span>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <div class="style-chip r-neg1">📺 Retro Terminal</div>
+          <div class="style-chip r-pos2">🕹️ Pixel</div>
+          <div class="style-chip r-neg2">🖥️ Y2K</div>
+          <div class="style-chip r-pos1">🌊 Groovy</div>
+          <div class="style-chip r-neg1">🎨 Memphis</div>
+          <div class="style-chip r-pos2">🌴 Tropical</div>
+        </div>
+      </div>
+
+      <!-- Artistic & Expressive -->
+      <div>
+        <div class="font-mono text-xs uppercase tracking-widest mb-3 flex items-center gap-3" style="color: var(--blue);">
+          <span>Artistic &amp; Expressive</span>
+          <span style="flex:1;border-top: 1px dashed var(--gray);"></span>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <div class="style-chip r-pos1">🎪 Pop Art</div>
+          <div class="style-chip r-neg1">🍭 Kawaii</div>
+          <div class="style-chip r-pos2">💥 Manga</div>
+          <div class="style-chip r-neg2">🌈 Psychedelic</div>
+          <div class="style-chip r-pos1">🗞️ Zine</div>
+          <div class="style-chip r-neg1">🔆 Aurora</div>
+        </div>
+      </div>
+
+      <!-- Remaining categories condensed -->
+      <div>
+        <div class="font-mono text-xs uppercase tracking-widest mb-3 flex items-center gap-3" style="color: var(--ink);">
+          <span>Elegant · Technical · Immersive · Energy</span>
+          <span style="flex:1;border-top: 1px dashed var(--gray);"></span>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <div class="style-chip r-neg1">👑 Luxury</div>
+          <div class="style-chip r-pos1">🌸 Art Deco</div>
+          <div class="style-chip r-neg2">🌙 Gothic</div>
+          <div class="style-chip r-pos2">✒️ Japanese</div>
+          <div class="style-chip r-neg1">🔷 Blueprint</div>
+          <div class="style-chip r-pos1">📊 Dashboard</div>
+          <div class="style-chip r-neg2">🤖 Sci-Fi HUD</div>
+          <div class="style-chip r-pos2">⚠️ Cyberpunk</div>
+          <div class="style-chip r-neg1">💎 Glassmorphism</div>
+          <div class="style-chip r-pos1">🏛️ Neumorphism</div>
+          <div class="style-chip r-neg2">📦 Clay</div>
+          <div class="style-chip r-pos2">🖨️ Newspaper</div>
+          <div class="style-chip r-neg1">📖 Longform</div>
+          <div class="style-chip r-pos1">🎵 Skeuomorphic</div>
+          <div class="style-chip r-neg2">🌸 Organic</div>
+          <div class="style-chip r-pos2">✍️ Handwritten</div>
+          <div class="style-chip r-neg1">🏆 Athletic</div>
+          <div class="style-chip r-pos1">🌍 Grunge</div>
+          <div class="style-chip r-neg2">🔮 Isometric</div>
+          <div class="style-chip r-pos2">🎭 Maximalist</div>
+          <div class="style-chip r-neg1">🔣 Enterprise Editorial</div>
+          <div class="style-chip r-pos1">🌺 Cottagecore</div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     HOW IT WORKS — Steps
+     ============================================================ -->
+<section style="padding: 60px 0; background: var(--paper); border-bottom: 3px solid var(--ink);">
+  <div class="max-w-6xl mx-auto px-6">
+
+    <div class="flex items-center gap-4 mb-10">
+      <div class="stamp stamp-blue-filled" style="font-size: 0.6rem;">How It Works</div>
+      <hr class="rule-thick" style="flex: 1;">
+      <span class="font-mono text-xs" style="color: var(--gray);">pg. 04</span>
+    </div>
+
+    <h2 class="font-zine mb-10" style="font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.1;">
+      Two steps. That's it.
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+      <div class="step-block zine-card-1">
+        <div class="step-num">01</div>
+        <div class="stamp stamp-ink mb-3" style="font-size:0.6rem;">Step 1</div>
+        <h3 class="font-zine text-lg mb-2 uppercase">Drop CLAUDE.md</h3>
+        <p class="font-mono text-sm leading-relaxed" style="color: var(--gray);">
+          Copy the file into your project root or add it to a Claude Project so it's always available.
+        </p>
+        <div class="mt-4">
+          <code class="font-mono text-xs" style="background: var(--yellow); padding: 2px 6px; border: 1px solid rgba(0,0,0,0.15);">
+            /your-project/CLAUDE.md
+          </code>
+        </div>
+      </div>
+
+      <div class="step-block zine-card-2">
+        <div class="step-num">02</div>
+        <div class="stamp stamp-filled mb-3" style="font-size:0.6rem;">Step 2</div>
+        <h3 class="font-zine text-lg mb-2 uppercase">Ask &amp; Specify</h3>
+        <p class="font-mono text-sm leading-relaxed" style="color: var(--gray);">
+          Tell Claude what to build and name a style. Describe your product inline or point to a README.
+        </p>
+        <div class="mt-4 font-mono text-xs" style="color: var(--blue); border-left: 2px solid var(--blue); padding-left: 8px; line-height: 1.6;">
+          "Read CLAUDE.md and build a landing page using <strong>dark cosmic</strong> style..."
+        </div>
+      </div>
+
+      <div class="step-block zine-card-3">
+        <div class="step-num">03</div>
+        <div class="stamp stamp-blue mb-3" style="font-size:0.6rem;">Result</div>
+        <h3 class="font-zine text-lg mb-2 uppercase">Get Production HTML</h3>
+        <p class="font-mono text-sm leading-relaxed" style="color: var(--gray);">
+          Claude outputs a single self-contained HTML file. Open it. It works. No build step, no npm, no config.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-1">
+          <span class="cat-pill" style="font-size:0.6rem;background:var(--yellow);">✓ Open in browser</span>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     CTA
+     ============================================================ -->
+<section style="background: var(--ink); color: var(--paper); padding: 70px 0; border-bottom: 3px solid var(--ink); position: relative; overflow: hidden;">
+
+  <!-- BG ghost text -->
+  <div style="
+    position: absolute; bottom: -40px; right: -30px;
+    font-family: 'VT323', monospace; font-size: 28vw;
+    color: rgba(255,255,255,0.03); line-height: 1;
+    pointer-events: none; user-select: none;
+  ">GO</div>
+
+  <div class="max-w-6xl mx-auto px-6 text-center relative" style="z-index:1;">
+
+    <!-- stamp badge -->
+    <div class="flex justify-center mb-6">
+      <span class="stamp rotate-neg3" style="border-color:var(--yellow);color:var(--yellow);font-size:0.7rem; padding: 4px 14px;">FREE &amp; OPEN SOURCE</span>
+    </div>
+
+    <h2 class="font-zine mb-4" style="font-size: clamp(2.5rem, 7vw, 5.5rem); line-height: 1; color: var(--paper);">
+      Stop fighting<br>
+      <span class="highlight" style="color: var(--ink);">blank prompts.</span>
+    </h2>
+
+    <p class="font-mono mb-8 mx-auto" style="max-width: 460px; font-size: 0.95rem; line-height: 1.8; color: rgba(240,235,224,0.65);">
+      Drop <code style="background: rgba(255,255,255,0.1); padding: 1px 6px; border: 1px solid rgba(255,255,255,0.2);">CLAUDE.md</code> into your project.
+      Pick a style. Ask Claude to build.
+      That's the whole workflow.
+    </p>
+
+    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-6">
+      <a href="https://github.com"
+        class="zine-btn"
+        style="background: var(--yellow); color: var(--ink); border-color: var(--yellow); font-size: 1rem; padding: 14px 40px; clip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%);">
+        → Copy CLAUDE.md on GitHub
+      </a>
+      <span class="font-mono text-xs" style="color: rgba(240,235,224,0.4);">no account needed to copy</span>
+    </div>
+
+    <!-- small notes row -->
+    <div class="flex flex-wrap justify-center gap-4 mt-6">
+      <span class="font-mono text-xs uppercase tracking-widest" style="color: rgba(240,235,224,0.35);">Single file</span>
+      <span style="color: rgba(240,235,224,0.2);">·</span>
+      <span class="font-mono text-xs uppercase tracking-widest" style="color: rgba(240,235,224,0.35);">No build step</span>
+      <span style="color: rgba(240,235,224,0.2);">·</span>
+      <span class="font-mono text-xs uppercase tracking-widest" style="color: rgba(240,235,224,0.35);">Works with Claude Projects</span>
+      <span style="color: rgba(240,235,224,0.2);">·</span>
+      <span class="font-mono text-xs uppercase tracking-widest" style="color: rgba(240,235,224,0.35);">50+ styles &amp; growing</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer style="background: var(--ink); color: rgba(240,235,224,0.5); border-top: 1px solid rgba(255,255,255,0.08); padding: 28px 0;">
+  <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
+
+    <div class="flex items-center gap-3">
+      <span class="font-zine text-base uppercase" style="color: var(--paper);">CLAUDE.md</span>
+      <span class="font-mono text-xs">— Design Styles Library</span>
+    </div>
+
+    <div class="flex flex-wrap gap-6 items-center">
+      <a href="https://github.com" class="font-mono text-xs uppercase tracking-widest hover:text-yellow-300 transition-colors" style="color: rgba(240,235,224,0.5);">
+        GitHub →
+      </a>
+      <span class="font-mono text-xs" style="color: rgba(240,235,224,0.25);">
+        MIT License · Free Forever
+      </span>
+    </div>
+
+  </div>
+</footer>
+
+</body>
+</html>

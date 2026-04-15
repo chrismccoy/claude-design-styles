@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Design Styles ✿</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { font-family: 'Nunito', sans-serif; -webkit-font-smoothing: antialiased; }
+
+  :root {
+    --pink:    #ffb3c6;
+    --lavender:#c9b8ff;
+    --mint:    #b8f0d0;
+    --yellow:  #ffe66d;
+    --peach:   #ffcba4;
+    --sky:     #bde8ff;
+    --dark:    #3d2c5e;
+  }
+
+  body { background: #fff5f9; color: var(--dark); }
+
+  /* Bounce */
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-8px); }
+  }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-3deg); }
+    50%       { transform: rotate(3deg); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50%       { transform: translateY(-10px) rotate(-3deg); }
+  }
+  @keyframes pop-in {
+    0%   { opacity: 0; transform: scale(0.7) translateY(20px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .bounce  { animation: bounce 2s ease-in-out infinite; }
+  .wiggle  { animation: wiggle 1.4s ease-in-out infinite; }
+  .float   { animation: float 3s ease-in-out infinite; }
+  .pop-in  { animation: pop-in 0.5s cubic-bezier(.34,1.56,.64,1) both; }
+
+  /* Kawaii btn */
+  .kwbtn {
+    border: 3px solid var(--dark);
+    border-radius: 100px;
+    font-weight: 800;
+    font-size: 16px;
+    box-shadow: 4px 4px 0 var(--dark);
+    padding: 12px 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .kwbtn:hover  { transform: translate(-2px,-2px) scale(1.05); box-shadow: 6px 6px 0 var(--dark); }
+  .kwbtn:active { transform: translate(2px,2px);  box-shadow: 2px 2px 0 var(--dark); }
+
+  /* Cards */
+  .kw-card {
+    background: white;
+    border: 3px solid var(--dark);
+    border-radius: 32px;
+    box-shadow: 5px 5px 0 var(--dark);
+    padding: 28px 24px;
+    transition: transform .2s, box-shadow .2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .kw-card:hover { transform: translate(-2px,-2px); box-shadow: 8px 8px 0 var(--dark); }
+
+  /* Pill tags */
+  .kw-pill {
+    border: 2px solid var(--dark);
+    border-radius: 100px;
+    font-weight: 800;
+    font-size: 12px;
+    padding: 4px 14px;
+    display: inline-block;
+  }
+
+  /* Nav */
+  .kw-nav {
+    background: white;
+    border-bottom: 3px solid var(--dark);
+    box-shadow: 0 4px 0 var(--dark);
+    position: sticky; top: 0; z-index: 100;
+  }
+
+  /* Star decoration */
+  .star { font-size: 20px; user-select: none; }
+
+  /* Style badge */
+  .style-badge {
+    border: 2px solid var(--dark);
+    border-radius: 16px;
+    font-weight: 800;
+    font-size: 11px;
+    padding: 3px 10px;
+    white-space: nowrap;
+  }
+
+  /* Section backgrounds */
+  .bg-lavender-tint { background: #f3f0ff; }
+  .bg-mint-tint     { background: #f0fdf6; }
+  .bg-yellow-tint   { background: #fffbea; }
+  .bg-pink-tint     { background: #fff0f5; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: #fff0f5; }
+  ::-webkit-scrollbar-thumb { background: var(--pink); border: 2px solid var(--dark); border-radius: 10px; }
+
+  ::selection { background: var(--yellow); color: var(--dark); }
+</style>
+</head>
+<body>
+
+<!-- ✿ NAV ✿ -->
+<nav class="kw-nav">
+  <div class="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <span class="bounce text-2xl">🎨</span>
+      <span class="font-black text-xl" style="color:var(--dark)">Claude Styles</span>
+    </div>
+    <div class="hidden md:flex items-center gap-3">
+      <span class="kw-pill" style="background:var(--mint)">50+ Styles</span>
+      <span class="kw-pill" style="background:var(--sky)">No Build Step</span>
+      <span class="kw-pill" style="background:var(--peach)">Single HTML</span>
+    </div>
+    <a href="#cta" class="kwbtn" style="background:var(--pink); color:var(--dark)">
+      Get It Free ✨
+    </a>
+  </div>
+</nav>
+
+<!-- ✿ HERO ✿ -->
+<section class="bg-pink-tint py-20 px-6 relative overflow-hidden">
+
+  <!-- Floating deco -->
+  <div class="hidden md:block absolute top-12 left-8 text-4xl" style="animation: float 4s ease-in-out infinite;">🌸</div>
+  <div class="hidden md:block absolute top-20 right-10 text-3xl" style="animation: float 3.5s ease-in-out infinite 1s;">⭐</div>
+  <div class="hidden md:block absolute bottom-10 left-20 text-3xl" style="animation: bounce 2.5s ease-in-out infinite 0.5s;">💖</div>
+  <div class="hidden md:block absolute bottom-14 right-24 text-4xl" style="animation: wiggle 2s ease-in-out infinite;">✨</div>
+
+  <div class="max-w-3xl mx-auto text-center relative z-10">
+
+    <!-- Badge -->
+    <div class="pop-in inline-flex items-center gap-2 mb-6 kwbtn" style="background:var(--yellow); font-size:13px; padding: 6px 18px;">
+      <span class="wiggle inline-block">🎀</span>
+      Drop-in design magic for Claude
+    </div>
+
+    <!-- Headline -->
+    <h1 class="pop-in font-black text-5xl md:text-7xl leading-tight mb-5" style="animation-delay:.1s; color:var(--dark)">
+      50+ Cute Styles.<br>
+      <span style="
+        background: linear-gradient(90deg, #ffb3c6, #c9b8ff, #b8f0d0);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      ">One Magic File.</span>
+    </h1>
+
+    <!-- Subheadline -->
+    <p class="pop-in text-lg md:text-xl font-bold mb-10 max-w-xl mx-auto" style="animation-delay:.2s; color:#7a6a9a; line-height:1.6;">
+      Drop <code style="background:var(--lavender); padding:2px 8px; border-radius:8px; border:2px solid var(--dark);">CLAUDE.md</code> into any project and ask Claude to build a landing page in any style — from kawaii to brutalist to dark cosmic. ✨
+    </p>
+
+    <!-- CTA -->
+    <div class="pop-in flex flex-col sm:flex-row gap-4 justify-center" style="animation-delay:.3s;">
+      <a href="#cta" class="kwbtn text-lg" style="background:var(--pink); color:var(--dark);">
+        <span>Get CLAUDE.md Free</span>
+        <span class="bounce inline-block">🎁</span>
+      </a>
+      <a href="#styles" class="kwbtn text-lg" style="background:white; color:var(--dark);">
+        Browse All Styles 🌈
+      </a>
+    </div>
+
+    <!-- Trust chips -->
+    <div class="pop-in mt-10 flex flex-wrap gap-3 justify-center" style="animation-delay:.4s;">
+      <div class="kw-pill" style="background:var(--mint);">✅ Single HTML Output</div>
+      <div class="kw-pill" style="background:var(--sky);">⚡ No Build Step</div>
+      <div class="kw-pill" style="background:var(--peach);">🚀 Works Instantly</div>
+      <div class="kw-pill" style="background:var(--yellow);">💅 Tailwind + Google Fonts</div>
+    </div>
+  </div>
+</section>
+
+<!-- ✿ HOW IT WORKS ✿ -->
+<section class="bg-lavender-tint py-20 px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-14">
+      <div class="kw-pill mb-4" style="background:var(--lavender);">✦ How It Works ✦</div>
+      <h2 class="font-black text-4xl md:text-5xl" style="color:var(--dark)">Super Easy! 🌟</h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+
+      <div class="kw-card text-center" style="animation-delay:.1s;">
+        <div class="text-5xl mb-4 bounce inline-block">📄</div>
+        <div class="style-badge mb-3 inline-block" style="background:var(--lavender);">Step 1</div>
+        <h3 class="font-black text-xl mb-2" style="color:var(--dark);">Drop the File</h3>
+        <p class="font-bold text-sm" style="color:#7a6a9a;">Copy <code style="background:var(--mint); padding:1px 6px; border-radius:6px; border:1.5px solid var(--dark);">CLAUDE.md</code> into your project root or add it to Claude Projects.</p>
+      </div>
+
+      <div class="kw-card text-center" style="animation-delay:.2s;">
+        <div class="text-5xl mb-4 wiggle inline-block">💬</div>
+        <div class="style-badge mb-3 inline-block" style="background:var(--pink);">Step 2</div>
+        <h3 class="font-black text-xl mb-2" style="color:var(--dark);">Name Your Style</h3>
+        <p class="font-bold text-sm" style="color:#7a6a9a;">Ask Claude to build something and specify a style by name — like <em>"bento style"</em> or <em>"dark cosmic style"</em>.</p>
+      </div>
+
+      <div class="kw-card text-center" style="animation-delay:.3s;">
+        <div class="text-5xl mb-4 bounce inline-block">✨</div>
+        <div class="style-badge mb-3 inline-block" style="background:var(--yellow);">Step 3</div>
+        <h3 class="font-black text-xl mb-2" style="color:var(--dark);">Get Your Page!</h3>
+        <p class="font-bold text-sm" style="color:#7a6a9a;">Claude delivers a complete, self-contained HTML file. Open it in a browser — it just works!</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ✿ STYLE CATEGORIES ✿ -->
+<section id="styles" class="py-20 px-6 bg-pink-tint">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-14">
+      <div class="kw-pill mb-4" style="background:var(--pink);">✿ Style Library ✿</div>
+      <h2 class="font-black text-4xl md:text-5xl mb-4" style="color:var(--dark);">50+ Named Styles 🎨</h2>
+      <p class="font-bold text-base max-w-xl mx-auto" style="color:#7a6a9a;">Every style includes typography, colors, shadows, cards, buttons, layouts, and animations. Just pick and go!</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- Minimal & Clean -->
+      <div class="kw-card" style="">
+        <div class="text-3xl mb-3">🍎</div>
+        <div class="style-badge mb-3 inline-block" style="background:var(--sky);">Minimal & Clean</div>
+        <h3 class="font-black text-lg mb-3" style="color:var(--dark);">Light & Airy</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="kw-pill text-xs" style="background:var(--sky);">Bento</span>
+          <span class="kw-pill text-xs" style="background:var(--sky);">Soft Modern</span>
+          <span class="kw-pill text-xs" style="background:var(--sky);">Scandinavian</span>
+          <span class="kw-pill text-xs" style="background:var(--sky);">Swiss</span>
+          <span class="kw-pill text-xs" style="background:var(--sky);">Corporate</span>
+        </div>
+      </div>
+
+      <!-- Dark & Atmospheric -->
+      <div class="kw-card">
+        <div class="text-3xl mb-3">🌌</div>
+        <div class="style-badge mb-3 inline-block" style="background:var(--lavender);">Dark & Moody</div>
+        <h3 class="font-black text-lg mb-3" style="color:var(--dark);">Night Vibes</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="kw-pill text-xs" style="background:var(--lavender);">Dark Cosmic</span>
+          <span class="kw-pill text-xs" style="background:var(--lavender);">Dark Cinema</span>
+          <span class="kw-pill text-xs" style="background:var(--lavender);">Vaporwave</span>
+          <span class="kw-pill text-xs" style="background:var(--lavender);">Dark Neon</span>
+          <span class="kw-pill text-xs" style="background:var(--lavender);">Dark SaaS</span>
+        </div>
+      </div>
+
+      <!-- Brutalist -->
+      <div class="kw-card">
+        <div class="text-3xl mb-3">⬛</div>
+        <div class="style-badge mb-3 inline-block" style="background:#ffe8e8;">Brutalist & Bold</div>
+        <h3 class="font-black text-lg mb-3" style="color:var(--dark);">Raw Power</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="kw-pill text-xs" style="background:#ffe8e8;">Pure Brutalist</span>
+          <span class="kw-pill text-xs" style="background:#ffe8e8;">Neobrutalist</span>
+          <span class="kw-pill text-xs" style="background:#ffe8e8;">Acid Brutalist</span>
+          <span class="kw-pill text-xs" style="background:#ffe8e8;">Monolith</span>
+          <span class="kw-pill text-xs" style="background:#ffe8e8;">Utility Terminal</span>
+        </div>
+      </div>
+
+      <!-- Retro -->
+      <div class="kw-card">
+        <div class="text-3xl mb-3">🕹️</div>
+        <div class="style-badge mb-3 inline-block" style="background:var(--yellow);">Retro & Nostalgic</div>
+        <h3 class="font-black text-lg mb-3" style="color:var(--dark);">Old School Cool</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="kw-pill text-xs" style="background:var(--yellow);">Retro Terminal</span>
+          <span class="kw-pill text-xs" style="background:var(--yellow);">Pixel</span>
+          <span class="kw-pill text-xs" style="background:var(--yellow);">Y2K</span>
+          <span class="kw-pill text-xs" style="background:var(--yellow);">Memphis</span>
+          <span class="kw-pill text-xs" style="background:var(--yellow);">Groovy</span>
+        </div>
+      </div>
+
+      <!-- Artistic -->
+      <div class="kw-card">
+        <div class="text-3xl mb-3">🍭</div>
+        <div class="style-badge mb-3 inline-block" style="background:var(--pink);">Artistic & Expressive</div>
+        <h3 class="font-black text-lg mb-3" style="color:var(--dark);">Wild & Fun</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="kw-pill text-xs" style="background:var(--pink);">Kawaii</span>
+          <span class="kw-pill text-xs" style="background:var(--pink);">Pop Art</span>
+          <span class="kw-pill text-xs" style="background:var(--pink);">Manga</span>
+          <span class="kw-pill text-xs" style="background:var(--pink);">Zine</span>
+          <span class="kw-pill text-xs" style="background:var(--pink);">Psychedelic</span>
+        </div>
+      </div>
+
+      <!-- Elegant -->
+      <div class="kw-card">
+        <div class="text-3xl mb-3">👑</div>
+        <div class="style-badge mb-3 inline-block" style="background:#fff3d4;">Elegant & Luxury</div>
+        <h3 class="font-black text-lg mb-3" style="color:var(--dark);">Fancy Pants</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="kw-pill text-xs" style="background:#fff3d4;">Luxury</span>
+          <span class="kw-pill text-xs" style="background:#fff3d4;">Art Deco</span>
+          <span class="kw-pill text-xs" style="background:#fff3d4;">Gothic</span>
+          <span class="kw-pill text-xs" style="background:#fff3d4;">Cottagecore</span>
+          <span class="kw-pill text-xs" style="background:#fff3d4;">Japanese</span>
+        </div>
+      </div>
+
+      <!-- Technical -->
+      <div class="kw-card">
+        <div class="text-3xl mb-3">🤖</div>
+        <div class="style-badge mb-3 inline-block" style="background:var(--mint);">Technical & Structured</div>
+        <h3 class="font-black text-lg mb-3" style="color:var(--dark);">Super Smart</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="kw-pill text-xs" style="background:var(--mint);">Blueprint</span>
+          <span class="kw-pill text-xs" style="background:var(--mint);">Sci-Fi HUD</span>
+          <span class="kw-pill text-xs" style="background:var(--mint);">Cyberpunk</span>
+          <span class="kw-pill text-xs" style="background:var(--mint);">Dashboard</span>
+          <span class="kw-pill text-xs" style="background:var(--mint);">Dark Mono</span>
+        </div>
+      </div>
+
+      <!-- Specialty -->
+      <div class="kw-card">
+        <div class="text-3xl mb-3">💎</div>
+        <div class="style-badge mb-3 inline-block" style="background:var(--sky);">Specialty & Immersive</div>
+        <h3 class="font-black text-lg mb-3" style="color:var(--dark);">Extra Special</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="kw-pill text-xs" style="background:var(--sky);">Glassmorphism</span>
+          <span class="kw-pill text-xs" style="background:var(--sky);">Neumorphism</span>
+          <span class="kw-pill text-xs" style="background:var(--sky);">Clay</span>
+          <span class="kw-pill text-xs" style="background:var(--sky);">Newspaper</span>
+          <span class="kw-pill text-xs" style="background:var(--sky);">Skeuomorphic</span>
+        </div>
+      </div>
+
+      <!-- Energy & Motion -->
+      <div class="kw-card">
+        <div class="text-3xl mb-3">🏆</div>
+        <div class="style-badge mb-3 inline-block" style="background:var(--peach);">Energy & Motion</div>
+        <h3 class="font-black text-lg mb-3" style="color:var(--dark);">Full of Life!</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="kw-pill text-xs" style="background:var(--peach);">Athletic</span>
+          <span class="kw-pill text-xs" style="background:var(--peach);">Grunge</span>
+          <span class="kw-pill text-xs" style="background:var(--peach);">Aurora</span>
+          <span class="kw-pill text-xs" style="background:var(--peach);">Isometric</span>
+          <span class="kw-pill text-xs" style="background:var(--peach);">Maximalist</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ✿ WHAT'S INCLUDED ✿ -->
+<section class="bg-mint-tint py-20 px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-14">
+      <div class="kw-pill mb-4" style="background:var(--mint);">✦ What You Get ✦</div>
+      <h2 class="font-black text-4xl md:text-5xl mb-4" style="color:var(--dark);">Everything Included! 🎁</h2>
+      <p class="font-bold text-base max-w-xl mx-auto" style="color:#7a6a9a;">Every single style spec comes packed with all the details Claude needs to produce production-ready HTML.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-5xl mx-auto">
+
+      <div class="kw-card text-center py-8">
+        <div class="text-4xl mb-3 bounce inline-block">🔤</div>
+        <h3 class="font-black text-base" style="color:var(--dark);">Typography</h3>
+        <p class="font-bold text-xs mt-1" style="color:#7a6a9a;">Fonts, weights, sizes, spacing</p>
+      </div>
+
+      <div class="kw-card text-center py-8">
+        <div class="text-4xl mb-3 wiggle inline-block">🎨</div>
+        <h3 class="font-black text-base" style="color:var(--dark);">Color Palette</h3>
+        <p class="font-bold text-xs mt-1" style="color:#7a6a9a;">CSS custom properties with exact values</p>
+      </div>
+
+      <div class="kw-card text-center py-8">
+        <div class="text-4xl mb-3 bounce inline-block">🪞</div>
+        <h3 class="font-black text-base" style="color:var(--dark);">Shadow System</h3>
+        <p class="font-bold text-xs mt-1" style="color:#7a6a9a;">Named shadow levels for every component</p>
+      </div>
+
+      <div class="kw-card text-center py-8">
+        <div class="text-4xl mb-3 wiggle inline-block">🃏</div>
+        <h3 class="font-black text-base" style="color:var(--dark);">Card Variants</h3>
+        <p class="font-bold text-xs mt-1" style="color:#7a6a9a;">Backgrounds, borders, hover states</p>
+      </div>
+
+      <div class="kw-card text-center py-8">
+        <div class="text-4xl mb-3 bounce inline-block">🔘</div>
+        <h3 class="font-black text-base" style="color:var(--dark);">Button Variants</h3>
+        <p class="font-bold text-xs mt-1" style="color:#7a6a9a;">Primary, secondary, ghost, pressed</p>
+      </div>
+
+      <div class="kw-card text-center py-8">
+        <div class="text-4xl mb-3 wiggle inline-block">📐</div>
+        <h3 class="font-black text-base" style="color:var(--dark);">Layout Patterns</h3>
+        <p class="font-bold text-xs mt-1" style="color:#7a6a9a;">Grids, heroes, section flows</p>
+      </div>
+
+      <div class="kw-card text-center py-8">
+        <div class="text-4xl mb-3 bounce inline-block">🧩</div>
+        <h3 class="font-black text-base" style="color:var(--dark);">Components</h3>
+        <p class="font-bold text-xs mt-1" style="color:#7a6a9a;">Pills, badges, nav, footer, marquee</p>
+      </div>
+
+      <div class="kw-card text-center py-8">
+        <div class="text-4xl mb-3 wiggle inline-block">✨</div>
+        <h3 class="font-black text-base" style="color:var(--dark);">Animations</h3>
+        <p class="font-bold text-xs mt-1" style="color:#7a6a9a;">Transitions, keyframes, scroll effects</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ✿ USE CASES ✿ -->
+<section class="bg-yellow-tint py-20 px-6">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-14">
+      <div class="kw-pill mb-4" style="background:var(--yellow);">✿ Use Cases ✿</div>
+      <h2 class="font-black text-4xl md:text-5xl" style="color:var(--dark);">3 Ways to Use It! 💫</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8">
+
+      <div class="kw-card">
+        <div class="kw-pill mb-4 inline-block" style="background:var(--pink);">✦ From Scratch</div>
+        <h3 class="font-black text-xl mb-3" style="color:var(--dark);">Describe & Build</h3>
+        <p class="font-bold text-sm mb-4" style="color:#7a6a9a;">Tell Claude your product name, features, and desired style. Get a complete landing page in one shot.</p>
+        <div class="rounded-2xl p-3 font-mono text-xs" style="background:#1e1b4b; color:#c4b5fd; border:2px solid var(--dark);">
+          "Build a landing page<br>using bento style.<br>Product: MyApp..."
+        </div>
+      </div>
+
+      <div class="kw-card">
+        <div class="kw-pill mb-4 inline-block" style="background:var(--mint);">✦ From README</div>
+        <h3 class="font-black text-xl mb-3" style="color:var(--dark);">Auto-Extract Copy</h3>
+        <p class="font-bold text-sm mb-4" style="color:#7a6a9a;">Point Claude at your README.md. It pulls product name, features, and descriptions automatically.</p>
+        <div class="rounded-2xl p-3 font-mono text-xs" style="background:#1e1b4b; color:#c4b5fd; border:2px solid var(--dark);">
+          "Read CLAUDE.md and<br>README.md. Build in<br>neobrutalist style."
+        </div>
+      </div>
+
+      <div class="kw-card">
+        <div class="kw-pill mb-4 inline-block" style="background:var(--sky);">✦ Restyle</div>
+        <h3 class="font-black text-xl mb-3" style="color:var(--dark);">A/B Test Visuals</h3>
+        <p class="font-bold text-sm mb-4" style="color:#7a6a9a;">Pass in an existing HTML file and have Claude rebuild it in a new style, keeping all content intact.</p>
+        <div class="rounded-2xl p-3 font-mono text-xs" style="background:#1e1b4b; color:#c4b5fd; border:2px solid var(--dark);">
+          "Read page.html. Rebuild<br>in dark cinema style.<br>Keep all copy."
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ✿ CTA ✿ -->
+<section id="cta" class="py-24 px-6" style="background: linear-gradient(135deg, #ffb3c6, #c9b8ff, #bde8ff);">
+  <div class="max-w-2xl mx-auto text-center">
+
+    <div class="text-6xl mb-6 bounce inline-block">🎀</div>
+
+    <h2 class="font-black text-5xl md:text-6xl mb-5 leading-tight" style="color:var(--dark);">
+      Start Building<br>Something Cute!
+    </h2>
+
+    <p class="font-bold text-lg mb-10 max-w-md mx-auto" style="color:#5a4a7e;">
+      Copy <code style="background:white; padding:2px 10px; border-radius:8px; border:2px solid var(--dark);">CLAUDE.md</code> into your project and watch Claude bring your UI to life in any style imaginable. Totally free. 💖
+    </p>
+
+    <a
+      href="https://github.com"
+      class="kwbtn text-xl"
+      style="background:var(--dark); color:white; padding:16px 40px;"
+    >
+      <i class="fa-brands fa-github"></i>
+      <span>Get CLAUDE.md on GitHub</span>
+      <span class="wiggle inline-block">🌟</span>
+    </a>
+
+    <div class="mt-10 flex flex-wrap gap-3 justify-center">
+      <div class="kw-pill" style="background:white;">🆓 100% Free</div>
+      <div class="kw-pill" style="background:white;">📦 Single File</div>
+      <div class="kw-pill" style="background:white;">⚡ Instant Results</div>
+      <div class="kw-pill" style="background:white;">🎨 50+ Styles</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ✿ FOOTER ✿ -->
+<footer style="background:var(--dark); color:white;" class="py-10 px-6">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+    <div class="flex items-center gap-3">
+      <span class="text-2xl wiggle inline-block">🎨</span>
+      <span class="font-black text-lg">Claude Design Styles</span>
+    </div>
+    <p class="font-bold text-sm" style="color:#c9b8ff;">
+      Made with 💖 for builders who love beautiful UI
+    </p>
+    <div class="flex gap-3">
+      <span class="kw-pill text-xs" style="background:var(--pink); color:var(--dark);">50+ Styles</span>
+      <span class="kw-pill text-xs" style="background:var(--mint); color:var(--dark);">Open Source</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Stagger card pop-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }, i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.kw-card').forEach(card => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(24px)';
+    card.style.transition = 'opacity 0.4s ease, transform 0.4s cubic-bezier(.34,1.56,.64,1), box-shadow .2s, translate .2s';
+    observer.observe(card);
+  });
+</script>
+
+</body>
+</html>

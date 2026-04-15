@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claude Design Styles — CLAUDE.md</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lato:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      background-color: #fdf8f2;
+      color: #3d2b1f;
+      -webkit-font-smoothing: antialiased;
+    }
+    :root {
+      --sage: #8aaa7a;
+      --rose: #d4848a;
+      --lavender: #b8a9c9;
+      --tan: #c9a87c;
+      --blush: #f2d4c8;
+      --mushroom: #b8a090;
+      --dark: #3d2b1f;
+      --muted: #8a7060;
+      --cream: #fdf8f2;
+    }
+    ::selection { background: #f2d4c8; color: #3d2b1f; }
+
+    /* Typography */
+    .font-serif { font-family: 'Playfair Display', serif; }
+
+    /* Nav */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(253, 248, 242, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(201, 168, 124, 0.3);
+    }
+
+    /* Botanical decorations */
+    .botanical-corner {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.12;
+    }
+
+    /* Cards */
+    .cottage-card {
+      background: #fdf8f2;
+      border: 1px solid rgba(200, 160, 120, 0.3);
+      border-radius: 16px 8px 16px 8px;
+      box-shadow: 0 4px 20px rgba(61, 43, 31, 0.08);
+      padding: 28px;
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .cottage-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(135deg, rgba(138,170,122,0.05), rgba(212,132,138,0.05));
+      pointer-events: none;
+    }
+    .cottage-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 32px rgba(61, 43, 31, 0.13);
+    }
+
+    /* Buttons */
+    .cottage-btn {
+      background: var(--sage);
+      color: white;
+      border: none;
+      border-radius: 100px;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 17px;
+      padding: 15px 42px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(138, 170, 122, 0.35);
+      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      display: inline-block;
+      text-decoration: none;
+    }
+    .cottage-btn:hover {
+      background: #7a9a6a;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(138, 170, 122, 0.45);
+    }
+
+    /* Floral pill tags */
+    .floral-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border-radius: 100px;
+      padding: 4px 14px;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 13px;
+      font-weight: 400;
+    }
+
+    /* Brush divider */
+    .brush-divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(201,168,124,0.5) 20%, rgba(201,168,124,0.5) 80%, transparent);
+      margin: 0 auto;
+    }
+
+    /* Ornament divider */
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .ornament-divider::before,
+    .ornament-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(201,168,124,0.4));
+    }
+    .ornament-divider::after {
+      background: linear-gradient(to left, transparent, rgba(201,168,124,0.4));
+    }
+
+    /* Style category card */
+    .style-card {
+      background: white;
+      border: 1px solid rgba(200, 160, 120, 0.25);
+      border-radius: 12px 6px 12px 6px;
+      padding: 20px 22px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .style-card:hover {
+      border-color: var(--rose);
+      box-shadow: 0 6px 24px rgba(212, 132, 138, 0.18);
+      transform: translateY(-2px);
+    }
+    .style-card-accent {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      border-radius: 12px 6px 0 0;
+    }
+
+    /* Count badge */
+    .count-badge {
+      font-family: 'Playfair Display', serif;
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    /* Marquee */
+    .marquee-track {
+      display: flex;
+      gap: 0;
+      animation: marquee 36s linear infinite;
+      white-space: nowrap;
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Wavy section top */
+    .wavy-top {
+      margin-top: -1px;
+    }
+
+    /* Fade in on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div style="max-width:1120px; margin:0 auto; padding:0 24px; display:flex; align-items:center; justify-content:space-between; height:64px;">
+      <a href="#" style="display:flex; align-items:center; gap:10px; text-decoration:none;">
+        <span style="font-size:22px;">🌸</span>
+        <span class="font-serif" style="font-size:18px; font-style:italic; color:var(--dark);">Claude Design Styles</span>
+      </a>
+      <div style="display:flex; align-items:center; gap:28px;">
+        <a href="#styles" style="font-family:'Lato',sans-serif; font-weight:300; font-size:14px; color:var(--muted); text-decoration:none; letter-spacing:0.04em;" onmouseover="this.style.color='var(--dark)'" onmouseout="this.style.color='var(--muted)'">Styles</a>
+        <a href="#how" style="font-family:'Lato',sans-serif; font-weight:300; font-size:14px; color:var(--muted); text-decoration:none; letter-spacing:0.04em;" onmouseover="this.style.color='var(--dark)'" onmouseout="this.style.color='var(--muted)'">How It Works</a>
+        <a href="https://github.com" class="cottage-btn" style="font-size:14px; padding:9px 24px;">Get CLAUDE.md ✿</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section style="position:relative; padding:96px 24px 80px; overflow:hidden;">
+
+    <!-- Botanical corner decorations (SVG) -->
+    <svg class="botanical-corner" style="top:0; right:0; width:260px;" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="200" cy="40" rx="60" ry="18" fill="#8aaa7a" transform="rotate(-30 200 40)"/>
+      <ellipse cx="230" cy="80" rx="50" ry="14" fill="#d4848a" transform="rotate(15 230 80)"/>
+      <ellipse cx="170" cy="70" rx="45" ry="12" fill="#b8a9c9" transform="rotate(-50 170 70)"/>
+      <circle cx="215" cy="55" r="8" fill="#c9a87c"/>
+      <ellipse cx="245" cy="120" rx="40" ry="11" fill="#8aaa7a" transform="rotate(40 245 120)"/>
+    </svg>
+    <svg class="botanical-corner" style="bottom:0; left:0; width:220px;" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="60" cy="180" rx="55" ry="16" fill="#d4848a" transform="rotate(25 60 180)"/>
+      <ellipse cx="30" cy="150" rx="45" ry="13" fill="#8aaa7a" transform="rotate(-20 30 150)"/>
+      <circle cx="50" cy="165" r="7" fill="#b8a9c9"/>
+      <ellipse cx="90" cy="195" rx="38" ry="10" fill="#c9a87c" transform="rotate(10 90 195)"/>
+    </svg>
+
+    <div style="max-width:760px; margin:0 auto; text-align:center; position:relative; z-index:1;">
+
+      <div class="ornament-divider" style="margin-bottom:32px; max-width:340px; margin-left:auto; margin-right:auto;">
+        <span style="font-size:18px; color:var(--rose);">✿</span>
+        <span style="font-family:'Lato',sans-serif; font-weight:300; font-size:11px; letter-spacing:0.35em; text-transform:uppercase; color:var(--muted);">A design system for Claude</span>
+        <span style="font-size:18px; color:var(--rose);">✿</span>
+      </div>
+
+      <h1 class="font-serif" style="font-size:clamp(38px,6vw,66px); font-weight:600; line-height:1.15; color:var(--dark); margin-bottom:24px;">
+        <em>Fifty styles,</em><br>
+        one humble file.
+      </h1>
+
+      <p style="font-size:18px; line-height:1.85; color:var(--muted); max-width:580px; margin:0 auto 40px; font-weight:300;">
+        Drop <code style="font-family:monospace; background:rgba(201,168,124,0.18); padding:2px 7px; border-radius:4px; font-size:15px; color:var(--dark);">CLAUDE.md</code> into any project and give Claude a complete visual language — fonts, colors, shadows, components, and animations — for every style you could dream of.
+      </p>
+
+      <a href="https://github.com" class="cottage-btn" style="font-size:18px;">
+        Copy CLAUDE.md to your project ✿
+      </a>
+
+      <div style="margin-top:56px; display:flex; justify-content:center; gap:40px; flex-wrap:wrap;">
+        <div style="text-align:center;">
+          <div class="count-badge" style="color:var(--sage);">50+</div>
+          <div style="font-size:12px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); margin-top:4px; font-weight:300;">Named Styles</div>
+        </div>
+        <div style="width:1px; background:rgba(201,168,124,0.3); height:60px; align-self:center;"></div>
+        <div style="text-align:center;">
+          <div class="count-badge" style="color:var(--rose);">1</div>
+          <div style="font-size:12px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); margin-top:4px; font-weight:300;">File to Copy</div>
+        </div>
+        <div style="width:1px; background:rgba(201,168,124,0.3); height:60px; align-self:center;"></div>
+        <div style="text-align:center;">
+          <div class="count-badge" style="color:var(--lavender);">0</div>
+          <div style="font-size:12px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); margin-top:4px; font-weight:300;">Build Steps</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div style="background:#f2ede4; border-top:1px solid rgba(201,168,124,0.3); border-bottom:1px solid rgba(201,168,124,0.3); padding:14px 0; overflow:hidden;">
+    <div class="marquee-track">
+      <!-- repeated twice for seamless loop -->
+      <span style="font-family:'Playfair Display',serif; font-style:italic; font-size:14px; color:var(--muted);">
+        🌸 Bento &nbsp;✿&nbsp; Cottagecore &nbsp;✿&nbsp; Dark Cosmic &nbsp;✿&nbsp; Neobrutalist &nbsp;✿&nbsp; Vaporwave &nbsp;✿&nbsp; Art Deco &nbsp;✿&nbsp; Glassmorphism &nbsp;✿&nbsp; Memphis &nbsp;✿&nbsp; Luxury &nbsp;✿&nbsp; Retro Terminal &nbsp;✿&nbsp; Swiss &nbsp;✿&nbsp; Manga &nbsp;✿&nbsp; Kawaii &nbsp;✿&nbsp; Cyberpunk &nbsp;✿&nbsp; Scandinavian &nbsp;✿&nbsp; Groovy &nbsp;✿&nbsp; Gothic &nbsp;✿&nbsp; Blueprint &nbsp;✿&nbsp; Isometric &nbsp;✿&nbsp; Aurora &nbsp;🌸&nbsp;
+      </span>
+      <span style="font-family:'Playfair Display',serif; font-style:italic; font-size:14px; color:var(--muted);">
+        🌸 Bento &nbsp;✿&nbsp; Cottagecore &nbsp;✿&nbsp; Dark Cosmic &nbsp;✿&nbsp; Neobrutalist &nbsp;✿&nbsp; Vaporwave &nbsp;✿&nbsp; Art Deco &nbsp;✿&nbsp; Glassmorphism &nbsp;✿&nbsp; Memphis &nbsp;✿&nbsp; Luxury &nbsp;✿&nbsp; Retro Terminal &nbsp;✿&nbsp; Swiss &nbsp;✿&nbsp; Manga &nbsp;✿&nbsp; Kawaii &nbsp;✿&nbsp; Cyberpunk &nbsp;✿&nbsp; Scandinavian &nbsp;✿&nbsp; Groovy &nbsp;✿&nbsp; Gothic &nbsp;✿&nbsp; Blueprint &nbsp;✿&nbsp; Isometric &nbsp;✿&nbsp; Aurora &nbsp;🌸&nbsp;
+      </span>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" style="padding:88px 24px; background:#fff8f0;">
+    <div style="max-width:1120px; margin:0 auto;">
+
+      <div style="text-align:center; margin-bottom:56px;" class="reveal">
+        <div class="ornament-divider" style="max-width:300px; margin:0 auto 20px;">
+          <span style="color:var(--rose);">✿</span>
+          <span style="font-size:11px; letter-spacing:0.3em; text-transform:uppercase; color:var(--muted); font-weight:300;">How It Works</span>
+          <span style="color:var(--rose);">✿</span>
+        </div>
+        <h2 class="font-serif" style="font-size:clamp(28px,4vw,44px); font-weight:600; color:var(--dark); line-height:1.2;">
+          <em>As simple as asking</em>
+        </h2>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:24px;">
+
+        <!-- Step 1 -->
+        <div class="cottage-card reveal">
+          <div style="width:44px; height:44px; background:rgba(138,170,122,0.15); border-radius:50%; display:flex; align-items:center; justify-content:center; margin-bottom:18px; border:1px solid rgba(138,170,122,0.3);">
+            <span class="font-serif" style="font-size:18px; font-weight:700; color:var(--sage);">I</span>
+          </div>
+          <h3 class="font-serif" style="font-size:19px; font-weight:600; color:var(--dark); margin-bottom:10px;">Copy the file</h3>
+          <p style="font-size:15px; line-height:1.8; color:var(--muted);">Drop <code style="font-size:13px; background:rgba(201,168,124,0.15); padding:1px 5px; border-radius:3px;">CLAUDE.md</code> into your project root — or reference it via Claude Projects. One file, done.</p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="cottage-card reveal" style="animation-delay:0.1s;">
+          <div style="width:44px; height:44px; background:rgba(212,132,138,0.15); border-radius:50%; display:flex; align-items:center; justify-content:center; margin-bottom:18px; border:1px solid rgba(212,132,138,0.3);">
+            <span class="font-serif" style="font-size:18px; font-weight:700; color:var(--rose);">II</span>
+          </div>
+          <h3 class="font-serif" style="font-size:19px; font-weight:600; color:var(--dark); margin-bottom:10px;">Name your style</h3>
+          <p style="font-size:15px; line-height:1.8; color:var(--muted);">Ask Claude to build something and say <em style="font-family:'Playfair Display',serif;">"use bento style"</em> or <em style="font-family:'Playfair Display',serif;">"dark cosmic style."</em> Claude knows exactly what to do.</p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="cottage-card reveal" style="animation-delay:0.2s;">
+          <div style="width:44px; height:44px; background:rgba(184,169,201,0.2); border-radius:50%; display:flex; align-items:center; justify-content:center; margin-bottom:18px; border:1px solid rgba(184,169,201,0.35);">
+            <span class="font-serif" style="font-size:18px; font-weight:700; color:var(--lavender);">III</span>
+          </div>
+          <h3 class="font-serif" style="font-size:19px; font-weight:600; color:var(--dark); margin-bottom:10px;">Receive your page</h3>
+          <p style="font-size:15px; line-height:1.8; color:var(--muted);">Claude returns a single self-contained HTML file — inline CSS, Tailwind CDN, Google Fonts. Open it in a browser. It works.</p>
+        </div>
+
+      </div>
+
+      <!-- Code example -->
+      <div class="reveal" style="margin-top:40px; background:white; border:1px solid rgba(200,160,120,0.25); border-radius:12px; overflow:hidden; box-shadow:0 4px 20px rgba(61,43,31,0.06);">
+        <div style="background:#f2ede4; border-bottom:1px solid rgba(200,160,120,0.2); padding:12px 20px; display:flex; align-items:center; gap:8px;">
+          <span style="width:11px; height:11px; border-radius:50%; background:#ffbdbd; border:1px solid rgba(0,0,0,0.1);"></span>
+          <span style="width:11px; height:11px; border-radius:50%; background:#ffd9b0; border:1px solid rgba(0,0,0,0.1);"></span>
+          <span style="width:11px; height:11px; border-radius:50%; background:#c9dab5; border:1px solid rgba(0,0,0,0.1);"></span>
+          <span style="margin-left:10px; font-size:12px; color:var(--muted); font-family:monospace;">Claude prompt</span>
+        </div>
+        <pre style="padding:24px 28px; font-family:monospace; font-size:14px; line-height:1.85; color:var(--dark); overflow-x:auto;"><code><span style="color:var(--muted);"># Example prompt</span>
+Read CLAUDE.md and build a landing page using <span style="color:var(--sage); font-weight:700;">cottagecore style</span>.
+
+Product: BloomTrack
+A habit tracker for slow living. Journal your daily rituals,
+tend to your goals like a garden, and celebrate gentle growth.
+
+Features:
+- Daily ritual journaling
+- Garden-style goal visualization
+- Gentle streak tracking
+- Weekly reflection prompts
+- Export to beautiful PDF
+
+CTA: "Begin Your Garden"</code></pre>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- STYLE CATEGORIES -->
+  <section id="styles" style="padding:88px 24px; background:#fdf8f2; position:relative; overflow:hidden;">
+
+    <!-- BG botanical decoration -->
+    <svg style="position:absolute; top:40px; right:20px; width:180px; opacity:0.07; pointer-events:none;" viewBox="0 0 180 180" fill="none">
+      <ellipse cx="90" cy="90" rx="70" ry="25" fill="#8aaa7a" transform="rotate(-40 90 90)"/>
+      <ellipse cx="90" cy="90" rx="60" ry="20" fill="#d4848a" transform="rotate(20 90 90)"/>
+      <circle cx="90" cy="90" r="12" fill="#c9a87c"/>
+    </svg>
+
+    <div style="max-width:1120px; margin:0 auto;">
+
+      <div style="text-align:center; margin-bottom:56px;" class="reveal">
+        <div class="ornament-divider" style="max-width:300px; margin:0 auto 20px;">
+          <span style="color:var(--tan);">✿</span>
+          <span style="font-size:11px; letter-spacing:0.3em; text-transform:uppercase; color:var(--muted); font-weight:300;">The Garden of Styles</span>
+          <span style="color:var(--tan);">✿</span>
+        </div>
+        <h2 class="font-serif" style="font-size:clamp(28px,4vw,44px); font-weight:600; color:var(--dark); line-height:1.2;">
+          Every aesthetic, <em>tended with care</em>
+        </h2>
+        <p style="margin-top:16px; font-size:16px; color:var(--muted); max-width:520px; margin-left:auto; margin-right:auto; line-height:1.8;">Each style includes typography, color palette, shadows, components, animations, and implementation notes — everything Claude needs.</p>
+      </div>
+
+      <!-- Category grid -->
+      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:18px;">
+
+        <!-- Minimal & Clean -->
+        <div class="style-card reveal">
+          <div class="style-card-accent" style="background:linear-gradient(90deg, var(--sage), #b5d4a4);"></div>
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+            <span style="font-size:22px;">🌿</span>
+            <h3 class="font-serif" style="font-size:17px; font-weight:600; color:var(--dark); font-style:italic;">Minimal & Clean</h3>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <span class="floral-pill" style="background:rgba(138,170,122,0.12); border:1px solid rgba(138,170,122,0.3); color:var(--sage);">✿ Bento</span>
+            <span class="floral-pill" style="background:rgba(138,170,122,0.12); border:1px solid rgba(138,170,122,0.3); color:var(--sage);">✿ Soft Modern</span>
+            <span class="floral-pill" style="background:rgba(138,170,122,0.12); border:1px solid rgba(138,170,122,0.3); color:var(--sage);">✿ Scandinavian</span>
+            <span class="floral-pill" style="background:rgba(138,170,122,0.12); border:1px solid rgba(138,170,122,0.3); color:var(--sage);">✿ Swiss</span>
+            <span class="floral-pill" style="background:rgba(138,170,122,0.12); border:1px solid rgba(138,170,122,0.3); color:var(--sage);">✿ Corporate</span>
+          </div>
+        </div>
+
+        <!-- Dark & Atmospheric -->
+        <div class="style-card reveal" style="animation-delay:0.05s;">
+          <div class="style-card-accent" style="background:linear-gradient(90deg, #6366f1, #818cf8);"></div>
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+            <span style="font-size:22px;">🌌</span>
+            <h3 class="font-serif" style="font-size:17px; font-weight:600; color:var(--dark); font-style:italic;">Dark & Atmospheric</h3>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <span class="floral-pill" style="background:rgba(99,102,241,0.1); border:1px solid rgba(99,102,241,0.25); color:#5254b5;">✿ Dark Cosmic</span>
+            <span class="floral-pill" style="background:rgba(99,102,241,0.1); border:1px solid rgba(99,102,241,0.25); color:#5254b5;">✿ Dark Cinema</span>
+            <span class="floral-pill" style="background:rgba(99,102,241,0.1); border:1px solid rgba(99,102,241,0.25); color:#5254b5;">✿ Vaporwave</span>
+            <span class="floral-pill" style="background:rgba(99,102,241,0.1); border:1px solid rgba(99,102,241,0.25); color:#5254b5;">✿ Dark Neon</span>
+          </div>
+        </div>
+
+        <!-- Brutalist & Bold -->
+        <div class="style-card reveal" style="animation-delay:0.10s;">
+          <div class="style-card-accent" style="background:linear-gradient(90deg, #1a1a1a, #555);"></div>
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+            <span style="font-size:22px;">⬛</span>
+            <h3 class="font-serif" style="font-size:17px; font-weight:600; color:var(--dark); font-style:italic;">Brutalist & Bold</h3>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <span class="floral-pill" style="background:rgba(26,26,26,0.07); border:1px solid rgba(26,26,26,0.2); color:#3a3a3a;">✿ Neobrutalist</span>
+            <span class="floral-pill" style="background:rgba(26,26,26,0.07); border:1px solid rgba(26,26,26,0.2); color:#3a3a3a;">✿ Acid Brutalist</span>
+            <span class="floral-pill" style="background:rgba(26,26,26,0.07); border:1px solid rgba(26,26,26,0.2); color:#3a3a3a;">✿ Pure Brutalist</span>
+            <span class="floral-pill" style="background:rgba(26,26,26,0.07); border:1px solid rgba(26,26,26,0.2); color:#3a3a3a;">✿ Monolith</span>
+          </div>
+        </div>
+
+        <!-- Retro & Nostalgic -->
+        <div class="style-card reveal" style="animation-delay:0.15s;">
+          <div class="style-card-accent" style="background:linear-gradient(90deg, #d4a017, #fcd34d);"></div>
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+            <span style="font-size:22px;">📺</span>
+            <h3 class="font-serif" style="font-size:17px; font-weight:600; color:var(--dark); font-style:italic;">Retro & Nostalgic</h3>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <span class="floral-pill" style="background:rgba(212,160,23,0.1); border:1px solid rgba(212,160,23,0.3); color:#9a7310;">✿ Retro Terminal</span>
+            <span class="floral-pill" style="background:rgba(212,160,23,0.1); border:1px solid rgba(212,160,23,0.3); color:#9a7310;">✿ Pixel</span>
+            <span class="floral-pill" style="background:rgba(212,160,23,0.1); border:1px solid rgba(212,160,23,0.3); color:#9a7310;">✿ Y2K</span>
+            <span class="floral-pill" style="background:rgba(212,160,23,0.1); border:1px solid rgba(212,160,23,0.3); color:#9a7310;">✿ Groovy</span>
+            <span class="floral-pill" style="background:rgba(212,160,23,0.1); border:1px solid rgba(212,160,23,0.3); color:#9a7310;">✿ Memphis</span>
+          </div>
+        </div>
+
+        <!-- Artistic & Expressive -->
+        <div class="style-card reveal" style="animation-delay:0.20s;">
+          <div class="style-card-accent" style="background:linear-gradient(90deg, var(--rose), #f9a8b4);"></div>
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+            <span style="font-size:22px;">🎨</span>
+            <h3 class="font-serif" style="font-size:17px; font-weight:600; color:var(--dark); font-style:italic;">Artistic & Expressive</h3>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <span class="floral-pill" style="background:rgba(212,132,138,0.12); border:1px solid rgba(212,132,138,0.3); color:#a05060;">✿ Kawaii</span>
+            <span class="floral-pill" style="background:rgba(212,132,138,0.12); border:1px solid rgba(212,132,138,0.3); color:#a05060;">✿ Pop Art</span>
+            <span class="floral-pill" style="background:rgba(212,132,138,0.12); border:1px solid rgba(212,132,138,0.3); color:#a05060;">✿ Manga</span>
+            <span class="floral-pill" style="background:rgba(212,132,138,0.12); border:1px solid rgba(212,132,138,0.3); color:#a05060;">✿ Zine</span>
+            <span class="floral-pill" style="background:rgba(212,132,138,0.12); border:1px solid rgba(212,132,138,0.3); color:#a05060;">✿ Aurora</span>
+          </div>
+        </div>
+
+        <!-- Elegant & Luxury -->
+        <div class="style-card reveal" style="animation-delay:0.25s;">
+          <div class="style-card-accent" style="background:linear-gradient(90deg, #b8942a, #e8c97a);"></div>
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+            <span style="font-size:22px;">👑</span>
+            <h3 class="font-serif" style="font-size:17px; font-weight:600; color:var(--dark); font-style:italic;">Elegant & Luxury</h3>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <span class="floral-pill" style="background:rgba(184,148,42,0.1); border:1px solid rgba(184,148,42,0.3); color:#8a6a15;">✿ Luxury</span>
+            <span class="floral-pill" style="background:rgba(184,148,42,0.1); border:1px solid rgba(184,148,42,0.3); color:#8a6a15;">✿ Art Deco</span>
+            <span class="floral-pill" style="background:rgba(184,148,42,0.1); border:1px solid rgba(184,148,42,0.3); color:#8a6a15;">✿ Gothic</span>
+            <span class="floral-pill" style="background:rgba(184,148,42,0.1); border:1px solid rgba(184,148,42,0.3); color:#8a6a15;">✿ Cottagecore</span>
+            <span class="floral-pill" style="background:rgba(184,148,42,0.1); border:1px solid rgba(184,148,42,0.3); color:#8a6a15;">✿ Japanese</span>
+          </div>
+        </div>
+
+        <!-- Technical & Structured -->
+        <div class="style-card reveal" style="animation-delay:0.30s;">
+          <div class="style-card-accent" style="background:linear-gradient(90deg, #2563eb, #60a5fa);"></div>
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+            <span style="font-size:22px;">🔷</span>
+            <h3 class="font-serif" style="font-size:17px; font-weight:600; color:var(--dark); font-style:italic;">Technical & Structured</h3>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <span class="floral-pill" style="background:rgba(37,99,235,0.1); border:1px solid rgba(37,99,235,0.25); color:#1d4ed8;">✿ Blueprint</span>
+            <span class="floral-pill" style="background:rgba(37,99,235,0.1); border:1px solid rgba(37,99,235,0.25); color:#1d4ed8;">✿ Dashboard</span>
+            <span class="floral-pill" style="background:rgba(37,99,235,0.1); border:1px solid rgba(37,99,235,0.25); color:#1d4ed8;">✿ Sci-Fi HUD</span>
+            <span class="floral-pill" style="background:rgba(37,99,235,0.1); border:1px solid rgba(37,99,235,0.25); color:#1d4ed8;">✿ Cyberpunk</span>
+          </div>
+        </div>
+
+        <!-- Specialty & Immersive -->
+        <div class="style-card reveal" style="animation-delay:0.35s;">
+          <div class="style-card-accent" style="background:linear-gradient(90deg, var(--lavender), #d4c8ec);"></div>
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+            <span style="font-size:22px;">💎</span>
+            <h3 class="font-serif" style="font-size:17px; font-weight:600; color:var(--dark); font-style:italic;">Specialty & Immersive</h3>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <span class="floral-pill" style="background:rgba(184,169,201,0.15); border:1px solid rgba(184,169,201,0.35); color:#7a6898;">✿ Glassmorphism</span>
+            <span class="floral-pill" style="background:rgba(184,169,201,0.15); border:1px solid rgba(184,169,201,0.35); color:#7a6898;">✿ Neumorphism</span>
+            <span class="floral-pill" style="background:rgba(184,169,201,0.15); border:1px solid rgba(184,169,201,0.35); color:#7a6898;">✿ Clay</span>
+            <span class="floral-pill" style="background:rgba(184,169,201,0.15); border:1px solid rgba(184,169,201,0.35); color:#7a6898;">✿ Newspaper</span>
+            <span class="floral-pill" style="background:rgba(184,169,201,0.15); border:1px solid rgba(184,169,201,0.35); color:#7a6898;">✿ Organic</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT EACH STYLE INCLUDES -->
+  <section style="padding:88px 24px; background:#e8faf8;">
+    <div style="max-width:1120px; margin:0 auto;">
+
+      <div style="text-align:center; margin-bottom:56px;" class="reveal">
+        <div class="ornament-divider" style="max-width:300px; margin:0 auto 20px;">
+          <span style="color:var(--sage);">✿</span>
+          <span style="font-size:11px; letter-spacing:0.3em; text-transform:uppercase; color:var(--muted); font-weight:300;">What's Included</span>
+          <span style="color:var(--sage);">✿</span>
+        </div>
+        <h2 class="font-serif" style="font-size:clamp(28px,4vw,44px); font-weight:600; color:var(--dark); line-height:1.2;">
+          Every style is <em>fully specified</em>
+        </h2>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:16px;">
+
+        <div class="cottage-card reveal" style="text-align:center; padding:24px 20px;">
+          <div style="font-size:28px; margin-bottom:12px;">🔤</div>
+          <h4 class="font-serif" style="font-size:16px; font-style:italic; color:var(--dark); margin-bottom:6px;">Typography</h4>
+          <p style="font-size:13.5px; color:var(--muted); line-height:1.7;">Font families, weights, sizes, letter-spacing, and responsive clamp values.</p>
+        </div>
+
+        <div class="cottage-card reveal" style="text-align:center; padding:24px 20px; animation-delay:0.06s;">
+          <div style="font-size:28px; margin-bottom:12px;">🎨</div>
+          <h4 class="font-serif" style="font-size:16px; font-style:italic; color:var(--dark); margin-bottom:6px;">Color Palette</h4>
+          <p style="font-size:13.5px; color:var(--muted); line-height:1.7;">All CSS custom properties with exact values for every surface and accent.</p>
+        </div>
+
+        <div class="cottage-card reveal" style="text-align:center; padding:24px 20px; animation-delay:0.12s;">
+          <div style="font-size:28px; margin-bottom:12px;">🪞</div>
+          <h4 class="font-serif" style="font-size:16px; font-style:italic; color:var(--dark); margin-bottom:6px;">Shadow System</h4>
+          <p style="font-size:13.5px; color:var(--muted); line-height:1.7;">Named shadow levels — sm, md, lg — used consistently across all components.</p>
+        </div>
+
+        <div class="cottage-card reveal" style="text-align:center; padding:24px 20px; animation-delay:0.18s;">
+          <div style="font-size:28px; margin-bottom:12px;">🃏</div>
+          <h4 class="font-serif" style="font-size:16px; font-style:italic; color:var(--dark); margin-bottom:6px;">Cards & Buttons</h4>
+          <p style="font-size:13.5px; color:var(--muted); line-height:1.7;">Backgrounds, borders, hover states, and pressed interactions fully defined.</p>
+        </div>
+
+        <div class="cottage-card reveal" style="text-align:center; padding:24px 20px; animation-delay:0.24s;">
+          <div style="font-size:28px; margin-bottom:12px;">📐</div>
+          <h4 class="font-serif" style="font-size:16px; font-style:italic; color:var(--dark); margin-bottom:6px;">Layout Patterns</h4>
+          <p style="font-size:13.5px; color:var(--muted); line-height:1.7;">Grid structures, hero layouts, bento variants, and section flows.</p>
+        </div>
+
+        <div class="cottage-card reveal" style="text-align:center; padding:24px 20px; animation-delay:0.30s;">
+          <div style="font-size:28px; margin-bottom:12px;">✨</div>
+          <h4 class="font-serif" style="font-size:16px; font-style:italic; color:var(--dark); margin-bottom:6px;">Animations</h4>
+          <p style="font-size:13.5px; color:var(--muted); line-height:1.7;">Keyframes, transitions, scroll effects, and stagger sequences where appropriate.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="padding:96px 24px; background:#fdf8f2; text-align:center; position:relative; overflow:hidden;">
+
+    <!-- botanical bg accent -->
+    <svg style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:500px; opacity:0.045; pointer-events:none;" viewBox="0 0 500 300" fill="none">
+      <ellipse cx="250" cy="150" rx="200" ry="60" fill="#8aaa7a" transform="rotate(-20 250 150)"/>
+      <ellipse cx="250" cy="150" rx="160" ry="50" fill="#d4848a" transform="rotate(30 250 150)"/>
+      <circle cx="250" cy="150" r="40" fill="#b8a9c9"/>
+    </svg>
+
+    <div style="max-width:600px; margin:0 auto; position:relative; z-index:1;" class="reveal">
+
+      <div class="ornament-divider" style="max-width:280px; margin:0 auto 24px;">
+        <span style="color:var(--rose);">✿</span>
+        <span style="font-size:11px; letter-spacing:0.3em; text-transform:uppercase; color:var(--muted); font-weight:300;">Begin Growing</span>
+        <span style="color:var(--rose);">✿</span>
+      </div>
+
+      <h2 class="font-serif" style="font-size:clamp(32px,5vw,52px); font-weight:600; color:var(--dark); line-height:1.2; margin-bottom:20px;">
+        Your next project,<br><em>blooming beautifully.</em>
+      </h2>
+
+      <p style="font-size:16px; line-height:1.85; color:var(--muted); margin-bottom:40px;">
+        One file. Fifty styles. Infinite landing pages. Copy <code style="font-size:14px; background:rgba(201,168,124,0.18); padding:2px 7px; border-radius:4px; color:var(--dark);">CLAUDE.md</code> into your project and let Claude do the rest.
+      </p>
+
+      <a href="https://github.com" class="cottage-btn" style="font-size:19px; padding:18px 52px;">
+        Copy CLAUDE.md to your project ✿
+      </a>
+
+      <p style="margin-top:22px; font-size:13px; color:var(--muted); font-weight:300; font-style:italic; font-family:'Playfair Display',serif;">
+        Free & open source — MIT licensed
+      </p>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="background:#f2ede4; border-top:1px solid rgba(201,168,124,0.3); padding:40px 24px 28px;">
+    <div style="max-width:1120px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px;">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-size:18px;">🌸</span>
+        <span class="font-serif" style="font-size:16px; font-style:italic; color:var(--dark);">Claude Design Styles</span>
+      </div>
+      <div style="display:flex; gap:24px;">
+        <a href="#" style="font-size:13px; color:var(--muted); text-decoration:none; font-weight:300;" onmouseover="this.style.color='var(--dark)'" onmouseout="this.style.color='var(--muted)'">GitHub</a>
+        <a href="#styles" style="font-size:13px; color:var(--muted); text-decoration:none; font-weight:300;" onmouseover="this.style.color='var(--dark)'" onmouseout="this.style.color='var(--muted)'">All Styles</a>
+        <a href="#how" style="font-size:13px; color:var(--muted); text-decoration:none; font-weight:300;" onmouseover="this.style.color='var(--dark)'" onmouseout="this.style.color='var(--muted)'">How It Works</a>
+      </div>
+      <p style="font-size:12px; color:var(--muted); font-weight:300;">
+        ✿ Made with care &nbsp;·&nbsp; MIT License
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>

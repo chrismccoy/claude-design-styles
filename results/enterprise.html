@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLAUDE.md — Design Style Library</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    * { font-family: 'Inter', system-ui, sans-serif; box-sizing: border-box; }
+    html { -webkit-font-smoothing: antialiased; }
+    ::selection { background: #e0e7ff; color: #4f46e5; }
+
+    /* Background grid texture for hero */
+    .bg-grid {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M40 0H0V40H40V0ZM39 1H1V39H39V1Z' fill='%236366f1' fill-opacity='0.05'/%3E%3C/svg%3E");
+    }
+
+    /* Ping animation for live dot */
+    @keyframes ping { 75%,100% { transform: scale(2); opacity: 0; } }
+    .animate-ping { animation: ping 1s cubic-bezier(0,0,.2,1) infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .5; } }
+    .animate-pulse-dot { animation: pulse 2s cubic-bezier(.4,0,.6,1) infinite; }
+
+    /* Button press */
+    .btn-press:active { transform: scale(0.95); }
+
+    /* Dark screen inner glow */
+    .screen-glow {
+      box-shadow: inset 0 0 60px rgba(99,102,241,0.08);
+    }
+
+    /* Card hover lift */
+    .card-lift { transition: transform 0.4s ease, box-shadow 0.4s ease; }
+    .card-lift:hover { transform: translateY(-4px); box-shadow: 0 32px 64px -16px rgba(0,0,0,0.14); }
+
+    /* Stagger fade in */
+    @keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+    .fade-up-1 { opacity:0; animation: fadeUp 0.6s ease forwards 0.1s; }
+    .fade-up-2 { opacity:0; animation: fadeUp 0.6s ease forwards 0.25s; }
+    .fade-up-3 { opacity:0; animation: fadeUp 0.6s ease forwards 0.4s; }
+    .fade-up-4 { opacity:0; animation: fadeUp 0.6s ease forwards 0.55s; }
+
+    /* Traffic light dots */
+    .tl-red    { background: rgba(239,68,68,.5); border: 1px solid rgba(239,68,68,.5); }
+    .tl-yellow { background: rgba(234,179,8,.5);  border: 1px solid rgba(234,179,8,.5); }
+    .tl-green  { background: rgba(34,197,94,.5);  border: 1px solid rgba(34,197,94,.5); }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #f9fafb; }
+    ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+  </style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            indigo: {
+              50:  '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          letterSpacing: { ultra: '0.3em' },
+          borderRadius: { '4xl': '2rem', '5xl': '3rem' }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-white text-gray-900 antialiased">
+
+  <!-- ============================================================
+       NAV
+  ============================================================ -->
+  <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-6 flex items-center justify-between h-16">
+
+      <!-- Logo -->
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center shadow-lg shadow-indigo-200">
+          <i class="fa-solid fa-layer-group text-white text-xs"></i>
+        </div>
+        <span class="font-black tracking-tight text-gray-900 text-sm uppercase" style="letter-spacing:0.08em;">CLAUDE.md</span>
+      </div>
+
+      <!-- Nav links -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#styles" class="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 hover:text-gray-900 transition-colors">Styles</a>
+        <a href="#how" class="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 hover:text-gray-900 transition-colors">How It Works</a>
+        <a href="#examples" class="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 hover:text-gray-900 transition-colors">Examples</a>
+        <a href="#output" class="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 hover:text-gray-900 transition-colors">Output</a>
+      </div>
+
+      <!-- CTA -->
+      <a href="#get-started" class="btn-press bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-black uppercase tracking-[0.15em] px-5 py-2.5 rounded-xl shadow-xl shadow-indigo-200 transition-all duration-200">
+        Copy to Project →
+      </a>
+    </div>
+  </nav>
+
+
+  <!-- ============================================================
+       HERO — Light section with grid texture
+  ============================================================ -->
+  <section class="bg-grid bg-white relative overflow-hidden py-32 px-6">
+
+    <!-- Subtle radial glow -->
+    <div class="absolute inset-0 pointer-events-none">
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-indigo-500/5 rounded-full blur-3xl"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto relative">
+      <div class="max-w-4xl">
+
+        <!-- Live badge -->
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-indigo-50 border border-indigo-100 mb-10 shadow-sm fade-up-1">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-indigo-600"></span>
+          </span>
+          <span class="text-[10px] font-black uppercase tracking-[0.3em] text-indigo-600">50+ Design Styles · Single File</span>
+        </div>
+
+        <!-- Headline -->
+        <h1 class="font-black tracking-tighter leading-[0.88] text-gray-900 mb-8 fade-up-2" style="font-size: clamp(52px, 9vw, 100px);">
+          Give Claude a<br />
+          <span class="text-indigo-600">complete visual</span><br />
+          language.
+        </h1>
+
+        <!-- Subheadline -->
+        <p class="text-gray-500 text-xl font-normal leading-relaxed max-w-2xl mb-12 fade-up-3">
+          One <code class="bg-indigo-50 text-indigo-600 px-1.5 py-0.5 rounded text-base font-mono">CLAUDE.md</code> file. Drop it in your project. Instantly unlock 50+ production-ready design styles — fonts, colors, shadows, layouts, components, animations — all consistent, all composable.
+        </p>
+
+        <!-- CTAs -->
+        <div class="flex flex-wrap gap-4 items-center fade-up-4">
+          <a href="#get-started" class="btn-press bg-gray-900 hover:bg-black text-white font-black uppercase tracking-[0.1em] text-sm px-10 py-5 rounded-2xl shadow-2xl transition-all duration-200 active:scale-95">
+            Copy CLAUDE.md to Your Project
+          </a>
+          <a href="#styles" class="btn-press border-2 border-gray-200 hover:border-indigo-500 text-gray-700 font-black uppercase tracking-[0.1em] text-sm px-10 py-5 rounded-2xl transition-all duration-200">
+            Browse 50+ Styles →
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SOCIAL PROOF STRIP
+  ============================================================ -->
+  <div class="border-y border-gray-100 bg-gray-50 py-10 px-6">
+    <div class="max-w-7xl mx-auto">
+      <p class="text-[10px] font-black uppercase tracking-[0.3em] text-gray-400 text-center mb-8">Works with every Claude interface</p>
+      <div class="flex flex-wrap justify-center gap-12 items-center">
+        <span class="text-2xl font-black italic text-gray-300 opacity-60 grayscale contrast-125">Claude.ai</span>
+        <span class="text-2xl font-black italic text-gray-300 opacity-60 grayscale contrast-125">Claude Projects</span>
+        <span class="text-2xl font-black italic text-gray-300 opacity-60 grayscale contrast-125">API / Cursor</span>
+        <span class="text-2xl font-black italic text-gray-300 opacity-60 grayscale contrast-125">Windsurf</span>
+        <span class="text-2xl font-black italic text-gray-300 opacity-60 grayscale contrast-125">Cline</span>
+        <span class="text-2xl font-black italic text-gray-300 opacity-60 grayscale contrast-125">Aider</span>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       HOW IT WORKS — Dark section
+  ============================================================ -->
+  <section id="how" class="bg-gray-900 text-white py-32 px-6">
+    <div class="max-w-7xl mx-auto">
+
+      <!-- Section label -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 mb-10">
+        <span class="text-[10px] font-black uppercase tracking-[0.3em] text-indigo-400">How It Works</span>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-20 items-center">
+
+        <!-- Left: copy -->
+        <div>
+          <h2 class="font-black tracking-tighter leading-[0.88] text-white mb-6" style="font-size: clamp(36px, 5vw, 60px);">
+            Three steps.<br />
+            <span class="text-indigo-400">One prompt away</span><br />
+            from production UI.
+          </h2>
+          <p class="text-gray-400 text-lg leading-relaxed mb-10">
+            Claude reads your <code class="bg-gray-800 text-indigo-300 px-1.5 py-0.5 rounded font-mono text-base">CLAUDE.md</code>, learns every style spec, then generates a complete single-file HTML page — no build step, no dependencies, no configuration.
+          </p>
+
+          <!-- Steps -->
+          <div class="space-y-6">
+            <div class="flex gap-5 group">
+              <div class="shrink-0 w-10 h-10 bg-indigo-500/10 rounded-xl flex items-center justify-center text-indigo-400 ring-1 ring-indigo-500/20 group-hover:bg-indigo-500 group-hover:text-white transition-all duration-300 font-black text-sm">1</div>
+              <div>
+                <p class="font-bold text-white mb-1">Drop <code class="font-mono text-indigo-300 text-sm">CLAUDE.md</code> into your project root</p>
+                <p class="text-gray-500 text-sm leading-relaxed">Or reference it via a Claude Project. Claude will read it automatically.</p>
+              </div>
+            </div>
+            <div class="flex gap-5 group">
+              <div class="shrink-0 w-10 h-10 bg-indigo-500/10 rounded-xl flex items-center justify-center text-indigo-400 ring-1 ring-indigo-500/20 group-hover:bg-indigo-500 group-hover:text-white transition-all duration-300 font-black text-sm">2</div>
+              <div>
+                <p class="font-bold text-white mb-1">Ask for a page with a named style</p>
+                <p class="text-gray-500 text-sm leading-relaxed">Describe your product and say <em>"use bento style"</em> or <em>"use dark cosmic style"</em>. That's the entire prompt.</p>
+              </div>
+            </div>
+            <div class="flex gap-5 group">
+              <div class="shrink-0 w-10 h-10 bg-indigo-500/10 rounded-xl flex items-center justify-center text-indigo-400 ring-1 ring-indigo-500/20 group-hover:bg-indigo-500 group-hover:text-white transition-all duration-300 font-black text-sm">3</div>
+              <div>
+                <p class="font-bold text-white mb-1">Open the file and ship</p>
+                <p class="text-gray-500 text-sm leading-relaxed">A complete, self-contained HTML file — Tailwind, Google Fonts, Font Awesome all inlined via CDN.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: dark app mockup -->
+        <div class="bg-gray-800 rounded-5xl p-3 shadow-2xl ring-1 ring-white/10">
+          <div class="bg-gray-950 rounded-4xl p-8 screen-glow">
+            <!-- Traffic lights -->
+            <div class="flex gap-2 mb-6">
+              <div class="h-3 w-3 rounded-full tl-red"></div>
+              <div class="h-3 w-3 rounded-full tl-yellow"></div>
+              <div class="h-3 w-3 rounded-full tl-green"></div>
+            </div>
+            <!-- Code block -->
+            <div class="font-mono text-sm leading-7 space-y-0.5">
+              <p class="text-gray-500"># your-project/</p>
+              <p class="text-gray-500">│</p>
+              <p class="text-gray-400">├── <span class="text-indigo-400 font-bold">CLAUDE.md</span>   <span class="text-gray-600 text-xs">← drop this in</span></p>
+              <p class="text-gray-500">├── README.md</p>
+              <p class="text-gray-500">└── src/</p>
+              <p class="text-gray-600 mt-4 text-xs">$ open claude.ai</p>
+              <p class="text-gray-500 text-xs mt-2">Read CLAUDE.md. Build a landing page</p>
+              <p class="text-gray-500 text-xs">using <span class="text-indigo-400">neobrutalist style</span> for my SaaS.</p>
+              <p class="text-gray-500 text-xs mt-1">Product: Beacon — uptime monitoring</p>
+              <p class="text-gray-500 text-xs">for developers...</p>
+              <div class="mt-5 pt-5 border-t border-gray-800">
+                <p class="text-green-400 text-xs">✓  Generating landing.html</p>
+                <p class="text-gray-600 text-xs mt-1">Space Grotesk + neon accents + hard</p>
+                <p class="text-gray-600 text-xs">   black shadows · ready to open</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       STYLE CATEGORIES — Light section
+  ============================================================ -->
+  <section id="styles" class="bg-white py-32 px-6">
+    <div class="max-w-7xl mx-auto">
+
+      <!-- Header -->
+      <div class="max-w-2xl mb-16">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-50 border border-indigo-100 mb-8">
+          <span class="text-[10px] font-black uppercase tracking-[0.3em] text-indigo-600">50+ Styles</span>
+        </div>
+        <h2 class="font-black tracking-tighter leading-[0.88] text-gray-900 mb-5" style="font-size: clamp(36px, 5vw, 58px);">
+          A style for every<br />product and audience.
+        </h2>
+        <p class="text-gray-500 text-lg leading-relaxed">
+          From polished SaaS to raw brutalism, cinematic dark UIs to friendly pastels — every style is fully specified: typography, colors, shadows, layout, components, and animations.
+        </p>
+      </div>
+
+      <!-- Style category cards grid -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Card 1 -->
+        <div class="card-lift p-10 rounded-5xl bg-gray-50 border border-gray-100 group cursor-default">
+          <div class="w-14 h-14 bg-white rounded-2xl shadow-sm flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+            <i class="fa-solid fa-minimize text-indigo-500 text-xl"></i>
+          </div>
+          <h3 class="font-black tracking-tighter text-gray-900 text-2xl mb-3 leading-tight">Minimal &amp; Clean</h3>
+          <p class="text-gray-500 text-sm leading-relaxed mb-5">Apple-inspired bento grids, Scandinavian restraint, Swiss typographic rigour, soft modern warmth.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-[10px] font-black uppercase tracking-[0.15em] text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg">Bento</span>
+            <span class="text-[10px] font-black uppercase tracking-[0.15em] text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg">Swiss</span>
+            <span class="text-[10px] font-black uppercase tracking-[0.15em] text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg">Soft Modern</span>
+            <span class="text-[10px] font-black uppercase tracking-[0.15em] text-gray-400 bg-gray-100 px-2.5 py-1 rounded-lg">+2 more</span>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card-lift p-10 rounded-5xl bg-gray-900 text-white group cursor-default">
+          <div class="w-14 h-14 bg-indigo-500/10 rounded-2xl flex items-center justify-center mb-6 ring-1 ring-indigo-500/20 group-hover:bg-indigo-500 group-hover:ring-indigo-500 transition-all duration-300">
+            <i class="fa-solid fa-moon text-indigo-400 group-hover:text-white text-xl transition-colors"></i>
+          </div>
+          <h3 class="font-black tracking-tighter text-white text-2xl mb-3 leading-tight">Dark &amp; Atmospheric</h3>
+          <p class="text-gray-400 text-sm leading-relaxed mb-5">Glowing indigo cosmic UIs, cinematic red-glow dark pages, neon bleed effects, vaporwave retro grids.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-[10px] font-black uppercase tracking-[0.15em] text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded-lg">Dark Cosmic</span>
+            <span class="text-[10px] font-black uppercase tracking-[0.15em] text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded-lg">Dark Cinema</span>
+            <span class="text-[10px] font-black uppercase tracking-[0.15em] text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded-lg">Dark Neon</span>
+            <span class="text-[10px] font-black uppercase tracking-[0.15em] text-gray-500 bg-gray-800 px-2.5 py-1 rounded-lg">+4 more</span>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card-lift p-10 rounded-5xl bg-gray-50 border border-gray-100 group cursor-default">
+          <div class="w-14 h-14 bg-white rounded-2xl shadow-sm flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+            <i class="fa-solid fa-bolt text-yellow-500 text-xl"></i>
+          </div>
+          <h3 class="font-black tracking-tighter text-gray-900 text-2xl mb-3 leading-tight">Brutalist &amp; Bold</h3>
+          <p class="text-gray-500 text-sm leading-relaxed mb-5">Hard black offset shadows, monospace purity, acid yellow punk energy, and confrontational raw structure.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-[10px] font-black uppercase tracking-[0.15em] text-yellow-700 bg-yellow-50 px-2.5 py-1 rounded-lg">Neobrutalist</span>
+            <span class="text-[10px] font-black uppercase tracking-[0.15em] text-yellow-700 bg-yellow-50 px-2.5 py-1 rounded-lg">Acid Brutalist</span>
+            <span class="text-[10px] font-black uppercase tracking-[0.15em] text-yellow-700 bg-yellow-50 px-2.5 py-1 rounded-lg">Pure Brutalist</span>
+            <span class="text-[10px] font-black uppercase tracking-[0.15em] text-gray-400 bg-gray-100 px-2.5 py-1 rounded-lg">+2 more</span>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="card-lift p-10 rounded-5xl bg-gray-50 border border-gray-100 group cursor-default">
+          <div class="w-14 h-14 bg-white rounded-2xl shadow-sm flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+            <i class="fa-solid fa-gamepad text-green-500 text-xl"></i>
+          </div>
+          <h3 class="font-black tracking-tighter text-gray-900 text-2xl mb-3 leading-tight">Retro &amp; Nostalgic</h3>
+          <p class="text-gray-500 text-sm leading-relaxed mb-5">Green phosphor CRT terminals, 8-bit pixel game UIs, Windows 95 bevel buttons, groovy 70s swirls.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-[10px] font-black uppercase tracking-[0.15em] text-green-700 bg-green-50 px-2.5 py-1 rounded-lg">Retro Terminal</span>
+            <span class="text-[10px] font-black uppercase tracking-[0.15em] text-green-700 bg-green-50 px-2.5 py-1 rounded-lg">Pixel</span>
+            <span class="text-[10px] font-black uppercase tracking-[0.15em] text-green-700 bg-green-50 px-2.5 py-1 rounded-lg">Y2K</span>
+            <span class="text-[10px] font-black uppercase tracking-[0.15em] text-gray-400 bg-gray-100 px-2.5 py-1 rounded-lg">+3 more</span>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="card-lift p-10 rounded-5xl bg-gray-50 border border-gray-100 group cursor-default">
+          <div class="w-14 h-14 bg-white rounded-2xl shadow-sm flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+            <i class="fa-solid fa-crown text-amber-500 text-xl"></i>
+          </div>
+          <h3 class="font-black tracking-tighter text-gray-900 text-2xl mb-3 leading-tight">Elegant &amp; Luxury</h3>
+          <p class="text-gray-500 text-sm leading-relaxed mb-5">Gold serif art deco grandeur, wabi-sabi Japanese space, cottagecore watercolour warmth, gothic romance.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-[10px] font-black uppercase tracking-[0.15em] text-amber-700 bg-amber-50 px-2.5 py-1 rounded-lg">Luxury</span>
+            <span class="text-[10px] font-black uppercase tracking-[0.15em] text-amber-700 bg-amber-50 px-2.5 py-1 rounded-lg">Art Deco</span>
+            <span class="text-[10px] font-black uppercase tracking-[0.15em] text-amber-700 bg-amber-50 px-2.5 py-1 rounded-lg">Japanese</span>
+            <span class="text-[10px] font-black uppercase tracking-[0.15em] text-gray-400 bg-gray-100 px-2.5 py-1 rounded-lg">+2 more</span>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="card-lift p-10 rounded-5xl bg-gray-50 border border-gray-100 group cursor-default">
+          <div class="w-14 h-14 bg-white rounded-2xl shadow-sm flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+            <i class="fa-solid fa-chart-bar text-blue-500 text-xl"></i>
+          </div>
+          <h3 class="font-black tracking-tighter text-gray-900 text-2xl mb-3 leading-tight">Technical &amp; Structured</h3>
+          <p class="text-gray-500 text-sm leading-relaxed mb-5">Blueprint engineering grids, sci-fi HUD targeting brackets, admin dashboards, cyberpunk warning stripes.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-[10px] font-black uppercase tracking-[0.15em] text-blue-700 bg-blue-50 px-2.5 py-1 rounded-lg">Blueprint</span>
+            <span class="text-[10px] font-black uppercase tracking-[0.15em] text-blue-700 bg-blue-50 px-2.5 py-1 rounded-lg">Dashboard</span>
+            <span class="text-[10px] font-black uppercase tracking-[0.15em] text-blue-700 bg-blue-50 px-2.5 py-1 rounded-lg">Sci-Fi HUD</span>
+            <span class="text-[10px] font-black uppercase tracking-[0.15em] text-gray-400 bg-gray-100 px-2.5 py-1 rounded-lg">+3 more</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       WHAT EACH SPEC INCLUDES — Dark section
+  ============================================================ -->
+  <section id="output" class="bg-gray-950 text-white py-32 px-6">
+    <div class="max-w-7xl mx-auto">
+
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 mb-10">
+        <span class="text-[10px] font-black uppercase tracking-[0.3em] text-indigo-400">What's Inside Every Style</span>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-20 items-start">
+
+        <!-- Left: feature list -->
+        <div>
+          <h2 class="font-black tracking-tighter leading-[0.88] text-white mb-6" style="font-size: clamp(34px, 4.5vw, 54px);">
+            Every spec is<br />
+            <span class="text-indigo-400">production-complete.</span>
+          </h2>
+          <p class="text-gray-400 text-lg leading-relaxed mb-10">
+            Not just "make it dark and moody." Every style definition is a complete design system — precise enough that two different prompts produce visually consistent output.
+          </p>
+
+          <div class="grid grid-cols-2 gap-4">
+            <!-- Feature rows -->
+            <div class="flex gap-4 group">
+              <div class="shrink-0 w-10 h-10 bg-indigo-500/10 rounded-xl flex items-center justify-center text-indigo-400 ring-1 ring-indigo-500/20 group-hover:bg-indigo-500 group-hover:text-white transition-all duration-300">
+                <i class="fa-solid fa-font text-sm"></i>
+              </div>
+              <div>
+                <p class="font-bold text-white text-sm">Typography</p>
+                <p class="text-gray-500 text-xs mt-0.5">Fonts, weights, sizes, spacing</p>
+              </div>
+            </div>
+
+            <div class="flex gap-4 group">
+              <div class="shrink-0 w-10 h-10 bg-indigo-500/10 rounded-xl flex items-center justify-center text-indigo-400 ring-1 ring-indigo-500/20 group-hover:bg-indigo-500 group-hover:text-white transition-all duration-300">
+                <i class="fa-solid fa-palette text-sm"></i>
+              </div>
+              <div>
+                <p class="font-bold text-white text-sm">Color Palette</p>
+                <p class="text-gray-500 text-xs mt-0.5">Exact CSS custom properties</p>
+              </div>
+            </div>
+
+            <div class="flex gap-4 group">
+              <div class="shrink-0 w-10 h-10 bg-indigo-500/10 rounded-xl flex items-center justify-center text-indigo-400 ring-1 ring-indigo-500/20 group-hover:bg-indigo-500 group-hover:text-white transition-all duration-300">
+                <i class="fa-solid fa-layer-group text-sm"></i>
+              </div>
+              <div>
+                <p class="font-bold text-white text-sm">Shadow System</p>
+                <p class="text-gray-500 text-xs mt-0.5">Named levels, hover states</p>
+              </div>
+            </div>
+
+            <div class="flex gap-4 group">
+              <div class="shrink-0 w-10 h-10 bg-indigo-500/10 rounded-xl flex items-center justify-center text-indigo-400 ring-1 ring-indigo-500/20 group-hover:bg-indigo-500 group-hover:text-white transition-all duration-300">
+                <i class="fa-solid fa-square text-sm"></i>
+              </div>
+              <div>
+                <p class="font-bold text-white text-sm">Cards &amp; Panels</p>
+                <p class="text-gray-500 text-xs mt-0.5">Backgrounds, borders, hovers</p>
+              </div>
+            </div>
+
+            <div class="flex gap-4 group">
+              <div class="shrink-0 w-10 h-10 bg-indigo-500/10 rounded-xl flex items-center justify-center text-indigo-400 ring-1 ring-indigo-500/20 group-hover:bg-indigo-500 group-hover:text-white transition-all duration-300">
+                <i class="fa-solid fa-hand-pointer text-sm"></i>
+              </div>
+              <div>
+                <p class="font-bold text-white text-sm">Buttons</p>
+                <p class="text-gray-500 text-xs mt-0.5">Primary, secondary, active states</p>
+              </div>
+            </div>
+
+            <div class="flex gap-4 group">
+              <div class="shrink-0 w-10 h-10 bg-indigo-500/10 rounded-xl flex items-center justify-center text-indigo-400 ring-1 ring-indigo-500/20 group-hover:bg-indigo-500 group-hover:text-white transition-all duration-300">
+                <i class="fa-solid fa-table-cells-large text-sm"></i>
+              </div>
+              <div>
+                <p class="font-bold text-white text-sm">Layout Patterns</p>
+                <p class="text-gray-500 text-xs mt-0.5">Hero, grid, section flows</p>
+              </div>
+            </div>
+
+            <div class="flex gap-4 group">
+              <div class="shrink-0 w-10 h-10 bg-indigo-500/10 rounded-xl flex items-center justify-center text-indigo-400 ring-1 ring-indigo-500/20 group-hover:bg-indigo-500 group-hover:text-white transition-all duration-300">
+                <i class="fa-solid fa-wand-magic-sparkles text-sm"></i>
+              </div>
+              <div>
+                <p class="font-bold text-white text-sm">Animations</p>
+                <p class="text-gray-500 text-xs mt-0.5">Keyframes, transitions, scroll</p>
+              </div>
+            </div>
+
+            <div class="flex gap-4 group">
+              <div class="shrink-0 w-10 h-10 bg-indigo-500/10 rounded-xl flex items-center justify-center text-indigo-400 ring-1 ring-indigo-500/20 group-hover:bg-indigo-500 group-hover:text-white transition-all duration-300">
+                <i class="fa-solid fa-puzzle-piece text-sm"></i>
+              </div>
+              <div>
+                <p class="font-bold text-white text-sm">Components</p>
+                <p class="text-gray-500 text-xs mt-0.5">Nav, marquee, footer, pills</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: output spec card -->
+        <div class="bg-gray-900 rounded-4xl p-8 ring-1 ring-white/10">
+          <!-- Card header -->
+          <div class="flex items-center justify-between mb-6 pb-6 border-b border-gray-800">
+            <div>
+              <p class="text-[10px] font-black uppercase tracking-[0.25em] text-gray-500 mb-1">Output Format</p>
+              <p class="font-black text-white text-lg">Single HTML File</p>
+            </div>
+            <div class="flex gap-1.5">
+              <div class="h-3 w-3 rounded-full tl-red"></div>
+              <div class="h-3 w-3 rounded-full tl-yellow"></div>
+              <div class="h-3 w-3 rounded-full tl-green"></div>
+            </div>
+          </div>
+
+          <div class="space-y-4 font-mono text-sm">
+            <div class="flex items-center justify-between py-3 border-b border-gray-800/60">
+              <span class="text-gray-400">Inline CSS</span>
+              <span class="text-green-400 font-bold">✓ included</span>
+            </div>
+            <div class="flex items-center justify-between py-3 border-b border-gray-800/60">
+              <span class="text-gray-400">Tailwind CDN</span>
+              <span class="text-green-400 font-bold">✓ included</span>
+            </div>
+            <div class="flex items-center justify-between py-3 border-b border-gray-800/60">
+              <span class="text-gray-400">Google Fonts CDN</span>
+              <span class="text-green-400 font-bold">✓ included</span>
+            </div>
+            <div class="flex items-center justify-between py-3 border-b border-gray-800/60">
+              <span class="text-gray-400">Font Awesome 6 CDN</span>
+              <span class="text-green-400 font-bold">✓ included</span>
+            </div>
+            <div class="flex items-center justify-between py-3 border-b border-gray-800/60">
+              <span class="text-gray-400">Vanilla JS interactions</span>
+              <span class="text-green-400 font-bold">✓ included</span>
+            </div>
+            <div class="flex items-center justify-between py-3">
+              <span class="text-gray-400">Build step required</span>
+              <span class="text-red-400 font-bold">✗ none</span>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-6 border-t border-gray-800 bg-gray-950 rounded-2xl p-4">
+            <p class="text-[10px] font-black uppercase tracking-[0.2em] text-gray-500 mb-2">Ready to open in browser</p>
+            <p class="font-mono text-xs text-indigo-300">$ open landing.html</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       EXAMPLE PROMPTS — Light section
+  ============================================================ -->
+  <section id="examples" class="bg-white py-32 px-6">
+    <div class="max-w-7xl mx-auto">
+
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-50 border border-indigo-100 mb-10">
+        <span class="text-[10px] font-black uppercase tracking-[0.3em] text-indigo-600">Example Prompts</span>
+      </div>
+
+      <h2 class="font-black tracking-tighter leading-[0.88] text-gray-900 mb-6" style="font-size: clamp(34px, 4.5vw, 54px);">
+        Three ways to use it.
+      </h2>
+      <p class="text-gray-500 text-lg leading-relaxed max-w-2xl mb-16">
+        Start from scratch, pull from an existing README, or restyle a page you already built. Each approach produces a full production-ready HTML file.
+      </p>
+
+      <div class="grid lg:grid-cols-3 gap-6">
+
+        <!-- Prompt card 1 -->
+        <div class="border border-gray-100 rounded-4xl overflow-hidden bg-gray-50 card-lift">
+          <div class="bg-indigo-600 px-6 py-4 flex items-center gap-3">
+            <div class="w-7 h-7 bg-white/20 rounded-lg flex items-center justify-center">
+              <i class="fa-solid fa-file-code text-white text-xs"></i>
+            </div>
+            <span class="text-[10px] font-black uppercase tracking-[0.2em] text-white">From scratch</span>
+          </div>
+          <div class="p-6">
+            <div class="bg-white rounded-2xl p-5 font-mono text-xs text-gray-600 leading-6 border border-gray-100 mb-5">
+              <p class="text-gray-400">Read CLAUDE.md and build a landing</p>
+              <p class="text-gray-400">page using <span class="text-indigo-600 font-bold">bento style</span>.</p>
+              <p class="text-gray-400 mt-2">Product: Pinpoint</p>
+              <p class="text-gray-400">Automatic time-tracking for freelancers.</p>
+              <p class="text-gray-400 mt-2">Features:</p>
+              <p class="text-gray-400">- Auto tracks across Mac apps</p>
+              <p class="text-gray-400">- One-click invoice generation</p>
+              <p class="text-gray-400">- Stripe integration</p>
+            </div>
+            <p class="text-gray-500 text-sm leading-relaxed">Describe your product inline — name, what it does, key features, and the CTA. Claude writes all the copy.</p>
+          </div>
+        </div>
+
+        <!-- Prompt card 2 -->
+        <div class="border border-gray-100 rounded-4xl overflow-hidden bg-gray-50 card-lift">
+          <div class="bg-gray-900 px-6 py-4 flex items-center gap-3">
+            <div class="w-7 h-7 bg-white/10 rounded-lg flex items-center justify-center">
+              <i class="fa-solid fa-file-lines text-white text-xs"></i>
+            </div>
+            <span class="text-[10px] font-black uppercase tracking-[0.2em] text-white">From README</span>
+          </div>
+          <div class="p-6">
+            <div class="bg-white rounded-2xl p-5 font-mono text-xs text-gray-600 leading-6 border border-gray-100 mb-5">
+              <p class="text-gray-400">Read CLAUDE.md and README.md.</p>
+              <p class="text-gray-400 mt-2">Build a landing page using</p>
+              <p class="text-gray-400"><span class="text-indigo-600 font-bold">neobrutalist style</span> based on</p>
+              <p class="text-gray-400">the features and descriptions</p>
+              <p class="text-gray-400">in README.md. Keep copy tight —</p>
+              <p class="text-gray-400">headline, subheadline, feature</p>
+              <p class="text-gray-400">grid, and a single CTA.</p>
+            </div>
+            <p class="text-gray-500 text-sm leading-relaxed">Point Claude at your README. It extracts the product name, features, and copy automatically.</p>
+          </div>
+        </div>
+
+        <!-- Prompt card 3 -->
+        <div class="border border-gray-100 rounded-4xl overflow-hidden bg-gray-50 card-lift">
+          <div class="bg-red-600 px-6 py-4 flex items-center gap-3">
+            <div class="w-7 h-7 bg-white/20 rounded-lg flex items-center justify-center">
+              <i class="fa-solid fa-paintbrush text-white text-xs"></i>
+            </div>
+            <span class="text-[10px] font-black uppercase tracking-[0.2em] text-white">Restyle existing</span>
+          </div>
+          <div class="p-6">
+            <div class="bg-white rounded-2xl p-5 font-mono text-xs text-gray-600 leading-6 border border-gray-100 mb-5">
+              <p class="text-gray-400">Read CLAUDE.md and landingpage.html.</p>
+              <p class="text-gray-400 mt-2">Rebuild the landing page using</p>
+              <p class="text-gray-400"><span class="text-indigo-600 font-bold">dark cinema style</span>. Keep all</p>
+              <p class="text-gray-400">existing sections, copy, and CTAs</p>
+              <p class="text-gray-400">— only change the visual design.</p>
+            </div>
+            <p class="text-gray-500 text-sm leading-relaxed">Pass in an existing HTML file. Claude rebuilds it in the new style while preserving all content and structure.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       CTA — Dark section
+  ============================================================ -->
+  <section id="get-started" class="bg-gray-950 py-32 px-6">
+    <div class="max-w-4xl mx-auto text-center">
+
+      <!-- Badge -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 mb-10">
+        <span class="text-[10px] font-black uppercase tracking-[0.3em] text-indigo-400">Get Started</span>
+      </div>
+
+      <h2 class="font-black tracking-tighter leading-[0.88] text-white mb-6" style="font-size: clamp(40px, 6vw, 76px);">
+        Drop one file.<br />
+        <span class="text-indigo-400">Ship beautiful UIs.</span>
+      </h2>
+
+      <p class="text-gray-400 text-xl leading-relaxed max-w-xl mx-auto mb-12">
+        Copy <code class="bg-gray-800 text-indigo-300 px-1.5 py-0.5 rounded font-mono text-base">CLAUDE.md</code> into your project root. That's the entire setup. No npm install, no config, no build pipeline.
+      </p>
+
+      <div class="flex flex-wrap gap-4 justify-center">
+        <a href="#" class="btn-press bg-white hover:bg-gray-100 text-gray-900 font-black uppercase tracking-[0.1em] text-sm px-12 py-6 rounded-2xl shadow-2xl transition-all duration-200 active:scale-95">
+          Copy CLAUDE.md to Clipboard
+        </a>
+        <a href="#styles" class="btn-press border border-gray-700 hover:border-indigo-500 text-gray-300 hover:text-white font-black uppercase tracking-[0.1em] text-sm px-12 py-6 rounded-2xl transition-all duration-200">
+          Browse All 50+ Styles
+        </a>
+      </div>
+
+      <!-- Stats row -->
+      <div class="flex flex-wrap justify-center gap-8 mt-16 pt-16 border-t border-gray-800">
+        <div class="text-center">
+          <p class="font-black text-white text-4xl tracking-tighter mb-1">50+</p>
+          <p class="text-[10px] font-black uppercase tracking-[0.25em] text-gray-500">Design Styles</p>
+        </div>
+        <div class="w-px bg-gray-800 self-stretch hidden sm:block"></div>
+        <div class="text-center">
+          <p class="font-black text-white text-4xl tracking-tighter mb-1">1</p>
+          <p class="text-[10px] font-black uppercase tracking-[0.25em] text-gray-500">File to Add</p>
+        </div>
+        <div class="w-px bg-gray-800 self-stretch hidden sm:block"></div>
+        <div class="text-center">
+          <p class="font-black text-white text-4xl tracking-tighter mb-1">0</p>
+          <p class="text-[10px] font-black uppercase tracking-[0.25em] text-gray-500">Build Steps</p>
+        </div>
+        <div class="w-px bg-gray-800 self-stretch hidden sm:block"></div>
+        <div class="text-center">
+          <p class="font-black text-white text-4xl tracking-tighter mb-1">∞</p>
+          <p class="text-[10px] font-black uppercase tracking-[0.25em] text-gray-500">Products to Build</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="bg-gray-950 border-t border-gray-800 py-12 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid md:grid-cols-4 gap-8 pb-10 border-b border-gray-800">
+
+        <!-- Brand -->
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center shadow-lg shadow-indigo-900">
+              <i class="fa-solid fa-layer-group text-white text-xs"></i>
+            </div>
+            <span class="font-black tracking-tight text-white text-sm uppercase" style="letter-spacing:0.08em;">CLAUDE.md</span>
+          </div>
+          <p class="text-gray-500 text-sm leading-relaxed max-w-xs">
+            A design system library for Claude. 50+ visual styles, fully specified, production-ready.
+          </p>
+        </div>
+
+        <!-- Styles links -->
+        <div>
+          <p class="text-[10px] font-black uppercase tracking-[0.25em] text-gray-500 mb-4">Styles</p>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">Minimal &amp; Clean</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">Dark &amp; Atmospheric</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">Brutalist &amp; Bold</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">Retro &amp; Nostalgic</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">All 50+ styles →</a></li>
+          </ul>
+        </div>
+
+        <!-- Docs links -->
+        <div>
+          <p class="text-[10px] font-black uppercase tracking-[0.25em] text-gray-500 mb-4">Usage</p>
+          <ul class="space-y-2">
+            <li><a href="#how" class="text-gray-400 hover:text-white text-sm transition-colors">How It Works</a></li>
+            <li><a href="#examples" class="text-gray-400 hover:text-white text-sm transition-colors">Example Prompts</a></li>
+            <li><a href="#output" class="text-gray-400 hover:text-white text-sm transition-colors">Output Format</a></li>
+            <li><a href="#get-started" class="text-gray-400 hover:text-white text-sm transition-colors">Get Started</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-gray-600 text-xs font-mono">© 2025 CLAUDE.md Design Library — Open source</p>
+        <p class="text-gray-600 text-xs">Built for Claude Sonnet · Tailwind CSS · Font Awesome 6</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

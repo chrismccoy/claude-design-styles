@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Styles for Claude — 50+ Visual Styles in One File</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brand:   #7c3aed;
+      --brand-dk:#5b21b6;
+      --amber:   #f59e0b;
+      --amber-dk:#d97706;
+      --text:    #1e1b4b;
+      --muted:   #6d6a8a;
+      --bg:      #f0eeff;
+      --white:   #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section { padding: 80px 0; }
+
+    /* ─── Section backgrounds ─── */
+    .bg-mint   { background: #ecfdf5; }
+    .bg-peach  { background: #fff7ed; }
+    .bg-sky    { background: #eff6ff; }
+    .bg-yellow { background: #fefce8; }
+    .bg-violet { background: #f5f3ff; }
+    .bg-pink   { background: #fdf2f8; }
+    .bg-rose   { background: #fff1f2; }
+    .bg-green  { background: #f0fdf4; }
+
+    /* ─── Clay Card — Core Mechanic ─── */
+    .clay-card {
+      background: #fff;
+      border-radius: 28px;
+      box-shadow:
+        8px 8px 0px rgba(124,58,237,0.15),
+        inset 0 -4px 0 rgba(0,0,0,0.08),
+        0 20px 40px rgba(124,58,237,0.10);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .clay-card:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        10px 12px 0px rgba(124,58,237,0.18),
+        inset 0 -4px 0 rgba(0,0,0,0.08),
+        0 28px 48px rgba(124,58,237,0.14);
+    }
+
+    .clay-card-purple {
+      background: var(--brand);
+      border-radius: 28px;
+      box-shadow:
+        8px 8px 0px rgba(91,33,182,0.40),
+        inset 0 -4px 0 rgba(0,0,0,0.18),
+        0 20px 40px rgba(124,58,237,0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .clay-card-purple:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        10px 12px 0px rgba(91,33,182,0.50),
+        inset 0 -4px 0 rgba(0,0,0,0.18),
+        0 28px 48px rgba(124,58,237,0.30);
+    }
+
+    .clay-card-amber {
+      background: var(--amber);
+      border-radius: 28px;
+      box-shadow:
+        8px 8px 0px rgba(180,120,0,0.35),
+        inset 0 -4px 0 rgba(0,0,0,0.12),
+        0 20px 40px rgba(245,158,11,0.20);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .clay-card-dark {
+      background: var(--text);
+      border-radius: 28px;
+      box-shadow:
+        8px 8px 0px rgba(0,0,0,0.35),
+        inset 0 -4px 0 rgba(0,0,0,0.25),
+        0 20px 40px rgba(30,27,75,0.30);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    /* ─── Clay Buttons ─── */
+    .clay-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800; border-radius: 100px;
+      border: none; cursor: pointer; text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      position: relative;
+    }
+    .clay-btn:hover  { transform: translateY(-2px); }
+    .clay-btn:active { transform: translateY(2px); }
+
+    .clay-btn-purple {
+      background: var(--brand); color: #fff;
+      padding: 14px 28px; font-size: 16px;
+      box-shadow:
+        0 6px 0px var(--brand-dk),
+        inset 0 -6px 0 rgba(0,0,0,0.15),
+        0 12px 32px rgba(124,58,237,0.35);
+    }
+    .clay-btn-purple:hover {
+      box-shadow:
+        0 8px 0px var(--brand-dk),
+        inset 0 -6px 0 rgba(0,0,0,0.15),
+        0 16px 40px rgba(124,58,237,0.45);
+    }
+    .clay-btn-purple:active {
+      transform: translateY(4px);
+      box-shadow:
+        0 2px 0px var(--brand-dk),
+        inset 0 -2px 0 rgba(0,0,0,0.15),
+        0 6px 16px rgba(124,58,237,0.25);
+    }
+
+    .clay-btn-amber {
+      background: var(--amber); color: var(--text);
+      padding: 14px 28px; font-size: 16px;
+      box-shadow:
+        0 6px 0px var(--amber-dk),
+        inset 0 -6px 0 rgba(0,0,0,0.10),
+        0 12px 32px rgba(245,158,11,0.35);
+    }
+    .clay-btn-amber:hover {
+      box-shadow:
+        0 8px 0px var(--amber-dk),
+        inset 0 -6px 0 rgba(0,0,0,0.10),
+        0 16px 40px rgba(245,158,11,0.45);
+    }
+    .clay-btn-amber:active {
+      transform: translateY(4px);
+      box-shadow:
+        0 2px 0px var(--amber-dk),
+        inset 0 -2px 0 rgba(0,0,0,0.10),
+        0 6px 16px rgba(245,158,11,0.20);
+    }
+
+    .clay-btn-white {
+      background: #fff; color: var(--text);
+      padding: 14px 28px; font-size: 16px;
+      box-shadow:
+        0 6px 0px rgba(0,0,0,0.15),
+        inset 0 -6px 0 rgba(0,0,0,0.06),
+        0 12px 32px rgba(0,0,0,0.12);
+    }
+    .clay-btn-white:hover {
+      box-shadow:
+        0 8px 0px rgba(0,0,0,0.18),
+        inset 0 -6px 0 rgba(0,0,0,0.06),
+        0 16px 40px rgba(0,0,0,0.18);
+    }
+
+    .clay-btn-sm {
+      padding: 10px 20px;
+      font-size: 14px;
+    }
+
+    /* ─── Nav ─── */
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      background: #fff;
+      box-shadow: 0 2px 20px rgba(124,58,237,0.08);
+    }
+    .nav-inner {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      height: 60px; gap: 16px;
+    }
+    .nav-brand {
+      font-size: 18px; font-weight: 900;
+      color: var(--brand); text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+    .nav-pill {
+      font-size: 14px; font-weight: 700;
+      padding: 6px 16px; border-radius: 100px;
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav-pill-blue   { background: #ede9fe; color: var(--brand); }
+    .nav-pill-blue:hover { background: #ddd6fe; }
+    .nav-pill-green  { background: #dcfce7; color: #166534; }
+    .nav-pill-green:hover { background: #bbf7d0; }
+    .nav-pill-pink   { background: #fce7f3; color: #9d174d; }
+    .nav-pill-pink:hover { background: #fbcfe8; }
+
+    /* ─── Headline ─── */
+    .hero-headline {
+      font-weight: 900;
+      font-size: clamp(42px, 7vw, 80px);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    /* ─── Section headline ─── */
+    .section-headline {
+      font-weight: 900;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    /* ─── Stat card ─── */
+    .stat-card {
+      background: #fff;
+      border-radius: 24px;
+      box-shadow:
+        8px 8px 0px rgba(124,58,237,0.12),
+        inset 0 -4px 0 rgba(0,0,0,0.07),
+        0 16px 32px rgba(124,58,237,0.08);
+      padding: 22px 20px;
+      display: flex; flex-direction: column; gap: 4px;
+      transition: transform 0.2s ease;
+    }
+    .stat-card:hover { transform: translateY(-2px); }
+    .stat-num {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 900; letter-spacing: -0.02em;
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 13px; font-weight: 700;
+      color: var(--muted);
+    }
+
+    /* ─── Number badge ─── */
+    .num-badge {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--brand); color: #fff;
+      font-size: 13px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ─── Check badge ─── */
+    .check-badge {
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .check-circle {
+      width: 20px; height: 20px; border-radius: 50%;
+      background: var(--brand);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 1px;
+    }
+    .check-circle i { font-size: 9px; color: #fff; }
+
+    /* ─── Icon box ─── */
+    .icon-box {
+      width: 52px; height: 52px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; flex-shrink: 0;
+    }
+
+    /* ─── Clay pill ─── */
+    .clay-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 12px; font-weight: 800;
+      padding: 4px 12px; border-radius: 100px;
+    }
+
+    /* ─── Swatch chip ─── */
+    .swatch {
+      width: 28px; height: 28px; border-radius: 50%;
+      box-shadow: 3px 3px 0px rgba(0,0,0,0.15);
+      flex-shrink: 0;
+    }
+
+    /* ─── Option card (top accent bar) ─── */
+    .option-card {
+      border-radius: 0 0 24px 24px;
+      overflow: hidden;
+    }
+    .option-bar { height: 6px; width: 100%; }
+
+    /* ─── Code block ─── */
+    .clay-code {
+      background: var(--text);
+      border-radius: 16px;
+      padding: 20px 24px;
+      font-family: 'SF Mono', ui-monospace, monospace;
+      font-size: 13px; line-height: 1.9;
+      color: #c4b5fd;
+    }
+    .clay-code .c  { color: #4c4a7a; }
+    .clay-code .kw { color: #a78bfa; }
+    .clay-code .st { color: #34d399; }
+    .clay-code .mt { color: #fbbf24; }
+    .clay-code .df { color: #e2e8f0; }
+
+    /* ─── Marquee ─── */
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .marquee-track {
+      display: flex; align-items: center; white-space: nowrap;
+      animation: marquee 38s linear infinite;
+      width: max-content;
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+
+    /* ─── Feature item underline ─── */
+    .feat-label {
+      font-weight: 800;
+      border-bottom: 3px solid var(--brand);
+      display: inline;
+      padding-bottom: 1px;
+    }
+
+    /* ─── CTA gradient section ─── */
+    .cta-section {
+      background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 50%, #6d28d9 100%);
+      border-radius: 32px;
+      padding: 72px 48px;
+      position: relative; overflow: hidden;
+    }
+    .cta-circle {
+      position: absolute; border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+      filter: blur(1px);
+      pointer-events: none;
+    }
+
+    /* ─── Grid layouts ─── */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 900px) { .stats-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 560px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    @media (max-width: 900px) { .features-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 580px) { .features-grid { grid-template-columns: 1fr; } }
+    .feat-wide { grid-column: span 2; }
+    @media (max-width: 900px) { .feat-wide { grid-column: span 1; } }
+
+    .styles-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 900px) { .styles-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 540px) { .styles-grid { grid-template-columns: 1fr; } }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    @media (max-width: 700px) { .steps-grid { grid-template-columns: 1fr; } }
+
+    /* ─── Footer ─── */
+    .footer { background: var(--text); color: #fff; padding: 48px 0 24px; }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid #3730a3;
+    }
+    @media (max-width: 680px) { .footer-grid { grid-template-columns: 1fr; } }
+    .footer-link {
+      display: block; color: #a5b4fc;
+      font-size: 14px; font-weight: 600;
+      text-decoration: none; margin-bottom: 10px;
+      transition: color 0.15s ease;
+    }
+    .footer-link:hover { color: #fff; }
+
+    /* ─── Fade-up ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.55s ease forwards; opacity: 0; }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.15s; }
+    .d3 { animation-delay: 0.25s; }
+    .d4 { animation-delay: 0.38s; }
+    .d5 { animation-delay: 0.52s; }
+
+    code {
+      font-family: 'SF Mono', ui-monospace, monospace;
+      font-size: 0.86em;
+      background: rgba(124,58,237,0.10);
+      color: var(--brand);
+      padding: 2px 7px; border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════
+       NAVIGATION
+  ══════════════════════════════════ -->
+  <nav class="nav">
+    <div class="container nav-inner">
+
+      <a href="#" class="nav-brand">Design Styles ✦</a>
+
+      <div style="display:flex;align-items:center;gap:8px;">
+        <a href="#features" class="nav-pill nav-pill-blue">Features</a>
+        <a href="#styles"   class="nav-pill nav-pill-green">Styles</a>
+        <a href="#usage"    class="nav-pill nav-pill-pink">Usage</a>
+      </div>
+
+      <a href="#" class="clay-btn clay-btn-amber clay-btn-sm">
+        <i class="fab fa-github" style="font-size:13px;"></i>GitHub
+      </a>
+
+    </div>
+  </nav>
+
+
+  <!-- ══════════════════════════════════
+       HERO
+  ══════════════════════════════════ -->
+  <section class="bg-violet" style="padding-top:80px;padding-bottom:60px;">
+    <div class="container">
+
+      <!-- Eyebrow -->
+      <div class="fade-up d1" style="display:flex;align-items:center;gap:10px;margin-bottom:20px;">
+        <span class="clay-pill" style="background:#ede9fe;color:var(--brand);">
+          <i class="fas fa-sparkles" style="font-size:10px;"></i>A CLAUDE.md design system
+        </span>
+        <span class="clay-pill" style="background:#dcfce7;color:#166534;">
+          <i class="fas fa-circle" style="font-size:8px;"></i>Free &amp; Open Source
+        </span>
+      </div>
+
+      <!-- Headline -->
+      <h1 class="hero-headline fade-up d2" style="max-width:780px;margin-bottom:22px;">
+        Give Claude a<br/>
+        <span style="color:var(--brand);">complete visual</span><br/>language.
+      </h1>
+
+      <p class="fade-up d3" style="font-size:18px;color:var(--muted);max-width:540px;line-height:1.7;margin-bottom:36px;font-weight:600;">
+        Drop <code>CLAUDE.md</code> into any project. Name a style.
+        Claude builds production-ready HTML with the right fonts, colors,
+        shadows, and layouts — instantly.
+      </p>
+
+      <!-- CTAs -->
+      <div class="fade-up d4" style="display:flex;flex-wrap:wrap;gap:14px;margin-bottom:56px;">
+        <a href="#" class="clay-btn clay-btn-purple">
+          Copy CLAUDE.md <i class="fas fa-arrow-right" style="font-size:13px;"></i>
+        </a>
+        <a href="#" class="clay-btn clay-btn-white">
+          <i class="fab fa-github" style="color:#6d6a8a;font-size:14px;"></i>View on GitHub
+        </a>
+      </div>
+
+      <!-- Stats row -->
+      <div class="stats-grid fade-up d5">
+        <div class="stat-card">
+          <span class="stat-num" style="color:var(--brand);">50+</span>
+          <span class="stat-label">Named styles</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">1</span>
+          <span class="stat-label">File to copy</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" style="color:#16a34a;">0</span>
+          <span class="stat-label">Build steps</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" style="color:var(--amber);">∞</span>
+          <span class="stat-label">Projects</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" style="color:#db2777;">1</span>
+          <span class="stat-label">Prompt to ship</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Purple marquee bar -->
+    <div style="background:var(--brand);margin-top:60px;padding:12px 0;overflow:hidden;">
+      <div class="marquee-track">
+        <span style="font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;color:#fff;padding:0 20px;">BENTO</span><span style="color:rgba(255,255,255,0.4);padding:0 4px;">•</span>
+        <span style="font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;color:#fff;padding:0 20px;">CLAY</span><span style="color:rgba(255,255,255,0.4);padding:0 4px;">•</span>
+        <span style="font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;color:#fff;padding:0 20px;">DARK COSMIC</span><span style="color:rgba(255,255,255,0.4);padding:0 4px;">•</span>
+        <span style="font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;color:#fff;padding:0 20px;">NEOBRUTALIST</span><span style="color:rgba(255,255,255,0.4);padding:0 4px;">•</span>
+        <span style="font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;color:#fff;padding:0 20px;">VAPORWAVE</span><span style="color:rgba(255,255,255,0.4);padding:0 4px;">•</span>
+        <span style="font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;color:#fff;padding:0 20px;">GLASSMORPHISM</span><span style="color:rgba(255,255,255,0.4);padding:0 4px;">•</span>
+        <span style="font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;color:#fff;padding:0 20px;">LUXURY</span><span style="color:rgba(255,255,255,0.4);padding:0 4px;">•</span>
+        <span style="font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;color:#fff;padding:0 20px;">CYBERPUNK</span><span style="color:rgba(255,255,255,0.4);padding:0 4px;">•</span>
+        <span style="font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;color:#fff;padding:0 20px;">SWISS</span><span style="color:rgba(255,255,255,0.4);padding:0 4px;">•</span>
+        <span style="font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;color:#fff;padding:0 20px;">MEMPHIS</span><span style="color:rgba(255,255,255,0.4);padding:0 4px;">•</span>
+        <span style="font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;color:#fff;padding:0 20px;">AURORA</span><span style="color:rgba(255,255,255,0.4);padding:0 4px;">•</span>
+        <span style="font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;color:#fff;padding:0 20px;">PIXEL</span><span style="color:rgba(255,255,255,0.4);padding:0 4px;">•</span>
+        <span style="font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;color:#fff;padding:0 20px;">GOTHIC</span><span style="color:rgba(255,255,255,0.4);padding:0 4px;">•</span>
+        <span style="font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;color:#fff;padding:0 20px;">NEWSPAPER</span><span style="color:rgba(255,255,255,0.4);padding:0 4px;">•</span>
+        <span style="font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;color:#fff;padding:0 20px;">RETRO TERMINAL</span><span style="color:rgba(255,255,255,0.4);padding:0 4px;">•</span>
+        <!-- Duplicate -->
+        <span style="font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;color:#fff;padding:0 20px;">BENTO</span><span style="color:rgba(255,255,255,0.4);padding:0 4px;">•</span>
+        <span style="font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;color:#fff;padding:0 20px;">CLAY</span><span style="color:rgba(255,255,255,0.4);padding:0 4px;">•</span>
+        <span style="font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;color:#fff;padding:0 20px;">DARK COSMIC</span><span style="color:rgba(255,255,255,0.4);padding:0 4px;">•</span>
+        <span style="font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;color:#fff;padding:0 20px;">NEOBRUTALIST</span><span style="color:rgba(255,255,255,0.4);padding:0 4px;">•</span>
+        <span style="font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;color:#fff;padding:0 20px;">VAPORWAVE</span><span style="color:rgba(255,255,255,0.4);padding:0 4px;">•</span>
+        <span style="font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;color:#fff;padding:0 20px;">GLASSMORPHISM</span><span style="color:rgba(255,255,255,0.4);padding:0 4px;">•</span>
+        <span style="font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;color:#fff;padding:0 20px;">LUXURY</span><span style="color:rgba(255,255,255,0.4);padding:0 4px;">•</span>
+        <span style="font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;color:#fff;padding:0 20px;">CYBERPUNK</span><span style="color:rgba(255,255,255,0.4);padding:0 4px;">•</span>
+        <span style="font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;color:#fff;padding:0 20px;">SWISS</span><span style="color:rgba(255,255,255,0.4);padding:0 4px;">•</span>
+        <span style="font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;color:#fff;padding:0 20px;">MEMPHIS</span><span style="color:rgba(255,255,255,0.4);padding:0 4px;">•</span>
+        <span style="font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;color:#fff;padding:0 20px;">AURORA</span><span style="color:rgba(255,255,255,0.4);padding:0 4px;">•</span>
+        <span style="font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;color:#fff;padding:0 20px;">PIXEL</span><span style="color:rgba(255,255,255,0.4);padding:0 4px;">•</span>
+        <span style="font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;color:#fff;padding:0 20px;">GOTHIC</span><span style="color:rgba(255,255,255,0.4);padding:0 4px;">•</span>
+        <span style="font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;color:#fff;padding:0 20px;">NEWSPAPER</span><span style="color:rgba(255,255,255,0.4);padding:0 4px;">•</span>
+        <span style="font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;color:#fff;padding:0 20px;">RETRO TERMINAL</span><span style="color:rgba(255,255,255,0.4);padding:0 4px;">•</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════
+       FEATURES — Mint bg
+  ══════════════════════════════════ -->
+  <section id="features" class="bg-mint">
+    <div class="container">
+
+      <div style="text-align:center;margin-bottom:48px;">
+        <span class="clay-pill" style="background:#bbf7d0;color:#166534;margin-bottom:14px;">
+          <i class="fas fa-layer-group" style="font-size:10px;"></i>What's included
+        </span>
+        <h2 class="section-headline" style="margin-top:10px;">
+          Everything Claude needs<br/>to design anything.
+        </h2>
+      </div>
+
+      <div class="features-grid">
+
+        <!-- Wide: 50+ styles -->
+        <div class="clay-card feat-wide" style="padding:36px;">
+          <div style="display:grid;grid-template-columns:1fr auto;gap:28px;align-items:start;">
+            <div>
+              <div class="icon-box" style="background:#ede9fe;color:var(--brand);margin-bottom:18px;">
+                <i class="fas fa-palette"></i>
+              </div>
+              <h3 style="font-size:24px;font-weight:900;letter-spacing:-0.01em;margin-bottom:12px;">
+                50+ named styles,<br/>fully specified.
+              </h3>
+              <p style="font-size:15px;color:var(--muted);line-height:1.7;font-weight:600;margin-bottom:20px;">
+                From Bento to Brutalist, Cosmic to Cottagecore — every aesthetic has a name Claude recognizes, backed by a complete spec for fonts, colors, shadows, and layouts.
+              </p>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                <span class="clay-pill" style="background:#ede9fe;color:var(--brand);">🍎 Minimal &amp; Clean</span>
+                <span class="clay-pill" style="background:#1e1b4b;color:#a5b4fc;">🌌 Dark &amp; Atmospheric</span>
+                <span class="clay-pill" style="background:#fef3c7;color:#92400e;">⚡ Brutalist &amp; Bold</span>
+                <span class="clay-pill" style="background:#fce7f3;color:#9d174d;">🎪 Artistic &amp; Expressive</span>
+              </div>
+            </div>
+            <!-- Swatch cluster -->
+            <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;min-width:120px;">
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+                <div class="swatch" style="background:#7c3aed;"></div>
+                <div class="swatch" style="background:#f59e0b;"></div>
+                <div class="swatch" style="background:#06b6d4;"></div>
+                <div class="swatch" style="background:#dc2626;"></div>
+                <div class="swatch" style="background:#16a34a;"></div>
+                <div class="swatch" style="background:#db2777;"></div>
+                <div class="swatch" style="background:#1d1d1f;"></div>
+                <div class="swatch" style="background:#facc15;"></div>
+                <div class="swatch" style="background:#0ea5e9;"></div>
+              </div>
+              <span style="font-size:12px;font-weight:800;color:var(--muted);text-align:center;line-height:1.4;">Every style's<br/>full palette</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- One file -->
+        <div class="clay-card" style="padding:28px;">
+          <div class="icon-box" style="background:#dcfce7;color:#166534;margin-bottom:18px;">
+            <i class="fas fa-file-code"></i>
+          </div>
+          <h3 style="font-size:19px;font-weight:900;margin-bottom:10px;">One File Drop-In</h3>
+          <p style="font-size:14px;color:var(--muted);line-height:1.7;font-weight:600;margin-bottom:16px;">
+            A single <code>CLAUDE.md</code> holds the entire design library. Copy it to any project root or add it to Claude Projects.
+          </p>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <div class="check-circle"><i class="fas fa-check"></i></div>
+            <span style="font-size:13px;font-weight:700;color:var(--text);">No configuration needed</span>
+          </div>
+        </div>
+
+        <!-- Zero build -->
+        <div class="clay-card" style="padding:28px;">
+          <div class="icon-box" style="background:#fef3c7;color:#92400e;margin-bottom:18px;">
+            <i class="fas fa-bolt"></i>
+          </div>
+          <h3 style="font-size:19px;font-weight:900;margin-bottom:10px;">Zero Build Step</h3>
+          <p style="font-size:14px;color:var(--muted);line-height:1.7;font-weight:600;margin-bottom:16px;">
+            No npm, no bundler, no config files. Claude outputs a single self-contained HTML file. Open it in a browser. Done.
+          </p>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <div class="check-circle"><i class="fas fa-check"></i></div>
+            <span style="font-size:13px;font-weight:700;color:var(--text);">Works immediately, every time</span>
+          </div>
+        </div>
+
+        <!-- Complete specs — wide -->
+        <div class="clay-card feat-wide" style="padding:36px;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;">
+            <div>
+              <div class="icon-box" style="background:#ede9fe;color:var(--brand);margin-bottom:18px;">
+                <i class="fas fa-layer-group"></i>
+              </div>
+              <h3 style="font-size:22px;font-weight:900;letter-spacing:-0.01em;margin-bottom:12px;">
+                Full spec per style.
+              </h3>
+              <p style="font-size:14px;color:var(--muted);line-height:1.7;font-weight:600;margin-bottom:20px;">
+                Every style definition covers fonts, palette, shadows, card variants, buttons, layout patterns, nav, marquee, footer, and animations — all in one place.
+              </p>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <div class="check-badge">
+                  <div class="check-circle"><i class="fas fa-check"></i></div>
+                  <span style="font-size:14px;font-weight:700;">Typography — fonts, weights, sizes, tracking</span>
+                </div>
+                <div class="check-badge">
+                  <div class="check-circle"><i class="fas fa-check"></i></div>
+                  <span style="font-size:14px;font-weight:700;">Colors — complete CSS custom property palette</span>
+                </div>
+                <div class="check-badge">
+                  <div class="check-circle"><i class="fas fa-check"></i></div>
+                  <span style="font-size:14px;font-weight:700;">Components — cards, buttons, nav, footer, pills</span>
+                </div>
+                <div class="check-badge">
+                  <div class="check-circle"><i class="fas fa-check"></i></div>
+                  <span style="font-size:14px;font-weight:700;">Animations — transitions, keyframes, scroll reveals</span>
+                </div>
+              </div>
+            </div>
+            <div class="clay-code">
+              <div class="c"># 1. Drop the file</div>
+              <div>cp <span class="st">CLAUDE.md</span> ./project/</div>
+              <br/>
+              <div class="c"># 2. Prompt Claude</div>
+              <div>"Build a landing page</div>
+              <div>&nbsp;using <span class="kw">clay style</span>"</div>
+              <br/>
+              <div class="c"># 3. Get complete HTML</div>
+              <div><span class="mt">✓</span> fonts &nbsp;<span class="mt">✓</span> colors</div>
+              <div><span class="mt">✓</span> shadows <span class="mt">✓</span> layout</div>
+              <div><span class="mt">✓</span> animations</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Restyle -->
+        <div class="clay-card" style="padding:28px;">
+          <div class="icon-box" style="background:#fce7f3;color:#9d174d;margin-bottom:18px;">
+            <i class="fas fa-rotate"></i>
+          </div>
+          <h3 style="font-size:19px;font-weight:900;margin-bottom:10px;">Restyle Anything</h3>
+          <p style="font-size:14px;color:var(--muted);line-height:1.7;font-weight:600;margin-bottom:16px;">
+            Pass an existing HTML file and switch styles in one prompt. All your content is preserved — only the design changes.
+          </p>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <div class="check-circle"><i class="fas fa-check"></i></div>
+            <span style="font-size:13px;font-weight:700;color:var(--text);">A/B test visuals fast</span>
+          </div>
+        </div>
+
+        <!-- Purple stat card -->
+        <div class="clay-card-purple" style="padding:28px;">
+          <div style="margin-bottom:8px;">
+            <span style="font-size:64px;font-weight:900;color:#fff;line-height:1;letter-spacing:-0.02em;">50+</span>
+          </div>
+          <h3 style="font-size:19px;font-weight:900;color:#fff;margin-bottom:10px;">Styles &amp; Counting</h3>
+          <p style="font-size:14px;color:#c4b5fd;line-height:1.65;font-weight:600;margin-bottom:18px;">
+            Minimal · Dark · Brutalist · Retro · Artistic · Luxury · Technical · and more.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <span class="clay-pill" style="background:rgba(255,255,255,0.15);color:#fff;">BENTO</span>
+            <span class="clay-pill" style="background:rgba(255,255,255,0.15);color:#fff;">COSMIC</span>
+            <span class="clay-pill" style="background:rgba(255,255,255,0.15);color:#fff;">PIXEL</span>
+            <span class="clay-pill" style="background:rgba(255,255,255,0.15);color:#fff;">SWISS</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════
+       STYLE CATALOG — Peach bg
+  ══════════════════════════════════ -->
+  <section id="styles" class="bg-peach">
+    <div class="container">
+
+      <div style="text-align:center;margin-bottom:48px;">
+        <span class="clay-pill" style="background:#fed7aa;color:#9a3412;margin-bottom:14px;">
+          <i class="fas fa-swatchbook" style="font-size:10px;"></i>Style catalog
+        </span>
+        <h2 class="section-headline" style="margin-top:10px;">
+          One name. Infinite looks.
+        </h2>
+        <p style="font-size:16px;color:var(--muted);margin-top:12px;font-weight:600;">
+          Every style is fully specified — Claude knows exactly what to build.
+        </p>
+      </div>
+
+      <div class="styles-grid">
+
+        <!-- Minimal & Clean -->
+        <div class="clay-card" style="padding:24px;">
+          <div style="background:#ede9fe;border-radius:16px;padding:14px;margin-bottom:16px;display:flex;align-items:center;gap:10px;">
+            <span style="font-size:22px;">🍎</span>
+            <div>
+              <div style="font-size:12px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:var(--brand);">Minimal &amp; Clean</div>
+              <div style="font-size:11px;font-weight:700;color:var(--muted);">5 styles</div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            <div class="feat-label" style="font-size:14px;">Bento</div><br/>
+            <div class="feat-label" style="font-size:14px;">Soft Modern</div><br/>
+            <div class="feat-label" style="font-size:14px;">Scandinavian</div><br/>
+            <div class="feat-label" style="font-size:14px;">Corporate</div><br/>
+            <div class="feat-label" style="font-size:14px;">Swiss</div>
+          </div>
+        </div>
+
+        <!-- Dark & Atmospheric -->
+        <div class="clay-card-dark" style="padding:24px;">
+          <div style="background:rgba(255,255,255,0.08);border-radius:16px;padding:14px;margin-bottom:16px;display:flex;align-items:center;gap:10px;">
+            <span style="font-size:22px;">🌌</span>
+            <div>
+              <div style="font-size:12px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:#a5b4fc;">Dark &amp; Atmospheric</div>
+              <div style="font-size:11px;font-weight:700;color:#6d6a8a;">7 styles</div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            <div style="font-size:14px;font-weight:800;border-bottom:3px solid #64d2ff;display:inline;padding-bottom:1px;color:#fff;">Dark Cosmic</div><br/>
+            <div style="font-size:14px;font-weight:800;border-bottom:3px solid #ff9f0a;display:inline;padding-bottom:1px;color:#fff;">Dark Action</div><br/>
+            <div style="font-size:14px;font-weight:800;border-bottom:3px solid #ff453a;display:inline;padding-bottom:1px;color:#fff;">Dark Cinema</div><br/>
+            <div style="font-size:14px;font-weight:800;border-bottom:3px solid #30d158;display:inline;padding-bottom:1px;color:#fff;">Dark Mono</div><br/>
+            <div style="font-size:14px;font-weight:800;border-bottom:3px solid #bf5af2;display:inline;padding-bottom:1px;color:#fff;">Vaporwave</div>
+          </div>
+        </div>
+
+        <!-- Brutalist & Bold -->
+        <div class="clay-card" style="padding:24px;background:#fafafa;">
+          <div style="background:#f5f5f5;border-radius:16px;padding:14px;margin-bottom:16px;display:flex;align-items:center;gap:10px;">
+            <span style="font-size:22px;">⚡</span>
+            <div>
+              <div style="font-size:12px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:#374151;">Brutalist &amp; Bold</div>
+              <div style="font-size:11px;font-weight:700;color:#6b7280;">5 styles</div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            <div style="font-size:14px;font-weight:800;border-bottom:3px solid #1d1d1f;display:inline;padding-bottom:1px;">Pure Brutalist</div><br/>
+            <div style="font-size:14px;font-weight:800;border-bottom:3px solid #1d1d1f;display:inline;padding-bottom:1px;">Neobrutalist</div><br/>
+            <div style="font-size:14px;font-weight:800;border-bottom:3px solid #facc15;display:inline;padding-bottom:1px;">Acid Brutalist</div><br/>
+            <div style="font-size:14px;font-weight:800;border-bottom:3px solid #1d1d1f;display:inline;padding-bottom:1px;">Utility Terminal</div><br/>
+            <div style="font-size:14px;font-weight:800;border-bottom:3px solid #1d1d1f;display:inline;padding-bottom:1px;">Monolith</div>
+          </div>
+        </div>
+
+        <!-- Retro & Nostalgic -->
+        <div class="clay-card" style="padding:24px;">
+          <div style="background:#fef3c7;border-radius:16px;padding:14px;margin-bottom:16px;display:flex;align-items:center;gap:10px;">
+            <span style="font-size:22px;">📺</span>
+            <div>
+              <div style="font-size:12px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:#92400e;">Retro &amp; Nostalgic</div>
+              <div style="font-size:11px;font-weight:700;color:#b45309;">6 styles</div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            <div style="font-size:14px;font-weight:800;border-bottom:3px solid #f59e0b;display:inline;padding-bottom:1px;">Retro Terminal</div><br/>
+            <div style="font-size:14px;font-weight:800;border-bottom:3px solid #f59e0b;display:inline;padding-bottom:1px;">Pixel</div><br/>
+            <div style="font-size:14px;font-weight:800;border-bottom:3px solid #f59e0b;display:inline;padding-bottom:1px;">Y2K</div><br/>
+            <div style="font-size:14px;font-weight:800;border-bottom:3px solid #f59e0b;display:inline;padding-bottom:1px;">Groovy</div><br/>
+            <div style="font-size:14px;font-weight:800;border-bottom:3px solid #f59e0b;display:inline;padding-bottom:1px;">Memphis</div>
+          </div>
+        </div>
+
+        <!-- Artistic & Expressive -->
+        <div class="clay-card" style="padding:24px;">
+          <div style="background:#fce7f3;border-radius:16px;padding:14px;margin-bottom:16px;display:flex;align-items:center;gap:10px;">
+            <span style="font-size:22px;">🎪</span>
+            <div>
+              <div style="font-size:12px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:#9d174d;">Artistic &amp; Expressive</div>
+              <div style="font-size:11px;font-weight:700;color:#be185d;">6 styles</div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            <div style="font-size:14px;font-weight:800;border-bottom:3px solid #db2777;display:inline;padding-bottom:1px;">Pop Art</div><br/>
+            <div style="font-size:14px;font-weight:800;border-bottom:3px solid #db2777;display:inline;padding-bottom:1px;">Kawaii</div><br/>
+            <div style="font-size:14px;font-weight:800;border-bottom:3px solid #db2777;display:inline;padding-bottom:1px;">Manga</div><br/>
+            <div style="font-size:14px;font-weight:800;border-bottom:3px solid #db2777;display:inline;padding-bottom:1px;">Psychedelic</div><br/>
+            <div style="font-size:14px;font-weight:800;border-bottom:3px solid #db2777;display:inline;padding-bottom:1px;">Aurora</div>
+          </div>
+        </div>
+
+        <!-- More categories summary -->
+        <div class="clay-card-amber" style="padding:24px;">
+          <div style="font-size:13px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:rgba(30,27,75,0.7);margin-bottom:12px;">And 25+ more</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <span class="clay-pill" style="background:rgba(30,27,75,0.10);color:var(--text);">👑 Luxury</span>
+            <span class="clay-pill" style="background:rgba(30,27,75,0.10);color:var(--text);">🌸 Art Deco</span>
+            <span class="clay-pill" style="background:rgba(30,27,75,0.10);color:var(--text);">✒️ Japanese</span>
+            <span class="clay-pill" style="background:rgba(30,27,75,0.10);color:var(--text);">🔷 Blueprint</span>
+            <span class="clay-pill" style="background:rgba(30,27,75,0.10);color:var(--text);">📊 Dashboard</span>
+            <span class="clay-pill" style="background:rgba(30,27,75,0.10);color:var(--text);">⚠️ Cyberpunk</span>
+            <span class="clay-pill" style="background:rgba(30,27,75,0.10);color:var(--text);">💎 Glass</span>
+            <span class="clay-pill" style="background:rgba(30,27,75,0.10);color:var(--text);">📦 Clay</span>
+            <span class="clay-pill" style="background:rgba(30,27,75,0.10);color:var(--text);">🌸 Organic</span>
+            <span class="clay-pill" style="background:rgba(30,27,75,0.10);color:var(--text);">🏆 Athletic</span>
+            <span class="clay-pill" style="background:rgba(30,27,75,0.10);color:var(--text);">🔮 Isometric</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════
+       HOW TO USE — Sky bg
+  ══════════════════════════════════ -->
+  <section id="usage" class="bg-sky">
+    <div class="container">
+
+      <div style="text-align:center;margin-bottom:48px;">
+        <span class="clay-pill" style="background:#bfdbfe;color:#1e3a8a;margin-bottom:14px;">
+          <i class="fas fa-play" style="font-size:10px;"></i>Usage
+        </span>
+        <h2 class="section-headline" style="margin-top:10px;">
+          Three prompts. That's it.
+        </h2>
+        <p style="font-size:16px;color:var(--muted);margin-top:12px;font-weight:600;max-width:480px;margin-left:auto;margin-right:auto;">
+          Every workflow starts the same — Claude reads the spec and does the rest.
+        </p>
+      </div>
+
+      <div class="steps-grid">
+
+        <!-- Step 1 -->
+        <div class="clay-card" style="padding:32px;">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+            <div class="num-badge">1</div>
+            <span class="clay-pill" style="background:#ede9fe;color:var(--brand);">Style from scratch</span>
+          </div>
+          <h3 style="font-size:18px;font-weight:900;margin-bottom:10px;">Describe your product inline</h3>
+          <p style="font-size:14px;color:var(--muted);line-height:1.7;font-weight:600;margin-bottom:18px;">
+            Give Claude your product name, features, and a CTA alongside the style name.
+          </p>
+          <div class="clay-code" style="font-size:12.5px;border-radius:18px;">
+            <div class="c"># In Claude</div>
+            <div class="df">Read CLAUDE.md and build</div>
+            <div class="df">a landing page using</div>
+            <div><span class="kw">bento style</span><span class="df">.</span></div>
+            <div style="margin-top:6px;" class="df">Product: Pinpoint</div>
+            <div class="df">A time-tracking app...</div>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="clay-card" style="padding:32px;">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+            <div class="num-badge" style="background:#16a34a;">2</div>
+            <span class="clay-pill" style="background:#dcfce7;color:#166534;">From README</span>
+          </div>
+          <h3 style="font-size:18px;font-weight:900;margin-bottom:10px;">Pull copy from your README</h3>
+          <p style="font-size:14px;color:var(--muted);line-height:1.7;font-weight:600;margin-bottom:18px;">
+            Point Claude at your existing README — it extracts the product name, features, and copy automatically.
+          </p>
+          <div class="clay-code" style="font-size:12.5px;border-radius:18px;">
+            <div class="c"># In Claude</div>
+            <div class="df">Read CLAUDE.md and</div>
+            <div class="df">README.md. Build using</div>
+            <div><span class="kw">neobrutalist style</span><span class="df">.</span></div>
+            <div style="margin-top:6px;" class="df">Keep copy tight.</div>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="clay-card" style="padding:32px;">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+            <div class="num-badge" style="background:#db2777;">3</div>
+            <span class="clay-pill" style="background:#fce7f3;color:#9d174d;">Restyle existing</span>
+          </div>
+          <h3 style="font-size:18px;font-weight:900;margin-bottom:10px;">Switch styles in seconds</h3>
+          <p style="font-size:14px;color:var(--muted);line-height:1.7;font-weight:600;margin-bottom:18px;">
+            Pass an existing HTML file. Ask Claude to rebuild it in a new style. All your content is kept.
+          </p>
+          <div class="clay-code" style="font-size:12.5px;border-radius:18px;">
+            <div class="c"># In Claude</div>
+            <div class="df">Read CLAUDE.md and</div>
+            <div class="df">landingpage.html. Rebuild</div>
+            <div class="df">using <span class="kw">dark cinema</span></div>
+            <div class="kw">style</div><span class="df">. Keep all sections.</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════
+       CTA — Dark purple gradient
+  ══════════════════════════════════ -->
+  <section class="bg-rose" style="padding-top:0;padding-bottom:80px;">
+    <div class="container">
+      <div class="cta-section">
+        <!-- Decorative blurred circles -->
+        <div class="cta-circle" style="width:320px;height:320px;top:-120px;right:-80px;"></div>
+        <div class="cta-circle" style="width:200px;height:200px;bottom:-80px;left:40px;"></div>
+        <div class="cta-circle" style="width:120px;height:120px;top:30%;right:25%;"></div>
+
+        <div style="position:relative;z-index:1;text-align:center;max-width:600px;margin:0 auto;">
+          <span class="clay-pill" style="background:rgba(255,255,255,0.15);color:#fff;margin-bottom:20px;display:inline-flex;">
+            <i class="fas fa-star" style="font-size:10px;color:#fbbf24;"></i>Free &amp; Open Source — MIT License
+          </span>
+          <h2 style="font-size:clamp(34px,5.5vw,56px);font-weight:900;letter-spacing:-0.02em;line-height:1.1;color:#fff;margin-top:12px;margin-bottom:16px;">
+            Start building better<br/>UIs today.
+          </h2>
+          <p style="font-size:17px;color:#c4b5fd;line-height:1.7;font-weight:600;margin-bottom:36px;">
+            Copy <code style="background:rgba(255,255,255,0.15);color:#fff;">CLAUDE.md</code> into your project.
+            Tell Claude which style to use. Ship faster.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center;">
+            <a href="#" class="clay-btn clay-btn-amber">
+              Copy CLAUDE.md <i class="fas fa-arrow-right" style="font-size:13px;"></i>
+            </a>
+            <a href="#" class="clay-btn clay-btn-white">
+              <i class="fab fa-github" style="color:#6d6a8a;font-size:14px;"></i>Star on GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════
+       FOOTER
+  ══════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Brand -->
+        <div>
+          <div style="font-size:20px;font-weight:900;color:#fff;margin-bottom:12px;letter-spacing:-0.01em;">
+            Design Styles ✦
+          </div>
+          <p style="font-size:14px;color:#6d6a8a;line-height:1.7;font-weight:600;max-width:280px;">
+            A CLAUDE.md design system library.<br/>Drop it in. Name a style. Ship.
+          </p>
+          <p style="font-size:12px;color:#3730a3;margin-top:16px;font-weight:700;">
+            MIT License — free to use &amp; modify.
+          </p>
+        </div>
+
+        <!-- Resources -->
+        <div>
+          <div style="font-size:11px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#4338ca;margin-bottom:14px;">Resources</div>
+          <a href="#" class="footer-link">CLAUDE.md</a>
+          <a href="#" class="footer-link">GitHub →</a>
+          <a href="#" class="footer-link">All 50+ Styles</a>
+          <a href="#" class="footer-link">Usage Examples</a>
+        </div>
+
+        <!-- Connect -->
+        <div>
+          <div style="font-size:11px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#4338ca;margin-bottom:14px;">Connect</div>
+          <a href="#" class="footer-link"><i class="fab fa-github" style="width:16px;margin-right:8px;"></i>GitHub</a>
+          <a href="#" class="footer-link"><i class="fab fa-twitter" style="width:16px;margin-right:8px;"></i>Twitter</a>
+        </div>
+
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;padding-top:20px;flex-wrap:wrap;gap:12px;">
+        <span style="font-size:13px;color:#3730a3;font-weight:600;">© 2025 Design Styles for Claude</span>
+        <span style="font-size:13px;color:#3730a3;font-weight:600;">Made with Claude Code</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

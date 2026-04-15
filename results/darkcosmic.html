@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claude Design Styles — 50+ Visual Styles for AI-Built UIs</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root {
+      --brand-500: #6366f1;
+      --brand-400: #818cf8;
+      --brand-600: #4f46e5;
+      --cyan: #06b6d4;
+      --glow: 0 0 0 1px rgba(99,102,241,.25), 0 20px 60px -20px rgba(99,102,241,.45);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background: #020617;
+      color: #e2e8f0;
+      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      margin: 0;
+    }
+
+    ::selection { background: rgba(99,102,241,.35); color: #fff; }
+
+    /* Background layers */
+    .bg-layer {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    }
+    .blob-top {
+      position: absolute;
+      top: -6rem; left: 50%; transform: translateX(-50%);
+      height: 32rem; width: 60rem;
+      border-radius: 9999px;
+      background: rgba(99,102,241,.22);
+      filter: blur(80px);
+    }
+    .blob-bottom {
+      position: absolute;
+      bottom: -6rem; right: -10rem;
+      height: 28rem; width: 48rem;
+      border-radius: 9999px;
+      background: rgba(6,182,212,.09);
+      filter: blur(80px);
+    }
+    .dot-grid {
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle at 1px 1px, rgba(148,163,184,.16) 1px, transparent 0);
+      background-size: 22px 22px;
+      opacity: 0.45;
+    }
+
+    /* Glass card */
+    .glass-card {
+      background: rgba(15,23,42,.6);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--glow);
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(99,102,241,.35);
+      box-shadow: 0 0 0 1px rgba(99,102,241,.35), 0 28px 70px -20px rgba(99,102,241,.55);
+    }
+
+    /* Icon box */
+    .icon-box {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: rgba(99,102,241,.18);
+      border: 1px solid rgba(99,102,241,.28);
+      box-shadow: 0 0 16px rgba(99,102,241,.2);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-size: 18px;
+    }
+
+    /* Glow chip (badge) */
+    .glow-chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background: rgba(99,102,241,.12);
+      border: 1px solid rgba(99,102,241,.28);
+      font-size: 12px; font-weight: 600;
+      color: var(--brand-400);
+      letter-spacing: .04em;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: #fff; color: #0f172a;
+      border: none; border-radius: 12px;
+      font-weight: 700; font-size: 15px;
+      padding: 13px 28px;
+      cursor: pointer;
+      transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary:hover {
+      background: #f1f5f9;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(255,255,255,.1);
+    }
+    .btn-ghost {
+      background: transparent; color: #cbd5e1;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 12px;
+      font-weight: 600; font-size: 15px;
+      padding: 13px 24px;
+      cursor: pointer;
+      transition: border-color .2s, color .2s, background .2s;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-ghost:hover {
+      border-color: rgba(255,255,255,.25);
+      color: #fff;
+      background: rgba(255,255,255,.05);
+    }
+
+    /* Pulse dot */
+    @keyframes ping {
+      75%, 100% { transform: scale(2); opacity: 0; }
+    }
+    .pulse-ring {
+      position: absolute; inset: 0;
+      border-radius: 50%;
+      background: var(--brand-400);
+      animation: ping 1.4s cubic-bezier(0,0,.2,1) infinite;
+    }
+
+    /* Stagger fade-up */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { opacity: 0; animation: fadeUp .65s ease forwards; }
+    .d1 { animation-delay: .05s; }
+    .d2 { animation-delay: .15s; }
+    .d3 { animation-delay: .25s; }
+    .d4 { animation-delay: .35s; }
+    .d5 { animation-delay: .45s; }
+    .d6 { animation-delay: .55s; }
+
+    /* Style tag pill */
+    .style-tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(99,102,241,.15);
+      border: 1px solid rgba(99,102,241,.25);
+      color: var(--brand-400);
+      white-space: nowrap;
+    }
+
+    /* CTA section */
+    .cta-section {
+      background: rgba(15,23,42,.7);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 24px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 0 0 1px rgba(99,102,241,.2), 0 40px 80px -20px rgba(99,102,241,.35);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #020617; }
+    ::-webkit-scrollbar-thumb { background: rgba(99,102,241,.5); border-radius: 3px; }
+
+    /* Nav */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      background: rgba(2,6,23,.75);
+      backdrop-filter: blur(16px);
+    }
+
+    /* Divider line */
+    .glow-line {
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(99,102,241,.4), rgba(6,182,212,.3), transparent);
+    }
+
+    /* Number stat */
+    .stat-num {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff 40%, var(--brand-400));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.1;
+    }
+
+    /* Category section label */
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--brand-400);
+    }
+
+    /* Feature category header */
+    .cat-header {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 20px;
+    }
+    .cat-line {
+      flex: 1; height: 1px;
+      background: linear-gradient(to right, rgba(99,102,241,.3), transparent);
+    }
+
+    /* Style grid item */
+    .style-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,.05);
+      background: rgba(15,23,42,.4);
+      transition: border-color .2s, background .2s;
+    }
+    .style-item:hover {
+      border-color: rgba(99,102,241,.3);
+      background: rgba(99,102,241,.07);
+    }
+    .style-emoji { font-size: 18px; line-height: 1; flex-shrink: 0; margin-top: 1px; }
+    .style-name { font-size: 13px; font-weight: 600; color: #e2e8f0; }
+    .style-desc { font-size: 11px; color: #64748b; margin-top: 1px; line-height: 1.4; }
+  </style>
+</head>
+<body>
+
+  <!-- Background layers -->
+  <div class="bg-layer" aria-hidden="true">
+    <div class="blob-top"></div>
+    <div class="blob-bottom"></div>
+    <div class="dot-grid"></div>
+  </div>
+
+  <!-- Nav -->
+  <nav aria-label="Site navigation">
+    <div style="max-width:1200px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="icon-box" style="width:34px;height:34px;border-radius:9px;font-size:15px;">
+          <i class="fa-solid fa-palette" style="color:var(--brand-400);"></i>
+        </div>
+        <span style="font-weight:700;font-size:15px;color:#f8fafc;">Claude Design Styles</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <a href="#styles" class="btn-ghost" style="padding:8px 16px;font-size:13px;">Browse Styles</a>
+        <a href="#cta" class="btn-primary" style="padding:9px 18px;font-size:13px;">
+          Get CLAUDE.md
+          <i class="fa-solid fa-arrow-right" style="font-size:11px;"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main content -->
+  <main style="position:relative;z-index:1;">
+
+    <!-- ── HERO ── -->
+    <section style="padding:148px 24px 100px;text-align:center;max-width:860px;margin:0 auto;">
+
+      <div class="fade-up d1" style="margin-bottom:24px;">
+        <span class="glow-chip">
+          <span style="position:relative;display:inline-flex;width:8px;height:8px;flex-shrink:0;">
+            <span class="pulse-ring" style="opacity:.6;"></span>
+            <span style="position:relative;display:inline-flex;width:8px;height:8px;border-radius:50%;background:var(--brand-400);"></span>
+          </span>
+          50+ Design Styles · Drop-in CLAUDE.md
+        </span>
+      </div>
+
+      <h1 class="fade-up d2" style="font-size:clamp(36px,6vw,68px);font-weight:800;line-height:1.05;letter-spacing:-.03em;color:#fff;margin:0 0 20px;">
+        Give Claude a complete<br/>
+        <span style="background:linear-gradient(90deg,var(--brand-400),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">visual design language</span>
+      </h1>
+
+      <p class="fade-up d3" style="font-size:clamp(16px,2vw,19px);color:#94a3b8;line-height:1.7;margin:0 0 36px;max-width:620px;margin-left:auto;margin-right:auto;">
+        One <code style="background:rgba(99,102,241,.15);color:var(--brand-400);padding:2px 7px;border-radius:6px;font-size:.9em;font-family:monospace;">CLAUDE.md</code> file. Drop it into any project and Claude instantly knows how to build production-ready landing pages and UIs in over 50 named styles — fonts, colors, shadows, layouts, animations, and all.
+      </p>
+
+      <div class="fade-up d4" style="display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:52px;">
+        <a href="#cta" class="btn-primary">
+          <i class="fa-brands fa-github" style="font-size:14px;"></i>
+          Get CLAUDE.md Free
+        </a>
+        <a href="#how" class="btn-ghost">
+          See How It Works
+          <i class="fa-solid fa-chevron-down" style="font-size:11px;"></i>
+        </a>
+      </div>
+
+      <!-- Stats row -->
+      <div class="fade-up d5" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:600px;margin:0 auto;">
+        <div class="glass-card" style="padding:20px 16px;">
+          <div class="stat-num">50+</div>
+          <div style="font-size:12px;color:#64748b;margin-top:4px;font-weight:500;">Named styles</div>
+        </div>
+        <div class="glass-card" style="padding:20px 16px;">
+          <div class="stat-num">1</div>
+          <div style="font-size:12px;color:#64748b;margin-top:4px;font-weight:500;">File to drop in</div>
+        </div>
+        <div class="glass-card" style="padding:20px 16px;">
+          <div class="stat-num">0</div>
+          <div style="font-size:12px;color:#64748b;margin-top:4px;font-weight:500;">Build steps</div>
+        </div>
+      </div>
+    </section>
+
+    <div style="max-width:1200px;margin:0 auto;padding:0 24px;">
+      <div class="glow-line"></div>
+    </div>
+
+    <!-- ── HOW IT WORKS ── -->
+    <section id="how" style="padding:80px 24px;max-width:1200px;margin:0 auto;">
+      <div style="text-align:center;margin-bottom:48px;">
+        <div class="section-label" style="margin-bottom:12px;">How It Works</div>
+        <h2 style="font-size:clamp(26px,3.5vw,40px);font-weight:800;color:#fff;margin:0;letter-spacing:-.02em;">
+          Three prompts, endless styles
+        </h2>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;">
+
+        <div class="glass-card" style="padding:28px;">
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
+            <div class="icon-box">
+              <i class="fa-solid fa-file-code" style="color:var(--brand-400);"></i>
+            </div>
+            <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#64748b;">Step 01</div>
+          </div>
+          <h3 style="font-size:17px;font-weight:700;color:#f1f5f9;margin:0 0 8px;">Drop in CLAUDE.md</h3>
+          <p style="font-size:14px;color:#64748b;line-height:1.6;margin:0;">Copy the file into your project root or reference it via Claude Projects. That's the entire setup.</p>
+        </div>
+
+        <div class="glass-card" style="padding:28px;">
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
+            <div class="icon-box" style="background:rgba(6,182,212,.15);border-color:rgba(6,182,212,.25);">
+              <i class="fa-solid fa-comment-dots" style="color:var(--cyan);"></i>
+            </div>
+            <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#64748b;">Step 02</div>
+          </div>
+          <h3 style="font-size:17px;font-weight:700;color:#f1f5f9;margin:0 0 8px;">Name the style you want</h3>
+          <p style="font-size:14px;color:#64748b;line-height:1.6;margin:0;">Describe your product and say <em style="color:#94a3b8;">"build using neobrutalist style"</em>. Claude reads the full spec and applies it exactly.</p>
+        </div>
+
+        <div class="glass-card" style="padding:28px;">
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
+            <div class="icon-box" style="background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.22);">
+              <i class="fa-solid fa-bolt" style="color:#34d399;"></i>
+            </div>
+            <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#64748b;">Step 03</div>
+          </div>
+          <h3 style="font-size:17px;font-weight:700;color:#f1f5f9;margin:0 0 8px;">Get production HTML</h3>
+          <p style="font-size:14px;color:#64748b;line-height:1.6;margin:0;">A single self-contained file with inline CSS, Tailwind CDN, Google Fonts, and Font Awesome. Open it in a browser — it just works.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── WHAT EACH SPEC INCLUDES ── -->
+    <section style="padding:0 24px 80px;max-width:1200px;margin:0 auto;">
+      <div class="glass-card" style="padding:36px 40px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;">
+          <div>
+            <div class="section-label" style="margin-bottom:12px;">Every Style Spec Includes</div>
+            <h2 style="font-size:clamp(22px,2.5vw,32px);font-weight:800;color:#fff;margin:0 0 20px;letter-spacing:-.02em;">
+              Nothing left for Claude to guess
+            </h2>
+            <p style="font-size:15px;color:#64748b;line-height:1.7;margin:0;">Each named style is a complete design system — not a vibe, not a mood board. Claude gets exact values for every decision.</p>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <!-- spec items -->
+            <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:rgba(99,102,241,.07);border:1px solid rgba(99,102,241,.14);">
+              <i class="fa-solid fa-font" style="color:var(--brand-400);font-size:13px;width:16px;text-align:center;"></i>
+              <span style="font-size:13px;color:#cbd5e1;font-weight:500;">Typography</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:rgba(99,102,241,.07);border:1px solid rgba(99,102,241,.14);">
+              <i class="fa-solid fa-droplet" style="color:var(--brand-400);font-size:13px;width:16px;text-align:center;"></i>
+              <span style="font-size:13px;color:#cbd5e1;font-weight:500;">Color palette</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:rgba(99,102,241,.07);border:1px solid rgba(99,102,241,.14);">
+              <i class="fa-solid fa-layer-group" style="color:var(--brand-400);font-size:13px;width:16px;text-align:center;"></i>
+              <span style="font-size:13px;color:#cbd5e1;font-weight:500;">Shadow system</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:rgba(99,102,241,.07);border:1px solid rgba(99,102,241,.14);">
+              <i class="fa-solid fa-square" style="color:var(--brand-400);font-size:13px;width:16px;text-align:center;"></i>
+              <span style="font-size:13px;color:#cbd5e1;font-weight:500;">Card variants</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:rgba(99,102,241,.07);border:1px solid rgba(99,102,241,.14);">
+              <i class="fa-solid fa-hand-pointer" style="color:var(--brand-400);font-size:13px;width:16px;text-align:center;"></i>
+              <span style="font-size:13px;color:#cbd5e1;font-weight:500;">Button variants</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:rgba(99,102,241,.07);border:1px solid rgba(99,102,241,.14);">
+              <i class="fa-solid fa-table-columns" style="color:var(--brand-400);font-size:13px;width:16px;text-align:center;"></i>
+              <span style="font-size:13px;color:#cbd5e1;font-weight:500;">Layout patterns</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:rgba(99,102,241,.07);border:1px solid rgba(99,102,241,.14);">
+              <i class="fa-solid fa-puzzle-piece" style="color:var(--brand-400);font-size:13px;width:16px;text-align:center;"></i>
+              <span style="font-size:13px;color:#cbd5e1;font-weight:500;">Components</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:rgba(99,102,241,.07);border:1px solid rgba(99,102,241,.14);">
+              <i class="fa-solid fa-wand-magic-sparkles" style="color:var(--brand-400);font-size:13px;width:16px;text-align:center;"></i>
+              <span style="font-size:13px;color:#cbd5e1;font-weight:500;">Animations</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── STYLE CATALOG ── -->
+    <section id="styles" style="padding:0 24px 80px;max-width:1200px;margin:0 auto;">
+
+      <div style="text-align:center;margin-bottom:48px;">
+        <div class="section-label" style="margin-bottom:12px;">The Catalog</div>
+        <h2 style="font-size:clamp(26px,3.5vw,40px);font-weight:800;color:#fff;margin:0 0 12px;letter-spacing:-.02em;">
+          50+ styles, ready to name-drop
+        </h2>
+        <p style="font-size:15px;color:#64748b;max-width:480px;margin:0 auto;line-height:1.6;">
+          From bento grids to cyberpunk HUDs to cottagecore watercolors. Every style has a full spec Claude reads verbatim.
+        </p>
+      </div>
+
+      <!-- Category: Minimal & Clean -->
+      <div style="margin-bottom:40px;">
+        <div class="cat-header">
+          <span style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#64748b;white-space:nowrap;">Minimal &amp; Clean</span>
+          <div class="cat-line"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;">
+          <div class="style-item"><span class="style-emoji">🍎</span><div><div class="style-name">Bento Style</div><div class="style-desc">Apple/macOS-inspired grid</div></div></div>
+          <div class="style-item"><span class="style-emoji">🌿</span><div><div class="style-name">Soft Modern Style</div><div class="style-desc">Blurred orbs, friendly, rounded</div></div></div>
+          <div class="style-item"><span class="style-emoji">❄️</span><div><div class="style-name">Scandinavian Style</div><div class="style-desc">Cold whites, hygge minimalism</div></div></div>
+          <div class="style-item"><span class="style-emoji">🏢</span><div><div class="style-name">Corporate Style</div><div class="style-desc">Trust blues, B2B professionalism</div></div></div>
+          <div class="style-item"><span class="style-emoji">📐</span><div><div class="style-name">Swiss Style</div><div class="style-desc">Helvetica grid, black/red only</div></div></div>
+        </div>
+      </div>
+
+      <!-- Category: Dark & Atmospheric -->
+      <div style="margin-bottom:40px;">
+        <div class="cat-header">
+          <span style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#64748b;white-space:nowrap;">Dark &amp; Atmospheric</span>
+          <div class="cat-line"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;">
+          <div class="style-item"><span class="style-emoji">🌌</span><div><div class="style-name">Dark Cosmic Style</div><div class="style-desc">Indigo/cyan glow, glassmorphism</div></div></div>
+          <div class="style-item"><span class="style-emoji">🎬</span><div><div class="style-name">Dark Action Style</div><div class="style-desc">Yellow/gold, Oswald, cinematic</div></div></div>
+          <div class="style-item"><span class="style-emoji">🚀</span><div><div class="style-name">Dark SaaS Style</div><div class="style-desc">Slate-950, sky blue, stagger anims</div></div></div>
+          <div class="style-item"><span class="style-emoji">🎭</span><div><div class="style-name">Dark Cinema Style</div><div class="style-desc">Red glow, Bebas Neue, noise</div></div></div>
+          <div class="style-item"><span class="style-emoji">💾</span><div><div class="style-name">Dark Mono Style</div><div class="style-desc">Zinc, cyan + pink, scanlines</div></div></div>
+          <div class="style-item"><span class="style-emoji">🌠</span><div><div class="style-name">Dark Neon Style</div><div class="style-desc">Black bg, vivid neon glow bloom</div></div></div>
+          <div class="style-item"><span class="style-emoji">🌌</span><div><div class="style-name">Vaporwave Style</div><div class="style-desc">Purple/teal, retro grid, glitch</div></div></div>
+        </div>
+      </div>
+
+      <!-- Category: Brutalist & Bold -->
+      <div style="margin-bottom:40px;">
+        <div class="cat-header">
+          <span style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#64748b;white-space:nowrap;">Brutalist &amp; Bold</span>
+          <div class="cat-line"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;">
+          <div class="style-item"><span class="style-emoji">⬛</span><div><div class="style-name">Pure Brutalist Style</div><div class="style-desc">Monochrome, hard shadows, mono</div></div></div>
+          <div class="style-item"><span class="style-emoji">⚡</span><div><div class="style-name">Neobrutalist Style</div><div class="style-desc">Hard shadows, vivid neon accents</div></div></div>
+          <div class="style-item"><span class="style-emoji">☢️</span><div><div class="style-name">Acid Brutalist Style</div><div class="style-desc">Black, acid yellow + red, grain</div></div></div>
+          <div class="style-item"><span class="style-emoji">🔧</span><div><div class="style-name">Utility Terminal Style</div><div class="style-desc">1px borders, mono, no rounding</div></div></div>
+          <div class="style-item"><span class="style-emoji">🏗️</span><div><div class="style-name">Monolith Style</div><div class="style-desc">Navy shadows, thick top border</div></div></div>
+        </div>
+      </div>
+
+      <!-- Category: Retro & Nostalgic -->
+      <div style="margin-bottom:40px;">
+        <div class="cat-header">
+          <span style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#64748b;white-space:nowrap;">Retro &amp; Nostalgic</span>
+          <div class="cat-line"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;">
+          <div class="style-item"><span class="style-emoji">📺</span><div><div class="style-name">Retro Terminal Style</div><div class="style-desc">Green-on-black CRT phosphor</div></div></div>
+          <div class="style-item"><span class="style-emoji">🕹️</span><div><div class="style-name">Pixel Style</div><div class="style-desc">8-bit game UI, sprite aesthetic</div></div></div>
+          <div class="style-item"><span class="style-emoji">🖥️</span><div><div class="style-name">Y2K Style</div><div class="style-desc">Windows 95 bevel, early internet</div></div></div>
+          <div class="style-item"><span class="style-emoji">🌊</span><div><div class="style-name">Groovy Style</div><div class="style-desc">70s swirls, warm oranges/browns</div></div></div>
+          <div class="style-item"><span class="style-emoji">🎨</span><div><div class="style-name">Memphis Style</div><div class="style-desc">80s/90s pastels, squiggles</div></div></div>
+          <div class="style-item"><span class="style-emoji">🌴</span><div><div class="style-name">Tropical Style</div><div class="style-desc">Coral, turquoise, resort vibes</div></div></div>
+        </div>
+      </div>
+
+      <!-- Category: Artistic & Expressive -->
+      <div style="margin-bottom:40px;">
+        <div class="cat-header">
+          <span style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#64748b;white-space:nowrap;">Artistic &amp; Expressive</span>
+          <div class="cat-line"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;">
+          <div class="style-item"><span class="style-emoji">🎪</span><div><div class="style-name">Pop Art Style</div><div class="style-desc">Cyan/pink/yellow, loud energy</div></div></div>
+          <div class="style-item"><span class="style-emoji">🍭</span><div><div class="style-name">Kawaii Style</div><div class="style-desc">Super cute pastel, bubble soft</div></div></div>
+          <div class="style-item"><span class="style-emoji">💥</span><div><div class="style-name">Manga Style</div><div class="style-desc">Speed lines, ink outlines, panels</div></div></div>
+          <div class="style-item"><span class="style-emoji">🌈</span><div><div class="style-name">Psychedelic Style</div><div class="style-desc">Acid swirls, rainbow, melting</div></div></div>
+          <div class="style-item"><span class="style-emoji">🗞️</span><div><div class="style-name">Zine Style</div><div class="style-desc">Photocopied DIY, cut-and-paste</div></div></div>
+          <div class="style-item"><span class="style-emoji">🔆</span><div><div class="style-name">Aurora Style</div><div class="style-desc">Silk gradients, dreamy flow</div></div></div>
+        </div>
+      </div>
+
+      <!-- Category: Elegant & Luxury -->
+      <div style="margin-bottom:40px;">
+        <div class="cat-header">
+          <span style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#64748b;white-space:nowrap;">Elegant &amp; Luxury</span>
+          <div class="cat-line"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;">
+          <div class="style-item"><span class="style-emoji">👑</span><div><div class="style-name">Luxury Style</div><div class="style-desc">Cream, serif, gold accents</div></div></div>
+          <div class="style-item"><span class="style-emoji">🌸</span><div><div class="style-name">Art Deco Style</div><div class="style-desc">Gold ornaments, 1920s glamour</div></div></div>
+          <div class="style-item"><span class="style-emoji">🌺</span><div><div class="style-name">Cottagecore Style</div><div class="style-desc">Floral, watercolor, storybook</div></div></div>
+          <div class="style-item"><span class="style-emoji">🌙</span><div><div class="style-name">Gothic Style</div><div class="style-desc">Dark greens, ornate serif, moody</div></div></div>
+          <div class="style-item"><span class="style-emoji">✒️</span><div><div class="style-name">Japanese Style</div><div class="style-desc">Wabi-sabi, ink brush, negative space</div></div></div>
+        </div>
+      </div>
+
+      <!-- Category: Technical & Specialty -->
+      <div style="margin-bottom:40px;">
+        <div class="cat-header">
+          <span style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#64748b;white-space:nowrap;">Technical, Specialty &amp; More</span>
+          <div class="cat-line"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;">
+          <div class="style-item"><span class="style-emoji">🔷</span><div><div class="style-name">Blueprint Style</div><div class="style-desc">Blueprint blue, white grid lines</div></div></div>
+          <div class="style-item"><span class="style-emoji">📊</span><div><div class="style-name">Dashboard Style</div><div class="style-desc">Chart-forward, admin metrics</div></div></div>
+          <div class="style-item"><span class="style-emoji">🤖</span><div><div class="style-name">Sci-Fi HUD Style</div><div class="style-desc">Corner brackets, targeting UI</div></div></div>
+          <div class="style-item"><span class="style-emoji">⚠️</span><div><div class="style-name">Cyberpunk Style</div><div class="style-desc">Yellow/black stripes, HUD danger</div></div></div>
+          <div class="style-item"><span class="style-emoji">💎</span><div><div class="style-name">Glassmorphism Style</div><div class="style-desc">Frosted glass, gradient mesh</div></div></div>
+          <div class="style-item"><span class="style-emoji">🏛️</span><div><div class="style-name">Neumorphism Style</div><div class="style-desc">Pushed/extruded soft UI</div></div></div>
+          <div class="style-item"><span class="style-emoji">📦</span><div><div class="style-name">Clay Style</div><div class="style-desc">Chunky rounded physical depth</div></div></div>
+          <div class="style-item"><span class="style-emoji">🖨️</span><div><div class="style-name">Newspaper Style</div><div class="style-desc">Ink on newsprint, editorial columns</div></div></div>
+          <div class="style-item"><span class="style-emoji">📖</span><div><div class="style-name">Longform Style</div><div class="style-desc">Full-bleed hero, pull quotes</div></div></div>
+          <div class="style-item"><span class="style-emoji">🎵</span><div><div class="style-name">Skeuomorphic Style</div><div class="style-desc">Realistic textures, physical depth</div></div></div>
+          <div class="style-item"><span class="style-emoji">🌸</span><div><div class="style-name">Organic Style</div><div class="style-desc">Earthy, rounded, hand-crafted</div></div></div>
+          <div class="style-item"><span class="style-emoji">✍️</span><div><div class="style-name">Handwritten Style</div><div class="style-desc">Sketchy borders, pencil textures</div></div></div>
+          <div class="style-item"><span class="style-emoji">🏆</span><div><div class="style-name">Athletic Style</div><div class="style-desc">Diagonal cuts, sport energy</div></div></div>
+          <div class="style-item"><span class="style-emoji">🌍</span><div><div class="style-name">Grunge Style</div><div class="style-desc">Worn textures, splatter, distressed</div></div></div>
+          <div class="style-item"><span class="style-emoji">🔮</span><div><div class="style-name">Isometric Style</div><div class="style-desc">3D grid, flat-color depth</div></div></div>
+          <div class="style-item"><span class="style-emoji">🎭</span><div><div class="style-name">Maximalist Style</div><div class="style-desc">Pattern-on-pattern, opulent chaos</div></div></div>
+          <div class="style-item"><span class="style-emoji">🔣</span><div><div class="style-name">Enterprise Editorial</div><div class="style-desc">White/dark sections, indigo, app cards</div></div></div>
+        </div>
+      </div>
+
+    </section>
+
+    <div style="max-width:1200px;margin:0 auto;padding:0 24px;">
+      <div class="glow-line"></div>
+    </div>
+
+    <!-- ── CTA ── -->
+    <section id="cta" style="padding:80px 24px 100px;max-width:1200px;margin:0 auto;">
+      <div class="cta-section" style="padding:60px 48px;text-align:center;position:relative;overflow:hidden;">
+
+        <!-- Decorative blobs inside CTA -->
+        <div aria-hidden="true" style="position:absolute;top:-60px;left:-60px;width:250px;height:250px;border-radius:50%;background:rgba(99,102,241,.12);filter:blur(60px);pointer-events:none;"></div>
+        <div aria-hidden="true" style="position:absolute;bottom:-60px;right:-60px;width:200px;height:200px;border-radius:50%;background:rgba(6,182,212,.08);filter:blur(60px);pointer-events:none;"></div>
+
+        <div style="position:relative;z-index:1;">
+          <div class="section-label" style="margin-bottom:16px;">Get Started Now</div>
+          <h2 style="font-size:clamp(28px,4vw,48px);font-weight:800;color:#fff;margin:0 0 16px;letter-spacing:-.025em;line-height:1.1;">
+            One file. Every style.<br/>
+            <span style="background:linear-gradient(90deg,var(--brand-400),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Zero configuration.</span>
+          </h2>
+          <p style="font-size:16px;color:#64748b;margin:0 auto 36px;max-width:440px;line-height:1.7;">
+            Copy <code style="background:rgba(99,102,241,.15);color:var(--brand-400);padding:2px 7px;border-radius:6px;font-family:monospace;font-size:.9em;">CLAUDE.md</code> into your project and start building beautiful UIs today. Free and open source.
+          </p>
+          <div style="display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;">
+            <a href="#" class="btn-primary" style="font-size:15px;padding:14px 32px;">
+              <i class="fa-brands fa-github" style="font-size:15px;"></i>
+              View on GitHub
+            </a>
+            <a href="#styles" class="btn-ghost" style="font-size:15px;padding:14px 24px;">
+              Browse All Styles
+            </a>
+          </div>
+          <p style="font-size:12px;color:#475569;margin:20px 0 0;">MIT License · No build step · Works in any project</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer style="border-top:1px solid rgba(255,255,255,.06);padding:32px 24px;position:relative;z-index:1;">
+    <div style="max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div class="icon-box" style="width:28px;height:28px;border-radius:7px;font-size:12px;">
+          <i class="fa-solid fa-palette" style="color:var(--brand-400);"></i>
+        </div>
+        <span style="font-size:13px;color:#475569;font-weight:500;">Claude Design Styles</span>
+      </div>
+      <p style="font-size:12px;color:#334155;margin:0;">MIT License · Open Source · Built for Claude</p>
+    </div>
+  </footer>
+
+</body>
+</html>
